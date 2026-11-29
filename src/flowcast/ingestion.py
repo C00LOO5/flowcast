@@ -1,13 +1,20 @@
+import logging
+import time
 from pathlib import Path
 
 import requests
 
 from flowcast.config import (
     DOWNLOAD_CHUNK_SIZE,
+    DOWNLOAD_MAX_ATTEMPTS,
+    DOWNLOAD_RETRY_DELAY,
     DOWNLOAD_TIMEOUT,
     RAW_DATA_DIR,
+    RETRYABLE_HTTP_STATUS_CODES,
     TLC_BASE_URL,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def build_trip_filename(year: int, month: int) -> str:
@@ -30,24 +37,36 @@ def build_trip_url(year: int, month: int) -> str:
     return f"{TLC_BASE_URL}/{filename}"
 
 
-def download_file(
+def is_retryable_error(
+    error: requests.exceptions.RequestException,
+) -> bool:
+    """Determine whether a failed request should be retried."""
+
+    if isinstance(error, requests.exceptions.SSLError):
+        return False
+
+    if isinstance(error, requests.exceptions.HTTPError):
+        return (
+            error.response is not None and error.response.status_code in RETRYABLE_HTTP_STATUS_CODES
+        )
+
+    return isinstance(
+        error,
+        (
+            requests.exceptions.ConnectionError,
+            requests.exceptions.Timeout,
+            requests.exceptions.ChunkedEncodingError,
+        ),
+    )
+
+
+def _download_once(
     url: str,
     destination: Path,
-    *,
-    overwrite: bool = False,
-) -> Path:
-    """Download a remote file to a local destination."""
-
-    destination = Path(destination)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-
-    if destination.exists() and not overwrite:
-        print(f"File already exists: {destination.name}")
-        return destination
+) -> None:
+    """Perform a single streaming download attempt."""
 
     temporary_path = destination.with_suffix(destination.suffix + ".part")
-
-    print(f"Downloading: {url}")
 
     try:
         with requests.get(
@@ -67,9 +86,66 @@ def download_file(
     finally:
         temporary_path.unlink(missing_ok=True)
 
-    print(f"Download completed: {destination.name}")
 
-    return destination
+def download_file(
+    url: str,
+    destination: Path,
+    *,
+    overwrite: bool = False,
+    max_attempts: int = DOWNLOAD_MAX_ATTEMPTS,
+) -> Path:
+    """Download a remote file with automatic retries."""
+
+    if max_attempts < 1:
+        raise ValueError("Maximum attempts must be at least 1.")
+
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    if destination.exists() and not overwrite:
+        logger.info("File already exists: %s", destination.name)
+        return destination
+
+    for attempt in range(1, max_attempts + 1):
+        logger.info(
+            "Downloading %s (attempt %d/%d)",
+            destination.name,
+            attempt,
+            max_attempts,
+        )
+
+        try:
+            _download_once(url, destination)
+
+        except requests.exceptions.RequestException as error:
+            if not is_retryable_error(error) or attempt == max_attempts:
+                logger.error(
+                    "Download failed for %s: %s",
+                    destination.name,
+                    error,
+                )
+                raise
+
+            delay = DOWNLOAD_RETRY_DELAY * 2 ** (attempt - 1)
+
+            logger.warning(
+                "Attempt %d failed: %s. Retrying in %d seconds.",
+                attempt,
+                error,
+                delay,
+            )
+
+            time.sleep(delay)
+
+        else:
+            logger.info(
+                "Download completed: %s",
+                destination.name,
+            )
+
+            return destination
+
+    raise RuntimeError("Download attempts unexpectedly exhausted.")
 
 
 def download_trip_data(

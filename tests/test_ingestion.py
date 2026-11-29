@@ -113,7 +113,129 @@ def test_download_cleans_up_after_failure(tmp_path):
             download_file(
                 "https://example.com/data.parquet",
                 destination,
+                max_attempts=1,
             )
 
     assert not destination.exists()
+    assert not destination.with_suffix(".parquet.part").exists()
+
+
+def test_download_retries_after_connection_error(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    response = MagicMock()
+    response.iter_content.return_value = [b"downloaded data"]
+
+    successful_request = MagicMock()
+    successful_request.__enter__.return_value = response
+
+    with (
+        patch("flowcast.ingestion.requests.get") as mock_get,
+        patch("flowcast.ingestion.time.sleep") as mock_sleep,
+    ):
+        mock_get.side_effect = [
+            requests.ConnectionError("Connection lost"),
+            successful_request,
+        ]
+
+        result = download_file(
+            "https://example.com/data.parquet",
+            destination,
+        )
+
+    assert result == destination
+    assert destination.read_bytes() == b"downloaded data"
+    assert mock_get.call_count == 2
+    mock_sleep.assert_called_once_with(2)
+
+
+def test_download_exhausts_retries(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    with (
+        patch("flowcast.ingestion.requests.get") as mock_get,
+        patch("flowcast.ingestion.time.sleep") as mock_sleep,
+    ):
+        mock_get.side_effect = requests.ConnectionError("Connection unavailable")
+
+        with pytest.raises(requests.ConnectionError):
+            download_file(
+                "https://example.com/data.parquet",
+                destination,
+            )
+
+    assert mock_get.call_count == 3
+    assert mock_sleep.call_count == 2
+
+    delays = [call.args[0] for call in mock_sleep.call_args_list]
+
+    assert delays == [2, 4]
+    assert not destination.exists()
+
+
+@pytest.mark.parametrize("status_code", [403, 404])
+def test_download_does_not_retry_permanent_http_error(
+    tmp_path,
+    status_code,
+):
+    destination = tmp_path / "example.parquet"
+
+    response = requests.Response()
+    response.status_code = status_code
+
+    error = requests.HTTPError(
+        "Permanent HTTP error",
+        response=response,
+    )
+
+    with (
+        patch("flowcast.ingestion.requests.get") as mock_get,
+        patch("flowcast.ingestion.time.sleep") as mock_sleep,
+    ):
+        mock_get.side_effect = error
+
+        with pytest.raises(requests.HTTPError):
+            download_file(
+                "https://example.com/data.parquet",
+                destination,
+            )
+
+    assert mock_get.call_count == 1
+    mock_sleep.assert_not_called()
+
+
+def test_download_rejects_invalid_max_attempts(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    with pytest.raises(ValueError):
+        download_file(
+            "https://example.com/data.parquet",
+            destination,
+            max_attempts=0,
+        )
+
+
+def test_download_preserves_existing_file_after_failure(tmp_path):
+    destination = tmp_path / "example.parquet"
+    destination.write_bytes(b"original data")
+
+    def failing_stream():
+        yield b"incomplete replacement"
+        raise requests.ConnectionError("Connection lost")
+
+    response = MagicMock()
+    response.iter_content.return_value = failing_stream()
+
+    with patch("flowcast.ingestion.requests.get") as mock_get:
+        mock_get.return_value.__enter__.return_value = response
+
+        with pytest.raises(requests.ConnectionError):
+            download_file(
+                "https://example.com/data.parquet",
+                destination,
+                overwrite=True,
+                max_attempts=1,
+            )
+
+    assert destination.read_bytes() == b"original data"
     assert not destination.with_suffix(".parquet.part").exists()
