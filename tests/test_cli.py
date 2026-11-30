@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import pytest
+import requests
 
 from flowcast.cli import build_parser, main
 from flowcast.validation import (
@@ -175,3 +176,37 @@ def test_version_command(capsys):
 
     assert error.value.code == 0
     assert "flowcast" in capsys.readouterr().out
+
+
+def test_cli_keyboard_interrupt():
+    with patch("flowcast.cli.download_trip_data") as mock_download:
+        mock_download.side_effect = KeyboardInterrupt
+
+        exit_code = main(
+            [
+                "download",
+                "--year",
+                "2025",
+                "--month",
+                "1",
+            ]
+        )
+
+    assert exit_code == 130
+
+
+def test_cli_network_failure():
+    with patch("flowcast.cli.download_trip_data") as mock_download:
+        mock_download.side_effect = requests.ConnectionError("Network unavailable")
+
+        exit_code = main(
+            [
+                "download",
+                "--year",
+                "2025",
+                "--month",
+                "1",
+            ]
+        )
+
+    assert exit_code == 1

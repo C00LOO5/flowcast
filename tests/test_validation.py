@@ -108,3 +108,29 @@ def test_validate_nonexistent_file(tmp_path):
         match="Dataset not found",
     ):
         validate_trip_data(path)
+
+
+def test_validate_invalid_timestamp_type(
+    tmp_path,
+    valid_trip_table,
+):
+    path = tmp_path / "invalid_timestamp.parquet"
+
+    table = valid_trip_table.set_column(
+        0,
+        "tpep_pickup_datetime",
+        pa.array(
+            [
+                "2025-01-01 10:00:00",
+                "2025-01-01 11:00:00",
+            ]
+        ),
+    )
+
+    pq.write_table(table, path)
+
+    with pytest.raises(
+        DataValidationError,
+        match="must be a timestamp",
+    ):
+        validate_trip_data(path)

@@ -332,3 +332,117 @@ def test_download_trip_data(tmp_path):
     )
 
     assert result == expected_path
+
+
+def test_download_does_not_retry_ssl_error(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    with (
+        patch("flowcast.ingestion.requests.get") as mock_get,
+        patch("flowcast.ingestion.time.sleep") as mock_sleep,
+    ):
+        mock_get.side_effect = requests.exceptions.SSLError("Certificate verification failed")
+
+        with pytest.raises(requests.exceptions.SSLError):
+            download_file(
+                "https://example.com/data.parquet",
+                destination,
+            )
+
+    mock_get.assert_called_once()
+    mock_sleep.assert_not_called()
+    assert not destination.exists()
+
+
+def test_download_ignores_empty_chunks(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    response = MagicMock()
+    response.iter_content.return_value = [
+        b"first",
+        b"",
+        b"second",
+        b"",
+    ]
+
+    with patch("flowcast.ingestion.requests.get") as mock_get:
+        mock_get.return_value.__enter__.return_value = response
+
+        download_file(
+            "https://example.com/data.parquet",
+            destination,
+        )
+
+    assert destination.read_bytes() == b"firstsecond"
+
+
+@pytest.mark.parametrize(
+    "status_code",
+    [408, 429, 500, 502, 503, 504],
+)
+def test_download_retries_temporary_http_error(
+    tmp_path,
+    status_code,
+):
+    destination = tmp_path / "example.parquet"
+
+    failed_response = requests.Response()
+    failed_response.status_code = status_code
+
+    error = requests.HTTPError(
+        "Temporary HTTP failure",
+        response=failed_response,
+    )
+
+    response = MagicMock()
+    response.iter_content.return_value = [b"downloaded data"]
+
+    successful_request = MagicMock()
+    successful_request.__enter__.return_value = response
+
+    with (
+        patch("flowcast.ingestion.requests.get") as mock_get,
+        patch("flowcast.ingestion.time.sleep") as mock_sleep,
+    ):
+        mock_get.side_effect = [
+            error,
+            successful_request,
+        ]
+
+        result = download_file(
+            "https://example.com/data.parquet",
+            destination,
+        )
+
+    assert result == destination
+    assert destination.read_bytes() == b"downloaded data"
+    assert mock_get.call_count == 2
+    mock_sleep.assert_called_once_with(2)
+
+
+def test_download_retries_after_timeout(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    response = MagicMock()
+    response.iter_content.return_value = [b"downloaded data"]
+
+    successful_request = MagicMock()
+    successful_request.__enter__.return_value = response
+
+    with (
+        patch("flowcast.ingestion.requests.get") as mock_get,
+        patch("flowcast.ingestion.time.sleep") as mock_sleep,
+    ):
+        mock_get.side_effect = [
+            requests.exceptions.Timeout("Request timed out"),
+            successful_request,
+        ]
+
+        download_file(
+            "https://example.com/data.parquet",
+            destination,
+        )
+
+    assert mock_get.call_count == 2
+    mock_sleep.assert_called_once_with(2)
+    assert destination.read_bytes() == b"downloaded data"

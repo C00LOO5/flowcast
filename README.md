@@ -1,4 +1,5 @@
 # FlowCast
+![Continuous Integration](https://github.com/C00LOO5/flowcast/actions/workflows/ci.yml/badge.svg)
 
 An end-to-end predictive intelligence platform for urban mobility, combining data engineering, machine learning, real-time analytics, and resource optimization.
 
@@ -96,6 +97,21 @@ Check code quality:
 uv run ruff check .
 uv run ruff format --check .
 ```
+### Code Coverage
+
+Run automated tests with statement and branch coverage:
+
+```bash
+uv run pytest --cov
+```
+
+Generate an HTML coverage report:
+
+```bash
+uv run pytest --cov --cov-report=html
+```
+
+The project enforces a minimum combined coverage of 90%.
 
 ## Limitations
 
