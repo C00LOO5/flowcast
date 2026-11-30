@@ -7,7 +7,9 @@ from flowcast.ingestion import (
     build_trip_filename,
     build_trip_url,
     download_file,
+    download_trip_data,
 )
+from flowcast.validation import DataValidationError, validate_trip_data
 
 
 @pytest.mark.parametrize(
@@ -239,3 +241,94 @@ def test_download_preserves_existing_file_after_failure(tmp_path):
 
     assert destination.read_bytes() == b"original data"
     assert not destination.with_suffix(".parquet.part").exists()
+
+
+def test_download_validates_before_replacement(tmp_path):
+    destination = tmp_path / "example.parquet"
+
+    response = MagicMock()
+    response.iter_content.return_value = [b"new data"]
+
+    def validate_temporary_file(path):
+        assert path.read_bytes() == b"new data"
+        assert not destination.exists()
+
+    validator = MagicMock(side_effect=validate_temporary_file)
+
+    with patch("flowcast.ingestion.requests.get") as mock_get:
+        mock_get.return_value.__enter__.return_value = response
+
+        download_file(
+            "https://example.com/data.parquet",
+            destination,
+            validator=validator,
+        )
+
+    validator.assert_called_once_with(destination.with_suffix(".parquet.part"))
+
+    assert destination.read_bytes() == b"new data"
+
+
+def test_download_rejects_invalid_replacement(tmp_path):
+    destination = tmp_path / "example.parquet"
+    destination.write_bytes(b"original data")
+
+    response = MagicMock()
+    response.iter_content.return_value = [b"invalid data"]
+
+    validator = MagicMock(side_effect=DataValidationError("Invalid dataset"))
+
+    with patch("flowcast.ingestion.requests.get") as mock_get:
+        mock_get.return_value.__enter__.return_value = response
+
+        with pytest.raises(DataValidationError):
+            download_file(
+                "https://example.com/data.parquet",
+                destination,
+                overwrite=True,
+                validator=validator,
+            )
+
+    assert mock_get.call_count == 1
+    assert destination.read_bytes() == b"original data"
+    assert not destination.with_suffix(".parquet.part").exists()
+
+
+def test_download_validates_existing_file(tmp_path):
+    destination = tmp_path / "example.parquet"
+    destination.write_bytes(b"existing data")
+
+    validator = MagicMock()
+
+    with patch("flowcast.ingestion.requests.get") as mock_get:
+        download_file(
+            "https://example.com/data.parquet",
+            destination,
+            validator=validator,
+        )
+
+        mock_get.assert_not_called()
+
+    validator.assert_called_once_with(destination)
+
+
+def test_download_trip_data(tmp_path):
+    expected_path = tmp_path / "yellow_tripdata_2025-01.parquet"
+
+    with patch("flowcast.ingestion.download_file") as mock_download:
+        mock_download.return_value = expected_path
+
+        result = download_trip_data(
+            2025,
+            1,
+            output_dir=tmp_path,
+        )
+
+    mock_download.assert_called_once_with(
+        "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+        expected_path,
+        overwrite=False,
+        validator=validate_trip_data,
+    )
+
+    assert result == expected_path

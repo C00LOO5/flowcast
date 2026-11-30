@@ -1,5 +1,6 @@
 import logging
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import requests
@@ -13,6 +14,7 @@ from flowcast.config import (
     RETRYABLE_HTTP_STATUS_CODES,
     TLC_BASE_URL,
 )
+from flowcast.validation import validate_trip_data
 
 logger = logging.getLogger(__name__)
 
@@ -63,6 +65,7 @@ def is_retryable_error(
 def _download_once(
     url: str,
     destination: Path,
+    validator: Callable[[Path], object] | None = None,
 ) -> None:
     """Perform a single streaming download attempt."""
 
@@ -81,6 +84,9 @@ def _download_once(
                     if chunk:
                         file.write(chunk)
 
+        if validator is not None:
+            validator(temporary_path)
+
         temporary_path.replace(destination)
 
     finally:
@@ -93,6 +99,7 @@ def download_file(
     *,
     overwrite: bool = False,
     max_attempts: int = DOWNLOAD_MAX_ATTEMPTS,
+    validator: Callable[[Path], object] | None = None,
 ) -> Path:
     """Download a remote file with automatic retries."""
 
@@ -103,6 +110,9 @@ def download_file(
     destination.parent.mkdir(parents=True, exist_ok=True)
 
     if destination.exists() and not overwrite:
+        if validator is not None:
+            validator(destination)
+
         logger.info("File already exists: %s", destination.name)
         return destination
 
@@ -115,7 +125,7 @@ def download_file(
         )
 
         try:
-            _download_once(url, destination)
+            _download_once(url, destination, validator)
 
         except requests.exceptions.RequestException as error:
             if not is_retryable_error(error) or attempt == max_attempts:
@@ -155,7 +165,7 @@ def download_trip_data(
     output_dir: Path = RAW_DATA_DIR,
     overwrite: bool = False,
 ) -> Path:
-    """Download monthly Yellow Taxi trip records."""
+    """Download and validate monthly Yellow Taxi trip records."""
 
     filename = build_trip_filename(year, month)
     url = build_trip_url(year, month)
@@ -166,4 +176,5 @@ def download_trip_data(
         url,
         destination,
         overwrite=overwrite,
+        validator=validate_trip_data,
     )
