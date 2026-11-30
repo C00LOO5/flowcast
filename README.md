@@ -44,6 +44,59 @@ The technology stack will evolve as the project develops.
 NYC Taxi and Limousine Commission Trip Record Data:
 https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
 
+## Getting Started
+
+### Installation
+
+Clone the repository and install dependencies using uv.
+
+```bash
+git clone https://github.com/C00LOO5/flowcast.git
+cd flowcast
+uv sync
+```
+
+### Usage
+
+Display available commands:
+
+```bash
+uv run flowcast --help
+```
+
+Download monthly Yellow Taxi trip data:
+
+```bash
+uv run flowcast download --year 2025 --month 1
+```
+
+Validate an existing dataset:
+
+```bash
+uv run flowcast validate --year 2025 --month 1
+```
+
+Force a fresh download:
+
+```bash
+uv run flowcast download --year 2025 --month 1 --overwrite
+```
+
+### Development
+
+Run automated tests:
+
+```bash
+uv run pytest -q
+```
+
+Check code quality:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+```
+
 ## Limitations
 
 Recorded taxi trips represent observed fulfilled demand rather than total customer demand. Future resource allocation experiments will use explicitly documented simulation assumptions.

@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from flowcast!")
+"""FlowCast: predictive intelligence for urban mobility."""
