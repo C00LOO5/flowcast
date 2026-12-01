@@ -5,14 +5,16 @@ from pathlib import Path
 
 import requests
 
-from flowcast.config import RAW_DATA_DIR
+from flowcast.config import RAW_DATA_DIR, TAXI_ZONE_LOOKUP_FILENAME
 from flowcast.ingestion import (
     build_trip_filename,
     download_trip_data,
+    download_zone_lookup,
 )
 from flowcast.validation import (
     DataValidationError,
     validate_trip_data,
+    validate_zone_lookup,
 )
 
 logger = logging.getLogger(__name__)
@@ -27,8 +29,21 @@ def configure_logging(verbose: bool = False) -> None:
     )
 
 
+def add_output_directory_argument(
+    parser: argparse.ArgumentParser,
+) -> None:
+    """Add the shared raw data directory argument."""
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=RAW_DATA_DIR,
+        help="Directory containing raw datasets.",
+    )
+
+
 def add_dataset_arguments(parser: argparse.ArgumentParser) -> None:
-    """Add shared dataset arguments to a command."""
+    """Add shared monthly dataset arguments to a command."""
 
     parser.add_argument(
         "--year",
@@ -45,12 +60,7 @@ def add_dataset_arguments(parser: argparse.ArgumentParser) -> None:
         help="Dataset month (1-12).",
     )
 
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=RAW_DATA_DIR,
-        help="Directory containing raw datasets.",
-    )
+    add_output_directory_argument(parser)
 
 
 def handle_download(args: argparse.Namespace) -> int:
@@ -84,6 +94,37 @@ def handle_validate(args: argparse.Namespace) -> int:
     print(f"Row groups: {result.num_row_groups}")
     print(f"Size:       {result.file_size_bytes / 1024**2:.2f} MiB")
     print("Status:     PASSED")
+
+    return 0
+
+
+def handle_download_zones(args: argparse.Namespace) -> int:
+    """Execute the taxi zone lookup download command."""
+
+    path = download_zone_lookup(
+        output_dir=args.output_dir,
+        overwrite=args.overwrite,
+    )
+
+    print(f"Zone lookup ready: {path}")
+
+    return 0
+
+
+def handle_validate_zones(args: argparse.Namespace) -> int:
+    """Execute the taxi zone lookup validation command."""
+
+    path = args.output_dir / TAXI_ZONE_LOOKUP_FILENAME
+
+    result = validate_zone_lookup(path)
+
+    print("\nZone lookup validation report")
+    print("-" * 40)
+    print(f"File:        {result.path.name}")
+    print(f"Identifiers: {result.num_zones:,}")
+    print(f"Columns:     {result.num_columns}")
+    print(f"Size:        {result.file_size_bytes / 1024:.2f} KiB")
+    print("Status:      PASSED")
 
     return 0
 
@@ -136,6 +177,34 @@ def build_parser() -> argparse.ArgumentParser:
     add_dataset_arguments(validate_parser)
 
     validate_parser.set_defaults(handler=handle_validate)
+
+    download_zones_parser = subparsers.add_parser(
+        "download-zones",
+        help="Download and validate the official taxi zone lookup.",
+    )
+
+    add_output_directory_argument(download_zones_parser)
+
+    download_zones_parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Replace an existing zone lookup.",
+    )
+
+    download_zones_parser.set_defaults(
+        handler=handle_download_zones,
+    )
+
+    validate_zones_parser = subparsers.add_parser(
+        "validate-zones",
+        help="Validate an existing taxi zone lookup.",
+    )
+
+    add_output_directory_argument(validate_zones_parser)
+
+    validate_zones_parser.set_defaults(
+        handler=handle_validate_zones,
+    )
 
     return parser
 

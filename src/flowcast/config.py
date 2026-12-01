@@ -24,3 +24,4 @@ RETRYABLE_HTTP_STATUS_CODES = frozenset(
 TLC_BASE_URL = "https://d37ci6vzurychx.cloudfront.net/trip-data"
 
 TAXI_ZONE_LOOKUP_URL = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+TAXI_ZONE_LOOKUP_FILENAME = "taxi_zone_lookup.csv"

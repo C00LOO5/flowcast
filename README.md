@@ -82,6 +82,31 @@ Force a fresh download:
 ```bash
 uv run flowcast download --year 2025 --month 1 --overwrite
 ```
+### Taxi Zone Lookup
+
+Download and validate the official NYC TLC taxi zone lookup:
+
+```bash
+uv run flowcast download-zones
+```
+
+Validate an existing lookup:
+
+```bash
+uv run flowcast validate-zones
+```
+
+Force a fresh download:
+
+```bash
+uv run flowcast download-zones --overwrite
+```
+
+By default, the lookup is stored at `data/raw/taxi_zone_lookup.csv`.
+
+The validator checks required columns, unique positive geographical identifiers, non-empty required metadata and CSV structure. Special geographical identifiers are preserved during ingestion and handled separately during preprocessing.
+
+An existing valid lookup is reused unless the overwrite option is specified.
 
 ### Development
 

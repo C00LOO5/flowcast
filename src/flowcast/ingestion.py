@@ -12,9 +12,11 @@ from flowcast.config import (
     DOWNLOAD_TIMEOUT,
     RAW_DATA_DIR,
     RETRYABLE_HTTP_STATUS_CODES,
+    TAXI_ZONE_LOOKUP_FILENAME,
+    TAXI_ZONE_LOOKUP_URL,
     TLC_BASE_URL,
 )
-from flowcast.validation import validate_trip_data
+from flowcast.validation import validate_trip_data, validate_zone_lookup
 
 logger = logging.getLogger(__name__)
 
@@ -177,4 +179,21 @@ def download_trip_data(
         destination,
         overwrite=overwrite,
         validator=validate_trip_data,
+    )
+
+
+def download_zone_lookup(
+    *,
+    output_dir: Path = RAW_DATA_DIR,
+    overwrite: bool = False,
+) -> Path:
+    """Download and validate the official taxi zone lookup."""
+
+    destination = Path(output_dir) / TAXI_ZONE_LOOKUP_FILENAME
+
+    return download_file(
+        TAXI_ZONE_LOOKUP_URL,
+        destination,
+        overwrite=overwrite,
+        validator=validate_zone_lookup,
     )
