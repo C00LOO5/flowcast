@@ -1,5 +1,11 @@
 # FlowCast development log
 
+## 2026-12-01 ? M03.3 metrics and support safeguards
+
+M03.2 committed as `dfcea02`. Added training-only exact-168h scale calculation, declared common support and pooled/per-zone/macro MAE, RMSE, WAPE, MASE and signed error with explicit undefined reasons and denominators. Tests independently verify known errors, zero-demand/constant zones, empty/failing support, missing seasonal endpoints and exclusion of post-training values. A targeted test exposed list-scale conversion; normalized it to an array before comparison.
+
+Full command used existing Python with `--basetemp=data/tmp/m033-full-02 -o cache_dir=data/tmp/m033-cache-02 --cov --cov-report=term -q` and `COVERAGE_FILE=data/tmp/.coverage-m033`: 236 passed in 50.03s, 96.43% combined coverage. Ruff lint/format passed (79 files). Temporal prediction perturbation tests follow with actual model/backtest code. M03.3 locally complete; M03.4 next.
+
 ## 2026-12-01 ? M03.2 canonical loading and temporal protocol
 
 Owner accepted M03.1 (`963ec65`) and authorized autonomous remaining Phase 03 work and local commits. Added immutable settings, explicit policy/month UTC loading with consumed hashes, Arrow schemas, complete key/calendar/mask checks, reference metadata and dense nullable panels. Protocol fixes target splits, horizons and first h-1 boundary exclusions. Direct NumPy declaration uses already locked 2.5.5; `uv lock --check --offline --cache-dir data/tmp/uv-cache` passed with no version changes.
