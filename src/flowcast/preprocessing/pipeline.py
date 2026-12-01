@@ -9,6 +9,7 @@ from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from flowcast.config import PROJECT_ROOT
 from flowcast.preprocessing.aggregation import aggregate
 from flowcast.preprocessing.database import preprocessing_connection
 from flowcast.preprocessing.eligibility import REASONS, classify_month
@@ -25,6 +26,26 @@ from flowcast.preprocessing.temporal import build_grids
 
 logger = logging.getLogger(__name__)
 DEFAULT_REFERENCE = ZoneReference()
+
+
+def code_provenance() -> dict:
+    """Resolve the code checkout, with explicit unknown values outside Git."""
+    try:
+        revision = subprocess.check_output(
+            ["git", "-C", str(PROJECT_ROOT), "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "-C", str(PROJECT_ROOT), "status", "--porcelain"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return {"code_revision": None, "code_dirty": None}
+    return {"code_revision": revision, "code_dirty": dirty}
 
 
 def preprocess(
@@ -64,10 +85,7 @@ def preprocess(
             for key, value in asdict(settings).items()
             if key != "reconciliation_policy"
         },
-        "code_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-        "code_dirty": bool(
-            subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
-        ),
+        **code_provenance(),
         "versions": {name: version(name) for name in ("flowcast", "duckdb", "pyarrow", "pandas")},
         "reference": {
             "path": str(reference_path),

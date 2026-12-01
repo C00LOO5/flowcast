@@ -1,5 +1,15 @@
 # FlowCast development log
 
+## 2026-12-01 · Final scoped remediation
+
+Read the complete independent re-audit at 005-phase02-independent-reaudit.md. Implemented only N1–N5 and scope-control instructions. Retained ADR 012's supported precision domain. Pair-size filtering precedes financial arithmetic; comparisons remain at the residual's scale. Provenance uses PROJECT_ROOT with null fallback. Verifier contract tests include independently expected scope, and matching/optional metadata rules now have explicit validity checks.
+
+A projected join of source rows and accepted annual R3 groups found zero invalid matching values in each of the twelve months. The original annual targets therefore have no identified target-changing case. Final source reconstruction is the acceptance check before deciding whether any republishing is necessary.
+
+The final verifier passed against data/processed/phase02-remediation-2025-v1 with --expected-year 2025 --expected-policies baseline r3, taking 235.592 seconds and exiting zero. It returned input 48,722,602, excluded 103,257, baseline 48,619,345 and R3 47,935,766. This confirms unchanged annual targets and audits under the corrected computation. No annual publisher rerun was performed. Current hosted Windows and Ubuntu CI remain required and unexecuted because remote publication is outside authorization.
+
+Full Windows regression passed 213 tests in 56.97 seconds with 95.36% coverage using the existing .venv interpreter and a workspace --basetemp. Ruff lint and formatting passed. Added 24 targeted failure/control tests with expected reasons. Recorded genuine fixture-type and Arrow large_string failures and their corrections in the final report. Historical audit and re-audit reports are preserved for committing unchanged.
+
 ## 2026-12-01 · Independent audit remediation
 
 Read the complete independent audit and attached owner instructions before changes. The audit remains unchanged with SHA-256 9f900b112dba11e5caf2ff4aa00c9b8eabe2d6671d6d746381ffa6621d6e3cca. The original verification report is retained as historical evidence.

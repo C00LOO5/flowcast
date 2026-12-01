@@ -103,12 +103,24 @@ def discover_inputs(
         except (pa.ArrowInvalid, OSError) as error:
             raise DataValidationError(f"{start:%Y-%m} {path}: unreadable schema") from error
         unsupported = set(schema.names) - set(SOURCE_COLUMNS)
-        if unsupported or len(schema.names) != len(set(n.lower() for n in schema.names)):
+        names = [name.lower() for name in schema.names]
+        duplicates = sorted({name for name in names if names.count(name) > 1})
+        if unsupported or duplicates:
             raise DataValidationError(
-                f"{start:%Y-%m} {path}: unsupported fields {sorted(unsupported)}"
+                f"{start:%Y-%m} {path}: unsupported fields {sorted(unsupported)}; "
+                f"duplicate fields {duplicates}"
             )
         required = ("tpep_pickup_datetime", "PULocationID")
         if stage != "eligibility":
+            for name, valid in (
+                ("RatecodeID", pa.types.is_integer),
+                (
+                    "store_and_fwd_flag",
+                    lambda dtype: pa.types.is_string(dtype) or pa.types.is_large_string(dtype),
+                ),
+            ):
+                if name in schema.names and not valid(schema.field(name).type):
+                    raise DataValidationError(f"{start:%Y-%m} {path}: invalid type for {name}")
             required += (
                 "VendorID",
                 "tpep_dropoff_datetime",

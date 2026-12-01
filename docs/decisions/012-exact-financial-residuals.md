@@ -25,3 +25,9 @@ Every component has tests at residuals 0.009, 0.01 and 0.011 using cancellation 
 ## Limitations
 
 Shortest decimal text is an explicit interpretation of stored floats, rather than recovery of unavailable original source text. Unsupported monetary range requires a new validated contract. R3 remains retrospective and experimental.
+
+## Final remediation implementation clarification
+
+The supported precision domain is unchanged. Materialize identity-group sizes before financial work and calculate component residuals only for exactly two-row groups. Larger repeated groups remain audited and rejected, with financial-match flags false.
+
+At scale zero or one, the smallest nonzero representable residual is at least USD 0.1, so strict residual below USD 0.01 is equivalent to exact zero. At scale two or greater compare against exact 0.01 at the residual's own scale. This prevents comparison coercion from overflowing a supported large residual. Two inputs within the existing 37-digit combined precision bound sum within 38 digits.

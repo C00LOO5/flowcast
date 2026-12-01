@@ -1,5 +1,11 @@
 # FlowCast technical debt
 
+## Final scoped remediation
+
+Re-audit findings N1–N5 are addressed through pair-size gating and scale-safe arithmetic, checkout-relative optional Git provenance, publication-contract verification with external expected scope, finite/integral R3 matching rules and optional metadata typing. The original monetary domain remains supported. See research/006-phase02-final-remediation.md for tests and acceptance status.
+
+Current Windows and Ubuntu CI remain mandatory. Shared reconstruction, the coverage proxy, retrospective data availability, overnight diagnostic confounding and unmeasured peak memory remain documented limitations. Further unrestricted audits require explicit justification under the project scope-control policy.
+
 Severity reflects potential impact on the implemented system or the planned forecasting dataset. A risk inferred from code inspection is tracked separately from a reproduced failure.
 
 | ID | Severity | Finding and impact | Proposed resolution | Milestone |

@@ -1,5 +1,9 @@
 # Phase 02 — Data engineering and reproducible preprocessing
 
+Final scope is limited to re-audit findings N1–N5 and agreed acceptance gates. No further unrestricted audit is initiated. Run targeted failure/control tests, the complete Windows suite and Ruff, then verify the existing corrected annual publication with independently specified year and policies. Publish annual targets again only if the corrections change them. Current Windows and Ubuntu CI remain mandatory acceptance evidence, with remote publication requiring owner authorization.
+
+Final local verification passed 213 tests with 95.36% coverage, Ruff lint/formatting and source reconstruction of the existing annual publication with independently expected year 2025 and both policies. N1–N5 are implemented, including N5's small schema corrections. Annual targets are unchanged. Remaining acceptance work is targeted independent verification and current Windows/Ubuntu CI.
+
 Produce auditable local analytical and regular UTC modelling datasets for recorded Yellow Taxi pickups. The unreconciled baseline is primary. R3 is an experimental variant. The [accepted ADRs](../decisions/) and [preprocessing specification](../preprocessing-specification.md) govern this plan. Acceptance criteria below are proposed for upcoming work.
 
 Work on `development/phase-02`. M02.1 through M02.9 are implemented and locally verified. M02.10 full-year verification is current. Ubuntu verification remains outstanding. Each subsequent milestone depends on the named inputs and may start once those contracts are stable.

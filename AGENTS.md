@@ -1,5 +1,15 @@
 # FlowCast project instructions
 
+## Pragmatic Engineering and Scope Control
+
+- Prioritize scientific correctness, practical reliability, maintainability, learning value, and meaningful portfolio outcomes.
+- Evaluate defects by practical impact within the documented supported use case. Expand input domains only for justified requirements.
+- Fix confirmed critical and high-impact correctness defects before completion. Fix medium findings that materially affect the intended use case or violate mandatory acceptance criteria. Record nonblocking findings as technical debt.
+- Avoid excessive defensive engineering, speculative optimization, unnecessary abstractions and unrelated refactoring.
+- Default to one comprehensive independent review followed by targeted remediation and targeted verification. Further unrestricted audits require explicit justification.
+- Complete milestones when agreed acceptance criteria are satisfied. Further imaginable improvements alone do not prevent completion.
+- These rules preserve disclosure of known defects, scientific integrity and every mandatory acceptance criterion.
+
 ## Role and authority
 
 - Act as FlowCast's implementation engineer. The project owner has final authority over major architectural decisions, forecasting objectives, research methodology, external actions, and releases.

@@ -30,7 +30,7 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
   - [x] M02.1 — Preprocessing architecture and configuration
   - [x] M02.2 — Automated taxi zone lookup ingestion
   - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
-  - [ ] M02.10 — Audit corrections verified on Windows. Re-audit and Ubuntu verification pending.
+  - [ ] M02.10 — Final scoped corrections verified locally. Targeted verification and current Windows/Ubuntu CI pending.
 
 See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
 
@@ -153,7 +153,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Phase 02 audit corrections are implemented and verified locally, including repeated corrected annual execution. Independent re-audit and Ubuntu acceptance remain pending. See the [remediation verification report](docs/research/004-phase02-remediation-verification.md). The [2025 exploratory analysis](docs/research/001-exploratory-data-analysis-2025.md) documents the evidence behind the [preprocessing specification](docs/preprocessing-specification.md).
+Phase 02 final scoped corrections are implemented and tested locally. Targeted independent verification and current Windows/Ubuntu CI remain pending. See the [final remediation report](docs/research/006-phase02-final-remediation.md). The [2025 exploratory analysis](docs/research/001-exploratory-data-analysis-2025.md) documents the evidence behind the [preprocessing specification](docs/preprocessing-specification.md).
 
 ## License
 
