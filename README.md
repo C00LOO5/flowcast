@@ -9,6 +9,8 @@ FlowCast aims to transform historical urban mobility data into actionable operat
 
 The project uses publicly available New York City Taxi and Limousine Commission (NYC TLC) trip records as its initial data source.
 
+The initial forecasting target is recorded Yellow Taxi pickups per zone per hour, a measure of observed fulfilled trips.
+
 ## Objectives
 
 - Build reproducible and automated data engineering pipelines.
@@ -22,17 +24,24 @@ The project uses publicly available New York City Taxi and Limousine Commission 
 
 ## Development Roadmap
 
-- [x] Development environment setup
-- [x] Repository initialization
-- [ ] Data acquisition and exploration
-- [ ] Data validation and preprocessing
-- [ ] Statistical forecasting baselines
-- [ ] Advanced machine learning models
-- [ ] API and dashboard development
-- [ ] Streaming data processing
-- [ ] MLOps and model monitoring
-- [ ] Resource allocation optimization
-- [ ] Research evaluation and documentation
+- [x] Phase 00 — Project initialization and engineering foundation
+- [x] Phase 01 — Data acquisition and exploratory data analysis
+- [x] Phase 02 — Data engineering and reproducible preprocessing
+  - [x] M02.1 — Preprocessing architecture and configuration
+  - [x] M02.2 — Automated taxi zone lookup ingestion
+  - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
+  - [x] M02.10 — Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
+
+See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
+
+Preprocess the available local months under both policies into a new destination.
+
+```powershell
+.venv/Scripts/python.exe -c "from flowcast.cli import main; raise SystemExit(main())" preprocess --year 2025 --destination data/processed/my-run
+.venv/Scripts/python.exe scripts/verify_preprocessing.py data/processed/my-run
+```
+
+Use --months for a subset, --policy baseline or --policy r3 to select outputs, and --raw-dir, --memory-limit and --threads to configure execution. Both policies use the baseline coverage mask. Sources are processed sequentially. See the [verification report](docs/research/002-phase02-verification.md) for results and limitations.
 
 ## Technology Stack
 
@@ -144,7 +153,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Early development.
+Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 remains unstarted.
 
 ## License
 

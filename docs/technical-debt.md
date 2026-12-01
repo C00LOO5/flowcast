@@ -1,0 +1,43 @@
+# FlowCast technical debt
+
+## Phase 02 acceptance
+
+Phase 02 is complete on 2026-12-01 following targeted independent verification and successful hosted Windows/Ubuntu CI at 5253628. [Run 46747470795](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) resolves TD-10's current-platform acceptance gap. Nonblocking debt and research limitations below remain recorded. Earlier remediation-status statements describe historical execution states and are superseded by this closure entry.
+
+## Final scoped remediation
+
+Re-audit findings N1–N5 are addressed through pair-size gating and scale-safe arithmetic, checkout-relative optional Git provenance, publication-contract verification with external expected scope, finite/integral R3 matching rules and optional metadata typing. The original monetary domain remains supported. See research/006-phase02-final-remediation.md for tests and acceptance status.
+
+Current Windows and Ubuntu CI remain mandatory. Shared reconstruction, the coverage proxy, retrospective data availability, overnight diagnostic confounding and unmeasured peak memory remain documented limitations. Further unrestricted audits require explicit justification under the project scope-control policy.
+
+Severity reflects potential impact on the implemented system or the planned forecasting dataset. A risk inferred from code inspection is tracked separately from a reproduced failure.
+
+| ID | Severity | Finding and impact | Proposed resolution | Milestone |
+|---|---|---|---|---|
+| TD-01 | High | Adequate source coverage is undefined. Unobserved activity could be mislabeled as zero during a reporting gap. | Specify the granularity, evidence, and unknown state of coverage. Keep targets unavailable where coverage cannot be established. | M02.6–M02.7 |
+| TD-02 | High if reused for modelling | Batch zone-hour output and sensitivity baseline omit the mapped pickup-zone join. Their counts may include special or unknown IDs. | Keep these reports exploratory. Build production aggregation from classified rows and test target population and conservation. | M02.3, M02.6 |
+| TD-03 | Medium | The zone ingestion validator accepts a structurally valid but partial reference. Missing rows could misclassify legitimate pickups. | Add a preprocessing reference contract tied to the intended source and scope. Check missing and unexpected identifiers before classification. | M02.3 |
+| TD-04 | Medium | Trip validation reads metadata and checks a limited schema. Stage-specific missing columns, type mismatches, and some unreadable row data may only surface downstream. | Validate schemas for selected stages and policies before classifying. Surface scan failures with source context. | M02.3–M02.5 |
+| TD-05 | Medium | Concurrent downloads to the same destination can share and interfere with a `.part` file. No failure was reproduced during onboarding. | Use unique staging files and define same-destination publication behavior. Test competing calls and failure cleanup in a separately scoped ingestion change. | Ingestion follow-up. Reassess before M02.9 if the CLI orchestrates downloads. |
+| TD-06 | Medium | Exploratory reversal SQL only checks fare and total cancellation. Using it as R3 could exclude ineligible candidates. | Implement the full ADR 005 rules and audit candidate outcomes after eligibility. | M02.5 |
+| TD-07 | Low | README marked data acquisition and exploration open even though Phase 01 is complete. | Update README and link the maintained roadmap. Addressed by the documentation update. | Configuration |
+| TD-08 | Medium | The EDA notebook hardcodes 2025 DST transition dates. Reusing these rules for other periods could mislabel observations. | Derive transitions from the configured timezone and period. Test a second year and partial periods. | M02.7 |
+| TD-09 | Low | Saved HTML and local coverage data report different historical totals. The HTML artifact can be mistaken for the latest run. | Record the generating command, checkout, and run date with reported metrics. Associate HTML reports with their corresponding run. | M02.10 and ongoing |
+
+Sources include the [preprocessing specification](preprocessing-specification.md), [EDA notebook](../notebooks/01_data_exploration.ipynb), [validation code](../src/flowcast/validation.py), [ingestion code](../src/flowcast/ingestion.py), and [research scripts](../scripts/).
+
+## Phase 02 resolution status
+
+The independent audit supersedes the earlier closure assessment for source-column isolation, financial boundaries and output verification. Remediation is in progress. Preserve its findings and original verification report as historical evidence.
+
+The auditor independently found that 491 of 536 volume flags had at least half the median volume for their weekday/hour, and flagged 03:00 and 04:00 volumes had median ratios of 96%. This supports retaining TD-11 as diagnostic-only debt. Peak-memory profiling and repeated quality-window work remain deferred. Same-hour coverage, retrospective R3 and full-period diagnostic thresholds require prediction-time availability and training-only fitting before use as model inputs.
+
+Remediation now has 189 passing Windows tests, source-derived annual verification and two byte-identical corrected annual publications. Independent re-audit and Ubuntu execution remain open. The source-derived verifier shares production reconstruction functions, so independent semantic checks remain valuable. Failure during publication can leave an incomplete reserved destination without manifest.json. Consumers must require the completion manifest and retries must use a new destination.
+
+TD-01 now has the approved ADR 010 proxy. Partial reporting uncertainty remains a research limitation. TD-02 and TD-06 remain properties of exploratory artifacts, with production aggregation and R3 implemented separately. TD-03 and TD-04 are addressed by preprocessing preflight contracts, with ingestion validation retaining its original scope. TD-05 remains an ingestion concurrency follow-up. TD-08 is addressed in production through general timezone calendar construction. TD-09 remains artifact hygiene work.
+
+| ID | Severity | Finding and impact | Proposed resolution | Milestone |
+|---|---|---|---|---|
+| TD-10 | Resolved | Current Windows and Ubuntu hosted regression checks passed on 5253628. | Acceptance evidence is recorded in run 46747470795 and the development log. | M02.10 complete |
+| TD-11 | Low | The monthly-median volume heuristic flags normal overnight troughs. It cannot establish partial vendor reporting. | Investigate hour-of-week and vendor-stratified diagnostics when research needs justify them. Retain all current observations. | Follow-up research |
+| TD-12 | Low | Current preprocessing schema expects all ten financial fields. Older TLC schemas may be incompatible. | Establish versioned input schema contracts before supporting those vintages. | Future data scope |
