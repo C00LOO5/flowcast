@@ -1,6 +1,6 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 accepted by the owner. M03.2-M03.3 complete locally; M03.4 is next. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
+**Status:** M03.1 accepted by the owner. M03.2-M03.4 complete locally; M03.5 is next. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
 
 The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
@@ -45,3 +45,5 @@ The package and artifact contracts are designs, not implemented interfaces. No f
 - M03.2 complete: explicit manifest/hash/schema/grid/mask loading, protocol and synthetic contracts. January canonical read passed. Full Windows suite: 233 tests, 96.13% coverage, 47.25s; Ruff and offline lock check passed. M03.3 next.
 
 - M03.3 complete: exact metric/scale/support contracts; 236 tests, 96.43% coverage in 50.03s; Ruff passed. M03.2 commit `dfcea02`; M03.4 next.
+
+- M03.4 complete: B00-B05, causal observation state and nonrecursive fallback; 239 tests, 96.71% coverage in 42.84s; Ruff passed. M03.3 commit `3c6adcc`; M03.5 next.

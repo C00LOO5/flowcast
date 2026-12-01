@@ -1,5 +1,11 @@
 # FlowCast development log
 
+## 2026-12-01 ? M03.4 naive and seasonal baselines
+
+M03.3 committed as `3c6adcc`. Implemented B00-B05, training-only zone/local-calendar means, sequential UTC observation state, unbounded backward persistence with source indices, exact daily/weekly references, native/final separation and direct nonrecursive fallback lookups. Nonfinite/negative model outputs are failures, not fallback candidates. Tests cover gaps, inactive/no-training zones, seasonal values, local calendars across spring DST, future perturbations, immutable previous predictions, invalid updates and terminal fallbacks. Replaced a deprecated pandas DatetimeIndex weekday property after its warning appeared in targeted testing.
+
+Full existing-environment command used `--basetemp=data/tmp/m034-full-01 -o cache_dir=data/tmp/m034-cache-full --cov --cov-report=term -q`, `COVERAGE_FILE=data/tmp/.coverage-m034`: 239 tests passed in 42.84s, 96.71% coverage. Ruff lint/format passed (81 files). No canonical forecasts or test selection performed. M03.4 locally complete; SES and bounded resource measurement follow in M03.5.
+
 ## 2026-12-01 ? M03.3 metrics and support safeguards
 
 M03.2 committed as `dfcea02`. Added training-only exact-168h scale calculation, declared common support and pooled/per-zone/macro MAE, RMSE, WAPE, MASE and signed error with explicit undefined reasons and denominators. Tests independently verify known errors, zero-demand/constant zones, empty/failing support, missing seasonal endpoints and exclusion of post-training values. A targeted test exposed list-scale conversion; normalized it to an array before comparison.
