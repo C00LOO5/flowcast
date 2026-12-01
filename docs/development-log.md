@@ -1,5 +1,11 @@
 # FlowCast development log
 
+## 2026-12-02 ? M03.7 validation analysis and frozen selection
+
+M03.6 committed as `6a48531`. Added own/common native/fallback-assisted metric and coverage summaries, local weekday/hour errors, geographical zone joins, deterministic validation-only model ranking and actual-result plotting. Executed `.venv/Scripts/python.exe -B scripts/run_forecasting_validation.py data/processed/phase03-validation-v1`: 15.5824623s, Windows lifetime peak working set 356,544,512 bytes. Explicit loading stopped at October; no test targets were scored. Alpha 1.0 and B05 are frozen in configuration digest `60cbff2cfbeaba46e3aa31f42f13856719bb08df0e57a9506189bb5a7b08979b`. B05 h1 MAE 4.278308 versus weekly naive 5.053061 and persistence/SES 5.930819. SES smoothing did not improve validation. All models had complete native/final coverage and no failures/fallbacks on validation. MASE is undefined for training scales in zones 103/104/110, preserved explicitly. Research report 008 records results, counts, timing, lineage, negative finding and interpretation limits. Inspected the generated plot; overlapping SES/persistence lines reflect actual equivalence.
+
+Full command used `--basetemp=data/tmp/m037-full-01 -o cache_dir=data/tmp/m037-cache-full --cov --cov-report=term -q`, `COVERAGE_FILE=data/tmp/.coverage-m037`: 245 tests passed in 48.87s with 96.83% coverage. Ruff lint/format passed (89 files). M03.7 locally complete; R3 validation sensitivity next, without retuning. Final held-out scoring remains deferred until M03.10.
+
 ## 2026-12-02 ? M03.6 rolling-origin integration
 
 M03.5 committed as `5238e80`. Backtests replay observations only through each origin, fit statistics solely on training, preserve origin/target indices and native/final/fallback/history/failure arrays, and retain unavailable scoring targets. A synthetic exception preserves scheduled rows and records its class. Coverage reports scheduled, boundary, target, native, fallback, final and failed counts with explicit target-available denominators. Tests mutate future observations after a saved origin and verify every earlier model forecast remains unchanged; they also cover all-zone inactive behavior, boundary losses and fall missing rows without temporal compression.
