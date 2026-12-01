@@ -11,10 +11,25 @@ def quality_indicators(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
     original = ", ".join(f'"{name}"' for name in columns if name != "file_row_number")
     missing = " OR ".join(
         f'"{name}" IS NULL'
-        for name in ("passenger_count", "VendorID", "payment_type", *FINANCIAL_FIELDS)
+        for name in (
+            "passenger_count",
+            "VendorID",
+            "payment_type",
+            "RatecodeID",
+            "store_and_fwd_flag",
+            "tpep_dropoff_datetime",
+            "trip_distance",
+            *FINANCIAL_FIELDS,
+        )
+        if name in columns
     )
     negative = " OR ".join(f'"{name}" < 0' for name in FINANCIAL_FIELDS)
     flags = {
+        "missing_dropoff": "DOLocationID IS NULL" if "DOLocationID" in columns else "true",
+        "special_dropoff": "DOLocationID IN (264,265)" if "DOLocationID" in columns else "false",
+        "unknown_dropoff": "DOLocationID NOT BETWEEN 1 AND 265"
+        if "DOLocationID" in columns
+        else "false",
         "missing_metadata": missing,
         "negative_duration": "tpep_dropoff_datetime < tpep_pickup_datetime",
         "zero_duration": "tpep_dropoff_datetime = tpep_pickup_datetime",

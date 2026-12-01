@@ -25,6 +25,8 @@ class PreprocessingSettings:
 
     def __post_init__(self) -> None:
         """Validate configuration values."""
+        if self.timezone != "America/New_York":
+            raise ValueError("Current source contract requires America/New_York.")
         if self.threads < 1:
             raise ValueError("Thread count must be at least 1.")
 

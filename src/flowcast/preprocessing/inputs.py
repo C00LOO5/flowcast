@@ -9,7 +9,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from flowcast.validation import DataValidationError, validate_trip_data, validate_zone_lookup
+from flowcast.validation import DataValidationError, validate_zone_lookup
 
 
 @dataclass(frozen=True)
@@ -53,6 +53,14 @@ IDENTITY_FIELDS = (
     "DOLocationID",
     "trip_distance",
 )
+SOURCE_COLUMNS = (
+    *IDENTITY_FIELDS,
+    *FINANCIAL_FIELDS,
+    "passenger_count",
+    "payment_type",
+    "RatecodeID",
+    "store_and_fwd_flag",
+)
 
 
 def validate_reference(path: Path, contract: ZoneReference = ZoneReference()) -> list[int]:
@@ -77,21 +85,57 @@ def discover_inputs(
     starts = [datetime(year, month, 1) for month in sorted(months)]
     if stage not in ("eligibility", "quality", "r3"):
         raise ValueError(f"Unknown input stage: {stage}")
-    for path in directory.glob("yellow_tripdata_*"):
+    for path in sorted(directory.glob("yellow_tripdata_*")):
         if not re.fullmatch(r"yellow_tripdata_\d{4}-\d{2}\.parquet", path.name):
             raise DataValidationError(f"Malformed source filename: {path.name}")
+        try:
+            datetime.strptime(path.name[16:23], "%Y-%m")
+        except ValueError as error:
+            raise DataValidationError(f"Invalid source period: {path}") from error
     result = []
     for start in starts:
         end = datetime(start.year + start.month // 12, start.month % 12 + 1, 1)
         path = (directory / f"yellow_tripdata_{start:%Y-%m}.parquet").resolve()
-        metadata = validate_trip_data(path)
-        schema = pq.read_schema(path)
-        for name in ("tpep_pickup_datetime", "tpep_dropoff_datetime"):
+        if not path.is_file():
+            raise DataValidationError(f"{start:%Y-%m} {path}: missing source")
+        try:
+            schema = pq.read_schema(path)
+        except (pa.ArrowInvalid, OSError) as error:
+            raise DataValidationError(f"{start:%Y-%m} {path}: unreadable schema") from error
+        unsupported = set(schema.names) - set(SOURCE_COLUMNS)
+        if unsupported or len(schema.names) != len(set(n.lower() for n in schema.names)):
+            raise DataValidationError(
+                f"{start:%Y-%m} {path}: unsupported fields {sorted(unsupported)}"
+            )
+        required = ("tpep_pickup_datetime", "PULocationID")
+        if stage != "eligibility":
+            required += (
+                "VendorID",
+                "tpep_dropoff_datetime",
+                "DOLocationID",
+                "trip_distance",
+                "passenger_count",
+                "payment_type",
+                "fare_amount",
+                "total_amount",
+            )
+        if stage == "r3":
+            required += FINANCIAL_FIELDS
+        for name in required:
+            if name not in schema.names:
+                raise DataValidationError(f"{start:%Y-%m} {path}: missing field {name}")
+        with pq.ParquetFile(path) as file:
+            rows = file.metadata.num_rows
+        if not rows:
+            raise DataValidationError(f"{start:%Y-%m} {path}: empty source")
+        for name in set(required) & {"tpep_pickup_datetime", "tpep_dropoff_datetime"}:
+            if not pa.types.is_timestamp(schema.field(name).type):
+                raise DataValidationError(f"{start:%Y-%m} {path}: {name} must be timestamp")
             if schema.field(name).type.tz is not None:
-                raise DataValidationError(f"{path.name}: {name} must be timezone-naive.")
+                raise DataValidationError(f"{start:%Y-%m} {path}: {name} must be timezone-naive.")
         if stage != "eligibility":
             numeric = ("VendorID", "passenger_count", "payment_type", "trip_distance")
-            for name in numeric + FINANCIAL_FIELDS:
+            for name in set(numeric + FINANCIAL_FIELDS) & set(schema.names):
                 if name not in schema.names:
                     raise DataValidationError(f"{path.name}: missing {name} for {stage}")
                 dtype = schema.field(name).type
@@ -100,6 +144,9 @@ def discover_inputs(
                     or pa.types.is_floating(dtype)
                     or pa.types.is_decimal(dtype)
                 ):
-                    raise DataValidationError(f"{path.name}: {name} must be numeric.")
-        result.append(MonthlyInput(path, start, end, metadata.num_rows))
+                    raise DataValidationError(f"{start:%Y-%m} {path}: {name} must be numeric.")
+        for name in set(required) & {"PULocationID", "DOLocationID"}:
+            if not pa.types.is_integer(schema.field(name).type):
+                raise DataValidationError(f"{start:%Y-%m} {path}: {name} must be integer")
+        result.append(MonthlyInput(path, start, end, rows))
     return result

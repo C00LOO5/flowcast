@@ -2,7 +2,7 @@
 
 import duckdb
 
-from flowcast.preprocessing.inputs import MonthlyInput
+from flowcast.preprocessing.inputs import SOURCE_COLUMNS, MonthlyInput
 
 REASONS = (
     "missing_timestamp",
@@ -21,7 +21,23 @@ def classify_month(
 ) -> dict[str, int]:
     """Create classified and eligible views without modifying the source."""
     con.complete()
-    con.read_parquet(str(source.path), file_row_number=True).create_view("raw_trips", replace=True)
+    con.read_parquet(str(source.path), file_row_number=True).create_view(
+        "source_rows", replace=True
+    )
+    present = {r[0] for r in con.execute("DESCRIBE source_rows").fetchall()}
+    fields = []
+    for name in SOURCE_COLUMNS:
+        dtype = "DOUBLE"
+        if name.endswith("_datetime"):
+            dtype = "TIMESTAMP"
+        if name == "store_and_fwd_flag":
+            dtype = "VARCHAR"
+        fields.append(f'"{name}"' if name in present else f'NULL::{dtype} AS "{name}"')
+    con.execute(
+        "CREATE OR REPLACE TEMP VIEW raw_trips AS SELECT "
+        + ", ".join(fields)
+        + ", file_row_number FROM source_rows"
+    )
     con.execute(
         """
         CREATE OR REPLACE TEMP TABLE boundaries AS

@@ -35,9 +35,9 @@ def export_grids(
                     {policy} AS pickup_count, {available} AS target_available,
                     dst_ambiguous, source_coverage_available,
                     '{policy}' AS reconciliation_policy
-                    FROM {table} ORDER BY timestamp_local, zone_id {
-                    ", timestamp_utc" if representation == "utc" else ""
-                }
+                    FROM {table} ORDER BY {
+                    "timestamp_utc" if representation == "utc" else "timestamp_local"
+                }, zone_id
                 ) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)
             """,
                 [str(path)],

@@ -53,6 +53,11 @@ def build_grids(
             CASE WHEN NOT l.dst_ambiguous THEN l.r3 END::BIGINT AS r3
         FROM calendar c JOIN local_grid l USING (timestamp_local, dst_ambiguous)
     """)
+    for policy in ("baseline", "r3"):
+        expected = con.execute(f"SELECT coalesce(sum({policy}),0) FROM hourly_counts").fetchone()[0]
+        actual = con.execute(f"SELECT coalesce(sum({policy}),0) FROM local_grid").fetchone()[0]
+        if expected != actual:
+            raise ValueError(f"{policy}: published local grid conservation failed")
     counts = con.execute("""
         SELECT (SELECT count(*) FROM local_grid), count(*),
             count(*) FILTER (WHERE dst_ambiguous),

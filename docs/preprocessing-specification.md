@@ -1,6 +1,6 @@
 # FlowCast — Preprocessing Specification
 
-**Version:** 0.2
+**Version:** 0.3
 
 The owner-approved operational source coverage rule is recorded in ADR 010. Use at least one eligible unreconciled citywide pickup in an existing local hour as the initial observation proxy. Zero-fill absent mapped zone-hours only within observed hours. Preserve unavailable targets for hours with no eligible citywide pickups. Share the mask across baseline and R3. This proxy does not establish independently verified completeness. Report hourly volumes and suspicious gaps for review.
 **Status:** Implemented locally. Cross-platform final acceptance pending.
@@ -154,6 +154,22 @@ Hourly volume diagnostics flag counts below one tenth or above five times the mo
 
 ## 9. Remaining acceptance and limitations
 
-Windows tests, synthetic repeat runs, a real January repeat, and the full 2025 execution are documented in the development log. Ubuntu execution for the current implementation remains outstanding. Full-year logical reproduction was checked against known invariants, with repeat execution bounded to January and synthetic inputs. Raw hashes were verified after execution.
+The historical verification report describes one full-year execution and invariant checks on saved outputs. Repeated execution evidence in that report applies to synthetic inputs and January only. Ubuntu execution for the current implementation remains outstanding.
 
 Coverage remains an operational proxy with unknown partial reporting. The general calendar rejects eligible observations in nonexistent local hours pending owner disposition. No such observations occurred in the verified 2025 run.
+
+## 10. Audit remediation contracts
+
+The independent audit is preserved in research/003-phase02-independent-audit.md. Subsequent verification belongs in a separate remediation report.
+
+Eligibility requires only pickup timestamp and pickup identifier. Quality/baseline processing additionally requires vendor, drop-off timestamp and identifier, distance, passenger count, payment type, fare and total. R3 additionally requires all ten financial fields. RatecodeID, store_and_fwd_flag and remaining financial fields are optional for baseline quality processing. Missing optional fields are explicitly represented as null and included in missing-metadata indicators. Baseline-only processing does not execute R3. All supported source fields are the 20 names declared in SOURCE_COLUMNS. Unsupported names, including case variants and reserved internal names, fail preflight. Transformations project only these supported names and source row identity.
+
+All candidate trip filenames must be canonical and encode a calendar-valid month. Malformed candidates fail deterministically even outside the requested scope. Valid out-of-scope months are ignored. Missing requested sources fail with period and path context.
+
+Metadata flags include passenger count, vendor, payment type, rate code, store-and-forward flag, drop-off timestamp, distance and every financial component. Nulls in any checked metadata field set missing_metadata. Separate missing, special and unknown drop-off flags preserve pickup eligibility. Negative, zero and duplicate indicators retain their prior meanings. ADR 012 specifies monetary precision.
+
+UTC Parquet is ordered by timestamp_utc and zone_id. Consumers must explicitly sort by the appropriate temporal keys before lag or rolling operations. Current source interpretation requires America/New_York, with general calendar rules across years.
+
+Publication reserves the destination through exclusive mkdir and writes the completion manifest last. It does not expose an atomically renamed complete directory. Consumers must require manifest.json. Rename failure may leave an incomplete reserved directory without a completion manifest. Existing destinations are preserved and a new destination is required for retry. This protocol assumes writers respect the exclusive reservation.
+
+Manifests record effective output policies without the legacy setting, code revision and tracked dirty state, and hashes for grid and audit artifacts. Logical comparisons exclude run times and volatile execution metadata. Same-hour coverage is label/audit metadata unless prediction-time availability is established. Retrospective reconciliation may not be available at prediction time. Zone eligibility and fitted diagnostic thresholds must use training-period information.

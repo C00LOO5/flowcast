@@ -1,7 +1,8 @@
-"""Sequential monthly orchestration and atomic publication of an immutable run."""
+"""Sequential monthly orchestration and completion-marked publication."""
 
 import json
 import logging
+import subprocess
 import time
 from dataclasses import asdict
 from importlib.metadata import version
@@ -35,7 +36,7 @@ def preprocess(
     *,
     policies: tuple[str, ...] = ("baseline", "r3"),
 ) -> Path:
-    """Produce both variants with one common coverage mask. Never replace a run."""
+    """Produce selected variants with one common coverage mask."""
     started = time.perf_counter()
     if (
         not policies
@@ -49,7 +50,7 @@ def preprocess(
         raise ValueError("Output must be separate from raw storage.")
     if destination.exists():
         raise ValueError(f"Output already exists: {destination}")
-    sources = discover_inputs(raw, year, months, stage="r3")
+    sources = discover_inputs(raw, year, months, stage="r3" if "r3" in policies else "quality")
     reference_path = raw / "taxi_zone_lookup.csv"
     mapped = validate_reference(reference_path, reference)
     reference_hash = file_digest(reference_path)
@@ -58,7 +59,15 @@ def preprocess(
         "schema_version": 1,
         "output_policies": policies,
         "coverage_policy": "adr-010-citywide-positive",
-        "settings": {key: str(value) for key, value in asdict(settings).items()},
+        "settings": {
+            key: str(value)
+            for key, value in asdict(settings).items()
+            if key != "reconciliation_policy"
+        },
+        "code_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "code_dirty": bool(
+            subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
+        ),
         "versions": {name: version(name) for name in ("flowcast", "duckdb", "pyarrow", "pandas")},
         "reference": {
             "path": str(reference_path),
@@ -81,7 +90,8 @@ def preprocess(
                 audits.mkdir(parents=True)
                 con.execute(
                     """
-                    COPY (SELECT file_row_number, missing_metadata, negative_duration,
+                    COPY (SELECT file_row_number, missing_dropoff, special_dropoff,
+                        unknown_dropoff, missing_metadata, negative_duration,
                         zero_duration, negative_distance, zero_distance, negative_financial,
                         exact_duplicate, reversal_signal FROM quality_flags
                         ORDER BY file_row_number)
@@ -89,10 +99,24 @@ def preprocess(
                 """,
                     [str(audits / "record_quality.parquet")],
                 )
-                reconciliation = reconcile(con)
+                if "r3" in policies:
+                    reconciliation = reconcile(con)
+                else:
+                    con.execute(
+                        "CREATE OR REPLACE TEMP VIEW reconciled AS "
+                        "SELECT *, false AS r3_excluded FROM eligible"
+                    )
+                    con.execute(
+                        "CREATE OR REPLACE TEMP TABLE r3_groups AS "
+                        "SELECT * FROM eligible WHERE false"
+                    )
+                    reconciliation = {"executed": False, "accepted_pairs": 0}
                 counts = aggregate(con)
                 calendar = build_grids(con, source, settings.timezone)
                 files = export_grids(con, directory, source.period, policies)
+                if "r3" not in policies:
+                    counts["r3"] = None
+                    counts["r3_excluded"] = None
                 # Reason combinations retain overlapping counts without duplicating row totals.
                 reasons = ", ".join(REASONS)
                 con.execute(
@@ -165,8 +189,21 @@ def preprocess(
                 logger.info("Completed %s in %.3fs", source.period, time.perf_counter() - tick)
         if file_digest(reference_path) != reference_hash:
             raise ValueError("Reference changed during processing.")
+        manifest["artifact_hashes"] = {
+            str(path.relative_to(directory)).replace("\\", "/"): file_digest(path)
+            for path in directory.rglob("*")
+            if path.is_file()
+        }
         manifest["seconds"] = time.perf_counter() - started
         (directory / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        # A unique destination and same-filesystem rename publish the complete run.
-        directory.rename(destination)
+        # Exclusive mkdir reserves publication across platforms. Consumers require manifest.json.
+        destination.mkdir()
+        try:
+            for entry in directory.iterdir():
+                if entry.name != "manifest.json":
+                    entry.rename(destination / entry.name)
+            (directory / "manifest.json").rename(destination / "manifest.json")
+        except BaseException:
+            # Keep incomplete output for inspection. Never overwrite another writer's destination.
+            raise
     return destination

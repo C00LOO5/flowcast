@@ -1,5 +1,21 @@
 # FlowCast development log
 
+## 2026-12-01 · Independent audit remediation
+
+Read the complete independent audit and attached owner instructions before changes. The audit remains unchanged with SHA-256 9f900b112dba11e5caf2ff4aa00c9b8eabe2d6671d6d746381ffa6621d6e3cca. The original verification report is retained as historical evidence.
+
+Implemented supported-column projection and rejection of unsupported or case-colliding names, policy-specific preflight, exact decimal residuals, broader quality flags, UTC ordering, source-timezone enforcement, completion-marked publication and source-derived output checking. ADR 012 records the numerical interpretation. Baseline-only runs skip R3 and expose unavailable R3 counts as null.
+
+The monetary scan across twelve files found maximum finite scale two in every component and no distinct subcent values, in 0.791 seconds. Subcent synthetic cases remain supported. All ten components are tested at 0.009, 0.01 and 0.011 residuals, including null and nonfinite rejection.
+
+Direct .venv Python pytest execution with workspace --basetemp passed 189 tests in 29.04 seconds with 95.23% coverage. Ruff lint and formatting passed. Early tests exposed a changed validation-error ordering and incorrect exception expectations in the new rejection tests. These were resolved while preserving the dedicated DataValidationError contract.
+
+January smoke processing completed in 10.341 seconds and source-derived verification passed. Corrected annual output is data/processed/phase02-remediation-2025-v1. The pipeline took 179.164 seconds and produced 73,685,487 bytes. Source-derived verification completed successfully for all twelve months, checking raw/reference hashes, all 108 artifact hashes, complete grids, values, masks, and row audits. Its runtime was not measured separately. The verifier shares production reconstruction functions, with separate synthetic regression fixtures providing semantic checks.
+
+Old-to-corrected comparison took 9.685 seconds. All 48 grid multisets matched in both directions. Excluded row identities and all eight pre-existing quality flags matched in every month. Exact financial checks changed total_amount balance flags in 20 already-rejected groups across January through June, without changing accepted group identities or targets. New raw drop-off flags count 324,266 special IDs and zero missing or unknown IDs. November UTC output now has zero backward steps.
+
+Full-year source/reference identities match the historical manifest. Current Ubuntu execution remains outstanding. Repeated corrected full-year publication is the next verification step, followed by final remediation documentation and a local checkpoint.
+
 ## 2026-12-01 · Autonomous implementation
 
 - M02.10 local acceptance ran the full-year CLI at implementation commit 9401ae5. It processed both variants in 90.390 seconds with unchanged source/reference SHA-256 hashes. The independent verification utility checked all published months in 3.062 seconds. Baseline had 48,619,345 pickups and R3 had 47,935,766, with 683,579 R3 exclusions. Output occupied 72,936,981 bytes. All grid and count checks matched scope-matched EDA. The 2,236-pair and 24-fall-pickup differences are exactly attributable to special pickup zones, verified in a 3.327-second bounded scan.
