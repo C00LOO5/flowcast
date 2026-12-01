@@ -248,3 +248,11 @@ __pycache__/
 .coverage.*
 htmlcov/
 coverage.xml
+
+# Generated analysis archives
+/flowcast_*_reports.zip
+
+# Temporary database and notebook files
+/notebooks/tmp/
+*.tmp
+*.duckdb.tmp/
