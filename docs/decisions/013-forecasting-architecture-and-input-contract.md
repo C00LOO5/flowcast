@@ -1,6 +1,6 @@
 # ADR 013: Forecasting architecture and canonical input contract
 
-**Status:** Accepted owner direction; concrete M03.1 specification pending milestone review.
+**Status:** Accepted by the owner following M03.1 review.
 **Date:** 2026-12-01
 
 ## Context

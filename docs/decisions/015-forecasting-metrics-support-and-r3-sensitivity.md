@@ -1,6 +1,6 @@
 # ADR 015: Forecasting metrics, comparison support and R3 sensitivity
 
-**Status:** Accepted owner methodology; concrete M03.1 scoring protocol pending milestone review.
+**Status:** Accepted by the owner following M03.1 review.
 **Date:** 2026-12-01
 
 ## Context

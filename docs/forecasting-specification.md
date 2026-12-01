@@ -1,7 +1,7 @@
 # FlowCast forecasting specification
 
 **Version:** 0.1
-**Status:** M03.1 specification under the owner-approved Phase 03 methodology, 2026-12-01. Implementation and benchmark results are pending.
+**Status:** Accepted by the owner after M03.1; autonomous M03.2-M03.10 implementation authorized. Benchmark results are pending.
 
 ## 1. Objective and information assumptions
 
@@ -151,4 +151,4 @@ Before scaling workloads, measure representative wall time and process memory wi
 
 Implementation milestones require meaningful synthetic network-free tests, real DuckDB execution where relevant, temporal/DST/missing/zero and failure controls, full pytest with the 90% combined coverage gate, and Ruff lint/format checks. Use existing `.venv/Scripts/python.exe` and `.venv/Scripts/ruff.exe`; pytest gets a unique `--basetemp` under ignored `data/tmp/`. Final acceptance includes Windows/Ubuntu checks, proportionate canonical-data verification and one comprehensive independent review followed by targeted remediation/verification. No repeated unrestricted audits without explicit justification.
 
-Preserve Phase 02 data/evidence, raw/reference inputs, environments/lockfiles, history and research records. At phase closure inventory storage, retain reproducibility evidence and propose exact cleanup paths/sizes; deletion requires explicit approval. Major methodology/architecture changes, substantial dependencies, external actions, pushing and merging remain owner decisions. Local commits use ordinary descriptive messages. M03.1 authorizes documentation and preparation only; subsequent implementation needs owner approval.
+Preserve Phase 02 data/evidence, raw/reference inputs, environments/lockfiles, history and research records. At phase closure inventory storage, retain reproducibility evidence and propose exact cleanup paths/sizes; deletion requires explicit approval. Major methodology/architecture changes, substantial dependencies, external actions, pushing and merging remain owner decisions. Local commits use ordinary descriptive messages. The owner accepted M03.1 and authorized M03.2-M03.10 implementation and local commits; pushing and merging remain unauthorized.

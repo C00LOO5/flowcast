@@ -1,5 +1,11 @@
 # FlowCast development log
 
+## 2026-12-01 ? M03.2 canonical loading and temporal protocol
+
+Owner accepted M03.1 (`963ec65`) and authorized autonomous remaining Phase 03 work and local commits. Added immutable settings, explicit policy/month UTC loading with consumed hashes, Arrow schemas, complete key/calendar/mask checks, reference metadata and dense nullable panels. Protocol fixes target splits, horizons and first h-1 boundary exclusions. Direct NumPy declaration uses already locked 2.5.5; `uv lock --check --offline --cache-dir data/tmp/uv-cache` passed with no version changes.
+
+Initial targeted tests caught mixed naive/aware date-range endpoints; corrected to aware endpoints. Full check: `$env:COVERAGE_FILE='data/tmp/.coverage-m032'; .venv/Scripts/python.exe -B -m pytest --basetemp=data/tmp/m032-full-02 -o cache_dir=data/tmp/m032-cache-02 --cov --cov-report=term -q` passed 233 tests in 47.25s with 96.13% coverage. Ruff lint and formatting passed. No artificial coverage changes. A bounded canonical January load took 0.064415s, returned 744 by 263 values, 195,672 available targets and 2,152,392 bytes of value/mask arrays. No source reconstruction or Phase 02 writes. M03.2 acceptance satisfied locally; M03.3 next.
+
 ## 2026-12-01 · Phase 03 architecture and forecasting specification
 
 The owner accepted read-only onboarding, confirmed no material Phase 02 blocker and authorized M03.1, the `development/phase-03` branch and local commits only. Starting checkout was main at 2808ba6d1a062f0c844704802522ec96a99f7eb1 with a single `.gitignore` addition, `.aider*`, left by the abandoned offline-agent experiment. Removed only that line; `git diff --exit-code -- .gitignore` and `git status --short` then confirmed a clean worktree before branch creation. The sandbox denied Git ref creation; the authorized branch was created through an approved elevated Git invocation. No unrelated changes were present.

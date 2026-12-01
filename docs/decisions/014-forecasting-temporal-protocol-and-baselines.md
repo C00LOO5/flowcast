@@ -1,6 +1,6 @@
 # ADR 014: Temporal forecasting protocol and baseline registry
 
-**Status:** Accepted owner methodology; concrete M03.1 protocol pending milestone review.
+**Status:** Accepted by the owner following M03.1 review.
 **Date:** 2026-12-01
 
 ## Context

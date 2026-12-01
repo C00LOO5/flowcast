@@ -1,8 +1,8 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 architecture and specification completed locally on 2026-12-01; owner review pending. M03.2-M03.10 are planned and not started.
+**Status:** M03.1 accepted by the owner. M03.2 complete locally; M03.3 is next. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
 
-The owner accepted onboarding and authorized M03.1, branch creation and local commits only. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
+The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
 ## Scope and outputs
 
@@ -37,4 +37,9 @@ Retain canonical Phase 02 inputs/publication, original manifest and acceptance e
 
 ## M03.1 handoff
 
-The package and artifact contracts are designs, not implemented interfaces. No forecasting source code, new dependencies or benchmarks are part of M03.1. Stop after the local documentation commit and await owner approval before M03.2 onward.
+The package and artifact contracts are designs, not implemented interfaces. No forecasting source code, new dependencies or benchmarks are part of M03.1. The owner subsequently accepted M03.1 and authorized M03.2-M03.10. See execution progress below.
+
+## Execution progress
+
+- M03.1 accepted: `963ec65`.
+- M03.2 complete: explicit manifest/hash/schema/grid/mask loading, protocol and synthetic contracts. January canonical read passed. Full Windows suite: 233 tests, 96.13% coverage, 47.25s; Ruff and offline lock check passed. M03.3 next.
