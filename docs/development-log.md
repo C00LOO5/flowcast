@@ -2,6 +2,11 @@
 
 ## 2026-12-01 · Autonomous implementation
 
+- M02.8 added ordered policy/month Parquet storage, raw and reference SHA-256 identities, row-number quality audits, excluded-row reason flags, grouped exclusion counts, R3 group outcomes, and hourly citywide coverage reports. Complete runs publish by same-filesystem rename to a previously absent destination. Synthetic readback and repeat runs preserve logical data and raw hashes. Failure injection verifies unpublished staging cleanup.
+- M02.9 added local preprocessing CLI orchestration with year, months, source and destination paths, memory and thread options. CLI success and repeat-destination failure tests pass. The full suite passed 104 tests in 4.85 seconds with 96.84% coverage and Ruff passed.
+- Integration initially failed because DuckDB 2.0.1 retains unfinished scalar results before Arrow registration. Explicit connection.complete() calls at registration and source-switch boundaries resolve this behavior. The failed run had 101 passing tests and two failures. Coverage recovered above the unchanged threshold after the fix.
+- The January CLI smoke run completed in 6.125 seconds, conserving 3,465,683 baseline pickups and retaining 3,439,936 under R3 after 25,747 exclusions. Raw SHA-256 was unchanged. Available workspace disk was 82.65 GB after the smoke run. Seventy low-volume diagnostics were emitted by the intentionally broad monthly-median heuristic. They include overnight hours and require seasonal/hour-of-week context before interpretation.
+
 - M02.7 derives local labels and UTC intervals from timezone calendars. Synthetic checks cover spring, fall, a second year, leap February, shared coverage, null targets, and nonexistent-hour escalation. The full suite passed 101 tests in 4.07 seconds with 96.25% coverage and Ruff passed.
 
 - M02.6 added observed local counts for both variants and the baseline citywide coverage mask. Conservation is checked against the eligible population and R3 exclusions. The suite passed 96 tests in 3.16 seconds with 96.09% coverage and Ruff passed. ADR 010 records the owner-approved coverage proxy and its limitations.

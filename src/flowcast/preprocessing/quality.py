@@ -8,7 +8,7 @@ from flowcast.preprocessing.inputs import FINANCIAL_FIELDS
 def quality_indicators(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
     """Create quality_flags over raw rows and report affected row counts."""
     columns = [row[0] for row in con.execute("DESCRIBE raw_trips").fetchall()]
-    original = ", ".join(f'"{name}"' for name in columns)
+    original = ", ".join(f'"{name}"' for name in columns if name != "file_row_number")
     missing = " OR ".join(
         f'"{name}" IS NULL'
         for name in ("passenger_count", "VendorID", "payment_type", *FINANCIAL_FIELDS)

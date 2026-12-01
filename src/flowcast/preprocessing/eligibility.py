@@ -20,7 +20,8 @@ def classify_month(
     special_ids: list[int],
 ) -> dict[str, int]:
     """Create classified and eligible views without modifying the source."""
-    con.read_parquet(str(source.path)).create_view("raw_trips", replace=True)
+    con.complete()
+    con.read_parquet(str(source.path), file_row_number=True).create_view("raw_trips", replace=True)
     con.execute(
         """
         CREATE OR REPLACE TEMP TABLE boundaries AS

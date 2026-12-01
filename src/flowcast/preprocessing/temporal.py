@@ -20,6 +20,7 @@ def build_grids(
             "dst_ambiguous": local.duplicated(keep=False),
         }
     )
+    con.complete()
     con.register("calendar_arrow", calendar)
     con.execute("CREATE OR REPLACE TEMP TABLE calendar AS SELECT * FROM calendar_arrow")
     con.unregister("calendar_arrow")
