@@ -14,7 +14,9 @@ January smoke processing completed in 10.341 seconds and source-derived verifica
 
 Old-to-corrected comparison took 9.685 seconds. All 48 grid multisets matched in both directions. Excluded row identities and all eight pre-existing quality flags matched in every month. Exact financial checks changed total_amount balance flags in 20 already-rejected groups across January through June, without changing accepted group identities or targets. New raw drop-off flags count 324,266 special IDs and zero missing or unknown IDs. November UTC output now has zero backward steps.
 
-Full-year source/reference identities match the historical manifest. Current Ubuntu execution remains outstanding. Repeated corrected full-year publication is the next verification step, followed by final remediation documentation and a local checkpoint.
+Full-year source/reference identities match the historical manifest. Current Ubuntu execution remains outstanding.
+
+The second corrected publication, data/processed/phase02-remediation-2025-v2, completed in 179.924 seconds at b6cd977 with dirty state true. All 108 actual artifact hashes and bytes matched the first corrected run. All twelve monthly logical metadata dictionaries matched after excluding timings. Comparison and annual coverage CSV/local-count checks took 0.849 seconds. Final full regression passed 189 tests in 25.20 seconds with 95.23% coverage. Ruff passed. The separate remediation report records the evidence and common-function reconstruction limitation. Remaining next action is independent re-audit and owner-authorized current Ubuntu CI execution.
 
 ## 2026-12-01 · Autonomous implementation
 

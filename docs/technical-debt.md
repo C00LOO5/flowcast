@@ -22,6 +22,8 @@ The independent audit supersedes the earlier closure assessment for source-colum
 
 The auditor independently found that 491 of 536 volume flags had at least half the median volume for their weekday/hour, and flagged 03:00 and 04:00 volumes had median ratios of 96%. This supports retaining TD-11 as diagnostic-only debt. Peak-memory profiling and repeated quality-window work remain deferred. Same-hour coverage, retrospective R3 and full-period diagnostic thresholds require prediction-time availability and training-only fitting before use as model inputs.
 
+Remediation now has 189 passing Windows tests, source-derived annual verification and two byte-identical corrected annual publications. Independent re-audit and Ubuntu execution remain open. The source-derived verifier shares production reconstruction functions, so independent semantic checks remain valuable. Failure during publication can leave an incomplete reserved destination without manifest.json. Consumers must require the completion manifest and retries must use a new destination.
+
 TD-01 now has the approved ADR 010 proxy. Partial reporting uncertainty remains a research limitation. TD-02 and TD-06 remain properties of exploratory artifacts, with production aggregation and R3 implemented separately. TD-03 and TD-04 are addressed by preprocessing preflight contracts, with ingestion validation retaining its original scope. TD-05 remains an ingestion concurrency follow-up. TD-08 is addressed in production through general timezone calendar construction. TD-09 remains artifact hygiene work.
 
 | ID | Severity | Finding and impact | Proposed resolution | Milestone |

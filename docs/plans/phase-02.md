@@ -6,6 +6,8 @@ Work on `development/phase-02`. M02.1 through M02.9 are implemented and locally 
 
 The independent audit reopens M02.3, M02.5 and final publication acceptance. Remediation is current. Close findings only after new synthetic and real-data verification. Baseline preflight uses the quality schema and skips R3 computation. Full-year corrected outputs must use a new versioned destination. Publication now uses an exclusive destination reservation and completion-manifest protocol as detailed in the specification. Ubuntu remains a separate acceptance requirement.
 
+Audit remediation is implemented and verified on Windows with 189 passing tests, corrected source reconstruction, two annual corrected publications and equality of all 108 artifacts. See research/004-phase02-remediation-verification.md. Independent re-audit and current Ubuntu results remain required before Phase 02 completion.
+
 ## M02.1 — Preprocessing architecture and configuration
 
 - **Dependencies and deliverables.** Build on Phase 01 and ADR 009. Provide immutable runtime settings and a managed DuckDB connection with configurable threads and memory and isolated spill directories.

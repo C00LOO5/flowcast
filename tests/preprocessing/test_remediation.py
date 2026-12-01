@@ -89,9 +89,24 @@ def test_decimal_cancellation(field, residual, accepted):
 def test_source_shadowing_rejected(pipeline_inputs, tmp_path, name):
     path = pipeline_inputs.raw_data_dir / "yellow_tripdata_2024-11.parquet"
     table = pq.read_table(path)
-    pq.write_table(table.append_column(name, pa.array([False, False])), path)
+    if name.lower() == "special_pickup":
+        index = table.schema.get_field_index("PULocationID")
+        table = table.set_column(index, "PULocationID", pa.array([264, 264]))
+    if name == "r3_excluded":
+        from datetime import datetime
+
+        third = table.slice(1).to_pydict()
+        third["tpep_pickup_datetime"] = [datetime(2024, 11, 3, 2, 30)]
+        table = pa.concat_tables([table, pa.Table.from_pydict(third, schema=table.schema)])
+    shadow = [False] * len(table)
+    if name == "r3_excluded":
+        shadow[-1] = True
+    pq.write_table(table.append_column(name, pa.array(shadow)), path)
+    before = file_digest(path)
     with pytest.raises(DataValidationError, match="unsupported"):
         preprocess(pipeline_inputs, 2024, [11], tmp_path / "output")
+    assert not (tmp_path / "output").exists()
+    assert file_digest(path) == before
 
 
 @pytest.mark.parametrize(

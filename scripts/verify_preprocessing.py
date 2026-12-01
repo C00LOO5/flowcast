@@ -17,6 +17,13 @@ from flowcast.preprocessing.temporal import build_grids
 
 def compare(con, expected, path):
     """Compare complete multisets, including nulls, missing keys and duplicates."""
+    expected_schema = [(r[0], r[1]) for r in con.execute("DESCRIBE " + expected).fetchall()]
+    stored_schema = [
+        (r[0], r[1])
+        for r in con.execute("DESCRIBE SELECT * FROM read_parquet(?)", [str(path)]).fetchall()
+    ]
+    if expected_schema != stored_schema:
+        raise ValueError(f"Schema mismatch: {path}")
     for left, right in (
         (expected, "SELECT * FROM read_parquet(?)"),
         ("SELECT * FROM read_parquet(?)", expected),
@@ -29,6 +36,9 @@ def compare(con, expected, path):
 
 def verify(directory: Path) -> dict:
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    periods = [month["period"] for month in manifest["months"]]
+    if not periods or periods != sorted(set(periods)):
+        raise ValueError("Invalid source period inventory")
     policies = manifest["output_policies"]
     if (
         not policies
@@ -79,6 +89,8 @@ def verify(directory: Path) -> dict:
             source = discover_inputs(
                 path.parent, year, [number], stage="r3" if "r3" in policies else "quality"
             )[0]
+            if source.path != path.resolve():
+                raise ValueError("Source path does not match declared period")
             eligibility = classify_month(con, source, mapped, sorted(contract.special_ids))
             quality = quality_indicators(con)
             if "r3" in policies:
@@ -104,6 +116,22 @@ def verify(directory: Path) -> dict:
                 if actual != month[name]:
                     raise ValueError(f"{month['period']}: inconsistent manifest {name}")
             audits = directory / "audit" / month["period"]
+            con.execute(
+                "CREATE OR REPLACE TEMP TABLE stored_coverage AS SELECT * FROM read_csv(?)",
+                [str(audits / "citywide_coverage.csv")],
+            )
+            expected_coverage = """SELECT c.timestamp_local,
+                coalesce(h.citywide_pickups,0) AS citywide_pickups
+                FROM (SELECT DISTINCT timestamp_local FROM calendar) c
+                LEFT JOIN hourly_coverage h USING(timestamp_local)"""
+            for left, right in (
+                (expected_coverage, "SELECT * FROM stored_coverage"),
+                ("SELECT * FROM stored_coverage", expected_coverage),
+            ):
+                if con.execute(f"SELECT count(*) FROM (({left}) EXCEPT ALL ({right}))").fetchone()[
+                    0
+                ]:
+                    raise ValueError("Citywide coverage audit mismatch")
             compare(
                 con,
                 "SELECT file_row_number, " + ", ".join(quality) + " FROM quality_flags",
