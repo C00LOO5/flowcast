@@ -18,6 +18,8 @@
 
 ## Research and verification
 
+- For sandboxed local commands use the existing `.venv/Scripts/python.exe` and `.venv/Scripts/ruff.exe`. Give pytest a unique `--basetemp` path under ignored `data/tmp/`. This avoids uv cache and default temporary-directory permissions while preserving the uv-managed environment and lock.
+
 - Distinguish historical evidence, new measurements, assumptions, and hypotheses. Report real commands, outcomes, timings, limitations, negative results, and unexpected findings. Never invent results, citations, execution, bugs, failed experiments, or development history.
 - Prevent temporal and target leakage. Use chronological evaluation and training-period information for modelling eligibility. Treat the 2025 EDA results as regression references and investigate discrepancies.
 - For each implementation milestone, add meaningful synthetic tests without network dependencies. Execute real DuckDB transformations where relevant and cover boundaries, failures, and invariants. Run the full suite and Ruff lint and formatting checks. Keep the 90% combined statement and branch coverage threshold unless the owner approves a justified change. Avoid coverage manipulation or cosmetic coverage goals. Perform proportionate real-world verification.

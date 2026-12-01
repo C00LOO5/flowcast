@@ -1,5 +1,12 @@
 # FlowCast development log
 
+## 2026-12-01 · Autonomous implementation
+
+- Starting checkout was clean at c7ff76a on development/phase-02. Fresh baseline with uv run --no-sync pytest --cov --cov-report=term-missing passed 84 tests in 2.68 seconds with 98.02% coverage. Ruff lint and formatting passed.
+- M02.3 implemented deterministic local discovery, snapshot ID-set validation, staged schema validation, and overlapping eligibility flags with unique excluded-row totals. Full regression passed 87 tests in 2.02 seconds with 96.23% coverage. Ruff passed. A metadata preflight verified 48,722,602 rows across twelve sources. January classification found 3,475,226 input rows and 9,543 unique exclusions, comprising 22 out-of-period and 9,521 special pickups, in a combined preflight and classification check taking 0.170 seconds.
+- Sandbox recovery uses the existing .venv/Scripts/python.exe and .venv/Scripts/ruff.exe directly. uv cache writes outside the workspace caused access failures. Direct pytest also encountered inaccessible default temporary directories. A unique --basetemp directory under ignored data/tmp/ resolved fixture writes. The environment and dependency lock are preserved.
+- M02.4 implemented overlapping raw-row quality indicators, including affected duplicate rows and negative-fare candidate signals. The full suite passed 88 tests in 3.11 seconds with 96.33% coverage and Ruff checks passed using direct executables.
+
 Record milestone scope, commit or worktree context, commands actually executed, results and elapsed times, applicable limitations, genuine setbacks, and open questions. Attribute historical evidence to its source.
 
 ## 2026-12-01 · Phase 00 through M02.2 baseline
