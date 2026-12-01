@@ -1,5 +1,11 @@
 # FlowCast development log
 
+## 2026-12-02 ? M03.6 rolling-origin integration
+
+M03.5 committed as `5238e80`. Backtests replay observations only through each origin, fit statistics solely on training, preserve origin/target indices and native/final/fallback/history/failure arrays, and retain unavailable scoring targets. A synthetic exception preserves scheduled rows and records its class. Coverage reports scheduled, boundary, target, native, fallback, final and failed counts with explicit target-available denominators. Tests mutate future observations after a saved origin and verify every earlier model forecast remains unchanged; they also cover all-zone inactive behavior, boundary losses and fall missing rows without temporal compression.
+
+Full command used `--basetemp=data/tmp/m036-full-01 -o cache_dir=data/tmp/m036-cache-full --cov --cov-report=term -q`, `COVERAGE_FILE=data/tmp/.coverage-m036`: 244 passed in 41.18s, 96.69% coverage. Ruff lint/format passed (86 files). M03.6 acceptance satisfied locally; M03.7 development/validation analysis and selection freeze next. No test-period model selection or canonical test scoring has occurred.
+
 ## 2026-12-02 ? M03.5 SES and representative resource measurement
 
 M03.4 committed as `3c457e3`. Added causal SES with first-available-training initialization, missing-state hold, no evaluation-period late initialization, immutable prediction snapshots and fixed six-alpha global validation selection. Hand calculations and tie/selection/test-period-rejection tests pass. No final model selection has yet been performed. Added standard-library Windows peak/current working-set and Ubuntu peak-RSS measurement, without new dependencies.

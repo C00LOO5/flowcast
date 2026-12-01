@@ -1,6 +1,6 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 accepted by the owner. M03.2-M03.5 complete locally; M03.6 is next. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
+**Status:** M03.1 accepted by the owner. M03.2-M03.6 complete locally; M03.7 is next. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
 
 The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
@@ -49,3 +49,5 @@ The package and artifact contracts are designs, not implemented interfaces. No f
 - M03.4 complete: B00-B05, causal observation state and nonrecursive fallback; 239 tests, 96.71% coverage in 42.84s; Ruff passed. M03.3 commit `3c6adcc`; M03.5 next.
 
 - M03.5 complete: SES and validation-only six-alpha selector, standard-library process memory measurement. 242 tests, 96.50% coverage, 40.05s; Ruff passed. Bounded measurement retained at `data/tmp/m035-resource-20261202.json`. M03.4 commit `3c457e3`; M03.6 next.
+
+- M03.6 complete: rolling-origin replay, scheduled failure retention, coverage and adversarial future/DST controls. 244 tests, 96.69% coverage, 41.18s; Ruff passed. M03.5 commit `5238e80`; M03.7 next.
