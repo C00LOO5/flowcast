@@ -26,11 +26,11 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
 
 - [x] Phase 00 — Project initialization and engineering foundation
 - [x] Phase 01 — Data acquisition and exploratory data analysis
-- [ ] Phase 02 — Data engineering and reproducible preprocessing
+- [x] Phase 02 — Data engineering and reproducible preprocessing
   - [x] M02.1 — Preprocessing architecture and configuration
   - [x] M02.2 — Automated taxi zone lookup ingestion
   - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
-  - [ ] M02.10 — Final scoped corrections verified locally. Targeted verification and current Windows/Ubuntu CI pending.
+  - [x] M02.10 — Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
 
 See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
 
@@ -153,7 +153,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Phase 02 final scoped corrections are implemented and tested locally. Targeted independent verification and current Windows/Ubuntu CI remain pending. See the [final remediation report](docs/research/006-phase02-final-remediation.md). The [2025 exploratory analysis](docs/research/001-exploratory-data-analysis-2025.md) documents the evidence behind the [preprocessing specification](docs/preprocessing-specification.md).
+Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 remains unstarted.
 
 ## License
 

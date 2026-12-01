@@ -3,7 +3,7 @@
 **Version:** 0.3
 
 The owner-approved operational source coverage rule is recorded in ADR 010. Use at least one eligible unreconciled citywide pickup in an existing local hour as the initial observation proxy. Zero-fill absent mapped zone-hours only within observed hours. Preserve unavailable targets for hours with no eligible citywide pickups. Share the mask across baseline and R3. This proxy does not establish independently verified completeness. Report hourly volumes and suspicious gaps for review.
-**Status:** Implemented locally. Cross-platform final acceptance pending.
+**Status:** Accepted. Phase 02 complete following targeted verification and Windows/Ubuntu CI.
 **Scope:** NYC Yellow Taxi trip records, 2025
 
 ## 1. Objective
@@ -152,9 +152,9 @@ Preflight requires the supported reference ID set under ADR 011 and stage-specif
 
 Hourly volume diagnostics flag counts below one tenth or above five times the monthly median among observed hours. This broad screening heuristic does not remove data. Existing hours without eligible pickups remain unavailable. Missing monthly sources fail preflight.
 
-## 9. Remaining acceptance and limitations
+## 9. Accepted verification and limitations
 
-The historical verification report describes one full-year execution and invariant checks on saved outputs. Repeated execution evidence in that report applies to synthetic inputs and January only. Ubuntu execution for the current implementation remains outstanding.
+The historical verification report describes one full-year execution and invariant checks on saved outputs. Repeated execution evidence in that report applies to synthetic inputs and January only. Later corrected annual repeatability, targeted independent verification and successful hosted Windows/Ubuntu CI establish Phase 02 acceptance, as recorded in the development log. Historical reports retain their original scope and findings.
 
 Coverage remains an operational proxy with unknown partial reporting. The general calendar rejects eligible observations in nonexistent local hours pending owner disposition. No such observations occurred in the verified 2025 run.
 

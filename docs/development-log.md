@@ -1,5 +1,22 @@
 # FlowCast development log
 
+## 2026-12-01 · Phase 02 final acceptance
+
+The project owner authorized formal closure after targeted independent verification and successful hosted CI. Confirmed that the latest development/phase-02 revision before this documentation change was 5253628f9d26033c1082c2e83597cb3414de19db and that both successful jobs in workflow run 46747470795 report that head SHA. M02.1–M02.10 and Phase 02 are complete.
+
+| Hosted acceptance check | Result | Evidence |
+|---|---|---|
+| Python 3.12 · windows-latest | Success | [Job 143001096878](https://github.com/C00LOO5/flowcast/actions/runs/46747470795/job/143001096878) |
+| Python 3.12 · ubuntu-latest | Success | [Job 143001097592](https://github.com/C00LOO5/flowcast/actions/runs/46747470795/job/143001097592) |
+
+Both jobs passed locked dependency installation, Ruff lint, Ruff formatting, and the complete pytest suite with the existing 90% minimum coverage gate. The [workflow run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) completed successfully.
+
+The preceding [failed run 46745517625](https://github.com/C00LOO5/flowcast/actions/runs/46745517625) failed during test collection on both operating systems. Both remediation test modules imported scripts.verify_preprocessing, but pytest's console entry point lacked the repository root on sys.path. Earlier python -m pytest checks included that path automatically. Commit 5253628 corrected pytest's pythonpath from src alone to src plus the repository root. This was a shared test-import configuration failure. Dependency installation and Ruff had passed. Local console-entry-point verification then passed 107 targeted tests and all 213 tests, with 95.36% combined coverage.
+
+Acceptance also uses the preserved [targeted independent verification](research/007-phase02-final-verification.md), scoped annual source reconstruction and prior corrected publication repeatability. Historical research, audit, remediation and verification reports remain unchanged. Nonblocking limitations and technical debt remain tracked. This closure updates documentation only. Phase 03 remains unstarted and the development branch awaits a separately authorized merge decision.
+
+Earlier entries below record the state at their respective execution times. This acceptance entry supersedes their outstanding CI and milestone-status statements.
+
 ## 2026-12-01 · Hosted CI import-path correction
 
 Owner-supplied Windows and Ubuntu logs for run 46745517625 show the same collection errors in test_remediation.py and test_final_remediation.py, both importing scripts.verify_preprocessing. Dependency installation, Ruff lint and formatting succeeded. The pytest console entry point omitted the repository root from sys.path, while earlier local python -m pytest checks included it. Reproduced locally with .venv/Scripts/pytest.exe --collect-only: 106 tests collected and two ModuleNotFoundError errors for scripts.

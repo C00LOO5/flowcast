@@ -1,16 +1,23 @@
 # Phase 02 — Data engineering and reproducible preprocessing
 
-Final scope is limited to re-audit findings N1–N5 and agreed acceptance gates. No further unrestricted audit is initiated. Run targeted failure/control tests, the complete Windows suite and Ruff, then verify the existing corrected annual publication with independently specified year and policies. Publish annual targets again only if the corrections change them. Current Windows and Ubuntu CI remain mandatory acceptance evidence, with remote publication requiring owner authorization.
+**Status** Complete, accepted by the project owner on 2026-12-01.
 
-Final local verification passed 213 tests with 95.36% coverage, Ruff lint/formatting and source reconstruction of the existing annual publication with independently expected year 2025 and both policies. N1–N5 are implemented, including N5's small schema corrections. Annual targets are unchanged. Remaining acceptance work is targeted independent verification and current Windows/Ubuntu CI.
+The pipeline produces auditable local analytical and regular UTC modelling datasets for recorded Yellow Taxi pickups. The unreconciled baseline is primary and R3 remains experimental. The [accepted ADRs](../decisions/) and [preprocessing specification](../preprocessing-specification.md) govern the implementation.
 
-Produce auditable local analytical and regular UTC modelling datasets for recorded Yellow Taxi pickups. The unreconciled baseline is primary. R3 is an experimental variant. The [accepted ADRs](../decisions/) and [preprocessing specification](../preprocessing-specification.md) govern this plan. Acceptance criteria below are proposed for upcoming work.
+Final local verification passed 213 tests with 95.36% coverage and Ruff checks. The final source reconstruction verified the existing annual publication against independently expected year 2025 and both policies. Targeted independent verification approved the scoped corrections. Hosted Windows and Ubuntu quality gates passed on revision 5253628f9d26033c1082c2e83597cb3414de19db in [run 46747470795](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). All agreed acceptance criteria are satisfied. See the [development log](../development-log.md) for closure evidence and historical execution results.
 
-Work on `development/phase-02`. M02.1 through M02.9 are implemented and locally verified. M02.10 full-year verification is current. Ubuntu verification remains outstanding. Each subsequent milestone depends on the named inputs and may start once those contracts are stable.
+- [x] M02.1 — Preprocessing architecture and configuration
+- [x] M02.2 — Automated taxi zone lookup ingestion
+- [x] M02.3 — Input discovery, temporal validation, and geographical validation
+- [x] M02.4 — Record-level quality indicators
+- [x] M02.5 — Transaction reconciliation engine
+- [x] M02.6 — Zone-hour aggregation
+- [x] M02.7 — UTC calendar and daylight saving time
+- [x] M02.8 — Dataset storage and partitioning
+- [x] M02.9 — Preprocessing CLI integration
+- [x] M02.10 — Integration tests and full-year execution
 
-The independent audit reopens M02.3, M02.5 and final publication acceptance. Remediation is current. Close findings only after new synthetic and real-data verification. Baseline preflight uses the quality schema and skips R3 computation. Full-year corrected outputs must use a new versioned destination. Publication now uses an exclusive destination reservation and completion-manifest protocol as detailed in the specification. Ubuntu remains a separate acceptance requirement.
-
-Audit remediation is implemented and verified on Windows with 189 passing tests, corrected source reconstruction, two annual corrected publications and equality of all 108 artifacts. See research/004-phase02-remediation-verification.md. Independent re-audit and current Ubuntu results remain required before Phase 02 completion.
+The sections below retain the milestone deliverables and accepted criteria. Historical audits and remediation reports are preserved under research/. Nonblocking debt remains documented. Phase 03 is unstarted.
 
 ## M02.1 — Preprocessing architecture and configuration
 
@@ -81,11 +88,11 @@ Audit remediation is implemented and verified on Windows with 189 passing tests,
 
 Each implementation milestone adds focused synthetic tests, actual DuckDB transformations where relevant, and proportionate real-data checks. Run `uv run pytest --cov --cov-report=term-missing`, `uv run ruff check .`, and `uv run ruff format --check .`. Keep the existing 90% combined coverage floor. Record actual commands, results, elapsed times, and limitations. CI covers Ubuntu and Windows. The [development log](../development-log.md) distinguishes historical evidence from new measurements.
 
-## Open decisions
+## Future revisions and nonblocking limitations
 
-The owner approved the initial citywide coverage proxy and current reference ID-set policy in the autonomous development assignment. ADRs 010 and 011 record them. The items below describe future revisions and exceptional cases. All Phase 02 functionality and full-year Windows checks are implemented. M02.10 remains open for current Ubuntu execution, which is unavailable locally because WSL is not installed. The existing CI matrix can verify this after an owner-authorized push or in an available Ubuntu environment.
+The owner approved the initial citywide coverage proxy and current reference ID-set policy. ADRs 010 and 011 record them. The items below concern future revisions and exceptional cases and remain documented after Phase 02 acceptance.
 
-- **Source coverage before zero filling.** The owner must approve the operational definition if it establishes or changes research methodology. Decide which evidence can support adequacy, the time and geographical granularity, and how to represent unknown coverage. File presence and aggregate activity alone leave individual zone-hour completeness unverified. Keep absent combinations unavailable wherever adequacy cannot be defended.
+- **Coverage proxy revisions.** ADR 010 establishes the initial zero-filling rule. Revisions that change research methodology require owner approval. File presence and citywide activity leave individual zone-hour completeness unverified.
 - **Reference completeness for additional periods.** The 2025 lookup supports an explicit check for this scope. Before accepting a different geography or reference vintage, establish an authoritative expected-ID set and how its version is tied to the input periods. Escalate if a proposed fallback would redefine eligibility.
 - **Impossible local timestamps.** The specification skips the nonexistent spring hour in the grid. If records with that local label are encountered, quantify and audit them. Obtain a methodology decision before excluding, shifting, or mapping them if the established rules do not resolve the case.
-- **Storage and audit contracts.** Finalize the physical schema and partitioning in M02.8 and reconciliation audit representation in M02.5. Escalate decisions that change accepted methodology or architecture. Routine format decisions can be made from measured needs within the accepted specification.
+- **Storage and audit contract revisions.** The physical schema, partitioning and reconciliation audit representation are established in the specification. Future changes that alter accepted methodology or architecture require owner approval.

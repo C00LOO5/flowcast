@@ -1,5 +1,9 @@
 # FlowCast technical debt
 
+## Phase 02 acceptance
+
+Phase 02 is complete on 2026-12-01 following targeted independent verification and successful hosted Windows/Ubuntu CI at 5253628. [Run 46747470795](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) resolves TD-10's current-platform acceptance gap. Nonblocking debt and research limitations below remain recorded. Earlier remediation-status statements describe historical execution states and are superseded by this closure entry.
+
 ## Final scoped remediation
 
 Re-audit findings N1–N5 are addressed through pair-size gating and scale-safe arithmetic, checkout-relative optional Git provenance, publication-contract verification with external expected scope, finite/integral R3 matching rules and optional metadata typing. The original monetary domain remains supported. See research/006-phase02-final-remediation.md for tests and acceptance status.
@@ -34,6 +38,6 @@ TD-01 now has the approved ADR 010 proxy. Partial reporting uncertainty remains 
 
 | ID | Severity | Finding and impact | Proposed resolution | Milestone |
 |---|---|---|---|---|
-| TD-10 | Medium | Current Ubuntu regression results are unavailable. WSL is not installed and publishing code needs owner authorization. | Execute the current suite in Ubuntu or through the existing CI after an authorized push. | M02.10 acceptance |
+| TD-10 | Resolved | Current Windows and Ubuntu hosted regression checks passed on 5253628. | Acceptance evidence is recorded in run 46747470795 and the development log. | M02.10 complete |
 | TD-11 | Low | The monthly-median volume heuristic flags normal overnight troughs. It cannot establish partial vendor reporting. | Investigate hour-of-week and vendor-stratified diagnostics when research needs justify them. Retain all current observations. | Follow-up research |
 | TD-12 | Low | Current preprocessing schema expects all ten financial fields. Older TLC schemas may be incompatible. | Establish versioned input schema contracts before supporting those vintages. | Future data scope |
