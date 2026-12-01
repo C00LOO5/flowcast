@@ -11,6 +11,8 @@ from flowcast.ingestion import (
     download_trip_data,
     download_zone_lookup,
 )
+from flowcast.preprocessing.pipeline import preprocess
+from flowcast.preprocessing.settings import PreprocessingSettings
 from flowcast.validation import (
     DataValidationError,
     validate_trip_data,
@@ -18,6 +20,15 @@ from flowcast.validation import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def handle_preprocess(args: argparse.Namespace) -> int:
+    settings = PreprocessingSettings(
+        raw_data_dir=args.raw_dir, memory_limit=args.memory_limit, threads=args.threads
+    )
+    path = preprocess(settings, args.year, args.months, args.destination)
+    print(f"Preprocessing run ready: {path}")
+    return 0
 
 
 def configure_logging(verbose: bool = False) -> None:
@@ -153,6 +164,19 @@ def build_parser() -> argparse.ArgumentParser:
         dest="command",
         required=True,
     )
+
+    preprocessing_parser = subparsers.add_parser(
+        "preprocess", help="Preprocess local monthly inputs."
+    )
+    preprocessing_parser.add_argument("--year", type=int, required=True)
+    preprocessing_parser.add_argument(
+        "--months", type=int, nargs="+", choices=range(1, 13), default=list(range(1, 13))
+    )
+    preprocessing_parser.add_argument("--raw-dir", type=Path, default=RAW_DATA_DIR)
+    preprocessing_parser.add_argument("--destination", type=Path, required=True)
+    preprocessing_parser.add_argument("--memory-limit", default="4GB")
+    preprocessing_parser.add_argument("--threads", type=int, default=4)
+    preprocessing_parser.set_defaults(handler=handle_preprocess)
 
     download_parser = subparsers.add_parser(
         "download",
