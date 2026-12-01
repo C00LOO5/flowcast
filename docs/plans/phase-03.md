@@ -1,6 +1,6 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 accepted by the owner. M03.2-M03.7 complete locally; M03.8 is next. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
+**Status:** M03.1 accepted by the owner. M03.2-M03.8 complete locally; M03.9 is next. M03.8 held-out component waits for M03.10. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
 
 The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
@@ -53,3 +53,5 @@ The package and artifact contracts are designs, not implemented interfaces. No f
 - M03.6 complete: rolling-origin replay, scheduled failure retention, coverage and adversarial future/DST controls. 244 tests, 96.69% coverage, 41.18s; Ruff passed. M03.5 commit `5238e80`; M03.7 next.
 
 - M03.7 complete: validation metrics/error analysis and inspected plot, frozen alpha 1.0/model B05 before test scoring; evidence `data/processed/phase03-validation-v1`, report 008. 245 tests, 96.83% coverage, 48.87s; Ruff passed. M03.6 commit `6a48531`; M03.8 next.
+
+- M03.8 validation component complete: paired baseline-target R3 metrics with frozen alpha and explicit support; report 009, evidence `data/processed/phase03-sensitivity-validation-v1`. 246 tests, 96.88% coverage, 39.42s; Ruff passed. M03.7 commit `467166e`; test component remains at M03.10.
