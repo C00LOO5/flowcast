@@ -153,7 +153,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 remains unstarted.
+Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 M03.1 architecture and forecasting specification are completed locally, pending owner review. See the [Phase 03 plan](docs/plans/phase-03.md) and [forecasting specification](docs/forecasting-specification.md). Forecasting implementation has not started.
 
 ## License
 

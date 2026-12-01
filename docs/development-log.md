@@ -1,5 +1,17 @@
 # FlowCast development log
 
+## 2026-12-01 · Phase 03 architecture and forecasting specification
+
+The owner accepted read-only onboarding, confirmed no material Phase 02 blocker and authorized M03.1, the `development/phase-03` branch and local commits only. Starting checkout was main at 2808ba6d1a062f0c844704802522ec96a99f7eb1 with a single `.gitignore` addition, `.aider*`, left by the abandoned offline-agent experiment. Removed only that line; `git diff --exit-code -- .gitignore` and `git status --short` then confirmed a clean worktree before branch creation. The sandbox denied Git ref creation; the authorized branch was created through an approved elevated Git invocation. No unrelated changes were present.
+
+Added the Phase 03 plan and forecasting specification, plus ADRs 013-015 covering architecture/input contracts, temporal protocol/baselines, and metrics/support/R3 sensitivity. Updated roadmap and README status. Specified all ten milestones, causal origin semantics, UTC-converted local splits, B00-B06, nonrecursive fallbacks, training-only scaling, support/coverage and prediction/publication schemas. Concrete protocol choices include a small fixed global SES alpha grid selected on validation, no initial final refit, and first `h-1` target-hour exclusions at split boundaries so fitted/selected configurations are available by forecast issuance. These details await owner milestone review.
+
+This is documentation and repository preparation only. No forecasting source code, dependency changes, annual preprocessing, source reconstruction or forecasts were executed. Phase 02 data and historical evidence remain unchanged. Forecasting runtime/memory remain unmeasured; historical Phase 02 results are not new Phase 03 measurements. M03.2 onward awaits owner approval; no push or merge is authorized.
+
+Local verification on Python 3.12.10 passed all 213 existing tests in 48.50 seconds with 95.36% combined statement/branch coverage, above the unchanged 90% gate. Commands were `$env:COVERAGE_FILE = 'data/tmp/.coverage-phase03-m031-20261201'` followed by `.venv/Scripts/python.exe -B -m pytest --basetemp=data/tmp/phase03-m031-pytest-20261201 -o cache_dir=data/tmp/phase03-m031-pytest-cache --cov --cov-report=term-missing`; `.venv/Scripts/ruff.exe check --no-cache .`; and `.venv/Scripts/ruff.exe format --check --no-cache .`. Ruff passed with 72 files already formatted. No artificial documentation tests were added. Existing tests generated only ignored regression fixtures/coverage artifacts; these remain subject to normal retention/cleanup approval.
+
+A read-only Python check verified 20 local Markdown links across the eight changed/new documentation files, calculated the four local-to-UTC split boundaries using zoneinfo, and checked the `h-1` boundary-exclusion arithmetic for both evaluation splits and all four horizons. These are specification checks, not execution of future forecasting safeguards. Git whitespace and scope checks passed before the local commit. No hosted CI or remote action was performed.
+
 ## 2026-12-01 · Phase 02 final acceptance
 
 The project owner authorized formal closure after targeted independent verification and successful hosted CI. Confirmed that the latest development/phase-02 revision before this documentation change was 5253628f9d26033c1082c2e83597cb3414de19db and that both successful jobs in workflow run 46747470795 report that head SHA. M02.1–M02.10 and Phase 02 are complete.
