@@ -1,5 +1,13 @@
 # FlowCast development log
 
+## 2026-12-02 ? M03.9 CLI and immutable forecasting publication
+
+M03.8 committed as `fbe15e7`. Added `forecast` CLI with required frozen configuration and new destination, typed microsecond UTC prediction/evaluation schemas, incremental policy/model/horizon Parquet, native/final support and error columns, pooled/per-zone/macro/coverage/calendar/zone summaries, inspected-result plotting and complete data/code/version/resource provenance. Frozen alpha/model choices, evidence digest, source identity and canonical input identity are checked before scoring. New source modules supply artifact I/O, small paired-policy orchestration and standard-library resource measurement without refactoring preprocessing. Source hashes recorded during validation still match their files; later artifact/orchestration modules do not change frozen model logic.
+
+Synthetic CLI/readback tests verify missing/DST observations, fallback identities, origin/horizon arithmetic, existing-destination rejection, protected canonical paths, selection/source tampering, explicit failure status and incomplete-run retention. A failed model leaves execution-start/prediction evidence without a completion manifest. No canonical test scoring yet. README documents invocation and failure behavior.
+
+Full command used `--basetemp=data/tmp/m039-full-01 -o cache_dir=data/tmp/m039-cache-full --cov --cov-report=term -q`, `COVERAGE_FILE=data/tmp/.coverage-m039`: 254 passed in 48.99s, 96.73% coverage. Ruff lint/format passed (96 files). M03.9 locally complete; next is M03.10, one frozen held-out execution, a comprehensive review and targeted verification, report and retention inventory. Hosted CI remains unavailable without separately authorized remote publication; local results will not be represented as hosted results.
+
 ## 2026-12-02 ? M03.8 retrospective input sensitivity
 
 M03.7 committed as `467166e`. Added a small paired-policy orchestrator to keep shared scoring targets/scales and explicit cross-policy native/final support. A synthetic all-zero R3 history test verifies the scoring target remains baseline. Reran baseline validation only to establish paired support, without retuning. `.venv/Scripts/python.exe -B scripts/run_forecasting_sensitivity.py data/processed/phase03-validation-v1/frozen-configuration.json data/processed/phase03-sensitivity-validation-v1` took 17.2255509s, Windows lifetime peak working set 560,271,360 bytes. Selected B05 h1 MAE worsened from 4.278308 to 4.400293 under R3 inputs; persistence/daily naive improved modestly. All paired validation keys remain comparable; failures and fallback uses were zero. Full findings and limitations are in report 009. No alpha/model change follows these results.

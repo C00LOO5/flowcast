@@ -147,6 +147,22 @@ uv run pytest --cov --cov-report=html
 
 The project enforces a minimum combined coverage of 90%.
 
+## Frozen forecasting benchmark
+
+The Phase 03 [forecasting specification](docs/forecasting-specification.md) defines the
+retrospective observation assumptions, baselines, chronological splits and scoring support.
+Validation selection is recorded before held-out scoring. Run an already frozen configuration
+into a new destination:
+
+```powershell
+.venv/Scripts/python.exe -c "from flowcast.cli import main; raise SystemExit(main())" forecast --configuration data/processed/phase03-validation-v1/frozen-configuration.json --destination data/processed/phase03-test-v1
+```
+
+`--split validation` supports publication checks using development data. The default split is
+test. The command preserves canonical inputs, verifies selection/source identity and writes
+the completion manifest last. Failed incomplete destinations require inspection and a new
+destination for retry. This command does not establish operational real-time availability.
+
 ## Limitations
 
 Recorded taxi trips represent observed fulfilled demand rather than total customer demand. Future resource allocation experiments will use explicitly documented simulation assumptions.
