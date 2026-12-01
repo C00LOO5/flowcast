@@ -32,9 +32,17 @@ def preprocess(
     months: list[int],
     destination: Path,
     reference: ZoneReference = DEFAULT_REFERENCE,
+    *,
+    policies: tuple[str, ...] = ("baseline", "r3"),
 ) -> Path:
     """Produce both variants with one common coverage mask. Never replace a run."""
     started = time.perf_counter()
+    if (
+        not policies
+        or not set(policies) <= {"baseline", "r3"}
+        or len(set(policies)) != len(policies)
+    ):
+        raise ValueError("Request distinct baseline and/or r3 output policies.")
     destination = destination.resolve()
     raw = settings.raw_data_dir.resolve()
     if destination == raw or raw in destination.parents or destination in raw.parents:
@@ -48,6 +56,7 @@ def preprocess(
     destination.parent.mkdir(parents=True, exist_ok=True)
     manifest = {
         "schema_version": 1,
+        "output_policies": policies,
         "coverage_policy": "adr-010-citywide-positive",
         "settings": {key: str(value) for key, value in asdict(settings).items()},
         "versions": {name: version(name) for name in ("flowcast", "duckdb", "pyarrow", "pandas")},
@@ -83,7 +92,7 @@ def preprocess(
                 reconciliation = reconcile(con)
                 counts = aggregate(con)
                 calendar = build_grids(con, source, settings.timezone)
-                files = export_grids(con, directory, source.period)
+                files = export_grids(con, directory, source.period, policies)
                 # Reason combinations retain overlapping counts without duplicating row totals.
                 reasons = ", ".join(REASONS)
                 con.execute(

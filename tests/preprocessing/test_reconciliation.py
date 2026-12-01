@@ -14,6 +14,8 @@ from flowcast.preprocessing.reconciliation import reconcile
         ("UPDATE eligible SET passenger_count = 2 WHERE fare_amount < 0", 0),
         ("UPDATE eligible SET extra = NULL WHERE fare_amount < 0", 0),
         ("UPDATE eligible SET extra = 0.01", 0),
+        ("UPDATE eligible SET extra = CASE WHEN fare_amount > 0 THEN 0.01 ELSE 0 END", 0),
+        ("UPDATE eligible SET extra = CASE WHEN fare_amount > 0 THEN 0.009 ELSE 0 END", 1),
         ("INSERT INTO eligible SELECT * FROM eligible LIMIT 1", 0),
     ],
 )

@@ -90,3 +90,6 @@ def test_preprocessing_cli_success_and_failure(pipeline_inputs, tmp_path, capsys
     assert main(args) == 0
     assert "Preprocessing run ready" in capsys.readouterr().out
     assert main(args) == 1
+    args[-1] = str(tmp_path / "baseline_cli")
+    assert main([*args, "--policy", "baseline"]) == 0
+    assert not (tmp_path / "baseline_cli" / "r3").exists()

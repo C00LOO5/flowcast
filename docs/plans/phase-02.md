@@ -75,6 +75,8 @@ Each implementation milestone adds focused synthetic tests, actual DuckDB transf
 
 ## Open decisions
 
+The owner approved the initial citywide coverage proxy and current reference ID-set policy in the autonomous development assignment. ADRs 010 and 011 record them. The items below describe future revisions and exceptional cases. All Phase 02 functionality and full-year Windows checks are implemented. M02.10 remains open for current Ubuntu execution, which is unavailable locally because WSL is not installed. The existing CI matrix can verify this after an owner-authorized push or in an available Ubuntu environment.
+
 - **Source coverage before zero filling.** The owner must approve the operational definition if it establishes or changes research methodology. Decide which evidence can support adequacy, the time and geographical granularity, and how to represent unknown coverage. File presence and aggregate activity alone leave individual zone-hour completeness unverified. Keep absent combinations unavailable wherever adequacy cannot be defended.
 - **Reference completeness for additional periods.** The 2025 lookup supports an explicit check for this scope. Before accepting a different geography or reference vintage, establish an authoritative expected-ID set and how its version is tied to the input periods. Escalate if a proposed fallback would redefine eligibility.
 - **Impossible local timestamps.** The specification skips the nonexistent spring hour in the grid. If records with that local label are encountered, quantify and audit them. Obtain a methodology decision before excluding, shifting, or mapping them if the established rules do not resolve the case.

@@ -6,7 +6,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 |---|---|---|
 | 00 | Project initialization and engineering foundation | Complete |
 | 01 | Data acquisition and exploratory data analysis | Complete |
-| 02 | Data engineering and reproducible preprocessing | In progress. M02.1 and M02.2 complete. M02.3 next. |
+| 02 | Data engineering and reproducible preprocessing | M02.1–M02.9 locally verified. M02.10 full-year Windows checks passed. Ubuntu verification pending. |
 | 03 | Statistical forecasting baselines and evaluation methodology | Directional |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Directional |
 | 05 | Prediction API, visualization, and analytical dashboard | Directional |

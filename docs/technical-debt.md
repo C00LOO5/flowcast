@@ -15,3 +15,13 @@ Severity reflects potential impact on the implemented system or the planned fore
 | TD-09 | Low | Saved HTML and local coverage data report different historical totals. The HTML artifact can be mistaken for the latest run. | Record the generating command, checkout, and run date with reported metrics. Associate HTML reports with their corresponding run. | M02.10 and ongoing |
 
 Sources include the [preprocessing specification](preprocessing-specification.md), [EDA notebook](../notebooks/01_data_exploration.ipynb), [validation code](../src/flowcast/validation.py), [ingestion code](../src/flowcast/ingestion.py), and [research scripts](../scripts/).
+
+## Phase 02 resolution status
+
+TD-01 now has the approved ADR 010 proxy. Partial reporting uncertainty remains a research limitation. TD-02 and TD-06 remain properties of exploratory artifacts, with production aggregation and R3 implemented separately. TD-03 and TD-04 are addressed by preprocessing preflight contracts, with ingestion validation retaining its original scope. TD-05 remains an ingestion concurrency follow-up. TD-08 is addressed in production through general timezone calendar construction. TD-09 remains artifact hygiene work.
+
+| ID | Severity | Finding and impact | Proposed resolution | Milestone |
+|---|---|---|---|---|
+| TD-10 | Medium | Current Ubuntu regression results are unavailable. WSL is not installed and publishing code needs owner authorization. | Execute the current suite in Ubuntu or through the existing CI after an authorized push. | M02.10 acceptance |
+| TD-11 | Low | The monthly-median volume heuristic flags normal overnight troughs. It cannot establish partial vendor reporting. | Investigate hour-of-week and vendor-stratified diagnostics when research needs justify them. Retain all current observations. | Follow-up research |
+| TD-12 | Low | Current preprocessing schema expects all ten financial fields. Older TLC schemas may be incompatible. | Establish versioned input schema contracts before supporting those vintages. | Future data scope |

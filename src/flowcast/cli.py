@@ -3,6 +3,7 @@ import logging
 from importlib.metadata import version
 from pathlib import Path
 
+import duckdb
 import requests
 
 from flowcast.config import RAW_DATA_DIR, TAXI_ZONE_LOOKUP_FILENAME
@@ -26,7 +27,8 @@ def handle_preprocess(args: argparse.Namespace) -> int:
     settings = PreprocessingSettings(
         raw_data_dir=args.raw_dir, memory_limit=args.memory_limit, threads=args.threads
     )
-    path = preprocess(settings, args.year, args.months, args.destination)
+    policies = ("baseline", "r3") if args.policy == "both" else (args.policy,)
+    path = preprocess(settings, args.year, args.months, args.destination, policies=policies)
     print(f"Preprocessing run ready: {path}")
     return 0
 
@@ -176,6 +178,9 @@ def build_parser() -> argparse.ArgumentParser:
     preprocessing_parser.add_argument("--destination", type=Path, required=True)
     preprocessing_parser.add_argument("--memory-limit", default="4GB")
     preprocessing_parser.add_argument("--threads", type=int, default=4)
+    preprocessing_parser.add_argument(
+        "--policy", choices=("both", "baseline", "r3"), default="both"
+    )
     preprocessing_parser.set_defaults(handler=handle_preprocess)
 
     download_parser = subparsers.add_parser(
@@ -245,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
         return args.handler(args)
 
     except (
+        duckdb.Error,
         DataValidationError,
         requests.exceptions.RequestException,
         OSError,

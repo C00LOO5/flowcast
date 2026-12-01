@@ -29,9 +29,19 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
 - [ ] Phase 02 — Data engineering and reproducible preprocessing
   - [x] M02.1 — Preprocessing architecture and configuration
   - [x] M02.2 — Automated taxi zone lookup ingestion
-  - [ ] M02.3 — Input discovery, temporal validation, and geographical validation (next)
+  - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
+  - [ ] M02.10 — Windows and full-year checks passed. Ubuntu verification pending.
 
 See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
+
+Preprocess the available local months under both policies into a new destination.
+
+```powershell
+.venv/Scripts/python.exe -c "from flowcast.cli import main; raise SystemExit(main())" preprocess --year 2025 --destination data/processed/my-run
+.venv/Scripts/python.exe scripts/verify_preprocessing.py data/processed/my-run
+```
+
+Use --months for a subset, --policy baseline or --policy r3 to select outputs, and --raw-dir, --memory-limit and --threads to configure execution. Both policies use the baseline coverage mask. Sources are processed sequentially. See the [verification report](docs/research/002-phase02-verification.md) for results and limitations.
 
 ## Technology Stack
 
@@ -143,7 +153,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Phase 02 is in progress. The ingestion CLI and DuckDB preprocessing foundation are implemented. The [2025 exploratory analysis](docs/research/001-exploratory-data-analysis-2025.md) documents the evidence behind the [preprocessing specification](docs/preprocessing-specification.md).
+Phase 02 functionality is implemented and verified locally, including full-year baseline and R3 execution. Final cross-platform acceptance awaits Ubuntu verification. The [2025 exploratory analysis](docs/research/001-exploratory-data-analysis-2025.md) documents the evidence behind the [preprocessing specification](docs/preprocessing-specification.md).
 
 ## License
 

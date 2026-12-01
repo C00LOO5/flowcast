@@ -11,9 +11,14 @@ def file_digest(path: Path) -> str:
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
-def export_grids(con: duckdb.DuckDBPyConnection, directory: Path, period: str) -> dict:
+def export_grids(
+    con: duckdb.DuckDBPyConnection,
+    directory: Path,
+    period: str,
+    policies: tuple[str, ...] = ("baseline", "r3"),
+) -> dict:
     result = {}
-    for policy in ("baseline", "r3"):
+    for policy in policies:
         partition = directory / policy / period
         partition.mkdir(parents=True)
         for representation in ("local", "utc"):
