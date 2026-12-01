@@ -1,5 +1,11 @@
 # FlowCast development log
 
+## 2026-12-01 · Hosted CI import-path correction
+
+Owner-supplied Windows and Ubuntu logs for run 46745517625 show the same collection errors in test_remediation.py and test_final_remediation.py, both importing scripts.verify_preprocessing. Dependency installation, Ruff lint and formatting succeeded. The pytest console entry point omitted the repository root from sys.path, while earlier local python -m pytest checks included it. Reproduced locally with .venv/Scripts/pytest.exe --collect-only: 106 tests collected and two ModuleNotFoundError errors for scripts.
+
+Added the repository root alongside src in pytest's configured pythonpath. This is a shared test-import configuration correction. Production code, dependencies, workflow gates and coverage threshold retain their existing definitions. After the change, console collection found all 213 tests. The 107 affected remediation tests passed in 37.18 seconds. The full console-entry-point regression passed 213 tests in 40.25 seconds with 95.36% coverage. Ruff lint and formatting passed. No annual data processing was performed. Hosted results are recorded by the subsequent GitHub Actions run for this correction.
+
 ## 2026-12-01 · Final scoped remediation
 
 Read the complete independent re-audit at 005-phase02-independent-reaudit.md. Implemented only N1–N5 and scope-control instructions. Retained ADR 012's supported precision domain. Pair-size filtering precedes financial arithmetic; comparisons remain at the residual's scale. Provenance uses PROJECT_ROOT with null fallback. Verifier contract tests include independently expected scope, and matching/optional metadata rules now have explicit validity checks.
