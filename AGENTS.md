@@ -34,6 +34,14 @@
 - Prevent temporal and target leakage. Use chronological evaluation and training-period information for modelling eligibility. Treat the 2025 EDA results as regression references and investigate discrepancies.
 - For each implementation milestone, add meaningful synthetic tests without network dependencies. Execute real DuckDB transformations where relevant and cover boundaries, failures, and invariants. Run the full suite and Ruff lint and formatting checks. Keep the 90% combined statement and branch coverage threshold unless the owner approves a justified change. Avoid coverage manipulation or cosmetic coverage goals. Perform proportionate real-world verification.
 
+## End-of-phase retention and cleanup
+
+- At each phase boundary, measure repository and ignored-directory storage and inventory generated outputs. Report exact candidate paths, sizes, retained evidence, regeneration commands and estimated net savings.
+- Preserve source/tests, raw and reference datasets, the accepted publication needed by the next phase, dependency environments and lockfiles, ADRs, historical reports, development logs, technical debt and evidence required to reproduce research.
+- Propose removal of superseded or duplicate outputs, obsolete synthetic/corruption fixtures, inactive spill files, stale generated reports, caches and temporary archives. Retain the necessary manifests, hashes and audit records before removing evidence-bearing outputs.
+- Obtain explicit owner approval for the exact deletion list before cleanup. Recheck that jobs and kernels are idle, resolve paths within the approved workspace, and handle links without following them outside it. Protect accepted datasets and Git history. Treat Git-reported temporary garbage as a separate approval item.
+- After approved cleanup, verify retained inputs/publications and repository status and record actual recovered space and any retained limitations.
+
 ## Documentation and Git
 
 - Use the [roadmap](docs/roadmap.md) and [Phase 02 plan](docs/plans/phase-02.md) for sequencing. Verify the checkout and historical results before relying on them. Future phases are directional, with technology choices deferred until needed.
