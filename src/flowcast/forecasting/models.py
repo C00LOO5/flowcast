@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from flowcast.forecasting.protocol import TIMEZONE
+from flowcast.forecasting.settings import ALPHAS
 
 
 def mean_available(values, axis=0):
@@ -70,13 +71,18 @@ def resolve_fallback(native, fitted, model, target, history_index):
 class BaselineState:
     """Observations enter one completed UTC hour at a time; predictions cannot advance state."""
 
-    def __init__(self, fitted: Fitted):
+    def __init__(self, fitted: Fitted, alpha=0.3):
+        if not np.isfinite(alpha) or not 0 < alpha <= 1:
+            raise ValueError("SES alpha must be finite and in (0,1]")
         self.fitted = fitted
+        self.alpha = alpha
         self.origin = None
         self.history = []
         self.start = None
         self.latest = np.full(len(fitted.zone_mean), np.nan)
         self.latest_index = np.full(len(fitted.zone_mean), -1, dtype=np.int32)
+        self.level = np.full(len(fitted.zone_mean), np.nan)
+        self.level_index = self.latest_index.copy()
 
     def update(self, timestamp, observation):
         if self.origin is not None and timestamp != self.origin + pd.Timedelta(hours=1):
@@ -91,6 +97,12 @@ class BaselineState:
         valid = np.isfinite(values)
         self.latest[valid] = values[valid]
         self.latest_index[valid] = len(self.history) - 1
+        initialized = np.isfinite(self.level)
+        update = valid & initialized
+        self.level[update] += self.alpha * (values[update] - self.level[update])
+        seed = valid & ~initialized & (timestamp <= self.fitted.training_end)
+        self.level[seed] = values[seed]
+        self.level_index[update | seed] = len(self.history) - 1
 
     def predict(self, model, target):
         if self.origin is None or self.origin < self.fitted.training_end:
@@ -115,6 +127,45 @@ class BaselineState:
                     history_index[np.isfinite(native)] = offset
             case "B05":
                 native = self.fitted.calendar_mean[calendar_bucket(target)].copy()
+            case "B06":
+                native, history_index = self.level.copy(), self.level_index.copy()
             case _:
                 raise ValueError(f"Unknown model: {model}")
         return resolve_fallback(native, self.fitted, model, target, history_index)
+
+
+def select_alpha(training, training_times, validation, validation_times):
+    """Fixed global validation search; this API rejects test-period timestamps."""
+    from flowcast.forecasting.protocol import BOUNDS
+
+    if not len(validation_times) or not (
+        training_times[-1] < BOUNDS["training"][1]
+        and training_times[0] >= BOUNDS["training"][0]
+        and validation_times[0] >= BOUNDS["validation"][0]
+        and validation_times[-1] < BOUNDS["validation"][1]
+    ):
+        raise ValueError("Alpha selection requires training and validation only")
+    fitted = fit(training, training_times)
+    states = [BaselineState(fitted, a) for a in ALPHAS]
+    for t, y in zip(training_times, training, strict=True):
+        for state in states:
+            state.update(t, y)
+    sums = np.zeros(len(ALPHAS))
+    count = 0
+    for t, actual in zip(validation_times, validation, strict=True):
+        predictions = np.stack([s.predict("B06", t).final for s in states])
+        support = np.isfinite(actual) & np.isfinite(predictions).all(axis=0)
+        sums += np.abs(predictions[:, support] - actual[support]).sum(axis=1)
+        count += int(support.sum())
+        for state in states:
+            state.update(t, actual)
+    if count == 0:
+        raise ValueError("Empty alpha selection support")
+    candidates = [
+        {"alpha": a, "mae": float(s / count), "sample_count": count}
+        for a, s in zip(ALPHAS, sums, strict=True)
+    ]
+    return {
+        "selected_alpha": min(candidates, key=lambda r: (r["mae"], r["alpha"]))["alpha"],
+        "candidates": candidates,
+    }

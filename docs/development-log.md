@@ -1,5 +1,13 @@
 # FlowCast development log
 
+## 2026-12-02 ? M03.5 SES and representative resource measurement
+
+M03.4 committed as `3c457e3`. Added causal SES with first-available-training initialization, missing-state hold, no evaluation-period late initialization, immutable prediction snapshots and fixed six-alpha global validation selection. Hand calculations and tie/selection/test-period-rejection tests pass. No final model selection has yet been performed. Added standard-library Windows peak/current working-set and Ubuntu peak-RSS measurement, without new dependencies.
+
+`.venv/Scripts/python.exe -B scripts/measure_forecasting.py data/tmp/m035-resource-20261202.json` exercised 16 canonical zones, 5,831 training hours and the first 24 validation hours across six alphas. Model time 0.531011s; total 0.751608s; Windows GetProcessMemoryInfo peak working set 206,110,720 bytes, current 192,233,472 bytes. Peak is process-lifetime resident memory, including imports/loading; it is not total committed memory. Zero spill bytes: no DuckDB spill connection was used. The diagnostic best alpha 0.9 is not a frozen experiment choice and must not substitute for full validation selection.
+
+Full suite with `--basetemp=data/tmp/m035-full-01 -o cache_dir=data/tmp/m035-cache-full --cov --cov-report=term -q`, `COVERAGE_FILE=data/tmp/.coverage-m035`, passed 242 tests in 40.05s, 96.50% coverage. Ruff lint/format passed (84 files). Resource evidence precedes expanded workloads. M03.5 locally complete; rolling-origin integration next.
+
 ## 2026-12-01 ? M03.4 naive and seasonal baselines
 
 M03.3 committed as `3c6adcc`. Implemented B00-B05, training-only zone/local-calendar means, sequential UTC observation state, unbounded backward persistence with source indices, exact daily/weekly references, native/final separation and direct nonrecursive fallback lookups. Nonfinite/negative model outputs are failures, not fallback candidates. Tests cover gaps, inactive/no-training zones, seasonal values, local calendars across spring DST, future perturbations, immutable previous predictions, invalid updates and terminal fallbacks. Replaced a deprecated pandas DatetimeIndex weekday property after its warning appeared in targeted testing.
