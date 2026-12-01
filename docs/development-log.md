@@ -2,6 +2,8 @@
 
 ## 2026-12-01 · Autonomous implementation
 
+- M02.5 implements strict R3 grouping within each classified source month, non-null identity keys, ten financial checks, passenger and payment agreement, and positive-record retention. Synthetic tests include nulls, mismatches, larger groups, and the strict tolerance. Full suite passed 95 tests in 3.24 seconds with 96.42% coverage. Ruff passed after formatting. No real-data exclusion decisions have been applied to raw inputs.
+
 - Starting checkout was clean at c7ff76a on development/phase-02. Fresh baseline with uv run --no-sync pytest --cov --cov-report=term-missing passed 84 tests in 2.68 seconds with 98.02% coverage. Ruff lint and formatting passed.
 - M02.3 implemented deterministic local discovery, snapshot ID-set validation, staged schema validation, and overlapping eligibility flags with unique excluded-row totals. Full regression passed 87 tests in 2.02 seconds with 96.23% coverage. Ruff passed. A metadata preflight verified 48,722,602 rows across twelve sources. January classification found 3,475,226 input rows and 9,543 unique exclusions, comprising 22 out-of-period and 9,521 special pickups, in a combined preflight and classification check taking 0.170 seconds.
 - Sandbox recovery uses the existing .venv/Scripts/python.exe and .venv/Scripts/ruff.exe directly. uv cache writes outside the workspace caused access failures. Direct pytest also encountered inaccessible default temporary directories. A unique --basetemp directory under ignored data/tmp/ resolved fixture writes. The environment and dependency lock are preserved.
