@@ -9,6 +9,8 @@ FlowCast aims to transform historical urban mobility data into actionable operat
 
 The project uses publicly available New York City Taxi and Limousine Commission (NYC TLC) trip records as its initial data source.
 
+The initial forecasting target is recorded Yellow Taxi pickups per zone per hour, a measure of observed fulfilled trips.
+
 ## Objectives
 
 - Build reproducible and automated data engineering pipelines.
@@ -22,17 +24,14 @@ The project uses publicly available New York City Taxi and Limousine Commission 
 
 ## Development Roadmap
 
-- [x] Development environment setup
-- [x] Repository initialization
-- [ ] Data acquisition and exploration
-- [ ] Data validation and preprocessing
-- [ ] Statistical forecasting baselines
-- [ ] Advanced machine learning models
-- [ ] API and dashboard development
-- [ ] Streaming data processing
-- [ ] MLOps and model monitoring
-- [ ] Resource allocation optimization
-- [ ] Research evaluation and documentation
+- [x] Phase 00 — Project initialization and engineering foundation
+- [x] Phase 01 — Data acquisition and exploratory data analysis
+- [ ] Phase 02 — Data engineering and reproducible preprocessing
+  - [x] M02.1 — Preprocessing architecture and configuration
+  - [x] M02.2 — Automated taxi zone lookup ingestion
+  - [ ] M02.3 — Input discovery, temporal validation, and geographical validation (next)
+
+See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
 
 ## Technology Stack
 
@@ -144,7 +143,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Early development.
+Phase 02 is in progress. The ingestion CLI and DuckDB preprocessing foundation are implemented. The [2025 exploratory analysis](docs/research/001-exploratory-data-analysis-2025.md) documents the evidence behind the [preprocessing specification](docs/preprocessing-specification.md).
 
 ## License
 
