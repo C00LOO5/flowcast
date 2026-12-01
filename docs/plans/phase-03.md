@@ -1,6 +1,6 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 accepted by the owner. M03.2-M03.9 complete locally; M03.10 is next. M03.8 held-out component waits for M03.10. M03.2-M03.10 implementation and local commits are authorized; no push or merge.
+**Status:** M03.1 accepted; M03.2-M03.9 complete locally, including M03.8 held-out sensitivity. M03.10 local benchmark/verification complete; formal completion awaits independent review and current hosted Windows/Ubuntu CI. No push or merge authorized.
 
 The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
@@ -10,7 +10,7 @@ Forecast recorded Yellow Taxi pickups for all 263 mapped zones using the accepte
 
 | Milestone | Dependencies | Expected outputs | Concrete acceptance criteria |
 |---|---|---|---|
-| M03.1 Architecture and forecasting specification | Accepted onboarding and owner methodology | This plan, forecasting specification, ADRs 013-015, roadmap/log update, local commit | Experiment ignore-rule residue removed without unrelated changes; Phase 03 branch created; model/fitting/missing/support/metric contracts and milestone gates specified; documentation checked; no M03.2 code or benchmarks; owner approval awaited |
+| M03.1 Architecture and forecasting specification | Accepted onboarding and owner methodology | This plan, forecasting specification, ADRs 013-015, roadmap/log update, local commit | Experiment ignore-rule residue removed without unrelated changes; Phase 03 branch created; model/fitting/missing/support/metric contracts and milestone gates specified; documentation checked; no M03.2 code or benchmarks; owner acceptance recorded |
 | M03.2 Dataset loading and evaluation protocol | M03.1 owner approval | `settings.py`, `data.py`, `protocol.py`, synthetic tests and bounded canonical read | Require completion manifest and explicit policy UTC paths; preserve logical nulls, all zones, masks and original provenance; reject scope/schema/key/grid violations; verify exact UTC split conversions, target assignment and horizon/origin boundaries, including first `h-1` boundary exclusions; no source reconstruction |
 | M03.3 Metrics and leakage safeguards | M03.2 | `metrics.py`, scale/support contracts, adversarial temporal tests | Known-value formulas/signs match; training-only exact 168h MASE scales; zero/empty denominators explicitly undefined; pooled/per-zone/macro aggregation and native/final intersections reproducible; future-target mutations cannot affect earlier fitting/scales/predictions as applicable; failures cannot silently change population |
 | M03.4 Naive and seasonal baselines | M03.2-M03.3 | B00-B05, training statistics and fallback/status tests | All six baseline formulas verified; persistence searches only through origin and records age; exact UTC seasonal lags cross months/DST correctly; B01/B05 use only training; nonrecursive fallback and inactive/missing zones behave as specified; native/final values and availability remain separate |
@@ -57,3 +57,25 @@ The package and artifact contracts are designs, not implemented interfaces. No f
 - M03.8 validation component complete: paired baseline-target R3 metrics with frozen alpha and explicit support; report 009, evidence `data/processed/phase03-sensitivity-validation-v1`. 246 tests, 96.88% coverage, 39.42s; Ruff passed. M03.7 commit `467166e`; test component remains at M03.10.
 
 - M03.9 complete: frozen-config CLI and incremental typed prediction/evaluation artifacts, manifest-last publication and readback/failure controls. 254 tests, 96.73% coverage, 48.99s; Ruff passed. M03.8 commit `fbe15e7`; M03.10 frozen test execution and final verification next.
+
+- M03.10 local evidence: one frozen test execution at clean `588a8a7`; 21,466,060 predictions and matching evaluations, 120 hashed artifacts, 52.0134418s, peak resident memory 824,418,304 bytes. Verification passed 560 metric reconstructions and 40,710 separate SQL forecast samples in 10.5249658s. Reports 010/011 record actual results, negative findings, reviewer authorship and targeted verifier corrections.
+- Final Windows regression: 255 tests in 40.04s, 97.11% combined coverage; Ruff lint/format passed. Storage retention inventory/proposal completed; no deletion. M03.10 is not marked fully complete: independent reviewer approval and current hosted Windows/Ubuntu CI are outstanding. Ready for those acceptance gates; no further model selection or test-informed adjustment is planned.
+
+## Local milestone revisions
+
+| Milestone | Local commit |
+|---|---|
+| M03.1 | `963ec65` |
+| M03.2 | `dfcea02` |
+| M03.3 | `3c6adcc` |
+| M03.4 | `3c457e3` |
+| M03.5 | `5238e80` |
+| M03.6 | `6a48531` |
+| M03.7 | `467166e` |
+| M03.8 | `fbe15e7` |
+| M03.9 | `588a8a7` |
+| M03.10 local evidence | Commit containing reports 010/011 and this checkpoint; use `git log --oneline -- docs/research/010-phase03-final-benchmark.md` |
+
+## Recovery and remaining authority
+
+Canonical data and the frozen configuration are unchanged. Retain `phase03-validation-v1`, `phase03-sensitivity-validation-v1`, `phase03-test-v1` and `phase03-final-analysis-v1` under data/processed, named coverage/resource/verification evidence under data/tmp, and the [storage retention proposal](phase-03-storage-retention.md). No active benchmark remains. Read reports 010/011 and the final Git status before resuming. Proceed with independent review and hosted CI only within owner-authorized boundaries; pushing/merging and the proposed exact-path cleanup still require explicit approval. Do not rerun or retune forecasts to improve the held-out results.

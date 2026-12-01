@@ -139,6 +139,23 @@ def test_synthetic_publication_cli_readback_and_integrity(frozen, panels, tmp_pa
         verify_publication(output)
     m["schema_version"] = 1
     manifest_path.write_text(json.dumps(m))
+    removed = next(iter(m["row_counts"]))
+    original_rows = m["row_counts"].pop(removed)
+    manifest_path.write_text(json.dumps(m))
+    with pytest.raises(ValueError, match="scope"):
+        verify_publication(output)
+    m["row_counts"][removed] = original_rows + 1
+    manifest_path.write_text(json.dumps(m))
+    with pytest.raises(ValueError, match="schema/count"):
+        verify_publication(output)
+    m["row_counts"][removed] = original_rows
+    manifest_path.write_text(json.dumps(m))
+    execution_path = output / "execution-start.json"
+    original = execution_path.read_bytes()
+    execution_path.write_bytes(original + b" ")
+    with pytest.raises(ValueError, match="digest"):
+        verify_publication(output)
+    execution_path.write_bytes(original)
     (output / "unexpected.txt").write_text("unexpected")
     with pytest.raises(ValueError, match="inventory"):
         verify_publication(output)

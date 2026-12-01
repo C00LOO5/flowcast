@@ -1,5 +1,16 @@
 # FlowCast technical debt
 
+## Phase 03 local benchmark checkpoint
+
+M03.2-M03.9 and the frozen held-out benchmark are implemented and verified locally. Phase acceptance remains open for external independent review and current hosted Windows/Ubuntu CI; local execution does not satisfy those gates. Reports 008-011 distinguish selection, held-out results, verifier corrections and review authorship. No material Phase 02 blocker was identified.
+
+| ID | Severity | Finding and impact | Proposed resolution | Scope |
+|---|---|---|---|---|
+| TD-13 | Low | Frozen forecasting source fingerprints use exact file bytes. A line-ending conversion or later source change can reject replay even if behavior is equivalent. Current source fingerprints match and the accepted local run is traceable. | Preserve original fingerprints. Define a versioned portable fingerprint/replay protocol only when cross-checkout replay is required; do not silently bypass source checks. | Future reproducibility |
+| TD-14 | Low | The independent SQL verifier's SES closed-form forecast control covers the actual selected alpha 1.0. It deliberately rejects other selections rather than claiming unsupported independent verification. | Add an independent recurrence control before verifying a future benchmark with another selected alpha. Current 2025 alpha-1 benchmark passes its controls. | Future experiment scope |
+
+Timely observations, retrospective R3, coverage uncertainty, reserved-month EDA exposure and limited annual history remain research limitations, not reasons to alter the accepted target or rerun preprocessing. See the forecasting specification and final benchmark report.
+
 ## Phase 02 acceptance
 
 Phase 02 is complete on 2026-12-01 following targeted independent verification and successful hosted Windows/Ubuntu CI at 5253628. [Run 46747470795](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) resolves TD-10's current-platform acceptance gap. Nonblocking debt and research limitations below remain recorded. Earlier remediation-status statements describe historical execution states and are superseded by this closure entry.
