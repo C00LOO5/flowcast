@@ -2,7 +2,7 @@
 
 Produce auditable local analytical and regular UTC modelling datasets for recorded Yellow Taxi pickups. The unreconciled baseline is primary. R3 is an experimental variant. The [accepted ADRs](../decisions/) and [preprocessing specification](../preprocessing-specification.md) govern this plan. Acceptance criteria below are proposed for upcoming work.
 
-Work on `development/phase-02`. M02.1 through M02.5 are complete. M02.6 is current. Each subsequent milestone depends on the named inputs and may start once those contracts are stable.
+Work on `development/phase-02`. M02.1 through M02.7 are complete. M02.8 is current. Each subsequent milestone depends on the named inputs and may start once those contracts are stable.
 
 ## M02.1 — Preprocessing architecture and configuration
 

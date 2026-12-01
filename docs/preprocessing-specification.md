@@ -1,6 +1,8 @@
 # FlowCast — Preprocessing Specification
 
 **Version:** 0.1
+
+The owner-approved operational source coverage rule is recorded in ADR 010. Use at least one eligible unreconciled citywide pickup in an existing local hour as the initial observation proxy. Zero-fill absent mapped zone-hours only within observed hours. Preserve unavailable targets for hours with no eligible citywide pickups. Share the mask across baseline and R3. This proxy does not establish independently verified completeness. Report hourly volumes and suspicious gaps for review.
 **Status:** Initial specification
 **Scope:** NYC Yellow Taxi trip records, 2025
 

@@ -2,6 +2,10 @@
 
 ## 2026-12-01 · Autonomous implementation
 
+- M02.7 derives local labels and UTC intervals from timezone calendars. Synthetic checks cover spring, fall, a second year, leap February, shared coverage, null targets, and nonexistent-hour escalation. The full suite passed 101 tests in 4.07 seconds with 96.25% coverage and Ruff passed.
+
+- M02.6 added observed local counts for both variants and the baseline citywide coverage mask. Conservation is checked against the eligible population and R3 exclusions. The suite passed 96 tests in 3.16 seconds with 96.09% coverage and Ruff passed. ADR 010 records the owner-approved coverage proxy and its limitations.
+
 - M02.5 implements strict R3 grouping within each classified source month, non-null identity keys, ten financial checks, passenger and payment agreement, and positive-record retention. Synthetic tests include nulls, mismatches, larger groups, and the strict tolerance. Full suite passed 95 tests in 3.24 seconds with 96.42% coverage. Ruff passed after formatting. No real-data exclusion decisions have been applied to raw inputs.
 
 - Starting checkout was clean at c7ff76a on development/phase-02. Fresh baseline with uv run --no-sync pytest --cov --cov-report=term-missing passed 84 tests in 2.68 seconds with 98.02% coverage. Ruff lint and formatting passed.
