@@ -1,6 +1,6 @@
 # ADR 019: ML artifacts, local resources and versioned provenance
 
-**Status:** Owner-approved artifact/resource direction; exact contracts and limits proposed for M04.1 acceptance. Compatibility remains unmeasured.
+**Status:** Formally accepted by owner with M04.1 at ddc81a7 on 2026-12-02. Stage A implementation authorized; later gates remain in force.
 **Date:** 2026-12-02
 
 ## Context

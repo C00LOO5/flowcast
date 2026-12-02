@@ -1,5 +1,21 @@
 # FlowCast development log
 
+## 2026-12-02 - M04.2 causal features complete
+
+Implemented features.py with 64 ordered registry fields, cumulative F01-F05 contracts and one shared single-origin/batch DuckDB builder. Every window ends at its origin; 672 positions mean [origin-671h,origin]. The builder validates baseline/masks/grid/reference, rejects premature issuance, keeps exact UTC lags and local target calendars, distinguishes partial geographical reporting from complete aggregates, and never joins scoring labels. Managed connections reuse the existing resource helper without modifying completed forecasting/preprocessing modules.
+
+Ten new synthetic feature tests passed, including hand calculations, zero/missing, maximum age, weekly references, future mutation, batch/prefix equivalence, DST and month/year boundaries. Full Windows suite: 265 passed in 61.31s, 97.32% combined statement/branch coverage, unchanged 90% gate. Ruff lint/format passed. Named evidence: data/tmp/.coverage-m042 and m042-full-01 fixtures. No experimental training calls, generated canonical dataset, install or data acquisition. A pandas dayofweek deprecation in the initial targeted check was corrected to day_of_week; no feature semantics changed.
+
+Compatibility solve used uv pip compile with all existing locked versions constrained: scikit-learn 1.9.1, LightGBM 4.7.0, SciPy 1.18.1, joblib 1.6.0, threadpoolctl 3.8.0, narwhals 2.30.0 and cloudpickle 3.1.3 resolve with NumPy 2.5.5 unchanged. Sandbox DNS failed first; the authorized network solve succeeded through permission controls. Resolver evidence is data/tmp/phase04-stage-a/compatibility.txt. No environment/lock changes yet. M04.3 is next; M04.6 and all 2026 access remain gated.
+
+## 2026-12-02 - M04.1 accepted; Stage A authorized; 2026 reserved
+
+Verified clean development/phase-04 at ddc81a7d27b466c7855c46c4d33f042809404426. The owner formally accepted exact M04.1 methodology/contracts/budgets and authorized sequential M04.2-M04.5, necessary scikit-learn/LightGBM installation and lock changes, tests, documentation and local milestone commits. M04.6, push/merge and 2026 access remain unauthorized.
+
+The owner explicitly confirmed no prior examination of January-March 2026 Yellow Taxi data or forecasting outcomes. The non-exposure prerequisite is satisfied based on owner confirmation, not independently established fact. The plan/specification/ADR 017 formally reserve that period for independent temporal generalization. No acquisition, exploration or evaluation until M04.9 authorization and complete configuration/feature/selection/evaluation freeze. Schema/integrity validation at authorized acquisition cannot drive performance-based adjustments. Later development using forecasting outcomes reclassifies the period as exposed evidence. No 2026 data were accessed.
+
+The initial compatibility command uv add --dry-run was rejected because installed uv 0.13.10 does not support that option; no project/environment changes occurred. Compatibility solving will use supported uv commands before installation.
+
 ## 2026-12-02 - Phase 04 M04.1 architecture and methodology specification
 
 The owner accepted onboarding and authorized M04.1 documentation, development/phase-04 creation and one local descriptive milestone commit. Verified clean main at 97b553b3eea552550d781c1e5d36403e0953eba3 before changes. git switch -c development/phase-04 initially failed because the sandbox could not write the .git ref lock; the same authorized command succeeded through the permission mechanism. No branch-policy or methodology change was needed. No push or merge is authorized.

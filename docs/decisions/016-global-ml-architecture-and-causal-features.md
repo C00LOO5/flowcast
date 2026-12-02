@@ -1,6 +1,6 @@
 # ADR 016: Global direct-horizon ML and causal feature contracts
 
-**Status:** Owner-approved direction; exact registry proposed for M04.1 acceptance. No implementation authorized by this record.
+**Status:** Formally accepted by owner with M04.1 at ddc81a7 on 2026-12-02. Stage A implementation authorized; later gates remain in force.
 **Date:** 2026-12-02
 
 ## Context

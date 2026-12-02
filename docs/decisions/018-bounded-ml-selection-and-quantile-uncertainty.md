@@ -1,6 +1,6 @@
 # ADR 018: Bounded model selection, ablations and quantile uncertainty
 
-**Status:** Registry and uncertainty direction approved by owner; exact configurations/budgets proposed for M04.1 acceptance.
+**Status:** Formally accepted by owner with M04.1 at ddc81a7 on 2026-12-02. Stage A implementation authorized; later gates remain in force.
 **Date:** 2026-12-02
 
 ## Context

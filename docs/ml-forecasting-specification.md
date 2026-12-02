@@ -1,7 +1,7 @@
 # FlowCast machine learning forecasting specification
 
-**Version:** 1.0, proposed M04.1 freeze candidate, 2026-12-02 (Europe/Berlin).
-**Status:** Owner-approved direction, with exact choices below proposed for M04.1 acceptance. Documentation only; M04.2 onward, installation and data acquisition await authorization.
+**Version:** 1.0, accepted M04.1 methodology, 2026-12-02 (Europe/Berlin).
+**Status:** Formally accepted by owner at ddc81a7; Stage A M04.2-M04.5 and necessary dependency installation/lock changes authorized. Later milestones and 2026 access remain gated.
 
 This specification governs new Phase 04 experiments. It supplements rather than rewrites the accepted [Phase 03 specification](forecasting-specification.md), ADRs 002/007/010/011/013-015 and original publications. Decisions are recorded in ADRs [016](decisions/016-global-ml-architecture-and-causal-features.md), [017](decisions/017-ml-temporal-evaluation-and-generalization.md), [018](decisions/018-bounded-ml-selection-and-quantile-uncertainty.md) and [019](decisions/019-ml-artifacts-resources-and-source-identity.md). The [execution plan](plans/phase-04.md) owns milestone gates.
 
@@ -39,7 +39,7 @@ Preserve January-August fit, September-October selection and November-December c
 
 ### Experiment B: separate generalization
 
-January-March 2026 is conditional on an explicit owner declaration that these forecasting outcomes have not informed project decisions. This is an owner-confirmed prerequisite, not independently established non-exposure. Until recorded, B is blocked while A development can proceed under later authorization. Listing or schema inspection of official sources does not itself establish that prerequisite.
+On 2026-12-02 the owner confirmed no prior examination of January-March 2026 Yellow Taxi data or its forecasting outcomes. The non-exposure prerequisite is satisfied based on owner testimony, not independent verification. Formally reserve January-March 2026 as the independent temporal generalization period. No acquisition, exploration or evaluation before M04.9 authorization and complete configuration/feature/selection/evaluation freezing. During authorized acquisition schema/integrity validation is permitted; its findings must not drive performance-based model adjustments.
 
 Freeze dates, registry, features, candidate/selection rules, metrics, quantile handling and full-2025 refit policy before inspecting 2026 forecasting outcomes. Refit all three point families at four horizons and U01's three h1 quantiles using eligible full-2025 samples and the frozen hyperparameters/iteration counts. Refit B01/B05 training summaries and reinitialize/replay B06 under full-2025 scope; alpha stays 1.0 and B05 stays the preselected statistical comparator. No new statistical winner selection. Compute new baseline training-only exact-168h MASE scales from full 2025. All models in B use these same scales, separately reported from A's January-August scales.
 

@@ -1,6 +1,6 @@
 # ADR 017: Exposed 2025 comparison and separate 2026 generalization
 
-**Status:** Approach C and refit direction approved by owner; exact fold/date protocol proposed for M04.1 acceptance. Owner non-exposure confirmation for 2026 remains pending.
+**Status:** Formally accepted with M04.1. Owner confirmed 2026 non-exposure on 2026-12-02; January-March 2026 reserved for independent temporal generalization.
 **Date:** 2026-12-02
 
 ## Context
@@ -8,6 +8,8 @@
 November-December 2025 outcomes have been inspected. They remain useful for comparison with accepted statistical results but cannot be a fresh project test set. New data can provide separate evidence without reopening accepted phases. Full-2025 refitting for a future period differs from Phase 03's accepted no-refit experiment and needs an explicit new protocol.
 
 ## Decision
+
+The owner confirms no prior examination of January-March 2026 Yellow Taxi data or forecasting outcomes. This satisfies the prerequisite on owner testimony, not independent verification. No acquisition/exploration/evaluation before authorized M04.9 and full configuration/feature/selection/evaluation freezing. Authorized schema/integrity validation cannot be used for performance-driven model adjustments. Outcome-driven subsequent development explicitly reclassifies the period as exposed evidence. This confirmation supersedes conditional/pending wording in historical planning descriptions.
 
 Adopt phase04-v1 with two h1 expanding development folds: January-May fit/June evaluation, then January-June fit/July evaluation. Use January-August fit/September-October final validation; freeze all model/features/uncertainty choices before November-December historical comparison, with no final refit in Experiment A. Fit transformations and parameters only within each fitting scope. Never call November-December untouched.
 

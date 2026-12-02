@@ -1,9 +1,11 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
-**Status:** M04.1 architecture/methodology documentation prepared for owner acceptance. M04.2-M04.10 are not started or authorized by this plan.
+**Status:** M04.1 formally accepted by owner. Stage A (M04.2-M04.5), dependency installation/lock updates, verification and local milestone commits authorized; implementation in progress. M04.6 onward remain unauthorized.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence
+
+On 2026-12-02 the owner accepted the exact M04.1 specification at ddc81a7d27b466c7855c46c4d33f042809404426 and authorized sequential Stage A. The owner additionally confirmed no prior examination of January-March 2026 Yellow Taxi data or forecasting outcomes. Experiment B's non-exposure prerequisite is satisfied on owner testimony, not independent verification. Formally reserve that period for independent temporal generalization. No acquisition, exploration or evaluation before M04.9 authorization and a complete model/feature/selection/evaluation freeze. Authorized acquisition may validate schema/integrity; findings cannot drive performance-based adjustments. Subsequent development using B forecasting outcomes must reclassify B as exposed evidence. This current authority supersedes historical pending-acceptance statements below.
 
 The owner accepted the read-only onboarding report and authorized M04.1, creating development/phase-04, documentation changes and one descriptive local milestone commit. Verified starting checkout: clean main at 97b553b3eea552550d781c1e5d36403e0953eba3. Phase 02 and Phase 03 remain accepted; no material blocker requires reopening them. Git branch creation initially hit the sandbox's read-only .git boundary; the authorized command succeeded through the permission mechanism, without changing scope.
 
@@ -25,7 +27,7 @@ All resource allocations below are maximum ML training calls; actual reuse/failu
 
 | Milestone | Dependencies | Expected outputs | Acceptance criteria | Resource allocation |
 |---|---|---|---|---|
-| M04.1 Architecture and methodology specification | Accepted onboarding; clean accepted main | This plan, ML specification, ADRs 016-019, README/roadmap/log/debt updates, local commit | Coherent exact folds/features/models/selection/uncertainty/contracts/budgets; documentation/link/whitespace/scope checks; no implementation or data/environment changes; owner acceptance pending | 0 fits/downloads/installations; documentation only |
+| M04.1 Architecture and methodology specification | Accepted onboarding; clean accepted main | This plan, ML specification, ADRs 016-019, README/roadmap/log/debt updates, local commit | Coherent exact folds/features/models/selection/uncertainty/contracts/budgets; documentation/link/whitespace/scope checks; no implementation or data/environment changes; owner formally accepted at ddc81a7 | 0 fits/downloads/installations; documentation only |
 | M04.2 Leakage-safe feature engineering | M04.1 acceptance and explicit implementation authorization | Shared bounded feature builder; compact registry and meaningful synthetic tests | Real DuckDB where relevant; exact UTC lags/windows/seasonal/aggregate formulas; prefix equivalence/future perturbation; missing-zero distinction; DST, sparse/all-missing/constant zones and cross-month/year boundaries; no scoring labels exposed to builder | 0 fits; bounded synthetic inputs; 4GB/four-thread managed connection |
 | M04.3 Feature contracts and training datasets | M04.2 | phase04-features-v1 and input-scope/dataset contracts; A datasets and provenance | Unique origin/horizon/zone keys, available-label filtering with counts, fold-local transforms, no target leakage, explicit source hashes and 672-position context; physical schema readback; bounded versioned loader/reference portability extension if needed | 0 fits; one feature base, sequential horizon materialization; <=5 GiB derived and <=5 GiB active intermediates |
 | M04.4 Ridge regression baseline | M04.3; explicit dependency/lock authorization and compatible resolution | ML01 adapter, sparse transforms, NPZ/JSON serialization, resource pilot | Python 3.12 import/sparse/convergence/constraint/round-trip tests; training-only imputation/scaling/categories; no fallback concealment; preserve lock versions unless approved conflict resolution | <=1 pilot, <=31 days/32 zones, <=200 iterations, <=10 minutes |
@@ -56,6 +58,11 @@ Retain candidate configurations/scores/support/resource/failure records, freeze 
 
 ## M04.1 completion and remaining decisions
 
-The architecture direction is authorized. Exact folds, candidates, selection/fallback/quantile policies, resource envelopes and ADR contract details await owner acceptance of this specification. Owner confirmation of 2026 non-exposure is still required; no assumption is substituted. Later implementation, installation/lock edits and serial acquisition require explicit authority. No material inconsistency currently requires reopening Phase 02/03.
+The architecture direction is authorized. Exact folds, candidates, selection/fallback/quantile policies, resource envelopes and ADR contract details are formally accepted. Owner confirmation of 2026 non-exposure is recorded above; access remains gated on M04.9 and freezing. Later implementation, installation/lock edits and serial acquisition require explicit authority. No material inconsistency currently requires reopening Phase 02/03.
 
 M04.1 readiness means a concrete implementation plan with no forecasting code, generated features, dependency changes or new data. It does not claim that ML convergence, compatibility, runtime, memory or predictive performance has been verified. Stop after the local documentation commit and completion report; await approval before M04.2.
+
+## Stage A execution progress
+
+- M04.1 formally accepted; owner non-exposure confirmation recorded above.
+- M04.2 complete: 64-field causal registry/builder; 265 tests, 97.32% coverage in 61.31s; Ruff passed. Experimental fits 0/55. M04.3 next.
