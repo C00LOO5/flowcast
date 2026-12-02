@@ -1,0 +1,118 @@
+# Phase 04 consolidated storage retention checkpoint
+
+**Date:** 2026-12-02. **Status:** Inventory/proposal only. No deletion authorized or performed.
+
+Measured logical regular-file sizes without following symbolic links/junctions, after all fitting, evaluation, verification and test jobs finished. This checkpoint precedes inventory/report/Git growth; physical recovered disk space is not claimed. Detailed inventory: data/tmp/phase04-stage-c/consolidated-storage.json.
+
+Workspace: **6,237,033,001 bytes**; Stage B checkpoint: **4,538,414,710**; measured growth: **1,698,618,291 bytes**. New raw Q1 sources occupy **190,739,682 bytes**. All Phase 04 derived publications, including preserved superseded Stage A outputs, total **2,213,037,258 bytes**, below the5GiB envelope. Stage C active spill/independent-check temporary files were0 bytes.
+
+## Required scientific evidence, reusable artifacts and inputs
+
+Retain raw/reference datasets, canonical2025 and new baselineQ1 publication, all Phase 03/Stage A/Stage B evidence, original freeze/model bundles and transforms, appended master ledger plus its immutable snapshots, acquisition records, all final A/B predictions/scoring rows/support/metrics, refitted models/index, analytical tables/figures, execution/source snapshots, named coverage databases/test logs, local verification evidence, source/tests/docs/ADRs and dependency environment/lockfiles.
+
+The original Stage B root grew only through the explicitly authorized mutable master-ledger append. Its original 37 entries and frozen ledger snapshot are unchanged; completed candidate artifacts remain immutable. Stage C reuses verified Stage B feature caches for January-October rather than duplicating full-year feature bases. These caches are reproducibility inputs. All fifteen new model bundles are reusable fitted artifacts, distinct from the original Experiment A models.
+
+| Retained Phase 04 publication under data/processed | Logical bytes | Files |
+|---|---:|---:|
+| `phase04-acquisition-2026-q1-v1` | 10483 | 5 |
+| `phase04-baseline-2026-q1-v1` | 13490740 | 22 |
+| `phase04-stage-a-january-v1` | 6932114 | 12 |
+| `phase04-stage-a-january-v2` | 6931551 | 11 |
+| `phase04-stage-a-january-v3` | 6932453 | 11 |
+| `phase04-stage-a-l1-pilot-v1` | 201437 | 7 |
+| `phase04-stage-a-poisson-pilot-v1` | 238714 | 7 |
+| `phase04-stage-a-ridge-pilot-v1` | 372 | 1 |
+| `phase04-stage-a-ridge-pilot-v2` | 53383 | 6 |
+| `phase04-stage-b-v1` | 705645930 | 577 |
+| `phase04-stage-c-v1` | 1472600081 | 287 |
+
+## Exact proposed disposable roots
+
+The table includes all earlier209.87MB Stage A and30.14MB Stage B proposals plus new synthetic/corruption fixtures and pytest caches. Preserve named coverage/logs and source tests before cleanup. No canonical fit, source dataset, model, freeze, scientific result or execution snapshot is proposed for removal. Owner approval of exact paths plus fresh idle/path/link checks is required. Git storage/history is preserved; any Git temporary garbage is a separate approval item.
+
+| Exact candidate path | Current logical bytes |
+|---|---:|
+| `E:/github_projects/flowcast/data/processed/phase04-stage-a-january-v1` | 6932114 |
+| `E:/github_projects/flowcast/data/processed/phase04-stage-a-january-v2` | 6931551 |
+| `E:/github_projects/flowcast/data/tmp/m042-cache-01` | 1422 |
+| `E:/github_projects/flowcast/data/tmp/m042-cache-full` | 23832 |
+| `E:/github_projects/flowcast/data/tmp/m042-full-01` | 6992657 |
+| `E:/github_projects/flowcast/data/tmp/m043-cache-01` | 1991 |
+| `E:/github_projects/flowcast/data/tmp/m043-cache-02` | 2086 |
+| `E:/github_projects/flowcast/data/tmp/m043-cache-03` | 1991 |
+| `E:/github_projects/flowcast/data/tmp/m043-cache-full` | 25290 |
+| `E:/github_projects/flowcast/data/tmp/m043-full-01` | 7143702 |
+| `E:/github_projects/flowcast/data/tmp/m043-target-01` | 149656 |
+| `E:/github_projects/flowcast/data/tmp/m043-target-02` | 127034 |
+| `E:/github_projects/flowcast/data/tmp/m043-target-03` | 206802 |
+| `E:/github_projects/flowcast/data/tmp/m044-cache-01` | 1200 |
+| `E:/github_projects/flowcast/data/tmp/m044-cache-02` | 1267 |
+| `E:/github_projects/flowcast/data/tmp/m044-cache-03` | 707 |
+| `E:/github_projects/flowcast/data/tmp/m044-cache-full` | 26024 |
+| `E:/github_projects/flowcast/data/tmp/m044-full-01` | 7297260 |
+| `E:/github_projects/flowcast/data/tmp/m044-resource-03` | 2023 |
+| `E:/github_projects/flowcast/data/tmp/m044-target-01` | 90136 |
+| `E:/github_projects/flowcast/data/tmp/m044-target-02` | 91236 |
+| `E:/github_projects/flowcast/data/tmp/m045-cache-01` | 1381 |
+| `E:/github_projects/flowcast/data/tmp/m045-target-01` | 208962 |
+| `E:/github_projects/flowcast/data/tmp/stage-a-cache-final` | 26872 |
+| `E:/github_projects/flowcast/data/tmp/stage-a-final-01` | 7508069 |
+| `E:/github_projects/flowcast/data/tmp/stage-a-resource-cache` | 804 |
+| `E:/github_projects/flowcast/data/tmp/stage-a-resource-cache-02` | 707 |
+| `E:/github_projects/flowcast/data/tmp/stage-a-resource-final` | 2460 |
+| `E:/github_projects/flowcast/data/tmp/stage-a-resource-final-02` | 2495 |
+| `E:/github_projects/flowcast/data/tmp/uv-phase04` | 166072294 |
+| `E:/github_projects/flowcast/data/tmp/m046-cache-01` | 803 |
+| `E:/github_projects/flowcast/data/tmp/m046-cache-02` | 1033 |
+| `E:/github_projects/flowcast/data/tmp/m046-cache-03` | 763 |
+| `E:/github_projects/flowcast/data/tmp/m046-cache-04` | 618 |
+| `E:/github_projects/flowcast/data/tmp/m046-cache-full` | 27372 |
+| `E:/github_projects/flowcast/data/tmp/m046-cached-01` | 167797 |
+| `E:/github_projects/flowcast/data/tmp/m046-full-01` | 7683165 |
+| `E:/github_projects/flowcast/data/tmp/m046-readback-01` | 151618 |
+| `E:/github_projects/flowcast/data/tmp/m046-target-01` | 167752 |
+| `E:/github_projects/flowcast/data/tmp/m047-cache-01` | 1069 |
+| `E:/github_projects/flowcast/data/tmp/m047-cache-02` | 1539 |
+| `E:/github_projects/flowcast/data/tmp/m047-target-01` | 216861 |
+| `E:/github_projects/flowcast/data/tmp/m047-target-02` | 590559 |
+| `E:/github_projects/flowcast/data/tmp/m048-contract-cache` | 1083 |
+| `E:/github_projects/flowcast/data/tmp/m048-contract-cache-02` | 887 |
+| `E:/github_projects/flowcast/data/tmp/m048-control-cache` | 626 |
+| `E:/github_projects/flowcast/data/tmp/m048-final-contracts-01` | 1504703 |
+| `E:/github_projects/flowcast/data/tmp/m048-final-contracts-02` | 1669520 |
+| `E:/github_projects/flowcast/data/tmp/m048-registry-01` | 133 |
+| `E:/github_projects/flowcast/data/tmp/m048-registry-cache` | 613 |
+| `E:/github_projects/flowcast/data/tmp/pytest-cache-m047` | 28108 |
+| `E:/github_projects/flowcast/data/tmp/pytest-m047-final` | 8113787 |
+| `E:/github_projects/flowcast/data/tmp/stage-b-cache-final` | 28462 |
+| `E:/github_projects/flowcast/data/tmp/stage-b-final-01` | 9785768 |
+| `E:/github_projects/flowcast/data/tmp/phase04-stage-c-cache-final` | 29799 |
+| `E:/github_projects/flowcast/data/tmp/phase04-stage-c-final-01` | 12805215 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-all-cache-01` | 1768 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-all-contracts-01` | 2455533 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-cache-01` | 827 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-cache-02` | 827 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-contracts-01` | 75832 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-contracts-02` | 74861 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-evaluation-01` | 1979561 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-evaluation-cache-01` | 882 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-historical-cache-01` | 651 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-historical-control-01` | 526455 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-model-cache-01` | 656 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-model-publication-01` | 23591 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-publication-02` | 1035535 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-publication-03` | 1940220 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-publication-cache-02` | 905 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-publication-cache-03` | 775 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-stat-cache-02` | 663 |
+| `E:/github_projects/flowcast/data/tmp/stage-c-stat-controls-02` | 6157 |
+
+New Stage C candidates: **20,960,713 bytes**. Combined gross logical candidate size: **260,979,377 bytes**. Estimated net relative to the pre-Stage-A-evidence-copy state is **260,678,012 bytes**, retaining the previously recorded301,365-byte evidence copies. From the current state the candidate roots themselves total260,979,377 logical bytes; actual physical recovery may differ. **Actual recovered space:0 bytes.**
+
+## Regeneration and execution boundaries
+
+Synthetic roots/caches can be regenerated with the maintained pytest selections/full suite using fresh --basetemp/cache_dir paths under data/tmp; retain named .coverage-phase04-stage-c-final and full-regression.txt. The new native-fit fixtures are tiny synthetic verification, not canonical-data experiments. No network is needed for tests.
+
+Canonical feature caches are reproducible from immutable input scopes/hashes through ml_stage_c_data.cache_paths. Original and refitted native model bundles must be retained: the55-fit experimental budget is exhausted. Re-running training requires explicit owner-approved budget authority and fresh immutable destinations, even when configurations are frozen. Analytical outputs can be reproduced from retained prediction/scoring tables with scripts/analyze_ml_stage_c.py in a new publication destination; do not overwrite completed evidence.
+
+Source snapshots retain exact A/B execution bytes and remain required scientific evidence. The inventory JSON records group/file/link counts, raw growth, retained-publication sizes and empty active spill directories. Cleanup remains a future separately approved task.

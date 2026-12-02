@@ -1,5 +1,9 @@
 # FlowCast development log
 
+## 2026-12-02 - Local Stage C milestone history
+
+M04.9 was committed locally as5c87cd2 (Execute frozen historical and2026 generalization experiments). The following M04.10 local-verification commit records the comprehensive verifier, report017 and consolidated retention proposal. The measured327-test/93.00% regression covers the unchanged implemented sources across these documentation/publication commits; no new fit or outcome-driven change occurred. Stage C stops locally complete, pending the separate owner/independent-review/hosted-CI gates. No push or merge.
+
 ## 2026-12-02 - M04.9 complete and M04.10 locally verified
 
 All 15 frozen full-2025 refits completed, with zero failed/interrupted calls. Together with Stage A3 and Stage B37 this exhausts55/55; no experimental capacity remains. Stage C fitting1673.2559449s, summed supervised per-fit wall1788.7913956s, maximum native peak RSS3,920,965,632 bytes; all approved resource controls held. All refit round-trip maximum differences were 0.0. The mutable master ledger was explicitly appended; its original 37 entries and immutable frozen snapshot are unchanged. Refitted model index and transforms bind complete 2025 scopes, F04/configurations, source identities and bounded relative paths. No 2026 targets entered fitting or early stopping.
