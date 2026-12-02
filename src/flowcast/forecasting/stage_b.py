@@ -168,6 +168,10 @@ def materialize(panel, base, fold, role, horizon, feature_set):
 
 
 def reference_for(panel, fold, horizon, root):
+    if fold.name == "A":
+        from flowcast.forecasting.ml_reference import publish_validation_references
+
+        publish_validation_references(panel, fold, root)
     destination = Path(root) / "references" / f"{fold.name}-h{horizon:02}"
     if not (destination / "manifest.json").exists():
         destination.mkdir(parents=True, exist_ok=False)
@@ -252,7 +256,15 @@ def execute_fit(task, destination, root, dataset):
             "metadata": train.metadata,
         },
     )
-    if task["model_id"] == "ML01":
+    if task["model_id"] == "U01":
+        from flowcast.forecasting.quantiles import QuantileConfig, fit_quantile, load_quantile
+
+        model = fit_quantile(
+            train, QuantileConfig(task["alpha"], task["candidate"]), task["selection"]
+        )
+        loader = load_quantile
+        iterations = model.fitting["selected_iteration"]
+    elif task["model_id"] == "ML01":
         alpha = {"R01": 1, "R02": 100, "R03": 10000}[task["candidate"]]
         model = fit_ridge(train, RidgeConfig(alpha=alpha, horizon=horizon))
         loader = load_ridge

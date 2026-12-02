@@ -33,9 +33,29 @@ def verified_records(root, purpose):
                 raise ValueError("Experiment artifact corrupted")
         if file_digest(path / "model/manifest.json") != result["model_manifest_sha256"]:
             raise ValueError("Fitted model identity mismatch")
+        model = json.loads((path / "model/manifest.json").read_text())
+        task, config = entry["task"], model["configuration"]
+        if (
+            model["model_id"] != task["model_id"]
+            or config["horizon"] != task["horizon"]
+            or model["fitting"]["dataset"]["feature_set"] != task["feature_set"]
+            or (
+                task["model_id"] == "ML01"
+                and config["alpha"] != {"R01": 1, "R02": 100, "R03": 10000}[task["candidate"]]
+            )
+            or (task["model_id"] != "ML01" and config["candidate"] != task["candidate"])
+            or (task["model_id"] == "U01" and config["alpha"] != task["alpha"])
+        ):
+            raise ValueError("Fitted configuration does not match candidate identity")
         reference_path = Path(result["reference"])
         if file_digest(reference_path / "manifest.json") != result["reference_sha256"]:
             raise ValueError("Comparison reference identity mismatch")
+        reference_manifest = json.loads((reference_path / "manifest.json").read_text())
+        if any(
+            file_digest(reference_path / name) != digest
+            for name, digest in reference_manifest["artifact_hashes"].items()
+        ):
+            raise ValueError("Comparison reference artifact corrupted")
         prediction = pd.read_parquet(path / "predictions.parquet")
         reference = pd.read_parquet(reference_path / "reference.parquet")
         assert_alignment(prediction, reference)

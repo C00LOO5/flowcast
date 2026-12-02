@@ -25,13 +25,66 @@ def tasks_development():
                 }
 
 
+def tasks_for_phase(root, phase):
+    if phase == "development":
+        yield from tasks_development()
+        return
+    selection_root = Path(root) / "development-selection-v1"
+    from flowcast.preprocessing.storage import file_digest
+
+    manifest = json.loads((selection_root / "manifest.json").read_text())
+    if (
+        file_digest(selection_root / "selection.json")
+        != manifest["artifact_hashes"]["selection.json"]
+    ):
+        raise ValueError("Development selection identity mismatch")
+    selected = json.loads((selection_root / "selection.json").read_text())
+    if phase == "ablation":
+        configurations = [("ML02", f"F{i:02}", 1, None) for i in range(1, 6)]
+    else:
+        ablation_root = Path(root) / "ablation-selection-v1"
+        m = json.loads((ablation_root / "manifest.json").read_text())
+        if file_digest(ablation_root / "selection.json") != m["artifact_hashes"]["selection.json"]:
+            raise ValueError("Ablation selection identity mismatch")
+        features = json.loads((ablation_root / "selection.json").read_text())["feature_set"]
+        if phase == "quantile":
+            configurations = [("U01", features, 1, alpha) for alpha in (0.1, 0.5, 0.9)]
+        elif phase == "point":
+            configurations = [(model, features, 1, None) for model in ("ML01", "ML03")]
+            configurations += [
+                (model, features, h, None) for h in (3, 6, 24) for model in ("ML01", "ML02", "ML03")
+            ]
+        else:
+            raise ValueError("Unsupported Stage B phase")
+    for model, features, horizon, alpha in configurations:
+        inherited = selected["ML02" if model == "U01" else model]
+        task_id = f"{phase}-A-{model}-{features}-h{horizon:02}"
+        if alpha is not None:
+            task_id += f"-q{int(alpha * 100):02}"
+        yield {
+            "id": task_id,
+            "purpose": phase,
+            "model_id": model,
+            "candidate": inherited["candidate"],
+            "fold": "A",
+            "feature_set": features,
+            "horizon": horizon,
+            "alpha": alpha,
+            "iterations": inherited.get("fixed_iterations"),
+            "selection": inherited,
+        }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data/processed/phase04-stage-b-v1"))
     parser.add_argument(
         "--dataset", type=Path, default=Path("data/processed/phase02-remediation-2025-v1")
     )
-    parser.add_argument("--limit", type=int, default=18)
+    parser.add_argument("--limit", type=int, default=37)
+    parser.add_argument(
+        "--phase", choices=["development", "ablation", "quantile", "point"], default="development"
+    )
     parser.add_argument("--task", type=Path)
     parser.add_argument("--child", action="store_true")
     args = parser.parse_args()
@@ -47,7 +100,7 @@ def main():
     args.root.mkdir(parents=True, exist_ok=True)
     ledger = FitLedger(args.root / "fit-ledger.json")
     completed = 0
-    for task in tasks_development():
+    for task in tasks_for_phase(args.root, args.phase):
         existing = ledger.read()["entries"].get(task["id"])
         if existing:
             if existing["status"] != "completed":
