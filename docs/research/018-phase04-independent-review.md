@@ -1,5 +1,7 @@
 # Phase 04 independent review
 
+**Hosted follow-up:** [run46992975470](https://github.com/C00LOO5/flowcast/actions/runs/46992975470) passed at34931d6: Windows327 tests/91.60s/93.04% combined coverage; Ubuntu327/69.99s/92.24%; Ruff passed on both and90% gate unchanged. These are subsequent hosted results, not reviewer calculations. Evidence/log hashes are retained under `data/processed/phase04-hosted-ci-v1/run-46992975470/`. [PR3](https://github.com/C00LOO5/flowcast/pull/3) remains open, unmerged; formal owner acceptance is pending. Historical pending-hosted-CI statements below describe the review/preparation checkpoint.
+
 **Recorded:** 2026-12-03 (Europe/Berlin). **Verdict:** Accept pending hosted CI. The owner accepted the completed independent review. Critical: **0**; High: **0**; Medium: **0**; Low: **1**. No blocking scientific or engineering defect was identified. Formal Phase 04 owner acceptance remains pending.
 
 ## Reviewed revision, attribution and scope

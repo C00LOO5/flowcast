@@ -1,5 +1,7 @@
 # Phase 04 local completion verification
 
+**Hosted follow-up:** [run46992975470](https://github.com/C00LOO5/flowcast/actions/runs/46992975470) passed at34931d6: Windows327 tests/91.60s/93.04% combined coverage, Ubuntu327/69.99s/92.24%, Ruff passed on both. Hosted evidence is retained under `data/processed/phase04-hosted-ci-v1/run-46992975470/`, separately attributed from reviewer/local checks. No workflow/gate changes or remediation. Formal owner acceptance remains pending; historical pending-hosted-CI statements below are superseded for the cited revision.
+
 **Pre-acceptance update, 2026-12-03:** the [independent review018](018-phase04-independent-review.md) is owner-accepted, no Critical/High/Medium findings. Reviewer regression327 tests/116.98s/93.00% is distinct from this implementation report's117.03s run. [Supplement019](019-phase04-validation-uncertainty-supplement.md) completes Low TD-16 reporting evidence without changing frozen artifacts; the implementation correction is deferred. Hosted Windows/Ubuntu CI and formal owner acceptance remain pending. Historical pending-review statements below describe the original checkpoint, not the current gate status.
 
 **Date:** 2026-12-02 (Europe/Berlin). **Status:** M04.10 locally complete, pending independent review, hosted CI and formal owner acceptance. Phase 04 is not formally closed.

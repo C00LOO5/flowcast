@@ -2,7 +2,7 @@
 
 ## Phase 04 independent review accepted
 
-The owner accepted [independent review 018](research/018-phase04-independent-review.md): no Critical, High or Medium findings; one Low reporting omission. The independent review gate is satisfied. Hosted Windows/Ubuntu CI and formal owner acceptance remain pending; Phase 04 is not formally closed. Original frozen artifacts and all 55 completed experimental calls remain unchanged.
+The owner accepted [independent review 018](research/018-phase04-independent-review.md): no Critical, High or Medium findings; one Low reporting omission. The independent review gate is satisfied. Hosted Windows/Ubuntu CI passed at34931d6 (run46992975470); formal owner acceptance remains pending; Phase 04 is not formally closed. Original frozen artifacts and all 55 completed experimental calls remain unchanged.
 
 | ID | Severity | Finding | Treatment | Status |
 |---|---|---|---|---|

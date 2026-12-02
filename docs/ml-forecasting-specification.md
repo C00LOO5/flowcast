@@ -1,7 +1,7 @@
 # FlowCast machine learning forecasting specification
 
 **Version:** 1.0, accepted M04.1 methodology, 2026-12-02 (Europe/Berlin).
-**Status:** Methodology accepted at ddc81a7; Stages A/B accepted; M04.9/local M04.10 complete. Independent review accepted, no blocking findings. Low reporting omission supplemented (TD-16 implementation correction deferred). Hosted Windows/Ubuntu CI and formal owner acceptance pending; Phase 04 is not formally closed.
+**Status:** Methodology accepted at ddc81a7; Stages A/B accepted; M04.9/local M04.10 complete. Independent review accepted, no blocking findings. Low reporting omission supplemented (TD-16 implementation correction deferred). Hosted Windows/Ubuntu CI passed at34931d6 (run46992975470); formal owner acceptance pending; Phase 04 is not formally closed.
 
 Current pre-acceptance authority (2026-12-03) permits documentation, reporting-only supplementation, evidence retention, branch push and PR/hosted CI. See [independent review018](research/018-phase04-independent-review.md) and [macro pinball supplement019](research/019-phase04-validation-uncertainty-supplement.md). This supersedes historical pending-review/no-push statements below without changing the accepted methodology. Freeze, original publications and 55/55 completed fits remain unchanged; no additional training, merge, cleanup or Phase 05 is authorized.
 

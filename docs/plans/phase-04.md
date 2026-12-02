@@ -1,6 +1,6 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
-**Status:** M04.1, Stage A and Stage B accepted; M04.9/local M04.10 complete. Independent review accepted, no blocking findings. Low reporting omission supplemented; implementation correction deferred as TD-16. Hosted Windows/Ubuntu CI and formal owner acceptance pending. Phase 04 is not formally closed.
+**Status:** M04.1, Stage A and Stage B accepted; M04.9/local M04.10 complete. Independent review accepted, no blocking findings. Low reporting omission supplemented; implementation correction deferred as TD-16. Hosted Windows/Ubuntu CI passed at34931d6 (run46992975470); formal owner acceptance pending. Phase 04 is not formally closed.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence

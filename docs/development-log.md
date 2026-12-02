@@ -1,5 +1,13 @@
 # FlowCast development log
 
+## 2026-12-03 - Phase 04 hosted CI passed; owner acceptance pending
+
+Committed pre-acceptance documentation/supplementation as34931d69a68a94e08f3b682c6df0b1264c5976c2 and pushed development/phase-04. Created [PR3](https://github.com/C00LOO5/flowcast/pull/3) targeting main, which triggered the unchanged existing workflow. [Hosted run46992975470](https://github.com/C00LOO5/flowcast/actions/runs/46992975470) passed both jobs: [Windows](https://github.com/C00LOO5/flowcast/actions/runs/46992975470/job/143864671305),327 tests/91.60s/93.04% combined coverage; [Ubuntu](https://github.com/C00LOO5/flowcast/actions/runs/46992975470/job/143864671647),327 tests/69.99s/92.24%. Ruff lint and formatting passed on both;90% gate unchanged. These are hosted results, distinct from reviewer327/116.98s/93.00% and prior local327/117.03s/93.00%. No remediation or CI change was required.
+
+Retained API run/job metadata, original job logs, PR identity/body and hash completion manifest at `data/processed/phase04-hosted-ci-v1/run-46992975470/`. Preserve this required evidence; it is additional post-inventory storage, not a disposable fixture. This documentation follow-up records the observed run, and its own push will trigger the same PR checks for the updated HEAD. Final current-HEAD status is reported from the subsequent run rather than assuming this older SHA covers a later commit.
+
+Independent review and hosted checks at the cited revision are satisfied. Formal Phase04 acceptance remains the owner's decision. PR stays open/unmerged. No cleanup, formal closure or Phase05 work occurred;55/55 training budget remains exhausted.
+
 ## 2026-12-03 - Independent Phase 04 review accepted and reporting supplemented
 
 Verified clean `development/phase-04` at `3806e5af95163629e30f0d6ed90216a98f2789fc`. Owner accepted the completed independent review: Accept pending hosted CI, Critical0/High0/Medium0/Low1. The independent review gate is satisfied; no blocking defect was found. Report018 attributes reviewer evidence separately:665 child hashes/186 manifests,15 monthly raw hashes,8,000 reconstructed metric values,30 loaded bundles,60 inference batches/15,780 raw predictions with max difference0, complete Q1 raw aggregation zero mismatches,327 tests/116.98s/93.00% combined coverage and Ruff passed. This session did not rerun that review or its regression.

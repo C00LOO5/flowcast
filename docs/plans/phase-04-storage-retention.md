@@ -2,6 +2,8 @@
 
 ## Independent-review retention update, 2026-12-03
 
+Post-inventory required evidence now also includes `data/processed/phase04-hosted-ci-v1/`: immutable run-specific API metadata, original Windows/Ubuntu logs, PR identity/body and completion manifests. First successful run:46992975470 at34931d6. Preserve subsequent current-HEAD run records too. These are new retained verification evidence after the measurement checkpoint, excluded from its byte totals and from all77 disposable roots. No cleanup or additional disposable proposal is implied.
+
 The original inventory below remains a historical checkpoint: **74 candidate roots / 260,979,377 logical bytes**, unchanged. The new immutable inventory is `data/processed/phase04-review-retention-v1/inventory.json`, with completion manifest and its measurement script. It remeasured every prior candidate (same bytes/file counts), added the following three roots, and did not follow symbolic links/junctions. **Current proposal:77 roots / 273,830,595 logical bytes**; increment **12,851,218 bytes**. No deletion is authorized or performed; actual recovered space remains **0 bytes**. Physical recovery is not inferred from logical sizes.
 
 | Additional exact candidate path | Logical bytes | Regular files | Skipped links/junctions |
