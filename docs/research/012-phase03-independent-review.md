@@ -4,6 +4,8 @@
 
 **Reviewed revision:** `8e45da5211d194bc3b9b15e298be5fd94ca70386` on `development/phase-03`.
 
+**Subsequent acceptance:** The owner formally accepted Phase 03 after direct confirmation of current Windows/Ubuntu success at 088d2c9, run 46854041673. See [report 013](013-phase03-formal-acceptance.md). The recommendation and review-time pending-CI statements below retain their original scope.
+
 ## Authorship and evidence attribution
 
 The independent review was performed by the separate Codex reviewer in the **P03-Reviewer** chat (`01a235e5-b2bd-7002-a78f-060f84c60b70`), acting as reviewer rather than the original implementation agent. The project owner received and accepted its recommendation and confirmed that the independent review gate is satisfied. This repository record was prepared by the implementation agent from the owner's accepted summary and the reviewer's final report. It is not a new review or a claim that the implementation agent independently performed these checks.

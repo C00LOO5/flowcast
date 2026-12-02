@@ -1,6 +1,6 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 accepted; M03.2-M03.9 and local M03.10 evidence complete. Independent review of 8e45da5 accepted: **Accept pending hosted CI**. Formal M03.10/Phase 03 acceptance awaits current hosted Windows and Ubuntu CI. Development-branch push and a PR into main are authorized; merge/force-push/history rewriting are not.
+**Status:** Complete. M03.1-M03.10 and Phase 03 accepted by the owner on 2026-12-02 after accepted independent review and verified hosted Windows/Ubuntu CI at 088d2c9. The closure commit must also pass both current PR jobs before the authorized regular merge. Phase 04 implementation is not started.
 
 The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
@@ -78,7 +78,7 @@ The package and artifact contracts are designs, not implemented interfaces. No f
 
 ## Recovery and remaining authority
 
-Canonical data and the frozen configuration are unchanged. Retain `phase03-validation-v1`, `phase03-sensitivity-validation-v1`, `phase03-test-v1` and `phase03-final-analysis-v1` under data/processed, named coverage/resource/verification evidence under data/tmp, and the [storage retention proposal](phase-03-storage-retention.md). No active benchmark remains. Read reports 010/011 and the final Git status before resuming. The independent review gate is now satisfied; report 012 records its authorship and results. The owner authorized pushing development/phase-03 to origin and creating a PR into main if required for hosted CI. Merge, force-push, history rewriting and proposed exact-path cleanup remain unauthorized. Do not rerun or retune forecasts to improve the held-out results.
+Canonical data and the frozen configuration are unchanged. Retain `phase03-validation-v1`, `phase03-sensitivity-validation-v1`, `phase03-test-v1` and `phase03-final-analysis-v1` under data/processed, named coverage/resource/verification evidence under data/tmp, and the [storage retention proposal](phase-03-storage-retention.md). No active benchmark remains. Read reports 010/011 and the final Git status before resuming. The independent review gate is now satisfied; report 012 records its authorship and results. The owner authorized pushing development/phase-03 to origin and creating a PR into main if required for hosted CI. The owner subsequently authorized a regular PR #2 merge after both final-head CI jobs pass, and the original 32-path cleanup scope, now completed. Force-push, history rewriting, branch deletion and any additional cleanup remain unauthorized. Do not rerun or retune forecasts to improve the held-out results.
 
 ## Pre-acceptance closure: 2026-12-02
 
@@ -87,3 +87,11 @@ The owner accepted the independent review of `8e45da5211d194bc3b9b15e298be5fd94c
 Only documentation/status/debt/qualification updates are required. No loader, manifest, model, parameter, population, benchmark, dependency or retained-artifact change is made. SES alpha-1 equivalence is qualified by all canonical zones having training observations; it is not universal for zones first observed during evaluation. No new comprehensive review, benchmark/regression rerun, preprocessing or Phase 04 work is part of this closure.
 
 Current hosted Python 3.12 Windows and Ubuntu jobs must both pass before formal completion. The existing workflow triggers on PRs into main, not pushes to development/phase-03 alone. Commit the closure documentation, verify branch/tree, push only development/phase-03 to origin, and create the authorized PR if needed. Report actual CI status without merging or prematurely marking Phase 03 complete.
+
+## Formal acceptance: 2026-12-02
+
+The owner granted Phase 03 acceptance conditional on confirming the reported CI. Direct API checks confirmed PR #2 head `088d2c9732ddcba134cf9ef95816d6ca1e9a40c4`, successful run **46854041673**, Windows job **143365839687** (77s) and Ubuntu job **143365839961** (43s). Both passed checkout/setup, locked dependencies, Ruff and pytest/coverage. Independent review 012 is already accepted. **M03.10 and Phase 03 are formally accepted.** This supersedes historical pending-gate entries above without rewriting their evidence.
+
+[Acceptance record 013](../research/013-phase03-formal-acceptance.md) records exact CI evidence, owner authority, final-head merge gating, limitations, and completed cleanup. The owner-approved original 32 fixture/cache roots were removed: 46,451,807 gross bytes, 46,398,999 net after the 52,808-byte retained execution record; 258 retained file hashes and 20,672 protected-file metadata records matched. Actual removed paths and checkpoint sizes remain in the storage retention record and ignored closure execution JSON. No further deletion is authorized.
+
+Push the documentation closure commit on development/phase-03, verify success of both jobs at that exact final PR head, then merge PR #2 using a regular merge commit and synchronize main by fast-forward. Record final API/head/job/merge details in the closure evidence and handoff. Preserve all milestone commits and branches. The forecasting implementation, frozen choices, benchmark results and deferred TD-15 remain unchanged. No further review/benchmark/Phase 04 implementation is required or authorized here.

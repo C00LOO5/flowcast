@@ -1,7 +1,7 @@
 # FlowCast forecasting specification
 
 **Version:** 0.1
-**Status:** Accepted by the owner after M03.1; autonomous M03.2-M03.10 implementation authorized. The frozen benchmark and independent review are complete; formal acceptance awaits current hosted Windows/Ubuntu CI.
+**Status:** Accepted by the owner after M03.1; autonomous M03.2-M03.10 implementation authorized. Phase 03 and M03.10 are formally accepted on 2026-12-02 following independent review and verified hosted Windows/Ubuntu CI at 088d2c9.
 
 ## 1. Objective and information assumptions
 
@@ -161,4 +161,4 @@ M03.2-M03.9 implement the design above. `Panel` retains dense float values with 
 
 Validation report 008 and sensitivity report 009 record actual findings. Alpha 1.0 and B05 were frozen before canonical held-out scoring. M03.10 results and verification are recorded separately.
 
-Final local execution is recorded in research/010-phase03-final-benchmark.md and research/011-phase03-local-review.md. The held-out configuration remains the validation-frozen choice despite lower test h1 error from persistence. The owner accepted independent review 012 at 8e45da5; formal phase acceptance remains pending current hosted Windows/Ubuntu CI. No methodology change followed test inspection.
+Final local execution is recorded in research/010-phase03-final-benchmark.md and research/011-phase03-local-review.md. The held-out configuration remains the validation-frozen choice despite lower test h1 error from persistence. The owner accepted independent review 012 at 8e45da5; the owner formally accepted Phase 03 following verified hosted Windows/Ubuntu CI at 088d2c9 (acceptance record 013). No methodology change followed test inspection.

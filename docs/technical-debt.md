@@ -2,7 +2,7 @@
 
 ## Phase 03 local benchmark checkpoint
 
-M03.2-M03.9 and the frozen held-out benchmark are implemented and verified locally. The owner accepted the independent review at 8e45da5 with recommendation **Accept pending hosted CI**; that review gate is satisfied. Phase acceptance remains open for current hosted Windows/Ubuntu CI. Reports 008-012 distinguish selection, held-out results, local verification and accepted independent evidence. No material Phase 02 blocker was identified.
+M03.2-M03.9 and the frozen held-out benchmark are implemented and verified locally. The owner accepted the independent review at 8e45da5 with recommendation **Accept pending hosted CI**; that review gate is satisfied. Phase 03 and M03.10 are formally accepted after verified hosted Windows/Ubuntu CI at 088d2c9, as recorded in acceptance report 013. Reports 008-012 distinguish selection, held-out results, local verification and accepted independent evidence. No material Phase 02 blocker was identified.
 
 | ID | Severity | Finding and impact | Proposed resolution | Scope |
 |---|---|---|---|---|

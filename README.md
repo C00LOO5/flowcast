@@ -32,6 +32,8 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
   - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
   - [x] M02.10 — Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
 
+- [x] Phase 03 ? Statistical forecasting and baseline evaluation (M03.1-M03.10 accepted)
+
 See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
 
 Preprocess the available local months under both policies into a new destination.
@@ -169,7 +171,7 @@ Recorded taxi trips represent observed fulfilled demand rather than total custom
 
 ## Project Status
 
-Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 M03.2-M03.9 are implemented and verified locally. The frozen held-out benchmark and local verification are complete; The owner accepted the [independent review](docs/research/012-phase03-independent-review.md) of 8e45da5; M03.10 and formal phase acceptance await current hosted Windows/Ubuntu CI. See the [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and [local review record](docs/research/011-phase03-local-review.md).
+Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 M03.2-M03.9 are implemented and verified locally. The frozen held-out benchmark and local verification are complete; Phase 03 and M03.10 are formally accepted on 2026-12-02 following the [independent review](docs/research/012-phase03-independent-review.md) and verified successful hosted Windows/Ubuntu CI at 088d2c9. See the [formal acceptance record](docs/research/013-phase03-formal-acceptance.md) for exact evidence and approved cleanup. See the [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and [local review record](docs/research/011-phase03-local-review.md).
 
 ## License
 
