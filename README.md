@@ -190,7 +190,7 @@ Phase 02 is complete. All ten milestones passed their acceptance criteria, inclu
 
 Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
 
-Phase 04 M04.1 is formally accepted; Stage A M04.2-M04.5 is locally complete. Final regression passed 299 tests with 96.17% combined coverage and Ruff checks. No full tuning, final evaluation or 2026 access has occurred. M04.6 onward awaits owner authorization; see the [Phase 04 plan](docs/plans/phase-04.md).
+Phase 04 M04.1 and Stage A are formally accepted. Stage B M04.6-M04.8 is locally complete and frozen: bounded tuning/ablation/quantiles, all four point horizons, inference CLI and immutable model publication. Full regression passed 315 tests with 93.83% combined coverage and Ruff checks. ML03 Poisson is the validation-selected winner; B05 remains the preselected statistical comparator. See [Stage B report](docs/research/015-phase04-stage-b-verification.md) and [plan](docs/plans/phase-04.md). Stage C authorization is pending; no November-December ML comparison, full-2025 refit or 2026 access has occurred.
 
 ## License
 

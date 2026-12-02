@@ -1,5 +1,11 @@
 # FlowCast technical debt
 
+## Phase 04 Stage B checkpoint
+
+TD-13 and TD-15 are implemented for the new Phase 04 contracts/inference only: exact-byte plus explicitly versioned CRLF-normalized source checks, immutable original fingerprints and mandatory original reference digest on overrides. The final freeze also binds postprocessing/statistical source identities and dependency provenance. All15 real bundles passed frozen CLI validation; synthetic tests reject corrupted artifacts, wrong references/schemas/horizons, missing context and incompatible freeze registries. Legacy Phase 03 replay limitations and manifests remain unchanged. TD-14 stays deferred with SES alpha1 fixed.
+
+Full-fold feasibility is now measured rather than assumed: maximum native RSS5,836,312,576 bytes, all 37 Stage B calls completed inside resource envelopes. No new material defect or owner decision blocked Stage B. Poisson's1000-round development ceiling, shared h1 configuration/ML02-led feature selection, timely observations and exposed validation are scientific limitations, not grounds for an unapproved search. Current hosted Ubuntu/Windows verification and the end-of-phase independent review remain later acceptance work. See report 015 and the Stage B storage inventory; no cleanup or dependency change occurred.
+
 ## Phase 04 M04.1 planning checkpoint
 
 Onboarding reproduced TD-13's frozen-source rejection on the clean accepted checkout: eight frozen source files match after CRLF-to-LF normalization, while models.py matches its recorded bytes exactly. The historical table's statement that current fingerprints match describes its original checkpoint, not this later checkout. Original configuration/publication hashes remain intact; accepted results are not invalidated and no replay is required for retained-result comparison.
