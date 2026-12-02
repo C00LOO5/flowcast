@@ -32,3 +32,9 @@ New identity/loading behavior requires meaningful synthetic rejection/portabilit
 ## Limitations
 
 Normalized byte identity does not prove scientific correctness or environment equivalence. Cross-platform floating results need declared tolerances rather than bitwise promises. Resident-memory sampling may miss peaks; budgets are controls rather than measured feasibility. Manifest-last publication is not atomic directory publication.
+
+## Authorized Stage C implementation record
+
+Full-year Ridge fitting uses bounded CSR assembly through the existing transform and identical approved solver/settings, with synthetic exact matrix equality and coefficient/prediction agreement within1e-10. This is a semantics-preserving resource optimization, not another candidate. Fifteen refits completed sequentially with four CPU threads; maximum native peak RSS3,920,965,632 bytes. An unoptimized full-year memory benchmark was not run. No dependency, GPU/cloud or resource-envelope change occurred.
+
+New immutable acquisition, baseline preprocessing, refitted-model index, A/B scoring and analytical publications retain original freeze/model/source/input identities. The master ledger was explicitly appended for Stage C while the frozen Stage B snapshot and prior entries remain unchanged. Model-index paths are bounded and relative; reference overrides still require the original digest. Exact A/B engine snapshots use the existing source-identity-v1 explicit-root verification, preserving actual execution bytes after nonmethodological publication maintenance. No legacy fingerprint/manifests were rewritten or silently bypassed. All 55 experimental calls are consumed; retention proposes exact future cleanup only, with no deletion performed.

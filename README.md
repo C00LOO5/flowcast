@@ -24,13 +24,13 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
 
 ## Development Roadmap
 
-- [x] Phase 00 — Project initialization and engineering foundation
-- [x] Phase 01 — Data acquisition and exploratory data analysis
-- [x] Phase 02 — Data engineering and reproducible preprocessing
-  - [x] M02.1 — Preprocessing architecture and configuration
-  - [x] M02.2 — Automated taxi zone lookup ingestion
-  - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
-  - [x] M02.10 — Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
+- [x] Phase 00 â€” Project initialization and engineering foundation
+- [x] Phase 01 â€” Data acquisition and exploratory data analysis
+- [x] Phase 02 â€” Data engineering and reproducible preprocessing
+  - [x] M02.1 â€” Preprocessing architecture and configuration
+  - [x] M02.2 â€” Automated taxi zone lookup ingestion
+  - [x] M02.3â€“M02.9 â€” Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
+  - [x] M02.10 â€” Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
 
 - [x] Phase 03 ? Statistical forecasting and baseline evaluation (M03.1-M03.10 accepted)
 
@@ -190,7 +190,7 @@ Phase 02 is complete. All ten milestones passed their acceptance criteria, inclu
 
 Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
 
-Phase 04 M04.1 and Stage A are formally accepted. Stage B M04.6-M04.8 is locally complete and frozen: bounded tuning/ablation/quantiles, all four point horizons, inference CLI and immutable model publication. Full regression passed 315 tests with 93.83% combined coverage and Ruff checks. ML03 Poisson is the validation-selected winner; B05 remains the preselected statistical comparator. See [Stage B report](docs/research/015-phase04-stage-b-verification.md) and [plan](docs/plans/phase-04.md). Stage C authorization is pending; no November-December ML comparison, full-2025 refit or 2026 access has occurred.
+Phase 04 Stages A/B are formally accepted. M04.9 and local M04.10 are complete: frozen exposed 2025 historical comparison, authorized Q1-2026 baseline acquisition/preprocessing, full-2025 refits and generalization. ML03 Poisson remains the validation-selected primary; B05 stays preselected comparator. Generalization h1 MAE is 3.249910 versus B05's 4.813456. Full local regression passed 327 tests with 93.00% combined coverage and Ruff checks. See [benchmark016](docs/research/016-phase04-final-benchmark.md), [local verification017](docs/research/017-phase04-local-verification.md), [plan](docs/plans/phase-04.md) and [retention](docs/plans/phase-04-storage-retention.md). Independent review, hosted CI and formal owner acceptance remain pending; Phase 04 is not formally closed. No push, merge, cleanup or Phase 05 work occurred.
 
 ## License
 

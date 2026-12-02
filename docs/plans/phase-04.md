@@ -1,9 +1,11 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
-**Status:** M04.1 and Stage A formally accepted by owner. Stage B M04.6-M04.8 locally complete, verified and frozen; awaiting owner acceptance/Stage C authorization. M04.9 onward remain unauthorized.
+**Status:** M04.1, Stage A and Stage B formally accepted by owner. M04.9 and local M04.10 requirements are complete. Independent review, hosted CI, formal owner acceptance and merge remain separate gates; Phase 04 is not formally closed.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence
+
+On 2026-12-02 the owner formally accepted Stage B at 0a8537f6759f9187d449cb07218a9c1ef6be039d and authorized M04.9 plus local M04.10 completion, serial official January-March2026 acquisition, immutable baseline preprocessing, the 15 reserved full-2025 refits and frozen A/B evaluation. Verified clean development/phase-04 and accepted configuration SHA-256 2aec6cb0483eea21095be4defeaaba8d2a9fc97b2e5665d4e2fa51501c276217; all 15 bundles passed CLI validation. This supersedes historical pending-Stage-C/access statements. No new selection, tuning, additional fits, cleanup, independent-agent review, push, merge or Phase 05 work is authorized.
 
 On 2026-12-02 the owner accepted the exact M04.1 specification at ddc81a7d27b466c7855c46c4d33f042809404426 and authorized sequential Stage A. The owner additionally confirmed no prior examination of January-March 2026 Yellow Taxi data or forecasting outcomes. Experiment B's non-exposure prerequisite is satisfied on owner testimony, not independent verification. Formally reserve that period for independent temporal generalization. No acquisition, exploration or evaluation before M04.9 authorization and a complete model/feature/selection/evaluation freeze. Authorized acquisition may validate schema/integrity; findings cannot drive performance-based adjustments. Subsequent development using B forecasting outcomes must reclassify B as exposed evidence. This current authority supersedes historical pending-acceptance statements below.
 
@@ -78,6 +80,18 @@ See [Stage A verification report](../research/014-phase04-stage-a-verification.m
 ## Stage B owner authority
 
 On 2026-12-02 the owner formally accepted Stage A at e4d7a7b65a63876f69dabff614b792ada6b21752 and authorized M04.6-M04.8 sequential implementation, verification, up to 37 additional experimental fits and local milestone commits. Three Stage A fits are consumed; 15 calls remain reserved for Stage C. First scheduled D1 Ridge alpha1 fit is the full-scale checkpoint, not an extra pilot. No 2026 access, November-December ML comparison, full-2025 refit, cleanup, push or merge is authorized. This supersedes historical pending-Stage-B statements above.
+
+## Stage C local completion
+
+The subsequent Stage C authority at the top supersedes historical pending-access/refit/evaluation statements. M04.9 completed frozen Experiment A with original January-August models and exact retained Phase 03 statistical alignment, serial Q1-2026 acquisition and a new baseline publication, fifteen full-2025 refits, one fixed statistical refit/replay and January-March2026 generalization. All configurations/feature/uncertainty definitions stayed frozen; no post-result selection/calibration. ML03 remains primary and B05 preselected comparator. All 55 experimental calls completed, with zero failed/interrupted fits; no allocation remains. One insufficient-memory preflight allocated no call and the owner freed RAM.
+
+M04.10 local requirements are complete: one comprehensive local verification passed in 27.0046424s, including independent raw aggregation/loss/scales/quantile calculations, exact hashes/keys/schemas/fitting boundaries and causal inference checks. Full Windows suite327 tests/117.03s/93.00% combined coverage; Ruff lint and 162-file formatting passed. Maximum Stage C native refit RSS3,920,965,632 bytes; all approved resource envelopes held. No production source changed after the final full regression.
+
+Final evidence: [benchmark016](../research/016-phase04-final-benchmark.md), [local verification017](../research/017-phase04-local-verification.md), [consolidated retention](phase-04-storage-retention.md), data/processed/phase04-stage-c-v1, and data/tmp/phase04-stage-c/local-verification.json. A is exposed historical evidence; B was owner-confirmed previously unexamined before the frozen experiment. Subsequent outcome-guided development must reclassify B as exposed evidence. Separate A/B MASE scales and all negative findings remain reported.
+
+Stop here. Independent review by another agent, current hosted Windows/Ubuntu CI, formal owner acceptance, push/merge, cleanup and Phase 05 remain unauthorized. No such action was initiated. Phase 04 is ready for independent review, not formally closed.
+
+## Historical Stage B milestone evidence
 
 - M04.6 complete: 18/18 scheduled fits, zero failures/interruptions. R03/alpha10000, ML02 T3/749 rounds, ML03 T3/1000 rounds selected by pooled two-fold h1 F03 MAE. 304-test full regression (64.04s, 92.04%) and targeted readback controls passed; max native peak RSS 3,405,111,296 bytes. Immutable development-selection-v1 and auditable fit ledger retained. Calls consumed 21/55, with 19 Stage B and 15 Stage C remaining. M04.7 next.
 

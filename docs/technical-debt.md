@@ -1,8 +1,16 @@
 # FlowCast technical debt
 
+## Phase 04 Stage C local checkpoint
+
+M04.9 and local M04.10 are complete. TD-13/TD-15 use the existing versioned source identity and digest-validated reference relocation, with original bytes/manifests preserved. Exact A/B execution-source snapshots support strict byte verification after publication/metadata maintenance; no new normalization or silent bypass was introduced. Accepted feature/model/statistical/preprocessing source modules remain unchanged. TD-14 stays deferred at SES alpha1; no new SES setting or alpha search occurred.
+
+All 55 experimental fits completed, including the 15 approved full-year refits, without failed/interrupted training. Native full-year peak RSS3,920,965,632 bytes stayed within approved envelopes through bounded sparse assembly with tested encoding/solver equivalence. The single headroom preflight stopped before allocation; owner freed memory. No material defect invalidated frozen evaluation, required extra training or blocked local completion. Full regression327 tests/93.00% combined coverage and Ruff passed. See reports 016/017.
+
+Remaining gates are independent Phase 04 review, current hosted Windows/Ubuntu CI and formal owner acceptance. The exhausted fit budget means a later material issue requiring model/configuration changes or another fit needs explicit owner direction; no blanket rerun is authorized. Timely observations, coverage proxy, prior 2025 exposure, validation reuse, shared h1/ML02-led choices, iteration cap, limited seasons and owner-confirmed non-exposure remain research limitations. Later outcome-guided development must reclassify2026 as exposed evidence. Consolidated cleanup proposals remain untouched; no Phase 05 work began.
+
 ## Phase 04 Stage B checkpoint
 
-TD-13 and TD-15 are implemented for the new Phase 04 contracts/inference only: exact-byte plus explicitly versioned CRLF-normalized source checks, immutable original fingerprints and mandatory original reference digest on overrides. The final freeze also binds postprocessing/statistical source identities and dependency provenance. All15 real bundles passed frozen CLI validation; synthetic tests reject corrupted artifacts, wrong references/schemas/horizons, missing context and incompatible freeze registries. Legacy Phase 03 replay limitations and manifests remain unchanged. TD-14 stays deferred with SES alpha1 fixed.
+TD-13 and TD-15 are implemented for the new Phase 04 contracts/inference only: exact-byte plus explicitly versioned CRLF-normalized source checks, immutable original fingerprints and mandatory original reference digest on overrides. The final freeze also binds postprocessing/statistical source identities and dependency provenance. All 15 real bundles passed frozen CLI validation; synthetic tests reject corrupted artifacts, wrong references/schemas/horizons, missing context and incompatible freeze registries. Legacy Phase 03 replay limitations and manifests remain unchanged. TD-14 stays deferred with SES alpha1 fixed.
 
 Full-fold feasibility is now measured rather than assumed: maximum native RSS5,836,312,576 bytes, all 37 Stage B calls completed inside resource envelopes. No new material defect or owner decision blocked Stage B. Poisson's1000-round development ceiling, shared h1 configuration/ML02-led feature selection, timely observations and exposed validation are scientific limitations, not grounds for an unapproved search. Current hosted Ubuntu/Windows verification and the end-of-phase independent review remain later acceptance work. See report 015 and the Stage B storage inventory; no cleanup or dependency change occurred.
 
@@ -30,7 +38,7 @@ Phase 02 is complete on 2026-12-01 following targeted independent verification a
 
 ## Final scoped remediation
 
-Re-audit findings N1–N5 are addressed through pair-size gating and scale-safe arithmetic, checkout-relative optional Git provenance, publication-contract verification with external expected scope, finite/integral R3 matching rules and optional metadata typing. The original monetary domain remains supported. See research/006-phase02-final-remediation.md for tests and acceptance status.
+Re-audit findings N1â€“N5 are addressed through pair-size gating and scale-safe arithmetic, checkout-relative optional Git provenance, publication-contract verification with external expected scope, finite/integral R3 matching rules and optional metadata typing. The original monetary domain remains supported. See research/006-phase02-final-remediation.md for tests and acceptance status.
 
 Current Windows and Ubuntu CI remain mandatory. Shared reconstruction, the coverage proxy, retrospective data availability, overnight diagnostic confounding and unmeasured peak memory remain documented limitations. Further unrestricted audits require explicit justification under the project scope-control policy.
 
@@ -38,10 +46,10 @@ Severity reflects potential impact on the implemented system or the planned fore
 
 | ID | Severity | Finding and impact | Proposed resolution | Milestone |
 |---|---|---|---|---|
-| TD-01 | High | Adequate source coverage is undefined. Unobserved activity could be mislabeled as zero during a reporting gap. | Specify the granularity, evidence, and unknown state of coverage. Keep targets unavailable where coverage cannot be established. | M02.6–M02.7 |
+| TD-01 | High | Adequate source coverage is undefined. Unobserved activity could be mislabeled as zero during a reporting gap. | Specify the granularity, evidence, and unknown state of coverage. Keep targets unavailable where coverage cannot be established. | M02.6â€“M02.7 |
 | TD-02 | High if reused for modelling | Batch zone-hour output and sensitivity baseline omit the mapped pickup-zone join. Their counts may include special or unknown IDs. | Keep these reports exploratory. Build production aggregation from classified rows and test target population and conservation. | M02.3, M02.6 |
 | TD-03 | Medium | The zone ingestion validator accepts a structurally valid but partial reference. Missing rows could misclassify legitimate pickups. | Add a preprocessing reference contract tied to the intended source and scope. Check missing and unexpected identifiers before classification. | M02.3 |
-| TD-04 | Medium | Trip validation reads metadata and checks a limited schema. Stage-specific missing columns, type mismatches, and some unreadable row data may only surface downstream. | Validate schemas for selected stages and policies before classifying. Surface scan failures with source context. | M02.3–M02.5 |
+| TD-04 | Medium | Trip validation reads metadata and checks a limited schema. Stage-specific missing columns, type mismatches, and some unreadable row data may only surface downstream. | Validate schemas for selected stages and policies before classifying. Surface scan failures with source context. | M02.3â€“M02.5 |
 | TD-05 | Medium | Concurrent downloads to the same destination can share and interfere with a `.part` file. No failure was reproduced during onboarding. | Use unique staging files and define same-destination publication behavior. Test competing calls and failure cleanup in a separately scoped ingestion change. | Ingestion follow-up. Reassess before M02.9 if the CLI orchestrates downloads. |
 | TD-06 | Medium | Exploratory reversal SQL only checks fare and total cancellation. Using it as R3 could exclude ineligible candidates. | Implement the full ADR 005 rules and audit candidate outcomes after eligibility. | M02.5 |
 | TD-07 | Low | README marked data acquisition and exploration open even though Phase 01 is complete. | Update README and link the maintained roadmap. Addressed by the documentation update. | Configuration |

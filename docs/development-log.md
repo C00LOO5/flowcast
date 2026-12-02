@@ -1,5 +1,33 @@
 # FlowCast development log
 
+## 2026-12-02 - M04.9 complete and M04.10 locally verified
+
+All 15 frozen full-2025 refits completed, with zero failed/interrupted calls. Together with Stage A3 and Stage B37 this exhausts55/55; no experimental capacity remains. Stage C fitting1673.2559449s, summed supervised per-fit wall1788.7913956s, maximum native peak RSS3,920,965,632 bytes; all approved resource controls held. All refit round-trip maximum differences were 0.0. The mutable master ledger was explicitly appended; its original 37 entries and immutable frozen snapshot are unchanged. Refitted model index and transforms bind complete 2025 scopes, F04/configurations, source identities and bounded relative paths. No 2026 targets entered fitting or early stopping.
+
+Experiment B completed in267.2893063s supervised wall, sampled peak RSS2,215,923,712 bytes. It fitted statistical summaries/scales once on8760 full 2025 positions with alpha1/B05 fixed, then replayed history causally. Poisson Q1 MAEs are3.249910/3.931014/4.246401/4.322620 versus B05's 4.813456/4.789379/4.766643/4.687010, paired improvements32.4828%/17.9223%/10.9142%/7.7745%. No model reselection followed. Ridge remains worse than B05 at longer horizons and has poor scaled errors; L1/Poisson metric tradeoffs and all controls remain reported. Q1 interval coverage0.85656294, width11.87945651, mean pinball1.16800341; high-activity coverage0.790101 rather than uniformly nominal80%. Raw crossing rate0.03173205; raw/clipped/rearranged arrays and separate denominators remain retained. No calibration or performance-driven change.
+
+One comprehensive local verification passed in 27.0046424s: immutable hashes/provenance, exact keys/masks/schemas/scales, fitting scopes/populations, source snapshots,55-call ledger, representative independent NumPy loss/scale/quantile calculations,24 point and6 quantile inference batches, and2 full-panel future perturbations. Source-derived plus independent raw aggregation/DST verification of new Q1 data passed. Protected hash checks cover108 canonical2025,120 Phase 03 test and21 Q1 artifacts plus all 15 source-file/reference identities. No benchmark was rerun for unrelated findings.
+
+Final Windows command used COVERAGE_FILE=data/tmp/.coverage-phase04-stage-c-final, --basetemp=data/tmp/phase04-stage-c-final-01 and cache_dir=data/tmp/phase04-stage-c-cache-final:327 tests passed in 117.03s,93.00% combined statement/branch coverage, unchanged90% gate. Ruff lint/162-file formatting passed. No production source changed afterward. Verification commands, genuine fixture/import/deprecation corrections, limitations and evidence are in research reports 016/017. Synthetic unit fits are separate from experimental calls. No new dependency/lockfile change.
+
+Consolidated storage checkpoint: workspace 6,237,033,001 bytes, growth 1,698,618,291 since Stage B; raw Q1 sources190,739,682; all preserved Phase 04 derived publications2,213,037,258, below 5 GiB. Proposed disposable roots total260,979,377 logical bytes: prior209,874,025 +30,144,639 plus new20,960,713. Exact paths, required evidence, source snapshots, regeneration, gross/net basis and future approval boundaries are in phase-04-storage-retention.md and consolidated-storage.json. Actual recovered space0; no deletion, Git cleanup or branch deletion occurred.
+
+M04.9 is complete locally; M04.10 local requirements are complete. Reports016/017, the plan/specification/roadmap/README/debt and ADR implementation records distinguish this from independent review, hosted CI and formal owner acceptance. Those remain separate gates; Phase 04 is not formally closed. No material defect invalidated frozen evaluation or required extra fitting. Later outcome-guided development must reclassify Q1-2026 as exposed evidence. No other agent's independent review, push, merge, broad cleanup or Phase 05 work was initiated. Stop for owner review.
+
+## 2026-12-02 - Stage C acquisition, preprocessing and historical comparison
+
+Serial acquisition used the existing official downloader with overwrite=false and the retained geographical reference. January/February/March2026 files contain3,724,889/3,399,866/3,952,451 rows and64,165,080/58,683,353/67,891,249 bytes. Full Parquet reads and accepted quality-stage schemas passed; no target or eligibility reinterpretation was needed. Immutable acquisition evidence is data/processed/phase04-acquisition-2026-q1-v1. The new baseline-only preprocessing publication is data/processed/phase04-baseline-2026-q1-v1, manifest SHA-256898eb3841e55dc84a52b62462fb35ee196e5b8036ac785321c22434b85e9b684. It completed in17.5523338s including caller overhead, native peak RSS1,205,932,032 bytes. Existing source-derived verification passed:11,077,206 input rows,17,242 excluded,11,059,964 baseline pickups. A separate raw two-column eligibility/hourly SQL aggregation found zero mismatches for every month, with3,718,952/3,394,829/3,946,183 pickups. All21 artifact hashes,567,817 zone-hour keys/masks and March spring-DST UTC continuity/local01:00-to03:00 controls passed. Broad volume diagnostics remain descriptive; no performance-based exclusion or R3 expansion.
+
+The first full-year training preflight found insufficient4GiB headroom before any allocation/fit. Owner freed memory; the supervisor also dropped unnecessary parent numerical imports. Limits were unchanged. First scheduled h1 Ridge refit then completed:2,303,091 training rows,8.3377455s materialization,31.9307828s fit,44.7380897s supervised wall, native peak RSS3,920,965,632 bytes;52 LSQR iterations, loaded round-trip difference0. Bounded sparse assembly uses the existing exact transform per chunk and identical solver/parameters; synthetic full-matrix equality and coefficient/prediction agreement within1e-10 passed before this fit. Canonical fitting workers load only the full2025 scope. Remaining refits append the existing ledger, preserving its frozen Stage B snapshot. Fifteen frozen task identities and the total55-call limit are enforced; no automatic retries.
+
+Experiment A completed without training or comparator reruns in200.4305345s (204.2205278s supervised wall), peak sampled RSS1,671,319,552 bytes. It reused retained Phase03 baseline rows after exact key/target/mask/scale/common-support verification. Poisson historical h1/h3/h6/h24 MAE3.590038/4.419589/4.762856/4.943022 versus preselected B05 6.015756/5.997594/5.975696/5.969613. November-December remains exposed historical evidence; no selection followed. U01 empirical coverage0.858052, width12.826848, mean pinball1.283894 on384,769 available h1 targets; no calibration. All models/controls, native/final own/common metrics, clipping populations, typed prediction/scoring rows and diagnostics are retained in historical-comparison-v1. Exact completed A engine bytes are retained under code-snapshots/A and verified with source-identity-v1's existing explicit root argument; later model-index portability/schema guards and a metadata-only line wrap do not overwrite or bypass this original execution identity.
+
+Synthetic worker/publication verification exercises fitting cutoffs, no evaluation input access, registry/budget enforcement, native serialization, cross-year statistical replay, typed nullable scoring rows and exact historical reuse. An incomplete synthetic provenance fixture and a newly used Path import caused targeted test failures; corrected fixtures/imports passed without canonical fit repetition. Source identities for accepted feature/model/statistical modules remain unchanged. The scheduler paused after four completed refits for publication tests/A evaluation, preserving the pause marker, then resumed without an interrupted/repeated fit. Generalization outcomes remain unevaluated at this checkpoint; configurations stay frozen.
+
+## 2026-12-02 - Stage B accepted; Stage C authorized
+
+Owner formally accepted Stage B and authorized M04.9 plus local M04.10, including serial official Q1-2026 acquisition/new baseline preprocessing,15 frozen full-2025 refits and final A/B evaluation. Starting development/phase-04 was clean at0a8537f6759f9187d449cb07218a9c1ef6be039d. Accepted freeze digest matches2aec6cb0483eea21095be4defeaaba8d2a9fc97b2e5665d4e2fa51501c276217 and all15 bundles passed the real CLI validation without outcomes. Configurations, feature selection, quantiles, primary ML03 and preselected B05 remain frozen. TLC's official page lists January/February/March2026 Yellow Taxi Parquet sources. A sandboxed HEAD check hit DNS restrictions before acquisition; the explicitly authorized network operation proceeds through the permission mechanism. No fit was attempted. Final formal acceptance, independent review/hosted CI and merge remain gated; no cleanup or Phase05 is authorized.
+
 ## 2026-12-02 - M04.8 and Stage B locally complete and frozen
 
 All eleven remaining January-August point fits completed, reusing ML02 h1 F04 from ablation. ML03 Poisson/T3/1000/F04 is the validation-selected overall/ML winner: September-October MAE 3.39298623/3.84230893/3.99837681/4.04859739 at h1/h3/h6/h24. B05 stays the preselected statistical comparator, with 4.27830778/4.272568/4.273664/4.220759 values (full precision retained in final-validation-v1). Ridge is worse than B05 throughout; L1 is slightly worse at h6/h24. These are selection-period findings, not independent evaluation or causal/significance claims. All ten point models have full native/final coverage and zero fallback on declared common support. Undefined training MASE scales retain their smaller sample denominators. Raw clipping, strata, all secondary/macro/per-zone metrics, common keys and paired differences against each B00-B06 are published without filtering weak results.
@@ -204,7 +232,7 @@ Owner accepted M03.1 (`963ec65`) and authorized autonomous remaining Phase 03 wo
 
 Initial targeted tests caught mixed naive/aware date-range endpoints; corrected to aware endpoints. Full check: `$env:COVERAGE_FILE='data/tmp/.coverage-m032'; .venv/Scripts/python.exe -B -m pytest --basetemp=data/tmp/m032-full-02 -o cache_dir=data/tmp/m032-cache-02 --cov --cov-report=term -q` passed 233 tests in 47.25s with 96.13% coverage. Ruff lint and formatting passed. No artificial coverage changes. A bounded canonical January load took 0.064415s, returned 744 by 263 values, 195,672 available targets and 2,152,392 bytes of value/mask arrays. No source reconstruction or Phase 02 writes. M03.2 acceptance satisfied locally; M03.3 next.
 
-## 2026-12-01 · Phase 03 architecture and forecasting specification
+## 2026-12-01 Â· Phase 03 architecture and forecasting specification
 
 The owner accepted read-only onboarding, confirmed no material Phase 02 blocker and authorized M03.1, the `development/phase-03` branch and local commits only. Starting checkout was main at 2808ba6d1a062f0c844704802522ec96a99f7eb1 with a single `.gitignore` addition, `.aider*`, left by the abandoned offline-agent experiment. Removed only that line; `git diff --exit-code -- .gitignore` and `git status --short` then confirmed a clean worktree before branch creation. The sandbox denied Git ref creation; the authorized branch was created through an approved elevated Git invocation. No unrelated changes were present.
 
@@ -216,14 +244,14 @@ Local verification on Python 3.12.10 passed all 213 existing tests in 48.50 seco
 
 A read-only Python check verified 20 local Markdown links across the eight changed/new documentation files, calculated the four local-to-UTC split boundaries using zoneinfo, and checked the `h-1` boundary-exclusion arithmetic for both evaluation splits and all four horizons. These are specification checks, not execution of future forecasting safeguards. Git whitespace and scope checks passed before the local commit. No hosted CI or remote action was performed.
 
-## 2026-12-01 · Phase 02 final acceptance
+## 2026-12-01 Â· Phase 02 final acceptance
 
-The project owner authorized formal closure after targeted independent verification and successful hosted CI. Confirmed that the latest development/phase-02 revision before this documentation change was 5253628f9d26033c1082c2e83597cb3414de19db and that both successful jobs in workflow run 46747470795 report that head SHA. M02.1–M02.10 and Phase 02 are complete.
+The project owner authorized formal closure after targeted independent verification and successful hosted CI. Confirmed that the latest development/phase-02 revision before this documentation change was 5253628f9d26033c1082c2e83597cb3414de19db and that both successful jobs in workflow run 46747470795 report that head SHA. M02.1â€“M02.10 and Phase 02 are complete.
 
 | Hosted acceptance check | Result | Evidence |
 |---|---|---|
-| Python 3.12 · windows-latest | Success | [Job 143001096878](https://github.com/C00LOO5/flowcast/actions/runs/46747470795/job/143001096878) |
-| Python 3.12 · ubuntu-latest | Success | [Job 143001097592](https://github.com/C00LOO5/flowcast/actions/runs/46747470795/job/143001097592) |
+| Python 3.12 Â· windows-latest | Success | [Job 143001096878](https://github.com/C00LOO5/flowcast/actions/runs/46747470795/job/143001096878) |
+| Python 3.12 Â· ubuntu-latest | Success | [Job 143001097592](https://github.com/C00LOO5/flowcast/actions/runs/46747470795/job/143001097592) |
 
 Both jobs passed locked dependency installation, Ruff lint, Ruff formatting, and the complete pytest suite with the existing 90% minimum coverage gate. The [workflow run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) completed successfully.
 
@@ -233,15 +261,15 @@ Acceptance also uses the preserved [targeted independent verification](research/
 
 Earlier entries below record the state at their respective execution times. This acceptance entry supersedes their outstanding CI and milestone-status statements.
 
-## 2026-12-01 · Hosted CI import-path correction
+## 2026-12-01 Â· Hosted CI import-path correction
 
 Owner-supplied Windows and Ubuntu logs for run 46745517625 show the same collection errors in test_remediation.py and test_final_remediation.py, both importing scripts.verify_preprocessing. Dependency installation, Ruff lint and formatting succeeded. The pytest console entry point omitted the repository root from sys.path, while earlier local python -m pytest checks included it. Reproduced locally with .venv/Scripts/pytest.exe --collect-only: 106 tests collected and two ModuleNotFoundError errors for scripts.
 
 Added the repository root alongside src in pytest's configured pythonpath. This is a shared test-import configuration correction. Production code, dependencies, workflow gates and coverage threshold retain their existing definitions. After the change, console collection found all 213 tests. The 107 affected remediation tests passed in 37.18 seconds. The full console-entry-point regression passed 213 tests in 40.25 seconds with 95.36% coverage. Ruff lint and formatting passed. No annual data processing was performed. Hosted results are recorded by the subsequent GitHub Actions run for this correction.
 
-## 2026-12-01 · Final scoped remediation
+## 2026-12-01 Â· Final scoped remediation
 
-Read the complete independent re-audit at 005-phase02-independent-reaudit.md. Implemented only N1–N5 and scope-control instructions. Retained ADR 012's supported precision domain. Pair-size filtering precedes financial arithmetic; comparisons remain at the residual's scale. Provenance uses PROJECT_ROOT with null fallback. Verifier contract tests include independently expected scope, and matching/optional metadata rules now have explicit validity checks.
+Read the complete independent re-audit at 005-phase02-independent-reaudit.md. Implemented only N1â€“N5 and scope-control instructions. Retained ADR 012's supported precision domain. Pair-size filtering precedes financial arithmetic; comparisons remain at the residual's scale. Provenance uses PROJECT_ROOT with null fallback. Verifier contract tests include independently expected scope, and matching/optional metadata rules now have explicit validity checks.
 
 A projected join of source rows and accepted annual R3 groups found zero invalid matching values in each of the twelve months. The original annual targets therefore have no identified target-changing case. Final source reconstruction is the acceptance check before deciding whether any republishing is necessary.
 
@@ -249,7 +277,7 @@ The final verifier passed against data/processed/phase02-remediation-2025-v1 wit
 
 Full Windows regression passed 213 tests in 56.97 seconds with 95.36% coverage using the existing .venv interpreter and a workspace --basetemp. Ruff lint and formatting passed. Added 24 targeted failure/control tests with expected reasons. Recorded genuine fixture-type and Arrow large_string failures and their corrections in the final report. Historical audit and re-audit reports are preserved for committing unchanged.
 
-## 2026-12-01 · Independent audit remediation
+## 2026-12-01 Â· Independent audit remediation
 
 Read the complete independent audit and attached owner instructions before changes. The audit remains unchanged with SHA-256 9f900b112dba11e5caf2ff4aa00c9b8eabe2d6671d6d746381ffa6621d6e3cca. The original verification report is retained as historical evidence.
 
@@ -267,12 +295,12 @@ Full-year source/reference identities match the historical manifest. Current Ubu
 
 The second corrected publication, data/processed/phase02-remediation-2025-v2, completed in 179.924 seconds at b6cd977 with dirty state true. All 108 actual artifact hashes and bytes matched the first corrected run. All twelve monthly logical metadata dictionaries matched after excluding timings. Comparison and annual coverage CSV/local-count checks took 0.849 seconds. Final full regression passed 189 tests in 25.20 seconds with 95.23% coverage. Ruff passed. The separate remediation report records the evidence and common-function reconstruction limitation. Remaining next action is independent re-audit and owner-authorized current Ubuntu CI execution.
 
-## 2026-12-01 · Autonomous implementation
+## 2026-12-01 Â· Autonomous implementation
 
 - M02.10 local acceptance ran the full-year CLI at implementation commit 9401ae5. It processed both variants in 90.390 seconds with unchanged source/reference SHA-256 hashes. The independent verification utility checked all published months in 3.062 seconds. Baseline had 48,619,345 pickups and R3 had 47,935,766, with 683,579 R3 exclusions. Output occupied 72,936,981 bytes. All grid and count checks matched scope-matched EDA. The 2,236-pair and 24-fall-pickup differences are exactly attributable to special pickup zones, verified in a 3.327-second bounded scan.
 - Full-year execution found no nonexistent-hour pickups or entirely unobserved existing local hours. January grid hashes and audit bytes matched the independent smoke run. Synthetic repeat executions also matched logically. The 536 broad volume diagnostics all occurred between 01:00 and 05:00. Complete and partial vendor reporting remain unverified.
 - Direct command .venv/Scripts/python.exe -m pytest with a unique --basetemp under data/tmp/ passed 106 tests in 6.15 seconds with 96.56% coverage after CLI policy selection and strict-tolerance boundary tests. Direct Ruff lint and formatting checks passed.
-- Recovery state is documented in research/002-phase02-verification.md. M02.3–M02.9 are locally verified. M02.10 remains open for current Ubuntu execution. The command wsl.exe --list --quiet reported that WSL is not installed. Publishing code requires owner authorization, so remote CI has not been triggered. Peak process memory and spill high-water usage were not measured. Full-year execution used configured 4GB/four-thread DuckDB resources and sequential months.
+- Recovery state is documented in research/002-phase02-verification.md. M02.3â€“M02.9 are locally verified. M02.10 remains open for current Ubuntu execution. The command wsl.exe --list --quiet reported that WSL is not installed. Publishing code requires owner authorization, so remote CI has not been triggered. Peak process memory and spill high-water usage were not measured. Full-year execution used configured 4GB/four-thread DuckDB resources and sequential months.
 
 - M02.8 added ordered policy/month Parquet storage, raw and reference SHA-256 identities, row-number quality audits, excluded-row reason flags, grouped exclusion counts, R3 group outcomes, and hourly citywide coverage reports. Complete runs publish by same-filesystem rename to a previously absent destination. Synthetic readback and repeat runs preserve logical data and raw hashes. Failure injection verifies unpublished staging cleanup.
 - M02.9 added local preprocessing CLI orchestration with year, months, source and destination paths, memory and thread options. CLI success and repeat-destination failure tests pass. The full suite passed 104 tests in 4.85 seconds with 96.84% coverage and Ruff passed.
@@ -292,12 +320,12 @@ The second corrected publication, data/processed/phase02-remediation-2025-v2, co
 
 Record milestone scope, commit or worktree context, commands actually executed, results and elapsed times, applicable limitations, genuine setbacks, and open questions. Attribute historical evidence to its source.
 
-## 2026-12-01 · Phase 00 through M02.2 baseline
+## 2026-12-01 Â· Phase 00 through M02.2 baseline
 
 - **Phase 00 complete.** Repository and package initialized in `26f8d67`. Subsequent engineering work established CLI, CI, and coverage gates.
 - **Phase 01 complete.** Monthly trip acquisition and validation are implemented. Commit `fe89678` captured the [2025 EDA](research/001-exploratory-data-analysis-2025.md) and preprocessing decisions.
 - **M02.1 complete.** Commit `f97efe3` added immutable preprocessing settings and managed DuckDB connections with isolated temporary directories.
 - **M02.2 complete.** Commit `29e2273` added automated zone lookup download and validation. Reference completeness for preprocessing remains M02.3 work.
 - **Historical checks confirmed by the owner.** 84 tests passed, combined statement and branch coverage was 98.02%, and Ruff lint and formatting passed. Windows and Ubuntu CI passed for the preceding main-branch implementation. Exact execution times were not supplied.
-- **Independent onboarding evidence.** `python -B -m pytest --collect-only -q -p no:cacheprovider` in the local virtual environment collected 84 tests in 0.51 seconds without executing them. `python -B -m coverage report --rcfile=pyproject.toml` read the existing coverage data and reported 98.02%. The existing HTML report displayed 95%. Ruff lint and formatting checks with `--no-cache` passed. Parquet footers verified all twelve 2025 inputs and 48,722,602 total rows. The CSV contained IDs 1–265. The data inspection did not establish completeness at zone-hour level.
+- **Independent onboarding evidence.** `python -B -m pytest --collect-only -q -p no:cacheprovider` in the local virtual environment collected 84 tests in 0.51 seconds without executing them. `python -B -m coverage report --rcfile=pyproject.toml` read the existing coverage data and reported 98.02%. The existing HTML report displayed 95%. Ruff lint and formatting checks with `--no-cache` passed. Parquet footers verified all twelve 2025 inputs and 48,722,602 total rows. The CSV contained IDs 1â€“265. The data inspection did not establish completeness at zone-hour level.
 - **Configuration task.** Confirmed the starting branch was `development/phase-02` at `29e2273` with a clean worktree. Added project instructions and planning documentation. The next implementation milestone is M02.3. Source coverage, the appropriate reference contract for later periods, and handling of records with impossible local times remain open. See the [Phase 02 plan](plans/phase-02.md).

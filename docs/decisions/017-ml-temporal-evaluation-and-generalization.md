@@ -34,3 +34,7 @@ Experiment B needs additional acquisition/preprocessing, a versioned cross-year 
 ## Limitations
 
 One quarter does not establish full-year or multi-year robustness. Monthly reporting does not establish prompt real-time inputs. Existing target/coverage/DST limitations persist. This ADR supplements ADRs 014/015 for new experiments and does not change the accepted Phase 03 benchmark.
+
+## Authorized implementation record
+
+After formally accepting Stage B, the owner authorized Stage C on 2026-12-02. The accepted freeze preceded serial Q1 acquisition and outcome evaluation. M04.9 executed both experiments exactly within the accepted temporal scopes: A without refit and B after fifteen frozen full-2025 refits plus fixed statistical summaries/scales. No outcome-driven reselection/calibration occurred. A remains exposed historical evidence; B was owner-confirmed previously unexamined before this frozen experiment. Later outcome-guided development requires explicit exposed-evidence reclassification. Results and separate A/B MASE are in report 016; local verification017 passed. Independent review, hosted CI and formal owner acceptance remain separate gates.
