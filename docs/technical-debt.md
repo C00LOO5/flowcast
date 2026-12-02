@@ -2,12 +2,13 @@
 
 ## Phase 03 local benchmark checkpoint
 
-M03.2-M03.9 and the frozen held-out benchmark are implemented and verified locally. Phase acceptance remains open for external independent review and current hosted Windows/Ubuntu CI; local execution does not satisfy those gates. Reports 008-011 distinguish selection, held-out results, verifier corrections and review authorship. No material Phase 02 blocker was identified.
+M03.2-M03.9 and the frozen held-out benchmark are implemented and verified locally. The owner accepted the independent review at 8e45da5 with recommendation **Accept pending hosted CI**; that review gate is satisfied. Phase acceptance remains open for current hosted Windows/Ubuntu CI. Reports 008-012 distinguish selection, held-out results, local verification and accepted independent evidence. No material Phase 02 blocker was identified.
 
 | ID | Severity | Finding and impact | Proposed resolution | Scope |
 |---|---|---|---|---|
 | TD-13 | Low | Frozen forecasting source fingerprints use exact file bytes. A line-ending conversion or later source change can reject replay even if behavior is equivalent. Current source fingerprints match and the accepted local run is traceable. | Preserve original fingerprints. Define a versioned portable fingerprint/replay protocol only when cross-checkout replay is required; do not silently bypass source checks. | Future reproducibility |
 | TD-14 | Low | The independent SQL verifier's SES closed-form forecast control covers the actual selected alpha 1.0. It deliberately rejects other selections rather than claiming unsupported independent verification. | Add an independent recurrence control before verifying a future benchmark with another selected alpha. Current 2025 alpha-1 benchmark passes its controls. | Future experiment scope |
+| TD-15 | Low, nonblocking | The forecasting loader uses the original absolute reference-file path in the canonical Phase 02 manifest. The reviewed local benchmark remains valid, but relocation to another checkout or operating system requires additional reference-path handling. | When cross-host replay, containerization or deployment makes this materially relevant, support an explicit reference-path override while preserving the original manifest and enforcing the recorded reference SHA-256. Do not modify the loader, manifest or publication now. | Deferred portability; accepted independent review 012 |
 
 Timely observations, retrospective R3, coverage uncertainty, reserved-month EDA exposure and limited annual history remain research limitations, not reasons to alter the accepted target or rerun preprocessing. See the forecasting specification and final benchmark report.
 

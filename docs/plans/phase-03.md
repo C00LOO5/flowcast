@@ -1,6 +1,6 @@
 # Phase 03: Statistical forecasting and baseline evaluation
 
-**Status:** M03.1 accepted; M03.2-M03.9 complete locally, including M03.8 held-out sensitivity. M03.10 local benchmark/verification complete; formal completion awaits independent review and current hosted Windows/Ubuntu CI. No push or merge authorized.
+**Status:** M03.1 accepted; M03.2-M03.9 and local M03.10 evidence complete. Independent review of 8e45da5 accepted: **Accept pending hosted CI**. Formal M03.10/Phase 03 acceptance awaits current hosted Windows and Ubuntu CI. Development-branch push and a PR into main are authorized; merge/force-push/history rewriting are not.
 
 The owner accepted M03.1 at 963ec65 and authorized autonomous M03.2-M03.10 implementation and local milestone commits. Work on `development/phase-03`; do not push or merge without authorization. Phase 02 remains complete. The [forecasting specification](../forecasting-specification.md) and ADRs 013-015 define the approved methodology and its concrete protocol. Existing AGENTS.md scientific integrity, scope, approval, retention and Git policies remain binding.
 
@@ -74,8 +74,16 @@ The package and artifact contracts are designs, not implemented interfaces. No f
 | M03.7 | `467166e` |
 | M03.8 | `fbe15e7` |
 | M03.9 | `588a8a7` |
-| M03.10 local evidence | Commit containing reports 010/011 and this checkpoint; use `git log --oneline -- docs/research/010-phase03-final-benchmark.md` |
+| M03.10 local evidence | `8e45da5` |
 
 ## Recovery and remaining authority
 
-Canonical data and the frozen configuration are unchanged. Retain `phase03-validation-v1`, `phase03-sensitivity-validation-v1`, `phase03-test-v1` and `phase03-final-analysis-v1` under data/processed, named coverage/resource/verification evidence under data/tmp, and the [storage retention proposal](phase-03-storage-retention.md). No active benchmark remains. Read reports 010/011 and the final Git status before resuming. Proceed with independent review and hosted CI only within owner-authorized boundaries; pushing/merging and the proposed exact-path cleanup still require explicit approval. Do not rerun or retune forecasts to improve the held-out results.
+Canonical data and the frozen configuration are unchanged. Retain `phase03-validation-v1`, `phase03-sensitivity-validation-v1`, `phase03-test-v1` and `phase03-final-analysis-v1` under data/processed, named coverage/resource/verification evidence under data/tmp, and the [storage retention proposal](phase-03-storage-retention.md). No active benchmark remains. Read reports 010/011 and the final Git status before resuming. The independent review gate is now satisfied; report 012 records its authorship and results. The owner authorized pushing development/phase-03 to origin and creating a PR into main if required for hosted CI. Merge, force-push, history rewriting and proposed exact-path cleanup remain unauthorized. Do not rerun or retune forecasts to improve the held-out results.
+
+## Pre-acceptance closure: 2026-12-02
+
+The owner accepted the independent review of `8e45da5211d194bc3b9b15e298be5fd94ca70386`: no Critical/High/Medium findings; one Low portability finding, deferred as TD-15. Report 012 records the independent author's full reconstruction/metric/selection evidence and scratch-calculation corrections separately from production findings and closure-task checks. The review gate is satisfied. Historical execution entries above retain their earlier pending-review state; this entry and the current status supersede them.
+
+Only documentation/status/debt/qualification updates are required. No loader, manifest, model, parameter, population, benchmark, dependency or retained-artifact change is made. SES alpha-1 equivalence is qualified by all canonical zones having training observations; it is not universal for zones first observed during evaluation. No new comprehensive review, benchmark/regression rerun, preprocessing or Phase 04 work is part of this closure.
+
+Current hosted Python 3.12 Windows and Ubuntu jobs must both pass before formal completion. The existing workflow triggers on PRs into main, not pushes to development/phase-03 alone. Commit the closure documentation, verify branch/tree, push only development/phase-03 to origin, and create the authorized PR if needed. Report actual CI status without merging or prematurely marking Phase 03 complete.

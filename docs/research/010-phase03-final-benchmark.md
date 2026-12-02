@@ -1,10 +1,10 @@
 # Phase 03 frozen held-out benchmark
 
-**Date:** 2026-12-02 (Europe/Berlin). **Status:** Local benchmark and verification complete; formal Phase 03 acceptance awaits independent review and current hosted Windows/Ubuntu CI. No push or merge performed.
+**Date:** 2026-12-02 (Europe/Berlin). **Current status:** Local benchmark and verification complete; the owner accepted the [independent review](012-phase03-independent-review.md). Formal Phase 03 acceptance awaits current hosted Windows/Ubuntu CI. The benchmark execution below predates the separately authorized pre-acceptance branch push; no merge is authorized.
 
 ## Executive findings
 
-The validation-selected **B05 local weekday/hour mean** recorded held-out one-hour MAE **6.015756**, while persistence and SES recorded **5.738318**. This reversal is retained as a negative generalization finding. B05 remains the selected model; no test-informed reselection, alpha change or final refit occurred. The frozen SES alpha **1.0** makes it equivalent to persistence in this experiment.
+The validation-selected **B05 local weekday/hour mean** recorded held-out one-hour MAE **6.015756**, while persistence and SES recorded **5.738318**. This reversal is retained as a negative generalization finding. B05 remains the selected model; no test-informed reselection, alpha change or final refit occurred. With frozen alpha **1.0**, SES is equivalent to persistence for the retained canonical experiment because every zone has training observations. This is not universal for zones first observed during evaluation: persistence can use those observations while SES remains uninitialized under the accepted initialization behavior.
 
 R3 historical inputs worsened the selected B05 one-hour MAE to **6.085223**. Improvements for some other models do not establish that reconciliation better measures physical trip occurrence or was operationally available.
 
@@ -89,4 +89,4 @@ Final Windows regression: **255 tests in 40.04 seconds**, **97.11% combined stat
 
 Timely hourly observations remain assumed, citywide coverage does not prove complete reporting, source fall timestamps cannot be disambiguated, R3 remains retrospective, full-year EDA included test months, and one year provides limited seasonal evidence. No prediction intervals or significance claims are in this baseline milestone. Peak memory is measured resident process memory. [Technical debt](../technical-debt.md) retains nonblocking portability/verifier limits. [Storage retention](../plans/phase-03-storage-retention.md) inventories evidence and proposes only exact synthetic/cache cleanup paths; nothing was removed.
 
-M03.2-M03.9 and M03.8's held-out component are complete locally. M03.10's benchmark, local checks and computational verification are complete. **M03.10 and Phase 03 remain formally open for independent review and current hosted Windows/Ubuntu CI**, followed by owner acceptance. Local results must not be presented as hosted results. Implementation is ready for those gates; remote publication still requires explicit authorization.
+M03.2-M03.9 and M03.8's held-out component are complete locally. M03.10's benchmark, local checks and computational verification are complete. The owner accepted the independent review of 8e45da5, satisfying that gate; see report 012 for separately attributed results. **M03.10 and Phase 03 remain formally open for current hosted Windows/Ubuntu CI**, followed by owner acceptance. The owner authorized pushing development/phase-03 and creating a PR into main if required for CI; merging remains unauthorized. Local and independently reported results must not be presented as current hosted results.

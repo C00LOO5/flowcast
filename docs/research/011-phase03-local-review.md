@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-02. **Authorship:** implementing agent. This is the session's comprehensive implementation review and separate computational verification record; it is not an external independent reviewer approval.
 
+**Subsequent status:** The owner accepted the separate independent review of 8e45da5, recorded in [report 012](012-phase03-independent-review.md). That gate is now satisfied; current hosted Windows/Ubuntu CI remains pending. The local review narrative below retains its historical scope and authorship.
+
 ## Review scope
 
 Reviewed the accepted specification and M03.2-M03.10 local deliverables against the code, tests, frozen configuration and saved benchmark. Inspected canonical loader contracts and nullable masks, split/issuance/horizon arithmetic, training-only fits/scales, sequential state and immutable predictions, terminal fallback rules, validation-only alpha/model selection, failure population retention, native/final common support, pooled/per-zone/macro formulas, paired R3 scoring targets, physical artifact schemas, provenance and retention boundaries.
