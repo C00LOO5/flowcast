@@ -33,6 +33,18 @@ def handle_preprocess(args: argparse.Namespace) -> int:
     return 0
 
 
+def handle_forecast(args: argparse.Namespace) -> int:
+    from flowcast.forecasting.artifacts import publish_benchmark
+    from flowcast.forecasting.settings import ForecastSettings
+
+    settings = ForecastSettings(
+        dataset=args.dataset, memory_limit=args.memory_limit, threads=args.threads
+    )
+    path = publish_benchmark(settings, args.configuration, args.destination, args.split)
+    print(f"Forecast benchmark ready: {path}")
+    return 0
+
+
 def configure_logging(verbose: bool = False) -> None:
     """Configure application-wide logging."""
 
@@ -182,6 +194,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--policy", choices=("both", "baseline", "r3"), default="both"
     )
     preprocessing_parser.set_defaults(handler=handle_preprocess)
+
+    from flowcast.forecasting.settings import ForecastSettings
+
+    forecast_parser = subparsers.add_parser("forecast", help="Run a frozen forecasting benchmark.")
+    forecast_parser.add_argument("--dataset", type=Path, default=ForecastSettings().dataset)
+    forecast_parser.add_argument("--configuration", type=Path, required=True)
+    forecast_parser.add_argument("--destination", type=Path, required=True)
+    forecast_parser.add_argument("--split", choices=("validation", "test"), default="test")
+    forecast_parser.add_argument("--memory-limit", default="4GB")
+    forecast_parser.add_argument("--threads", type=int, default=4)
+    forecast_parser.set_defaults(handler=handle_forecast)
 
     download_parser = subparsers.add_parser(
         "download",
