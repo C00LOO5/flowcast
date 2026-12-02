@@ -171,9 +171,11 @@ Phase 04 M04.1 documents global direct-horizon Ridge and LightGBM forecasting,
 bounded h1 quantile uncertainty, causal feature contracts and separate 2025 historical
 comparison/2026 generalization experiments. See the [Phase 04 plan](docs/plans/phase-04.md),
 [ML forecasting specification](docs/ml-forecasting-specification.md) and ADRs 016-019.
-Exact methodology is proposed for owner acceptance; M04.2 implementation, dependency
-installation and 2026 acquisition have not begun. November-December 2025 are exposed
-historical evaluation; 2026 outcome non-exposure requires owner confirmation.
+M04.1 methodology is formally accepted. Stage A (M04.2-M04.5) is locally implemented
+and verified, including approved dependencies and three bounded CPU pilots; see the
+[verification report](docs/research/014-phase04-stage-a-verification.md). November-December
+2025 are exposed historical evaluation. The owner confirmed 2026 non-exposure; January-March
+2026 are reserved, with access gated on M04.9 authorization and the completed freeze.
 The accepted Phase 02/03 publications and original frozen configuration remain unchanged.
 TD-13 can reject exact frozen CLI replay after line-ending conversion; preserve its original
 fingerprints and consult the [debt register](docs/technical-debt.md) before replay.
@@ -188,7 +190,7 @@ Phase 02 is complete. All ten milestones passed their acceptance criteria, inclu
 
 Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
 
-Phase 04 M04.1 architecture/methodology documentation is prepared for owner acceptance. Implementation and additional data/dependency work await authorization; see the [Phase 04 plan](docs/plans/phase-04.md).
+Phase 04 M04.1 is formally accepted; Stage A M04.2-M04.5 is locally complete. Final regression passed 299 tests with 96.17% combined coverage and Ruff checks. No full tuning, final evaluation or 2026 access has occurred. M04.6 onward awaits owner authorization; see the [Phase 04 plan](docs/plans/phase-04.md).
 
 ## License
 

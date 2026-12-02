@@ -63,3 +63,7 @@ TD-01 now has the approved ADR 010 proxy. Partial reporting uncertainty remains 
 ## M04.3 scoped portability implementation
 
 New Phase 04 source identities explicitly verify exact or CRLF-normalized bytes with visible outcomes, Git identity and runtime versions. Original Phase 03 fingerprints/reader are unchanged; TD-13 legacy replay limitations remain. The new explicit input-scope loader implements TD-15 reference override with mandatory original digest/snapshot checks and original/resolved path provenance; legacy loader behavior remains unchanged. TD-14 is deferred. January v1/v2 outputs are superseded implementation evidence retained pending owner-approved cleanup; v3 is the Stage A publication.
+
+## Stage A completion checkpoint
+
+TD-13 and TD-15 scoped new-interface implementations are verified; original legacy source fingerprints/loader and publications remain unchanged. Exact old replay still has its documented portability limitations; no legacy benchmark was rerun. TD-14 is deferred with alpha1 fixed. The Windows venv launcher RSS observation was corrected with a worker PID handshake and synthetic allocation/termination checks; it is not an unresolved production defect. Ridge's original supervisor sample remains launcher-only evidence, with a separate valid native worker peak. Full-fold resources/performance and fresh Ubuntu execution are unverified, not fabricated successful results or confirmed defects. See report 014 and the Stage A retention inventory for retained evidence and superseded outputs; no cleanup has been performed.

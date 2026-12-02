@@ -1,6 +1,6 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
-**Status:** M04.1 formally accepted by owner. Stage A (M04.2-M04.5), dependency installation/lock updates, verification and local milestone commits authorized; implementation in progress. M04.6 onward remain unauthorized.
+**Status:** M04.1 formally accepted by owner. Stage A (M04.2-M04.5) locally complete with verification and three bounded pilots; owner Stage A acceptance pending. M04.6 onward remain unauthorized.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence
@@ -9,7 +9,7 @@ On 2026-12-02 the owner accepted the exact M04.1 specification at ddc81a7d27b466
 
 The owner accepted the read-only onboarding report and authorized M04.1, creating development/phase-04, documentation changes and one descriptive local milestone commit. Verified starting checkout: clean main at 97b553b3eea552550d781c1e5d36403e0953eba3. Phase 02 and Phase 03 remain accepted; no material blocker requires reopening them. Git branch creation initially hit the sandbox's read-only .git boundary; the authorized command succeeded through the permission mechanism, without changing scope.
 
-The owner approved global direct horizons, approach C, baseline-only inputs/targets, the ML01/ML02/ML03/U01 registry, bounded features/ablations, nonnegative ML constraints and CPU resource direction. Exact folds/configurations/budgets in the [ML specification](../ml-forecasting-specification.md) are proposed for M04.1 acceptance. ADRs [016](../decisions/016-global-ml-architecture-and-causal-features.md)-[019](../decisions/019-ml-artifacts-resources-and-source-identity.md) record related decisions. No M04.2 code, installation, lock edit, download, training, feature dataset, Phase 03 replay, push or merge is part of M04.1.
+The owner approved global direct horizons, approach C, baseline-only inputs/targets, the ML01/ML02/ML03/U01 registry, bounded features/ablations, nonnegative ML constraints and CPU resource direction. Exact folds/configurations/budgets in the [ML specification](../ml-forecasting-specification.md) were formally accepted at ddc81a7. ADRs [016](../decisions/016-global-ml-architecture-and-causal-features.md)-[019](../decisions/019-ml-artifacts-resources-and-source-identity.md) record related decisions. No M04.2 code, installation, lock edit, download, training, feature dataset, Phase 03 replay, push or merge is part of M04.1.
 
 ## Scope and fixed sequencing
 
@@ -50,17 +50,17 @@ Retain candidate configurations/scores/support/resource/failure records, freeze 
 
 ## Dependency, data and debt gates
 
-- Scikit-learn and LightGBM are approved in principle, not installed. Later authorized resolution must preserve existing locked numerical packages where possible, inspect any conflict, select released CPU wheels and verify Python 3.12 Windows/Ubuntu sparse/categorical/objective/serialization behavior. M04.1 performs only metadata compatibility assessment.
+- Stage A installed approved scikit-learn 1.9.1/LightGBM 4.7.0 and necessary transitives after a constrained compatibility solve. All prior lock versions are unchanged; Windows sparse/native-objective/serialization checks passed. New Ubuntu execution remains unverified.
 - No 2026 data download in M04.1. Later acquisition is serial from the official source; reject unsupported schema changes rather than silently altering target semantics. New baseline-only Q1 publication is immutable with complete source/reference/exclusion/grid/coverage/DST provenance.
 - TD-13: new explicitly versioned exact-plus-CRLF-normalized source identity for Phase 04 only; preserve legacy byte fingerprints and reader behavior. Exact frozen replay is not required merely to compare saved accepted results.
 - TD-15: bounded explicit reference override with mandatory original digest/snapshot checks when required; no manifest mutation.
 - TD-14: defer while alpha remains 1.0; another alpha would require independent recurrence verification before claims.
 
-## M04.1 completion and remaining decisions
+## Accepted authority and remaining gates
 
-The architecture direction is authorized. Exact folds, candidates, selection/fallback/quantile policies, resource envelopes and ADR contract details are formally accepted. Owner confirmation of 2026 non-exposure is recorded above; access remains gated on M04.9 and freezing. Later implementation, installation/lock edits and serial acquisition require explicit authority. No material inconsistency currently requires reopening Phase 02/03.
+The architecture direction is authorized. Exact folds, candidates, selection/fallback/quantile policies, resource envelopes and ADR contract details are formally accepted. Owner confirmation of 2026 non-exposure is recorded above; access remains gated on M04.9 and freezing. Stage A implementation/installation authority is fulfilled; M04.6 onward and 2026 acquisition remain unauthorized. No material inconsistency currently requires reopening Phase 02/03.
 
-M04.1 readiness means a concrete implementation plan with no forecasting code, generated features, dependency changes or new data. It does not claim that ML convergence, compatibility, runtime, memory or predictive performance has been verified. Stop after the local documentation commit and completion report; await approval before M04.2.
+M04.1 was documentation only. Stage A subsequently implemented the approved interfaces and measured bounded January features/pilots. Full-fold feasibility, performance comparisons and new Ubuntu execution remain unverified. Stop after the Stage A completion report and local milestone commit; await approval before M04.6.
 
 ## Stage A execution progress
 
@@ -70,3 +70,7 @@ M04.1 readiness means a concrete implementation plan with no forecasting code, g
 - M04.3 complete: versioned scopes/folds/datasets/source identity/reference override; full 283-test checkpoint (97.38%) plus 18 targeted final-contract tests and canonical readback; January v3 evidence 195,409 rows/64 features, 2.2366455s, peak RSS 280,756,224 bytes. Experimental fits 0/55. M04.4 next.
 
 - M04.4 complete: approved dependencies resolved/installed with all previous locks preserved; sparse Ridge/NPZ/JSON interfaces, one completed pilot (11,488 rows, 0.2740456s fit, native peak RSS 280,092,672 bytes), worker PID guard corrected. 291 tests in 55.93s, 96.57% coverage; Ruff passed. Fits 1/55; M04.5 next.
+
+- M04.5 complete: native L1/Poisson adapters, approved candidate maps, declared development support/fixed-iteration guards and text serialization. Two T1/F03/h1 pilots completed at 100 rounds: L1 fit 0.2729321s/peak RSS 274,616,320 bytes; Poisson 0.2575393s/279,465,984 bytes. Final full suite 299 tests in 59.96s, 96.17% coverage; Ruff passed (final formatting check: 124 files already formatted), followed by two targeted resource-limit tests. All 108 Phase 02 and 120 Phase 03 test artifact hashes match. Experimental fits 3 completed/55 total, 52 remaining; one blocked preflight consumed no fit. Stage A stops here.
+
+See [Stage A verification report](../research/014-phase04-stage-a-verification.md) for implemented interfaces, real commands/results, scratch corrections and limitations, and [storage retention](phase-04-stage-a-storage-retention.md) for exact generated paths/sizes. M04.6-M04.8 need owner authorization; no final evaluation or 2026 access has occurred.

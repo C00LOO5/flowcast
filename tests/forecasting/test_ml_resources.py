@@ -33,6 +33,18 @@ def test_native_memory_and_bounded_subprocess(tmp_path):
         require_worker_pid=True,
     )
     assert worker["sampled_peak_rss_bytes"] > 20_000_000
+    limited_code = code.replace(
+        repr(str(tmp_path / "worker/worker-pid.json")),
+        repr(str(tmp_path / "limited/worker-pid.json")),
+    )
+    limited = run_bounded(
+        [sys.executable, "-c", limited_code],
+        tmp_path / "limited",
+        minimum_available=0,
+        rss_limit=15 * 1024**2,
+        require_worker_pid=True,
+    )
+    assert limited["status"] == "interrupted_resource_limit"
 
 
 def test_resource_and_process_failure_paths(tmp_path):

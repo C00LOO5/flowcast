@@ -43,13 +43,18 @@ def child(model_id, destination, dataset):
         pd.concat(features, ignore_index=True), pd.concat(labels, ignore_index=True), metadata
     ).validate()
     prepared = perf_counter()
-    if model_id != "ML01":
-        raise ValueError("Unsupported Stage A pilot")
-    model = fit_ridge(data, RidgeConfig(max_iter=200), pilot=True)
+    if model_id == "ML01":
+        model = fit_ridge(data, RidgeConfig(max_iter=200), pilot=True)
+        loader = load_ridge
+    else:
+        from flowcast.forecasting.trees import TreeConfig, fit_tree, load_tree
+
+        model = fit_tree(data, TreeConfig(model_id=model_id), mode="pilot", iterations=100)
+        loader = load_tree
     fitted = perf_counter()
     check_features = data.features.iloc[:512]
     manifest = model.save(destination / "model", check_features)
-    restored = load_ridge(destination / "model")
+    restored = loader(destination / "model")
     check = verify_roundtrip(model.predict(check_features), restored.predict(check_features))
     prediction = model.predict(data.features)
     report = {
@@ -65,6 +70,7 @@ def child(model_id, destination, dataset):
         "total_seconds": perf_counter() - started,
         "memory": memory_snapshot(),
         "clipped": int(prediction.clipped.sum()),
+        "clipping_frequency": float(prediction.clipped.mean()),
         "coverage": float(prediction.prediction_available.mean()),
         "raw_min": float(prediction.raw_prediction.min()),
         "raw_max": float(prediction.raw_prediction.max()),
@@ -80,7 +86,7 @@ def child(model_id, destination, dataset):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model_id", choices=["ML01"])
+    parser.add_argument("model_id", choices=["ML01", "ML02", "ML03"])
     parser.add_argument("destination", type=Path)
     parser.add_argument(
         "--dataset", type=Path, default=Path("data/processed/phase04-stage-a-january-v3")
