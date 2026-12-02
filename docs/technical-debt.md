@@ -1,5 +1,11 @@
 # FlowCast technical debt
 
+## Phase 04 M04.1 planning checkpoint
+
+Onboarding reproduced TD-13's frozen-source rejection on the clean accepted checkout: eight frozen source files match after CRLF-to-LF normalization, while models.py matches its recorded bytes exactly. The historical table's statement that current fingerprints match describes its original checkpoint, not this later checkout. Original configuration/publication hashes remain intact; accepted results are not invalidated and no replay is required for retained-result comparison.
+
+The proposed [Phase 04 specification](ml-forecasting-specification.md#9-source-identity-portability-and-dependency-compatibility) and ADR 019 define source-identity-v1 for new experiments, recording exact and explicitly CRLF-normalized digests without altering legacy verification. TD-15 is scoped to an explicit reference-path override with mandatory original digest/snapshot validation when needed by the versioned loader. These are planned extensions, not implemented fixes. Original manifests and completed phases remain unchanged. TD-14 stays deferred with alpha1 fixed; no new SES selection is planned. Dependency compatibility and 2026 schema compatibility remain implementation gates, not confirmed defects.
+
 ## Phase 03 local benchmark checkpoint
 
 M03.2-M03.9 and the frozen held-out benchmark are implemented and verified locally. The owner accepted the independent review at 8e45da5 with recommendation **Accept pending hosted CI**; that review gate is satisfied. Phase 03 and M03.10 are formally accepted after verified hosted Windows/Ubuntu CI at 088d2c9, as recorded in acceptance report 013. Reports 008-012 distinguish selection, held-out results, local verification and accepted independent evidence. No material Phase 02 blocker was identified.

@@ -165,13 +165,30 @@ test. The command preserves canonical inputs, verifies selection/source identity
 the completion manifest last. Failed incomplete destinations require inspection and a new
 destination for retry. This command does not establish operational real-time availability.
 
+## Phase 04 machine learning specification
+
+Phase 04 M04.1 documents global direct-horizon Ridge and LightGBM forecasting,
+bounded h1 quantile uncertainty, causal feature contracts and separate 2025 historical
+comparison/2026 generalization experiments. See the [Phase 04 plan](docs/plans/phase-04.md),
+[ML forecasting specification](docs/ml-forecasting-specification.md) and ADRs 016-019.
+Exact methodology is proposed for owner acceptance; M04.2 implementation, dependency
+installation and 2026 acquisition have not begun. November-December 2025 are exposed
+historical evaluation; 2026 outcome non-exposure requires owner confirmation.
+The accepted Phase 02/03 publications and original frozen configuration remain unchanged.
+TD-13 can reject exact frozen CLI replay after line-ending conversion; preserve its original
+fingerprints and consult the [debt register](docs/technical-debt.md) before replay.
+
 ## Limitations
 
 Recorded taxi trips represent observed fulfilled demand rather than total customer demand. Future resource allocation experiments will use explicitly documented simulation assumptions.
 
 ## Project Status
 
-Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 M03.2-M03.9 are implemented and verified locally. The frozen held-out benchmark and local verification are complete; Phase 03 and M03.10 are formally accepted on 2026-12-02 following the [independent review](docs/research/012-phase03-independent-review.md) and verified successful hosted Windows/Ubuntu CI at 088d2c9. See the [formal acceptance record](docs/research/013-phase03-formal-acceptance.md) for exact evidence and approved cleanup. See the [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and [local review record](docs/research/011-phase03-local-review.md).
+Phase 02 is complete. All ten milestones passed their acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), [acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) and [preprocessing specification](docs/preprocessing-specification.md).
+
+Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
+
+Phase 04 M04.1 architecture/methodology documentation is prepared for owner acceptance. Implementation and additional data/dependency work await authorization; see the [Phase 04 plan](docs/plans/phase-04.md).
 
 ## License
 
