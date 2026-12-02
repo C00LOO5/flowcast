@@ -1,9 +1,11 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
-**Status:** M04.1, Stage A and Stage B formally accepted by owner. M04.9 and local M04.10 requirements are complete. Independent review, hosted CI, formal owner acceptance and merge remain separate gates; Phase 04 is not formally closed.
+**Status:** M04.1, Stage A and Stage B accepted; M04.9/local M04.10 complete. Independent review accepted, no blocking findings. Low reporting omission supplemented; implementation correction deferred as TD-16. Hosted Windows/Ubuntu CI and formal owner acceptance pending. Phase 04 is not formally closed.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence
+
+On 2026-12-03 the owner accepted the completed independent review at clean `development/phase-04`, revision `3806e5af95163629e30f0d6ed90216a98f2789fc`: Accept pending hosted CI, Critical0/High0/Medium0/Low1. The owner authorized evidence preservation, supplementary macro uncertainty reporting, documentation, a local commit, branch push and a PR to main for the existing hosted Windows/Ubuntu workflow. This supersedes historical pending-review/no-push authority below. Merge, formal closure, cleanup and Phase 05 remain unauthorized. See [review018](../research/018-phase04-independent-review.md) and [supplement019](../research/019-phase04-validation-uncertainty-supplement.md). Original freeze/generalization hashes are unchanged; 55/55 experimental calls are exhausted. No review/full benchmark was repeated and no experimental fit was added.
 
 On 2026-12-02 the owner formally accepted Stage B at 0a8537f6759f9187d449cb07218a9c1ef6be039d and authorized M04.9 plus local M04.10 completion, serial official January-March2026 acquisition, immutable baseline preprocessing, the 15 reserved full-2025 refits and frozen A/B evaluation. Verified clean development/phase-04 and accepted configuration SHA-256 2aec6cb0483eea21095be4defeaaba8d2a9fc97b2e5665d4e2fa51501c276217; all 15 bundles passed CLI validation. This supersedes historical pending-Stage-C/access statements. No new selection, tuning, additional fits, cleanup, independent-agent review, push, merge or Phase 05 work is authorized.
 

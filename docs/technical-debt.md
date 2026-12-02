@@ -1,5 +1,15 @@
 # FlowCast technical debt
 
+## Phase 04 independent review accepted
+
+The owner accepted [independent review 018](research/018-phase04-independent-review.md): no Critical, High or Medium findings; one Low reporting omission. The independent review gate is satisfied. Hosted Windows/Ubuntu CI and formal owner acceptance remain pending; Phase 04 is not formally closed. Original frozen artifacts and all 55 completed experimental calls remain unchanged.
+
+| ID | Severity | Finding | Treatment | Status |
+|---|---|---|---|---|
+| TD-16 | Low, nonblocking | Validation uncertainty macro summaries omit individual raw/final q10/q50/q90 pinball fields (`ml_uncertainty.py:78`, published through `ml_analysis.py:185`), leaving null fields despite defined per-zone metrics. Predictions, pooled/per-zone losses, selection and final evaluation are unaffected. | [Supplement 019](research/019-phase04-validation-uncertainty-supplement.md) supplies all six defined-zone means from retained per-zone values, independently checked with compensated summation. Preserve the frozen publication. Correct the reporting implementation when this component is next materially revised. | Reporting evidence supplemented; underlying implementation correction deferred. No retraining or recalibration. |
+
+TD-13/TD-15 retain their existing bounded source/reference identity handling and original evidence; TD-14 remains deferred at SES alpha1. No unrelated debt was reopened. Earlier pending-review statements below describe historical checkpoints and are superseded by this entry.
+
 ## Phase 04 Stage C local checkpoint
 
 M04.9 and local M04.10 are complete. TD-13/TD-15 use the existing versioned source identity and digest-validated reference relocation, with original bytes/manifests preserved. Exact A/B execution-source snapshots support strict byte verification after publication/metadata maintenance; no new normalization or silent bypass was introduced. Accepted feature/model/statistical/preprocessing source modules remain unchanged. TD-14 stays deferred at SES alpha1; no new SES setting or alpha search occurred.

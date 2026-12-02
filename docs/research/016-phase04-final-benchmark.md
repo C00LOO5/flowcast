@@ -1,5 +1,7 @@
 # Phase 04 final benchmark: exposed historical comparison and temporal generalization
 
+**Pre-acceptance update, 2026-12-03:** the owner accepted [independent review018](018-phase04-independent-review.md), with no blocking findings. [Supplement019](019-phase04-validation-uncertainty-supplement.md) supplies the six validation raw/final macro quantile pinball losses omitted from the original summary. Original publications, predictions, selection and freeze are unchanged. TD-16's reporting implementation correction is deferred. Hosted Windows/Ubuntu CI and formal owner acceptance remain pending; this update supersedes the historical pending-review status below. Phase 04 is not formally closed.
+
 **Date:** 2026-12-02 (Europe/Berlin). **Status:** M04.9 locally complete; local M04.10 checks passed. Independent review, hosted CI and formal owner acceptance remain separate gates. Phase 04 is not formally closed.
 
 ## Authority and frozen methodology

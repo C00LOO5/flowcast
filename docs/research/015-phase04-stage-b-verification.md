@@ -1,5 +1,7 @@
 # Phase 04 Stage B verification and selection evidence
 
+**Reporting supplement, 2026-12-03:** see [supplement019](019-phase04-validation-uncertainty-supplement.md) for all six individual raw/final macro quantile pinball losses missing from the frozen validation summary. These are defined-zone means from retained per-zone metrics, verified with a second summation method. This leaves original validation publications, model selection and freeze unchanged. [Independent review018](018-phase04-independent-review.md) is owner-accepted; TD-16's underlying reporting correction is deferred.
+
 **Date:** 2026-12-02, Europe/Berlin. **Scope:** M04.6-M04.8 only. Stage A was formally accepted by the owner at e4d7a7b65a63876f69dabff614b792ada6b21752. Starting checkout was clean development/phase-04 at that revision. This report distinguishes validation/development evidence from independent evaluation; no November-December ML comparison or 2026 access is authorized here.
 
 ## Architecture and implemented interfaces

@@ -1,5 +1,25 @@
 # Phase 04 consolidated storage retention checkpoint
 
+## Independent-review retention update, 2026-12-03
+
+The original inventory below remains a historical checkpoint: **74 candidate roots / 260,979,377 logical bytes**, unchanged. The new immutable inventory is `data/processed/phase04-review-retention-v1/inventory.json`, with completion manifest and its measurement script. It remeasured every prior candidate (same bytes/file counts), added the following three roots, and did not follow symbolic links/junctions. **Current proposal:77 roots / 273,830,595 logical bytes**; increment **12,851,218 bytes**. No deletion is authorized or performed; actual recovered space remains **0 bytes**. Physical recovery is not inferred from logical sizes.
+
+| Additional exact candidate path | Logical bytes | Regular files | Skipped links/junctions |
+|---|---:|---:|---:|
+| `E:/github_projects/flowcast/data/tmp/independent-phase04-20261202` | 12,805,994 | 1,066 | 112 |
+| `E:/github_projects/flowcast/data/tmp/independent-phase04-cache` | 29,799 | 4 | 0 |
+| `E:/github_projects/flowcast/data/tmp/phase04-reporting-check-v1` | 15,425 | 1 | 0 |
+
+These are synthetic/corruption test fixtures, pytest cache and the supplementary calculator's synthetic fixture. They are distinct from retained scientific evidence. Regeneration uses the existing regression suite with a fresh workspace `--basetemp`/cache path, or the retained `verify_phase04_reporting.py` in a fresh fixture/publication destination. These instructions are not permission to overwrite evidence or delete anything. Exact-path approval and fresh idle/path/link checks are still required before cleanup; skipped links must not be followed outside the workspace.
+
+**New required evidence:** `data/processed/phase04-independent-review-v1/` retains byte-identical reviewer scripts, numerical results, run output and coverage database, plus original-path/mtime/hash provenance and the preservation script. Original `data/tmp/independent_phase04_review.py`, `independent_phase04_controls.py`, `independent-phase04-results.json`, `independent-phase04-run.txt` and `.coverage-independent-phase04` also remain; none is proposed disposable here. The final scratch scripts are retained unmodified; no missing intermediate failed versions are invented. See [review018](../research/018-phase04-independent-review.md) for all hashes and attribution.
+
+Retain `phase04-validation-uncertainty-supplement-v1` (source identities, zone population, six means and second-method checks), `phase04-reporting-verification-v1` (bounded check results and verifier) and this new inventory publication. All Stage A/B/C inputs, caches needed for reproduction, model bundles, original manifests/freeze and scientific evidence remain protected. TD-16 correction is deferred; neither supplementation nor review authorizes model regeneration under the exhausted55-fit budget.
+
+This measurement checkpoint recorded workspace **6,250,889,399 bytes / 36,540 regular files**, skipping1,115 links/junctions. Existing and newly retained Phase04 derived publications before inventory/report/Git growth totaled **2,213,408,644 bytes**, still below5GiB. The measurement precedes this inventory's own files and subsequent documentation/commit growth; it is not a claim about exact post-commit storage. No broad cleanup or deletion was performed. Independent review is accepted; hosted CI and formal owner acceptance remain pending.
+
+## Earlier Stage C checkpoint
+
 **Date:** 2026-12-02. **Status:** Inventory/proposal only. No deletion authorized or performed.
 
 Measured logical regular-file sizes without following symbolic links/junctions, after all fitting, evaluation, verification and test jobs finished. This checkpoint precedes inventory/report/Git growth; physical recovered disk space is not claimed. Detailed inventory: data/tmp/phase04-stage-c/consolidated-storage.json.

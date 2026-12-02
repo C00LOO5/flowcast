@@ -1,5 +1,7 @@
 # Phase 04 local completion verification
 
+**Pre-acceptance update, 2026-12-03:** the [independent review018](018-phase04-independent-review.md) is owner-accepted, no Critical/High/Medium findings. Reviewer regression327 tests/116.98s/93.00% is distinct from this implementation report's117.03s run. [Supplement019](019-phase04-validation-uncertainty-supplement.md) completes Low TD-16 reporting evidence without changing frozen artifacts; the implementation correction is deferred. Hosted Windows/Ubuntu CI and formal owner acceptance remain pending. Historical pending-review statements below describe the original checkpoint, not the current gate status.
+
 **Date:** 2026-12-02 (Europe/Berlin). **Status:** M04.10 locally complete, pending independent review, hosted CI and formal owner acceptance. Phase 04 is not formally closed.
 
 ## Scope and verification approach
