@@ -59,3 +59,7 @@ TD-01 now has the approved ADR 010 proxy. Partial reporting uncertainty remains 
 | TD-10 | Resolved | Current Windows and Ubuntu hosted regression checks passed on 5253628. | Acceptance evidence is recorded in run 46747470795 and the development log. | M02.10 complete |
 | TD-11 | Low | The monthly-median volume heuristic flags normal overnight troughs. It cannot establish partial vendor reporting. | Investigate hour-of-week and vendor-stratified diagnostics when research needs justify them. Retain all current observations. | Follow-up research |
 | TD-12 | Low | Current preprocessing schema expects all ten financial fields. Older TLC schemas may be incompatible. | Establish versioned input schema contracts before supporting those vintages. | Future data scope |
+
+## M04.3 scoped portability implementation
+
+New Phase 04 source identities explicitly verify exact or CRLF-normalized bytes with visible outcomes, Git identity and runtime versions. Original Phase 03 fingerprints/reader are unchanged; TD-13 legacy replay limitations remain. The new explicit input-scope loader implements TD-15 reference override with mandatory original digest/snapshot checks and original/resolved path provenance; legacy loader behavior remains unchanged. TD-14 is deferred. January v1/v2 outputs are superseded implementation evidence retained pending owner-approved cleanup; v3 is the Stage A publication.

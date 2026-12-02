@@ -1,5 +1,15 @@
 # FlowCast development log
 
+## 2026-12-02 - M04.3 dataset contracts complete
+
+Implemented ml_data.py: explicit baseline input scopes and digest/schema/grid/mask validation, D1/D2/A fitting/evaluation boundaries, separate feature/label batches, nullable integer actuals, fitting cutoff/issuance checks, ordered feature types, unique keys, immutable Parquet parts and manifest-last publication/readback. Cross-part overlap/inconsistent scopes and unexpected inventory are rejected. source-identity-v1 records exact and CRLF-normalized digests, Git revision/tree/dirty state and runtime versions; line-ending portability is visible and legacy checks remain unchanged. The new loader's explicit reference override enforces original SHA-256/snapshot without editing manifests (TD-15 scoped extension).
+
+Full Windows suite before final publication-contract strengthening: 283 tests in 64.13s, 97.38% coverage. After adding cross-part/inventory/provenance checks, 18 targeted dataset tests passed in 4.02s and canonical readback matched all 195,409 rows. Ruff lint/format passed (114 files). A fixture-import alias was removed by automatic lint fixing during a targeted run, causing one fixture-not-found error; an explicit fixture wrapper corrected it and the rerun passed. Final Stage A regression will cover the final code together.
+
+Bounded canonical measurement command: .venv/Scripts/python.exe -B scripts/measure_ml_features.py data/processed/phase04-stage-a-january-v3. January baseline only, all 263 zones, F05/h1, 168-hour chunks: 195,409 rows, 64 features, five parts, 6,932,453 publication bytes; 0.0610751s loading, 2.1755701s feature/publication, 2.2366455s total, Windows lifetime peak RSS 280,756,224 bytes including imports/loading/publication. No full-year performance extrapolation is claimed. Resource report is data/tmp/phase04-stage-a/phase04-stage-a-january-v3-measurement.json. All v3 parts were read back with source/artifact identity and contract checks.
+
+Retain superseded January v1/v2 outputs (roughly 6.93 MB each) pending exact cleanup approval. v1's wrapper wrote a diagnostic after the completion manifest; the corrected wrapper writes measurement evidence outside publications. v2 preceded final cross-part/source-provenance strengthening; v3 is the accepted Stage A input publication. No original data were modified or deleted. Experimental fits remain 0/55. M04.4 is next; no tuning, historical comparison or 2026 access occurred.
+
 ## 2026-12-02 - M04.2 causal features complete
 
 Implemented features.py with 64 ordered registry fields, cumulative F01-F05 contracts and one shared single-origin/batch DuckDB builder. Every window ends at its origin; 672 positions mean [origin-671h,origin]. The builder validates baseline/masks/grid/reference, rejects premature issuance, keeps exact UTC lags and local target calendars, distinguishes partial geographical reporting from complete aggregates, and never joins scoring labels. Managed connections reuse the existing resource helper without modifying completed forecasting/preprocessing modules.
