@@ -1,6 +1,6 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
-**Status:** M04.1 formally accepted by owner. Stage A (M04.2-M04.5) locally complete with verification and three bounded pilots; owner Stage A acceptance pending. M04.6 onward remain unauthorized.
+**Status:** M04.1 formally accepted by owner. Stage A (M04.2-M04.5) locally complete with verification and three bounded pilots; Stage A formally accepted. Stage B M04.6-M04.8 authorized and in progress; M04.9 onward remain unauthorized.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence
@@ -74,3 +74,9 @@ M04.1 was documentation only. Stage A subsequently implemented the approved inte
 - M04.5 complete: native L1/Poisson adapters, approved candidate maps, declared development support/fixed-iteration guards and text serialization. Two T1/F03/h1 pilots completed at 100 rounds: L1 fit 0.2729321s/peak RSS 274,616,320 bytes; Poisson 0.2575393s/279,465,984 bytes. Final full suite 299 tests in 59.96s, 96.17% coverage; Ruff passed (final formatting check: 124 files already formatted), followed by two targeted resource-limit tests. All 108 Phase 02 and 120 Phase 03 test artifact hashes match. Experimental fits 3 completed/55 total, 52 remaining; one blocked preflight consumed no fit. Stage A stops here.
 
 See [Stage A verification report](../research/014-phase04-stage-a-verification.md) for implemented interfaces, real commands/results, scratch corrections and limitations, and [storage retention](phase-04-stage-a-storage-retention.md) for exact generated paths/sizes. M04.6-M04.8 need owner authorization; no final evaluation or 2026 access has occurred.
+
+## Stage B owner authority
+
+On 2026-12-02 the owner formally accepted Stage A at e4d7a7b65a63876f69dabff614b792ada6b21752 and authorized M04.6-M04.8 sequential implementation, verification, up to 37 additional experimental fits and local milestone commits. Three Stage A fits are consumed; 15 calls remain reserved for Stage C. First scheduled D1 Ridge alpha1 fit is the full-scale checkpoint, not an extra pilot. No 2026 access, November-December ML comparison, full-2025 refit, cleanup, push or merge is authorized. This supersedes historical pending-Stage-B statements above.
+
+- M04.6 complete: 18/18 scheduled fits, zero failures/interruptions. R03/alpha10000, ML02 T3/749 rounds, ML03 T3/1000 rounds selected by pooled two-fold h1 F03 MAE. 304-test full regression (64.04s, 92.04%) and targeted readback controls passed; max native peak RSS 3,405,111,296 bytes. Immutable development-selection-v1 and auditable fit ledger retained. Calls consumed 21/55, with 19 Stage B and 15 Stage C remaining. M04.7 next.
