@@ -68,3 +68,5 @@ M04.1 readiness means a concrete implementation plan with no forecasting code, g
 - M04.2 complete: 64-field causal registry/builder; 265 tests, 97.32% coverage in 61.31s; Ruff passed. Experimental fits 0/55. M04.3 next.
 
 - M04.3 complete: versioned scopes/folds/datasets/source identity/reference override; full 283-test checkpoint (97.38%) plus 18 targeted final-contract tests and canonical readback; January v3 evidence 195,409 rows/64 features, 2.2366455s, peak RSS 280,756,224 bytes. Experimental fits 0/55. M04.4 next.
+
+- M04.4 complete: approved dependencies resolved/installed with all previous locks preserved; sparse Ridge/NPZ/JSON interfaces, one completed pilot (11,488 rows, 0.2740456s fit, native peak RSS 280,092,672 bytes), worker PID guard corrected. 291 tests in 55.93s, 96.57% coverage; Ruff passed. Fits 1/55; M04.5 next.
