@@ -119,3 +119,33 @@ checks8 passed/3.70s after import ordering correction. Ruff lint/format passed. 
 and preserved-before evidence is under data/processed/phase05-backend-verification-v1.
 The catalog pins293 files/42 capabilities at this milestone. No estimator was fitted.
 M05.3 proceeds under the existing checkpoint B authority.
+
+## M05.3 historical and geographical access, 2026-12-03
+
+Implemented bounded projected DuckDB reads, exact UTC/mask validation, cross-year origin
+context, explicit local-calendar aggregation, and verified retained-artifact/geometry access.
+Hourly span and row limits reject before file access. Focused16 tests passed/3.40s.
+Real readback includes autumn unavailable counts,25-hour incomplete day, December zone1
+monthly712 pickups on744 available hours, and672×263 cross-year history. Full regression
+evidence follows in the development log.
+
+Official TLC boundary ZIP acquired2026-12-03T08:32:26Z from
+https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip,1022574 bytes,
+SHA-256 f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17.
+Requests received403 from the official HTML page; browsing verified its exact archive link,
+and the authorized direct archive request succeeded. Original bytes/status/headers retained.
+Isolated pyshp3.1.11/pyproj3.8.0/Shapely2.2.0 convert observed EPSG2263 to WGS84 lon/lat,
+network grids disabled, stated transform accuracy4m. All263 unique IDs, Newark, source/
+derived geometry validity and borough metadata reconcile; no missing/duplicate/unexpected
+IDs, no264/265, no repair or simplification. Shapely emitted a deprecation warning for
+ops.transform; execution succeeded and the exact conversion outputs remain immutable.
+GeoJSON3871682 bytes/SHA-256 e04a9fcee14b03e2dd88ee77ab8a7196ef48bfcfd47bce973a01bea2ceec887a.
+Publication manifest236acbf7ee3b23d666ec08c7d779e360e35252486a62bcea406439c539e7d7a2.
+Original/source-page/acquisition/attribute/conversion evidence retained under ignored
+data/reference/taxi-zones-v1. Applicable NYC terms/attribution recorded; no standalone
+redistribution license established and no external redistribution authorized/performed.
+Catalog now300 pinned files/43 capabilities. No scientific dependency/source/artifact change.
+
+M05.3 full combined regression:343 passed in118.98s,91.62% combined statement/branch
+coverage; Ruff lint and190-file formatting passed. No training or full scientific
+evaluation populations were rerun. M05.4 proceeds under checkpoint B authority.

@@ -49,6 +49,8 @@ class Catalog:
         return safe_path(root, item.path)
 
     def verify(self, key):
+        if key not in self.entries:
+            raise unavailable(key, "artifact_missing")
         item, path = self.entries[key], self.path(key)
         for dependency in item.dependencies:
             self.verify(dependency)

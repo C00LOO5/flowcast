@@ -5281,6 +5281,69 @@
       "role": "statistical_replay",
       "dependencies": [],
       "metadata": {}
+    },
+    "geometry": {
+      "root": "reference",
+      "path": "taxi-zones-v1/manifest.json",
+      "sha256": "236acbf7ee3b23d666ec08c7d779e360e35252486a62bcea406439c539e7d7a2",
+      "role": "geometry",
+      "dependencies": [
+        "geometry-acquisition-json",
+        "geometry-attribute-reconciliation-json",
+        "geometry-conversion-report-json",
+        "geometry-source-page-html",
+        "geometry-source-bin",
+        "geometry-zones-geojson"
+      ],
+      "metadata": {}
+    },
+    "geometry-acquisition-json": {
+      "root": "reference",
+      "path": "taxi-zones-v1/acquisition.json",
+      "sha256": "03b94c28f07172c6a09fc6f774e38bed134133046daa6f5262d9650390bd2579",
+      "role": "geometry",
+      "dependencies": [],
+      "metadata": {}
+    },
+    "geometry-attribute-reconciliation-json": {
+      "root": "reference",
+      "path": "taxi-zones-v1/attribute-reconciliation.json",
+      "sha256": "a73ea6f55782bd67f0bac5edd2a8b02dd59f37a3cbf71612928992ebc536890e",
+      "role": "geometry",
+      "dependencies": [],
+      "metadata": {}
+    },
+    "geometry-conversion-report-json": {
+      "root": "reference",
+      "path": "taxi-zones-v1/conversion-report.json",
+      "sha256": "0a46054061bea2a99435cb8142d544944c0ee9f6cfe575e34454484ef0bd2d7e",
+      "role": "geometry",
+      "dependencies": [],
+      "metadata": {}
+    },
+    "geometry-source-page-html": {
+      "root": "reference",
+      "path": "taxi-zones-v1/source-page.html",
+      "sha256": "825a6f3d126bd613ec5e8b7ce34b4184d3b9b67fe4176ca1fcb0971c33dd4232",
+      "role": "geometry",
+      "dependencies": [],
+      "metadata": {}
+    },
+    "geometry-source-bin": {
+      "root": "reference",
+      "path": "taxi-zones-v1/source.bin",
+      "sha256": "f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17",
+      "role": "geometry",
+      "dependencies": [],
+      "metadata": {}
+    },
+    "geometry-zones-geojson": {
+      "root": "reference",
+      "path": "taxi-zones-v1/zones.geojson",
+      "sha256": "e04a9fcee14b03e2dd88ee77ab8a7196ef48bfcfd47bce973a01bea2ceec887a",
+      "role": "geometry",
+      "dependencies": [],
+      "metadata": {}
     }
   },
   "capabilities": {
@@ -5553,6 +5616,9 @@
     ],
     "validation-supplement": [
       "validation-supplement"
+    ],
+    "geometry": [
+      "geometry"
     ]
   }
 }
