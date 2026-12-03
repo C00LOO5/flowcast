@@ -32,8 +32,8 @@ def registry(tmp_path, monkeypatch):
     data = {
         "feature_contract": config["feature_contract"],
         "role": "training",
-        "fit_start": "2025-01-01T05:00Z",
-        "fit_end": "2026-01-01T05:00Z",
+        "fit_start": "2025-01-01T05:00:00Z",
+        "fit_end": "2026-01-01T05:00:00Z",
         "input_provenance": {
             "publications": [
                 {
@@ -83,10 +83,10 @@ def test_frozen_identity_cache_bounds_and_scope(registry):
     assert len(r.cache) == 3 and f"{FULL}-ML03-h01" not in r.cache
     assert r.get(ORIGINAL, "ML03-h01").digest == "ML03-h01"
     r.close()
-    data["fit_end"] = "2026-02-01T05:00Z"
+    data["fit_end"] = "2026-02-01T05:00:00Z"
     with pytest.raises(AppError):
         r.get(FULL, "ML03-h01")
-    data["fit_end"] = "2026-01-01T05:00Z"
+    data["fit_end"] = "2026-01-01T05:00:00Z"
     index = json.loads(location.read_text())
     index["models"]["ML03-h01"]["path"] = "../escape"
     location.write_text(json.dumps(index))
@@ -105,3 +105,27 @@ def test_index_configuration_and_registry_rejection(registry):
     location.write_text(json.dumps(index))
     with pytest.raises(AppError):
         r.get(FULL, "ML03-h01")
+
+
+def test_saved_statistics_immutable_scope_and_shape(registry, tmp_path):
+    import numpy as np
+    from flowcast_app.registry import CUTOFF
+
+    r, _, _ = registry
+    path = tmp_path / "statistics.npz"
+
+    def save(zones):
+        np.savez(path, zones=zones, zone_mean=np.ones(263), calendar_mean=np.full((168, 263), 2.0))
+
+    save(np.arange(1, 264))
+    r.catalog.verify = lambda key: path
+    for version in (FULL, ORIGINAL):
+        fitted = r.fitted(version)
+        assert fitted.training_end == CUTOFF[version] - __import__("pandas").Timedelta(hours=1)
+        assert r.fitted(version) is fitted
+        with pytest.raises(ValueError):
+            fitted.zone_mean[0] = 99
+    r.close()
+    save(np.arange(263))
+    with pytest.raises(AppError):
+        r.fitted(FULL)

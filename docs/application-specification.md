@@ -1,8 +1,9 @@
 # FlowCast application specification
 
-**Version:** 1.0, M05.1, 2026-12-03. **Status:** Owner-approved architecture direction;
-this detailed specification awaits checkpoint A acceptance. Documentation only is
-authorized. M05.2, installation, downloads and checkout-policy changes are not authorized.
+**Version:** 1.0, M05.1, 2026-12-03. **Status:** Accepted at checkpoint A.
+Checkpoint B backend implementation is authorized; M05.2/M05.3 completed locally and
+M05.4/M05.5 are in progress. Historical prospective instructions below retain their
+original milestone context; current authority is recorded in the Phase05 plan.
 
 This document owns product behavior, scientific serving and artifact lifecycle.
 The [API specification](api-specification.md) owns HTTP contracts; the

@@ -2,6 +2,7 @@
 
 import json
 import shutil
+from datetime import UTC, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -90,12 +91,21 @@ class Catalog:
             raise AppError(404, "resource_not_found", "Unknown provenance identity.")
         self.verify(key)
         entry = self.entries[key]
+        metadata = dict(entry.metadata)
+        for field in ("fit_start", "fit_end", "selection_available_at_utc"):
+            if field in metadata:
+                metadata[field] = (
+                    datetime.fromisoformat(metadata[field])
+                    .astimezone(UTC)
+                    .isoformat()
+                    .replace("+00:00", "Z")
+                )
         return {
             "id": key,
             "role": entry.role,
             "sha256": entry.sha256,
             "parent_ids": entry.dependencies,
-            **entry.metadata,
+            **metadata,
         }
 
     def import_local(self, source_workspace):

@@ -15,8 +15,14 @@ from flowcast_app.errors import unavailable
 
 ORIGINAL = "original-2025-jan-aug"
 FULL = "full-2025"
-CUTOFF = {ORIGINAL: pd.Timestamp("2025-09-01T04:00Z"), FULL: pd.Timestamp("2026-01-01T05:00Z")}
-EARLIEST = {ORIGINAL: pd.Timestamp("2025-11-01T03:00Z"), FULL: pd.Timestamp("2026-01-01T04:00Z")}
+CUTOFF = {
+    ORIGINAL: pd.Timestamp("2025-09-01T04:00:00Z"),
+    FULL: pd.Timestamp("2026-01-01T05:00:00Z"),
+}
+EARLIEST = {
+    ORIGINAL: pd.Timestamp("2025-11-01T03:00:00Z"),
+    FULL: pd.Timestamp("2026-01-01T04:00:00Z"),
+}
 
 
 class Registry:
@@ -69,7 +75,7 @@ class Registry:
                     or data["feature_contract"] != config["feature_contract"]
                     or data["role"] != "training"
                     or pd.Timestamp(data["fit_end"]) != CUTOFF[FULL]
-                    or pd.Timestamp(data["fit_start"]) != pd.Timestamp("2025-01-01T05:00Z")
+                    or pd.Timestamp(data["fit_start"]) != pd.Timestamp("2025-01-01T05:00:00Z")
                     or len(scopes) != 1
                     or scopes[0]["periods"] != [f"2025-{m:02}" for m in range(1, 13)]
                     or scopes[0]["manifest_sha256"]

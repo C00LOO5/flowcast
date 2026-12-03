@@ -125,3 +125,10 @@ New Phase 04 source identities explicitly verify exact or CRLF-normalized bytes 
 ## Stage A completion checkpoint
 
 TD-13 and TD-15 scoped new-interface implementations are verified; original legacy source fingerprints/loader and publications remain unchanged. Exact old replay still has its documented portability limitations; no legacy benchmark was rerun. TD-14 is deferred with alpha1 fixed. The Windows venv launcher RSS observation was corrected with a worker PID handshake and synthetic allocation/termination checks; it is not an unresolved production defect. Ridge's original supervisor sample remains launcher-only evidence, with a separate valid native worker peak. Full-fold resources/performance and fresh Ubuntu execution are unverified, not fabricated successful results or confirmed defects. See report 014 and the Stage A retention inventory for retained evidence and superseded outputs; no cleanup has been performed.
+
+## Checkpoint B tooling warnings
+
+| ID | Severity | Finding and treatment | Status |
+|---|---|---|---|
+| TD-18 | Low | Locked Starlette1.10.0 warns its httpx0.29.0 TestClient path is deprecated. Current synthetic/real HTTP tests pass. Consider the supported replacement transport during a later dependency maintenance change, preserving scientific httpx identity. | Nonblocking; no suppression/version bypass. |
+| TD-19 | Low | Isolated Shapely2.2.0 warns about ops.transform used by the one-off geographical converter. All263 original/derived geometries passed and conversion evidence is retained. Use supported API when creating a future authorized geographical version; do not overwrite v1. | Nonblocking tooling maintenance. |

@@ -1,7 +1,8 @@
 # FlowCast API specification
 
-**Version:** `phase05-api-v1`, 2026-12-03, M05.1. **Status:** Contract specification
-awaiting checkpoint A acceptance; no endpoints are implemented by this document.
+**Version:** `phase05-api-v1`, 2026-12-03, M05.1. **Status:** Accepted at checkpoint A;
+ten endpoints implemented locally in M05.4. This document defines their contract, while
+checkpoint B verification records actual acceptance evidence.
 The [application specification](application-specification.md) owns model/artifact,
 scientific and UI behavior. [ADR022](decisions/022-api-bounds-and-local-resources.md)
 records bounds/resources. `/api/v1` versions product HTTP behavior independently from

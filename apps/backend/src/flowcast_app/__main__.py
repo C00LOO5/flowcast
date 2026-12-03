@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import logging
 from pathlib import Path
 
 from flowcast_app.catalog import Catalog
@@ -28,6 +29,8 @@ def main():
 
         from flowcast_app.http import create_app
 
+        logging.basicConfig(level=logging.INFO, format="%(message)s")
+
         uvicorn.run(create_app(settings), host="127.0.0.1", port=args.port, workers=1)
     else:
         catalog = Catalog(settings)
@@ -36,7 +39,11 @@ def main():
                 parser.error("--source-workspace required for import")
             result = catalog.import_local(args.source_workspace)
         else:
-            result = {"catalog_sha256": catalog.identity, "capabilities": catalog.statuses()}
+            from flowcast_app.service import Services
+
+            services = Services(settings)
+            result = {"catalog_sha256": catalog.identity, **services.readiness()}
+            services.close()
         print(json.dumps(result, indent=2))
 
 

@@ -149,3 +149,34 @@ Catalog now300 pinned files/43 capabilities. No scientific dependency/source/art
 M05.3 full combined regression:343 passed in118.98s,91.62% combined statement/branch
 coverage; Ruff lint and190-file formatting passed. No training or full scientific
 evaluation populations were rerun. M05.4 proceeds under checkpoint B authority.
+
+## M05.4 forecast-serving API, 2026-12-03
+
+Implemented all ten approved product endpoints with typed Pydantic contracts, worker-thread
+execution, admission/backpressure, request IDs/logging, JSON-safe errors and responsive health.
+Forecasts reuse accepted feature/model functions and saved statistical summaries. B02/B06
+replay isolated full history, B03/B04 preserve exact seasonal references, F04 single-zone
+responses retain all-zone context. Original/full-year gates derive issuance server-side.
+U01 h1 is separately identified; no training/fitting/ML fallback or scientific publication.
+Retained replay is read-only and validation remains diagnostics; evaluation reads accepted
+support/scales and TD16 supplement. Catalog/provenance expose verified identities without
+workstation paths. Native frontend implementation remains unauthorized.
+
+Permissioned real HTTP smoke passed all ten endpoints, including geometry304, A/validation
+replay, actual uncertainty supplement and computed ML03/B05+U01. First sandbox attempts
+stalled in Python Windows event-loop socketpair creation before application startup;
+faulthandler located it, own stalled processes were interrupted, permissioned execution
+succeeded. Direct lifecycle construction took about5.14s in a diagnostic run, not a
+performance-tail benchmark. Synthetic41-test run passed/28.55s, app-only combined87.82%.
+First full combined run368 passed/130.52s but89.77% missed the unchanged90% gate.
+Added saved-statistics immutable-array/shape/zone and successful/failed lifecycle tests;
+a misplaced test block was corrected after lint detection. Targeted five integrity/lifecycle
+tests passed/2.69s. Final full regression evidence is recorded separately below.
+Starlette warns that its existing httpx test-client path is deprecated; it remains
+functional at the locked versions. No package upgrade/bypass was used to hide the warning.
+
+M05.4 final combined regression371 passed/164.37s/92.34% statement+branch coverage;
+unchanged90% gate passed, Ruff lint and199-file formatting passed. The prior89.77%
+run remains recorded. Catalog generation is byte-idempotent, identity
+b3e68de594df97e0f11117e4546de4ac79910bb4279b654abd9ee2f760228608.
+M05.4 is locally complete; M05.5 bounded parity/performance verification follows.

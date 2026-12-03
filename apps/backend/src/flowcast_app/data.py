@@ -1,6 +1,7 @@
 """Bounded historical access with origin-only inference context and explicit masks."""
 
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -10,12 +11,16 @@ from flowcast.forecasting.data import SCHEMA, Panel
 from flowcast.forecasting.protocol import TIMEZONE
 from flowcast_app.errors import AppError
 
-START = pd.Timestamp("2025-01-01T05:00Z")
-END = pd.Timestamp("2026-04-01T04:00Z")
+START = pd.Timestamp("2025-01-01T05:00:00Z")
+END = pd.Timestamp("2026-04-01T04:00:00Z")
 
 
 def hour(value):
     try:
+        if isinstance(value, str) and not re.fullmatch(
+            r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)", value
+        ):
+            raise ValueError("RFC3339 UTC required")
         value = pd.Timestamp(value)
         if (
             value.tzinfo is None
@@ -240,6 +245,14 @@ class Artifacts:
             ).fetchdf()
 
     def geometry(self):
+        if "geometry" not in self.catalog.capabilities:
+            raise AppError(
+                503,
+                "capability_unavailable",
+                "Validated geometry is unavailable.",
+                capability_id="geometry",
+                reason="artifact_missing",
+            )
         self.catalog.require("geometry")
         manifest = json.loads(self.catalog.verify("geometry").read_text())
         key = self.key("reference", "taxi-zones-v1/zones.geojson")

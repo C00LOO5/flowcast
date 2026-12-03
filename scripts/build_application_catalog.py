@@ -65,6 +65,7 @@ def build():
             child = add(
                 key + "-" + hashlib.sha256(name.encode()).hexdigest()[:12], child_path, role
             )
+            entries[child]["metadata"]["publication_id"] = anchor
             if entries[child]["sha256"] != digest:
                 raise ValueError("Publication child mismatch")
             entries[anchor]["dependencies"].append(child)
@@ -82,6 +83,18 @@ def build():
             metadata={"policy": "baseline"},
         )
         manifest = json.loads((processed / directory / "manifest.json").read_text())
+        entries[anchor]["metadata"].update(
+            {
+                "schema_version": manifest["schema_version"],
+                "coverage_policy": manifest["coverage_policy"],
+                "timezone": "America/New_York",
+                "reference_sha256": manifest["reference"]["sha256"],
+                "sources": [
+                    {"period": month["period"], "sha256": month["sha256"]}
+                    for month in manifest["months"]
+                ],
+            }
+        )
         parts = []
         for month in manifest["months"]:
             period = month["period"]
@@ -95,6 +108,7 @@ def build():
                 entries[part]["sha256"]
                 == manifest["artifact_hashes"][f"baseline/{period}/utc.parquet"]
             )
+            entries[part]["dependencies"] = [anchor, "reference"]
             parts.append(part)
         capabilities[anchor] = ["reference", anchor, *parts]
     b = "phase04-stage-b-v1"
@@ -113,7 +127,7 @@ def build():
         anchor = publication("statistics-manifest-" + version, relative, "statistics")
         stats = add("statistics-" + version, Path(relative) / "statistics.npz", "statistics")
         entries["statistics-" + version] = dict(entries[stats])
-        entries[anchor]["dependencies"] = list(set(entries[anchor]["dependencies"] + [stats]))
+        entries[anchor]["dependencies"] = sorted(set(entries[anchor]["dependencies"] + [stats]))
         capabilities["statistics:" + version] = ["reference", anchor]
         if version.startswith("original"):
             dependencies.append(anchor)
@@ -207,6 +221,9 @@ def build():
     if geometry.exists():
         manifest = json.loads(geometry.read_text())
         anchor = add("geometry", Path("taxi-zones-v1/manifest.json"), "geometry", "reference")
+        entries[anchor]["metadata"].update(
+            {"acquisition": manifest["acquisition"], "conversion": manifest["conversion"]}
+        )
         for name, digest in manifest["artifact_hashes"].items():
             child = add(
                 "geometry-" + name.replace(".", "-"),

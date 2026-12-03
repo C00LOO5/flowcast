@@ -34,19 +34,21 @@ def historical(tmp_path_factory):
             "sha256": hashlib.sha256(reference.read_bytes()).hexdigest(),
         }
     }
-    times = pd.date_range("2025-10-31T04:00Z", "2025-11-04T05:00Z", freq="h", inclusive="left")
-    times = times.append(
-        pd.date_range("2025-12-03T05:00Z", "2026-01-03T05:00Z", freq="h", inclusive="left")
+    times = pd.date_range(
+        "2025-10-31T04:00:00Z", "2025-11-04T05:00:00Z", freq="h", inclusive="left"
     )
     times = times.append(
-        pd.date_range("2026-03-07T05:00Z", "2026-03-10T04:00Z", freq="h", inclusive="left")
+        pd.date_range("2025-12-03T05:00:00Z", "2026-01-03T05:00:00Z", freq="h", inclusive="left")
+    )
+    times = times.append(
+        pd.date_range("2026-03-07T05:00:00Z", "2026-03-10T04:00:00Z", freq="h", inclusive="left")
     )
     frame = pd.MultiIndex.from_product(
         [times, range(1, 264)], names=["timestamp_utc", "zone_id"]
     ).to_frame(index=False)
     local = frame.timestamp_utc.dt.tz_convert("America/New_York").dt.tz_localize(None)
     ambiguous = local.dt.tz_localize("America/New_York", ambiguous="NaT").isna()
-    coverage = frame.timestamp_utc.ne(pd.Timestamp("2025-12-20T05:00Z"))
+    coverage = frame.timestamp_utc.ne(pd.Timestamp("2025-12-20T05:00:00Z"))
     available = coverage & ~ambiguous
     counts = np.where(frame.zone_id == 1, 0, 7)
     frame["timestamp_local"] = local
