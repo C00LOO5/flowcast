@@ -258,3 +258,10 @@ coverage.xml
 *.tmp
 *.duckdb.tmp/
 /data/tmp/
+
+# Local frontend dependencies, compiled assets and browser evidence
+node_modules/
+/apps/frontend/dist/
+/apps/frontend/coverage/
+/apps/frontend/test-results/
+/apps/frontend/playwright-report/

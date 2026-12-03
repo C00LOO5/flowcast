@@ -1,7 +1,7 @@
 # ADR 023: Frontend, geographical data and native local deployment
 
 **Date:** 2026-12-03. **Status:** Accepted by owner at checkpoint A. Checkpoint B
-backend implementation is authorized; frontend remains a later gate.
+backend locally accepted; owner authorized frontend Checkpoint C on2026-12-03.
 
 ## Context
 
@@ -53,3 +53,14 @@ Node/package compatibility is not yet resolved. WebGL support is required for Ma
 the zone list/table is an accessible fallback. Initial map lacks street context. Dataset
 redistribution rights remain unverified; no data download/installation/external transfer
 occurs in M05.1. Containers, streaming and optimization remain deferred.
+
+## M05.6 implementation
+
+Node24.23.0/npm11, exact npm lock, React19.3.1/TS7/Vite8 foundation verified. The observed
+host Node26 is not the verification baseline. A small maintained OpenAPI exporter emits
+wire types and validation schemas; native fetch validates known field shapes, unions and
+finite/null values before typed views. Untyped catalog metadata has an explicit local
+schema. This avoids a large code-generation system and permits --check drift detection.
+Browser tests use pinned Playwright1.65.2/Chromium159, one worker; actual-artifact visual
+checks remain separate from synthetic CI. Local fonts, CSS and blank geometry-backed
+maps preserve offline rendering. Runtime dependencies remain limited to the approved stack.

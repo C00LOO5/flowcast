@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-03. **Status:** Checkpoint A accepted. Owner authorized backend
 Checkpoint B, M05.2–M05.5; local implementation and verification recorded below.
-Checkpoint C/frontend remains unauthorized.
+Checkpoint B is locally accepted. The owner authorized sequential M05.6–M05.9
+frontend/integration Checkpoint C. M05.10 remains unauthorized.
 
 ## Authority and fixed baseline
 
@@ -10,9 +11,9 @@ The owner accepted the read-only onboarding report and approved the application 
 three product views, model/temporal contracts, dependency isolation, offline map direction,
 native loopback deployment and initial bounds. Starting state was verified clean `main`
 at `69d0bc205f6e36c104905e305be6d16610986124`. Work is on `development/phase-05`.
-Current authority permits sequential backend implementation, isolated dependencies,
-scoped root-lock correction, official geographical acquisition, local verification and
-milestone commits. No push/merge, frontend, training or scientific publication regeneration.
+Current authority additionally permits approved frontend dependencies, browser tooling,
+local screenshots, compiled integration and focused application corrections. No push/merge,
+M05.10, scientific fits, external redistribution or publication regeneration.
 
 Phase04 is formally accepted/closed. Preserve ML03 Poisson/F04/B05, both fitted versions,
 all scientific evidence, TD13/15 behavior and the **55/55 completed** experimental ledger.
@@ -26,7 +27,7 @@ Source of truth: [application specification](../application-specification.md),
 
 ## Milestones and acceptance
 
-Every milestone below has its own bounded scope. Rows beyond M05.5 describe future
+Every milestone below has its own bounded scope. Rows beyond M05.9 describe future
 execution blocks requiring owner authorization. Resources and verification in
 the common rules apply to every implementation row in addition to row-specific details.
 
@@ -218,3 +219,22 @@ for27 exact synthetic/cache candidates totalling91661879 bytes. The local
 [operator guide](../../apps/backend/README.md) provides install/import/verify/start/stop.
 
 Checkpoint B is ready for owner review. Stop; M05.6–M05.9 requires Checkpoint C authority.
+
+## M05.6 foundation, 2026-12-03
+
+Owner accepted B and authorized C; verified clean expected e9f13aa on development/phase-05.
+Installed isolated Node24.23.0 rather than using host26.6.0; exact frontend dependencies
+and npm lock under apps/frontend preserve both Python locks. React19.3.1/TypeScript7.0.2/
+Vite8.4.1/MapLibre6.20.0/ECharts6.1.0/Vitest5.1.2/Playwright1.65.2 resolve and build.
+Small OpenAPI exporter generates tracked TypeScript/schema definitions from actual backend;
+runtime validation precedes typed consumption. Three-view shell, controls/tokens, focus,
+error states and abort+generation guards implemented. Map/chart features follow M05.7–8.
+Six meaningful unit tests and two Chromium159 mocked browser tests pass, desktop1440×1000
+and390×844 without overflow. Strict typecheck/build pass. Initial schema weak-type/CSS
+declaration errors were corrected. Sandbox npm DNS failed; permissioned resolution worked.
+Chromium/Node/tooling remain ignored workspace-local assets. Full regression evidence
+is retained under data/processed/phase05-frontend-verification-v1.
+
+M05.6 full regression375 passed/164.65s/92.95% combined statement+branch coverage;
+unchanged90% gate, Ruff lint/207-file formatting and OpenAPI export drift check pass.
+M05.6 is locally complete; M05.7 proceeds under existing C authority.

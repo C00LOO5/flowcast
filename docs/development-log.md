@@ -1,5 +1,25 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.6 frontend foundation
+
+Owner accepted Checkpoint B locally and authorized M05.6–M05.9. Verified clean expected
+e9f13aa/development/phase-05. Node24.23.0 installed in ignored workspace tooling; host
+Node26 unchanged. Separate exact frontend package-lock; no Python lock/source changes.
+Actual OpenAPI inspected/captured and used for lightweight generated TypeScript/schema
+contracts with runtime validation. React shell/navigation/tokens, error/loading states,
+focus, UTC labels, typed fetch and stale/cancel guards established. Approved packages
+and pinned Chromium159 installed; npm sandbox DNS failure retried through permissioned
+network. First strict build exposed schema weak-type and CSS declaration errors, fixed
+with schema title support and Vite ambient types. Six Vitest and two mocked Chromium
+tests pass; real scientific/map verification follows later milestones. No fabricated data
+is shown by the application; CI fixtures are explicit synthetic responses. Full regression
+results follow in the milestone record. No frontend/cloud release, scientific fits or deletion.
+
+M05.6 full scientific+backend regression375 passed/164.65s/92.95% combined coverage.
+Unchanged90% gate, Ruff lint/207-file formatting and schema drift check pass. Foundation
+build239.45kB JS/76.24kB CSS before later map/chart code; gzip73.43/11.80kB. No claim
+of completed geographical/forecast interactions at this foundation milestone.
+
 ## 2026-12-03 - M05.5 and local Checkpoint B completion
 
 Owner-authorized M05.2–M05.5 completed sequentially on development/phase-05. Previous
