@@ -4,8 +4,9 @@
 ## Phase 05 local application
 
 Phase 04 is accepted and administratively closed. The owner formally accepted all
-Phase 05 milestones, including M05.10. Administrative closure is pending regular PR5
-merge, exact-head/merged-main CI and verified storage retention.
+Phase 05 milestones, including M05.10. Phase05 administrative closure checks are complete: regular PR5 merge, merged-main CI
+and approved-only retention verification passed. The closure documentation follows the
+required follow-up PR and final-main CI gates.
 See [formal acceptance025](docs/research/025-phase05-formal-acceptance.md),
 [independent review023](docs/research/023-phase05-independent-review.md),
 [remediation024](docs/research/024-phase05-targeted-remediation.md) and the
@@ -238,3 +239,11 @@ Phase 04 and M04.10 are **formally accepted and complete** on2026-12-03. See [fo
 ## License
 
 MIT License for original project code. Third-party datasets remain subject to their respective terms.
+
+
+Phase05 is formally accepted and administratively verified closed: PR5 two-parent merge
+07e2def, hosted main run47182839435,42 removed/20 retained roots,56,429,500 logical bytes
+removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
+55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](docs/research/025-phase05-formal-acceptance.md)
+and its immutable local completion manifest for final documentation PR/main CI identities.
+Phase06 has not started.

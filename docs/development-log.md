@@ -708,3 +708,21 @@ freeze/generalization/Phase04 review anchors and55/55 ledger unchanged.
 scientific qualifications, historical versus new evidence and deferred debt. M05.10 is
 accepted/complete; administrative closure waits for authorized merge, final CI and
 approved-only retention checks. No extra audit, fit, benchmark or Phase06 work.
+
+
+## 2026-12-03 — Phase05 merge and verified retention closure
+
+Acceptance commit0cbefc0 passed exact PR run47181810124. PR5 merged with two parents at
+07e2def; local main synchronized, development branch/history preserved. Hosted main
+run47182839435 passed Windows/Ubuntu. Owner-authorized cleanup removed42 exact roots,
+56,429,500 logical bytes;20 roots with nested Git metadata/link dependencies were retained.
+Before8,084,320,211/after8,027,907,535 logical workspace bytes; net56,412,676 (16,824 bytes
+of new retained evidence), no claim of physical allocation recovery. No .git maintenance.
+2,283 protected data/source/lock files and1,718 retained link targets verify unchanged;
+six environment identities/counts/sizes remain, all43 application capabilities ready.
+The initial expensive all-environment hash attempt was interrupted before deletion; final
+baseline scopes are explicit. Only the complete baseline/preflight authorized removal.
+See [actual root inventory](plans/phase-05-storage-retention.md) and
+[acceptance025](research/025-phase05-formal-acceptance.md). A small follow-up documentation
+PR uses unchanged CI gates; final-main CI and immutable completion record finish closure.
+No new scientific fits/benchmarks/review, dependency upgrade, deployment or Phase06 work.

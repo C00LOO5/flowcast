@@ -242,3 +242,113 @@ Hosted first-run logs/status and LF-checkout proof are retained under the remedi
 data/tmp/m0510-frontend-checkout contains the isolated synthetic Git checkout reproduction;
 it is retained, not an ordinary approved cleanup candidate. No temporary Git objects or
 other artifacts were deleted. Later hosted job logs increase the earlier snapshot size.
+
+
+## Actual owner-authorized Phase05 cleanup outcomes — 2026-12-03
+
+The owner formally accepted Phase05 and explicitly authorized only enumerated disposable
+roots. Current C and additional M05.10 tables define62 roots. Ownership, resolved workspace
+containment, candidate fingerprints and link dependencies were checked. Relevant local
+backend/browser/test/build/review jobs and application listeners were inactive. A protected
+inventory was completed before deletion; no source root, installed environment, runtime
+build, accepted publication, review/remediation output or unknown path was included.
+
+### Removed exact roots
+
+| Repository-relative root | Actual logical bytes removed |
+|---|---:|
+| `.ruff_cache` | 14,858 |
+| `apps/frontend/test-results` | 45 |
+| `data/tmp/phase05-c-final-combined-cache` | 34,279 |
+| `data/tmp/phase05-c-final-scientific` | 12,805,534 |
+| `data/tmp/phase05-c-final-scientific-cache` | 29,799 |
+| `data/tmp/phase05-final-combined-cache` | 33,603 |
+| `data/tmp/phase05-final-combined-cache-02` | 33,809 |
+| `data/tmp/phase05-final-scientific` | 12,805,205 |
+| `data/tmp/phase05-final-scientific-cache` | 29,799 |
+| `data/tmp/phase05-m052-cache` | 30,446 |
+| `data/tmp/phase05-m052-tests-01` | 2,744 |
+| `data/tmp/phase05-m053-cache` | 31,021 |
+| `data/tmp/phase05-m054-cache` | 33,625 |
+| `data/tmp/phase05-m054-cache-final` | 33,464 |
+| `data/tmp/phase05-m054-http-01` | 123,976 |
+| `data/tmp/phase05-m054-targeted-05` | 487,459 |
+| `data/tmp/phase05-m055-cache` | 2,847 |
+| `data/tmp/phase05-m055-targeted-02` | 124,089 |
+| `data/tmp/phase05-m056-cache` | 33,809 |
+| `data/tmp/phase05-m057-cache` | 33,809 |
+| `data/tmp/phase05-m058-cache` | 33,809 |
+| `data/tmp/phase05-m059-targeted` | 124,099 |
+| `data/tmp/phase05-m059-targeted-02` | 124,475 |
+| `data/tmp/phase05-m059-targeted-cache` | 3,318 |
+| `data/tmp/phase05-m059-targeted-cache-02` | 914 |
+| `data/tmp/m0510-review-20261203/browser-isolated-final` | 45 |
+| `data/tmp/m0510-review-20261203/browser-native` | 45 |
+| `data/tmp/m0510-review-20261203/browser-native-final` | 45 |
+| `data/tmp/m0510-review-20261203/build` | 2,577,376 |
+| `data/tmp/m0510-review-20261203/combined-native-cache` | 34,279 |
+| `data/tmp/m0510-review-20261203/science` | 12,806,312 |
+| `data/tmp/m0510-review-20261203/science-cache` | 29,799 |
+| `data/tmp/m0510-review-20261203/spill` | 0 |
+| `data/tmp/m0510-review-20261203/spill-direct` | 0 |
+| `data/tmp/m0510-remediation-targeted` | 170,822 |
+| `data/tmp/m0510-remediation-targeted-native` | 463,436 |
+| `data/tmp/m0510-remediation-targeted-native-2` | 463,436 |
+| `data/tmp/m0510-remediation-native-cache` | 3,643 |
+| `data/tmp/m0510-science-final` | 12,804,373 |
+| `data/tmp/m0510-science-cache` | 29,799 |
+| `data/tmp/m0510-combined-cache` | 35,255 |
+| `data/tmp/m0510-remediation-spill` | 0 |
+
+### Skipped exact roots
+
+| Repository-relative root | Retained logical bytes | Reason |
+|---|---:|---|
+| `data/tmp/phase05-c-final-combined` | 14,573,813 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-checkout-gate` | 738,645 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-final-combined-02` | 14,449,382 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m052-full-01` | 13,549,255 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m052-targeted-03` | 744,689 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m052-targeted-04` | 744,689 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m052-tests-02` | 744,689 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m053-full-01` | 13,673,233 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m053-tests-01` | 868,665 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m054-full-01` | 13,964,298 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m054-full-02` | 14,448,452 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m054-tests-02` | 1,159,743 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m054-tests-03` | 1,159,743 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m054-tests-04` | 1,644,043 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m056-tests` | 14,448,220 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m057-tests` | 14,448,225 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/phase05-m058-tests` | 14,448,225 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/m0510-review-20261203/combined` | 13,836,321 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/m0510-review-20261203/combined-native` | 14,576,269 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+| `data/tmp/m0510-combined-final-2` | 14,745,845 | Nested synthetic Git metadata/retained link dependency; conservatively excluded from deletion |
+
+Gross recovered **56,429,500 logical bytes**. Pre-cleanup workspace **8,084,320,211**;
+post-cleanup **8,027,907,535**. Net workspace decrease **56,412,676**, with **16,824** bytes
+of retained cleanup evidence written between measurements. Physical filesystem allocation
+recovery was not measured. Later closure documentation and hosted logs are additional growth.
+Historical candidate sizes above remain historical; these actual rows supersede their status.
+
+All42 removed roots are absent; all20 skipped roots remain.2,283 protected data/source files
+and1,718 retained link targets verify unchanged. Six installed environments retain their
+root identities, file counts and logical sizes; their individual dependency files were not
+all rehashed. All182 specified files/300 catalog entries and accepted anchors remain protected.
+Application readiness is ready/all43 capabilities via the existing lightweight CLI. No full
+scientific experiments/performance benchmark or independent review was rerun for cleanup.
+
+Regeneration: synthetic fixtures/caches use the documented pytest commands with new unique
+--basetemp paths (reports021/022/024); transient browser results use the targeted Playwright
+commands; the duplicate review build is reproducible from its recorded revision and frontend
+lock/build command. Regeneration is a procedure, not a missing-runtime training fallback.
+No regeneration was executed during cleanup. Use --no-cache for later Ruff documentation
+checks so the removed .ruff_cache is not silently recreated.
+
+Exact inventories, candidate/source hashes, link text, ownership and process checks,
+non-following PowerShell procedure, removal results and readiness remain under ignored
+ data/processed/phase05-closure-v1. Its final immutable completion manifest is created after
+final documentation PR/main CI. The62-root cleanup classification excludes all .git contents,
+including the three named temporary garbage objects; no manual Git deletion, reflog expiry,
+pruning or destructive maintenance occurred. Skipped roots require later explicit owner
+classification/authorization before any further cleanup. No broad data/tmp approval exists.
