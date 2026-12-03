@@ -646,3 +646,30 @@ unchanged90% gate passed, Ruff lint and199-file formatting passed. The prior89.7
 run remains recorded. Catalog generation is byte-idempotent, identity
 b3e68de594df97e0f11117e4546de4ac79910bb4279b654abd9ee2f760228608.
 M05.4 is locally complete; M05.5 bounded parity/performance verification follows.
+
+
+### 2026-12-03 — Checkpoint C bounded product refinement
+
+Owner technically accepted C and requested readability/model/chart presentation refinement
+before M05.10. Verified clean development/phase-05 at0d9315d. Implemented shared15px body/
+14px controls/13px secondary/12px technical/chart-label scale, brighter text, comfortable
+control sizing and proportional spacing without zoom scaling. Preserved navy/mint identity.
+Human-readable immutable model labels, stable order/colors, selected issuance marker,
+completed-context versus retrospective-actual styling and full wrapping legend now agree
+across computed/replay/evidence. Fixed B h1 reference emphasizes32.48%, accepted comparator
+MAEs and567,817 zone-hours independently of selected evidence. Human-readable reasons retain
+exact codes in diagnostics; UTC keys, New York offsets, null/zero/undefined states persist.
+
+23 Vitest tests/strict TypeScript/production build/Prettier and six targeted Chromium tests
+pass; final browser suite6.6s. Native accepted-artifact workflow and targeted legend follow-up
+pass; zero external runtime requests/WebSockets/console/page errors. Captured viewport and
+full-page evidence at1920×1080,1440×900,1366×768,390×844 at100% zoom and inspected representative
+rendered states. Initial narrow legend truncation was corrected within this focused pass.
+Transient edit-script encoding/substitution and strict-TS test typing failures were fixed
+before final checks. Contrast, protected182-file identities/all43 ready capabilities,
+unchanged locks and55/55 ledger verified. Reused unaffected380-test/93.05% backend/scientific
+regression and accepted performance evidence; no scientific benchmark rerun or new fit.
+
+See the refinement appendix in [report022](research/022-phase05-frontend-integration-verification.md)
+and updated [retention inventory](plans/phase-05-storage-retention.md). No dependency addition,
+architecture change, unrelated debt remediation, deletion, push/merge or M05.10 work.

@@ -324,3 +324,12 @@ application/API specs, ADR evidence, README and retention inventory updated. See
 limitations and screenshot contexts. No cleanup, scientific fits, frontend artifact
 distribution, public deployment, hosted CI, independent review, push/merge or Phase06.
 Stop at C; M05.10 awaits explicit owner authorization.
+
+
+### Checkpoint C bounded refinement status — 2026-12-03
+
+Owner technically accepted M05.6–M05.9 and authorized one presentation/readability
+refinement before M05.10. That refinement is locally implemented and verified; it does
+not create another milestone or expand checkpoint D authority. Evidence and remaining
+limitations are in the refinement appendix of [report022](../research/022-phase05-frontend-integration-verification.md).
+M05.10/final independent review/hosted CI remain pending owner authorization.

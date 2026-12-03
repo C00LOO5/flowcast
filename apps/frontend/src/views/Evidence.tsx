@@ -2,6 +2,15 @@ import { lazy, Suspense, useState } from 'react';
 import { evaluations, ready } from '../api/client';
 import type { Catalog, Evidence as EvidenceId, MetricRow, ZoneRow } from '../api/client';
 import { useLoad } from '../state/load';
+import {
+  ACCEPTED_B_H1,
+  compareModels,
+  explain,
+  metricLabel,
+  modelColor,
+  modelLabel,
+  orderedModels,
+} from '../state/presentation';
 import type { Selection } from '../state/explore';
 import { format } from '../state/time';
 import { Empty, Field, Section, Status } from '../components/Shared';
@@ -77,15 +86,23 @@ export default function Evidence({
     'A-2025': 'Experiment A · exposed Nov–Dec 2025',
     'B-2026': 'Experiment B · Q1 2026 temporal generalization',
   };
-  const points = pointMetrics.data ?? [],
+  const points = [...(pointMetrics.data ?? [])].sort((a, b) =>
+      compareModels(a.model_id, b.model_id),
+    ),
     metrics = [...new Set(points.map((r) => r.metric))];
   const mae = points.filter((r) => r.metric === 'mae');
   const chart = {
     tooltip: { trigger: 'item' },
-    xAxis: { type: 'category', data: mae.map((r) => r.model_id), axisLabel: { color: '#b8cbd3' } },
+    xAxis: {
+      type: 'category',
+      data: mae.map((r) => modelLabel(r.model_id).replace(' · ', '\n')),
+      axisLabel: { color: '#c5d5de', fontSize: 12, interval: 0 },
+    },
     yAxis: {
       type: 'value',
       name: 'MAE · pickups / zone / hour',
+      axisLabel: { color: '#bacbd6', fontSize: 12 },
+      nameTextStyle: { color: '#bacbd6', fontSize: 12 },
       splitLine: { lineStyle: { color: '#2a3c48' } },
     },
     series: [
@@ -95,7 +112,7 @@ export default function Evidence({
         barMaxWidth: 75,
         data: mae.map((r) => ({
           value: r.value,
-          itemStyle: { color: r.model_id === model ? '#80dbbf' : '#83b6ee' },
+          itemStyle: { color: modelColor(r.model_id) },
         })),
       },
     ],
@@ -118,9 +135,14 @@ export default function Evidence({
           {rows.map((r, i) => (
             <tr key={`${r.model_id}/${r.metric}/${i}`}>
               <td>
-                {r.model_id} · {r.metric}
+                {modelLabel(r.model_id)} · {metricLabel(r.metric)}
               </td>
-              <td>{r.value === null ? `Undefined · ${r.undefined_reason}` : format(r.value, 5)}</td>
+              <td>
+                {r.value === null
+                  ? `Undefined · ${explain(r.undefined_reason)}`
+                  : format(r.value, 5)}
+                {r.value === null && <small>Code: {r.undefined_reason ?? 'not recorded'}</small>}
+              </td>
               <td>
                 {r.units}
                 {r.training_scale_id && <small>MASE scale: {r.training_scale_id}</small>}
@@ -161,12 +183,34 @@ export default function Evidence({
   );
   return (
     <>
-      <div className="research-reference">
+      <div className="research-reference" aria-label="Fixed accepted Experiment B reference">
         <span className="eyebrow">ACCEPTED RESEARCH REFERENCE</span>
-        <p>
-          <strong>32.4828% lower h1 MAE</strong> · ML03 versus preselected B05, Experiment B,
-          January–March 2026 temporal generalization.
+        <div className="reference-result">
+          <div>
+            <strong>{ACCEPTED_B_H1.reductionPercent}%</strong>
+            <p>lower h1 MAE</p>
+          </div>
+          <div className="reference-comparators">
+            <p>
+              <b style={{ color: modelColor('ML03') }}>{modelLabel('ML03')}</b>
+              <span>3.25 MAE</span>
+            </p>
+            <p>
+              <b style={{ color: modelColor('B05') }}>{modelLabel('B05')}</b>
+              <span>4.81 MAE</span>
+            </p>
+          </div>
+        </div>
+        <p>{ACCEPTED_B_H1.experiment} · preselected B05 comparator.</p>
+        <p className="reference-support">
+          {ACCEPTED_B_H1.samples} scored zone-hours · {ACCEPTED_B_H1.zones} zones · h1 pooled final
+          all-point-model common support. MAE: pickups per zone-hour.
         </p>
+        <small>
+          Fixed research reference, independent of the experiment and controls selected below.
+          Values rounded for display; accepted MAEs: {ACCEPTED_B_H1.primaryMae} (ML03),{' '}
+          {ACCEPTED_B_H1.comparatorMae} (B05); accepted reduction 32.4828%.
+        </small>
         <small>
           This aggregate result does not apply to every zone, horizon or future period. No
           statistical significance claim.
@@ -193,19 +237,25 @@ export default function Evidence({
         </Field>
         <Field label="Point model">
           <select value={model} onChange={(e) => setModel(e.target.value)}>
-            {Object.keys(
-              c.model_versions.find((v) => v.id === c.evidence[evidence].model_version)!.models,
+            {orderedModels(
+              Object.keys(
+                c.model_versions.find((v) => v.id === c.evidence[evidence].model_version)!.models,
+              ),
             )
               .filter((m) => m !== 'U01')
               .map((m) => (
-                <option key={m}>{m}</option>
+                <option key={m} value={m}>
+                  {modelLabel(m)}
+                </option>
               ))}
           </select>
         </Field>
         <Field label="Scoring support">
           <select value={support} onChange={(e) => setSupport(e.target.value)}>
             {['final_common', 'native_common', 'final_own', 'native_own'].map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>
+                {explain(s)}
+              </option>
             ))}
           </select>
         </Field>
@@ -252,7 +302,7 @@ export default function Evidence({
       <section className="panel evidence-panel">
         <Section
           eyebrow="POINT FORECAST COMPARISON"
-          title={`${model} and ${c.defaults.comparator} · h${horizon}`}
+          title={`${modelLabel(model)} and ${modelLabel(c.defaults.comparator)} · h${horizon}`}
         />
         <p className="qualification">
           Common support compares the same scored keys; own support can differ by model. Native
@@ -272,14 +322,16 @@ export default function Evidence({
                 <div className="metric-summary">
                   {metrics.map((metric) => (
                     <div key={metric}>
-                      <span>{metric.replaceAll('_', ' ')}</span>
+                      <span>{metricLabel(metric)}</span>
                       {points
                         .filter((p) => p.metric === metric)
                         .map((r) => (
                           <p key={r.model_id}>
-                            <b>{r.model_id}</b>{' '}
+                            <b style={{ color: modelColor(r.model_id) }}>
+                              {modelLabel(r.model_id)}
+                            </b>{' '}
                             {r.value === null
-                              ? `Undefined · ${r.undefined_reason}`
+                              ? `Undefined · ${explain(r.undefined_reason)}`
                               : format(r.value, 4)}
                             <small>{r.training_scale_id ?? r.units}</small>
                           </p>
@@ -303,7 +355,9 @@ export default function Evidence({
               onChange={(e) => setUncertaintyAggregation(e.target.value)}
             >
               {['pooled', 'macro', 'per_zone', 'activity', 'borough'].map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>
+                  {explain(s)}
+                </option>
               ))}
             </select>
           </Field>

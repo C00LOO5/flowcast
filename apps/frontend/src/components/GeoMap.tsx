@@ -1,3 +1,4 @@
+import { explain } from '../state/presentation';
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
@@ -151,7 +152,7 @@ export default function GeoMap({
         <div className="map-hover">
           {name}
           <strong>{format(hovered?.value)} pickups</strong>
-          {hovered?.reason && <small>{hovered.reason}</small>}
+          {hovered?.reason && <small>{explain(hovered.reason)}</small>}
         </div>
       )}
       <div className="map-attribution">

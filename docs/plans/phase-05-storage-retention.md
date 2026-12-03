@@ -156,3 +156,31 @@ unique-basetemp regression and frontend/browser commands in [report022](../resea
 No Node/browser/dependency environment or current compiled deployment build is proposed for removal.
 Recheck job idleness, exact containment, links and protected identities before any separately approved
 cleanup. Never broaden this list to data/tmp, artifact roots, system caches or Git garbage.
+
+
+## Checkpoint C bounded refinement retention — 2026-12-03
+
+Snapshot 2026-12-03T15:28:17.545538+00:00; logical file bytes, links/junctions skipped, before final
+refinement documentation/commit. Workspace 7,985,649,615 bytes. This
+is not an exact refinement growth delta against an immediate pre-refinement measurement.
+No dependencies were installed; existing environment/cache file sizes may change during tests.
+
+| Retained output | Logical bytes | Treatment |
+|---|---:|---|
+|96 new local c-refinement-*.png screenshots|16,535,290|Keep initial matrix and targeted final legend evidence, no external distribution|
+|Entire frontend verification evidence root|27,067,972|Includes previous C evidence, new logs/identities/metadata; no overwrite of accepted earlier reports|
+|Current compiled frontend|2,577,376|Keep native deployment build; regenerated with npm --prefix apps/frontend run build|
+|Frontend node_modules|220,851,775|Keep existing dependency environment; no new dependency resolution|
+
+The screenshot matrix covers viewport/full-page Explore, computed Forecast, retained Replay,
+Evidence and DST-unavailable states at1920×1080/1440×900/1366×768/390×844 and100% zoom.
+Final forecast comparison captures supersede the initial truncated canvas legend; both
+remain evidence. Exact screenshot/compiled asset paths, sizes and SHA-256 are in ignored
+refinement-storage.json under data/processed/phase05-frontend-verification-v1. JSON/logs are
+reproduced by the focused unit/build/browser commands and FLOWCAST_REFINEMENT=1 integrated
+scripts/verify_frontend_browser.mjs run (details in report022). Source datasets, publications,
+weights, ledgers, geography, prior evidence and dependency environments remain retained.
+
+No new deletion proposal; the prior42 exact synthetic/cache candidates remain a separate
+approval item. No artifact removal occurred; actual recovered0 bytes. Existing inventory
+and benchmark evidence remain historical measurements rather than updated performance claims.

@@ -11,10 +11,18 @@ import type {
   ZoneRow,
 } from '../api/client';
 import { useLoad } from '../state/load';
+import {
+  compareModels,
+  explain,
+  forecastLegend,
+  modelColor,
+  modelLabel,
+  orderedModels,
+} from '../state/presentation';
 import type { Selection } from '../state/explore';
 import { actualStatus, predictionOption, requestIssue, targetWindow } from '../state/forecast';
 import type { PointModel } from '../state/forecast';
-import { format, inputHour, localLabel, shift, utcHour } from '../state/time';
+import { format, inputHour, localLabel, shift, utcHour, utcLabel } from '../state/time';
 import { Empty, Field, Section, Status } from '../components/Shared';
 import { Legend } from '../components/Legend';
 const GeoMap = lazy(() => import('../components/GeoMap'));
@@ -65,7 +73,7 @@ export default function Forecast({
   const body: ForecastRequest = {
     origin_utc: originUTC,
     model_version: modelVersion,
-    model_ids: models,
+    model_ids: orderedModels(models) as PointModel[],
     horizons,
     zones: allZones ? { all: true } : { zone_id: selection.zone },
     include_uncertainty: uncertainty && horizons.includes(1),
@@ -164,9 +172,9 @@ export default function Forecast({
   const actualRows = (actuals.data?.data ?? []) as ObservationRow[];
   const displayedModel = models.includes(mapModel) ? mapModel : models[0]!;
   const selectedPoints =
-    result.data?.data.points.filter(
-      (p) => p.zone_id === selection.zone && p.horizon_hours === horizon,
-    ) ?? [];
+    result.data?.data.points
+      .filter((p) => p.zone_id === selection.zone && p.horizon_hours === horizon)
+      .sort((a, b) => compareModels(a.model_id, b.model_id)) ?? [];
   const zone = zones.find((z) => z.zone_id === selection.zone);
   const submit = () => {
     if (!issue) {
@@ -289,7 +297,7 @@ export default function Forecast({
         <details>
           <summary>Advanced model comparison · choose up to three point models</summary>
           <div className="model-options">
-            {Object.keys(c.model_versions.find((v) => v.id === modelVersion)!.models)
+            {orderedModels(Object.keys(c.model_versions.find((v) => v.id === modelVersion)!.models))
               .filter((m) => m !== 'U01')
               .map((m) => (
                 <label key={m}>
@@ -305,7 +313,7 @@ export default function Forecast({
                       )
                     }
                   />
-                  {m}
+                  {modelLabel(m)}
                   {m === 'ML03'
                     ? ' · Poisson default'
                     : m === 'B05'
@@ -348,15 +356,15 @@ export default function Forecast({
             <div className="temporal-strip">
               <div>
                 <span>ORIGIN HOUR</span>
-                <strong>{submission.body.origin_utc}</strong>
+                <strong>{utcLabel(submission.body.origin_utc)}</strong>
               </div>
               <div>
                 <span>LOGICAL ISSUANCE</span>
-                <strong>{shift(submission.body.origin_utc, 1)}</strong>
+                <strong>{utcLabel(shift(submission.body.origin_utc, 1))}</strong>
               </div>
               <div>
                 <span>TARGET H{horizon}</span>
-                <strong>{shift(submission.body.origin_utc, horizon)}</strong>
+                <strong>{utcLabel(shift(submission.body.origin_utc, horizon))}</strong>
               </div>
               <div>
                 <span>
@@ -385,15 +393,17 @@ export default function Forecast({
               <section className="panel map-panel">
                 <Section
                   eyebrow={result.data.mode.replaceAll('_', ' ').toUpperCase()}
-                  title={`${displayedModel} · h${horizon} · geographical forecast`}
+                  title={`${modelLabel(displayedModel)} · h${horizon} · geographical forecast`}
                 >
                   <Field label="Map point model">
                     <select
                       value={displayedModel}
                       onChange={(e) => setMapModel(e.target.value as PointModel)}
                     >
-                      {models.map((m) => (
-                        <option key={m}>{m}</option>
+                      {orderedModels(models).map((m) => (
+                        <option key={m} value={m}>
+                          {modelLabel(m)}
+                        </option>
                       ))}
                     </select>
                   </Field>
@@ -447,13 +457,16 @@ export default function Forecast({
                   {selectedPoints.map((p) => (
                     <div key={p.model_id}>
                       <span>
-                        {p.model_id} · {p.prediction_status}
+                        {modelLabel(p.model_id)} · {explain(p.prediction_status)}
                       </span>
-                      <strong>{format(p.prediction, 2)}</strong>
+                      <strong style={{ color: modelColor(p.model_id) }}>
+                        {format(p.prediction, 2)}
+                      </strong>
                       <small>
                         {p.clipped ? 'Nonnegative clipping applied. ' : ''}
-                        {p.fallback_used ? `Fallback ${p.fallback_id}. ` : ''}
-                        {p.failure_code ?? p.native_unavailable_reason}
+                        {p.fallback_used ? `Fallback: ${modelLabel(p.fallback_id ?? '')}. ` : ''}
+                        {(p.failure_code ?? p.native_unavailable_reason) &&
+                          explain(p.failure_code ?? p.native_unavailable_reason)}
                       </small>
                       <button
                         className="table-link"
@@ -503,6 +516,30 @@ export default function Forecast({
                       : 'not queried'}
                 .
               </p>
+              <p className="qualification issuance-explanation">
+                Dashed marker: selected origin’s logical issuance (origin + 1 hour, UTC). Mint shows
+                completed observations before that boundary; dashed pale actuals are retrieved
+                retrospectively and were unavailable to this inference.
+                {mode === 'retained' &&
+                  ' Each rolling prediction has its own earlier issuance; the marker and observation split refer only to the selected origin. Retrospective scoring observations do not imply inputs to earlier forecasts.'}
+              </p>
+              {plotted && (
+                <ul className="chart-legend" aria-label="Forecast comparison legend">
+                  {forecastLegend(
+                    plotted.points.map((p) => p.model_id),
+                    plotted.uncertainty.length > 0,
+                  ).map((key) => (
+                    <li key={key.label}>
+                      <i
+                        className={`key-${key.kind}`}
+                        style={{ color: key.color }}
+                        aria-hidden="true"
+                      />
+                      {key.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <Status state={history}>
                 {plotted && (
                   <Suspense fallback={<Empty>Loading analytical chart…</Empty>}>
@@ -558,7 +595,7 @@ export default function Forecast({
                           return (
                             <tr key={`${p.model_id}/${p.horizon_hours}`}>
                               <td>
-                                {p.model_id} / h{p.horizon_hours}
+                                {modelLabel(p.model_id)} / h{p.horizon_hours}
                               </td>
                               <td>{p.target_start_utc}</td>
                               <td>{format(p.raw_prediction, 4)}</td>
@@ -569,6 +606,9 @@ export default function Forecast({
                                 {p.clipped && ' · clipped'}
                                 {p.fallback_used && ` · ${p.fallback_id}`}
                                 {p.failure_code && ` · ${p.failure_code}`}
+                                {p.native_unavailable_reason && (
+                                  <small>Native reason code: {p.native_unavailable_reason}</small>
+                                )}
                                 <small>{p.metadata_unavailable_reason}</small>
                               </td>
                               <td>
@@ -597,8 +637,9 @@ export default function Forecast({
                       <p>
                         {u.interval_available
                           ? `q10 ${format(u.lower, 4)} · q50 ${format(u.quantiles.final[1], 4)} · q90 ${format(u.upper, 4)}`
-                          : `Interval unavailable · ${u.failure_code}`}
+                          : `Interval unavailable · ${explain(u.failure_code)}`}
                       </p>
+                      {u.failure_code && <p>Failure code: {u.failure_code}</p>}
                       <p>
                         Raw: {u.quantiles.raw.map((v) => format(v, 4)).join(' / ')} · constrained:{' '}
                         {u.quantiles.constrained.map((v) => format(v, 4)).join(' / ')} · crossing:{' '}

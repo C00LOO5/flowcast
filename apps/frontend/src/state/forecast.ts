@@ -6,6 +6,7 @@ import type {
   PointRow,
 } from '../api/client';
 import { shift } from './time';
+import { explain, modelColor, modelLabel, orderedModels } from './presentation';
 
 export type PointModel = ForecastRequest['model_ids'][number];
 export function pointReady(
@@ -69,9 +70,13 @@ export function actualStatus(
   const actual = actuals.find(
     (x) => x.zone_id === row.zone_id && x.interval_start_utc === row.target_start_utc,
   );
-  return actual?.target_available
+  if (!actual) return { value: null, label: 'Availability unknown · observation not returned' };
+  return actual.target_available
     ? { value: actual.pickup_count, label: 'Available' }
-    : { value: null, label: `Unavailable · ${actual?.availability_reason ?? 'not returned'}` };
+    : {
+        value: null,
+        label: `Unavailable · ${explain(actual.availability_reason)}`,
+      };
 }
 export function targetWindow(data: ForecastData, c: Catalog) {
   const times = data.points.map((r) => r.target_start_utc).sort();
@@ -106,44 +111,88 @@ export function predictionOption(
   actuals: ObservationRow[],
 ) {
   const points = data.points.filter((p) => p.zone_id === zone),
-    models = [...new Set(points.map((p) => p.model_id))];
-  const palette = ['#e5b878', '#83b6ee', '#e899ac'];
+    models = orderedModels(points.map((p) => p.model_id));
+  const issuance = Math.max(...points.map((p) => Date.parse(p.logical_issued_at_utc)));
+  const observed = hourlyPairs(
+    actuals
+      .filter((r) => r.zone_id === zone)
+      .map(
+        (r) =>
+          [Date.parse(r.interval_start_utc), r.target_available ? r.pickup_count : null] as const,
+      ),
+  );
+  const observationSeries = (before: boolean) =>
+    observed.map(([time, value]) => [time, time < issuance === before ? value : null]);
   return {
-    grid: { left: 46, right: 20, top: 65, bottom: 45 },
+    grid: { left: 62, right: 24, top: 52, bottom: 58 },
     tooltip: { trigger: 'item' },
-    legend: { type: 'scroll', top: 0, textStyle: { color: '#b8cbd3', fontSize: 10 } },
+    legend: {
+      show: false,
+      type: 'scroll',
+      top: 0,
+      textStyle: { color: '#c5d5de', fontSize: 13 },
+      pageTextStyle: { color: '#c5d5de' },
+      tooltip: { show: true },
+    },
     xAxis: {
       type: 'time',
+      name: 'UTC',
+      nameLocation: 'middle',
+      nameGap: 40,
+      nameTextStyle: { color: '#bacbd6', fontSize: 12 },
+      min: Math.min(
+        issuance - 3600000,
+        ...points.map((p) => Date.parse(p.target_start_utc)),
+        ...observed.map(([time]) => time!),
+      ),
       axisLabel: {
-        color: '#99b1be',
+        color: '#bacbd6',
+        fontSize: 12,
+        hideOverlap: true,
         formatter: (v: number) => new Date(v).toISOString().slice(5, 16).replace('T', '\n'),
       },
     },
     yAxis: {
       type: 'value',
       name: 'Pickups / zone / hour',
+      axisLabel: { color: '#bacbd6', fontSize: 12 },
+      nameTextStyle: { color: '#bacbd6', fontSize: 12 },
       splitLine: { lineStyle: { color: '#2a3c48' } },
     },
     series: [
       {
-        name: 'Observed (separate query)',
+        name: 'Completed observations · before issuance',
         type: 'line',
-        data: hourlyPairs(
-          actuals.map(
-            (r) =>
-              [
-                Date.parse(r.interval_start_utc),
-                r.target_available ? r.pickup_count : null,
-              ] as const,
-          ),
-        ),
+        data: observationSeries(true),
         connectNulls: false,
         showSymbol: false,
         lineStyle: { color: '#80dbbf', width: 2 },
         itemStyle: { color: '#80dbbf' },
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          lineStyle: { color: '#e3edf2', type: 'dashed', width: 1.5 },
+          label: {
+            formatter: 'Selected issuance',
+            color: '#e3edf2',
+            fontSize: 12,
+            position: 'insideEndTop',
+          },
+          data: [{ xAxis: issuance }],
+        },
       },
-      ...models.map((model, i) => ({
-        name: `${model} ${rolling ? 'rolling origins' : 'direct points'}`,
+      {
+        name: 'Actuals · retrospective comparison',
+        type: 'line',
+        data: observationSeries(false),
+        connectNulls: false,
+        showSymbol: true,
+        symbolSize: 5,
+        lineStyle: { color: '#d9e3ea', width: 2, type: 'dashed' },
+        itemStyle: { color: '#d9e3ea' },
+      },
+      ...models.map((model) => ({
+        name: `${modelLabel(model)} ${rolling ? 'rolling origins' : 'direct points'}`,
         type: rolling ? 'line' : 'scatter',
         data: modelPairs(
           points.filter((p) => p.model_id === model),
@@ -151,8 +200,8 @@ export function predictionOption(
         ),
         connectNulls: false,
         symbolSize: 9,
-        itemStyle: { color: palette[i] },
-        lineStyle: { color: palette[i], width: 1.5 },
+        itemStyle: { color: modelColor(model) },
+        lineStyle: { color: modelColor(model), width: 1.5 },
       })),
       {
         name: 'U01 nominal 80% interval',

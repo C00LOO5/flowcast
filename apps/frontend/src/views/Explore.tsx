@@ -1,3 +1,4 @@
+import { explain } from '../state/presentation';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { geometry, observations, ready } from '../api/client';
 import type { Catalog, ZoneRow, ObservationRow } from '../api/client';
@@ -63,10 +64,17 @@ export default function Explore({
     xAxis: {
       type: 'category',
       data: chartRows.map((r) => r.interval_start_utc),
-      axisLabel: { formatter: (s: string) => s.slice(5, 16).replace('T', '\n'), color: '#99b1be' },
+      axisLabel: {
+        formatter: (s: string) => s.slice(5, 16).replace('T', '\n'),
+        color: '#bacbd6',
+        fontSize: 12,
+        hideOverlap: true,
+      },
     },
     yAxis: {
       type: 'value',
+      axisLabel: { color: '#bacbd6', fontSize: 12 },
+      nameTextStyle: { color: '#bacbd6', fontSize: 12 },
       name: aggregation === 'hour' ? 'Pickups / hour' : `Pickups / ${aggregation}`,
       splitLine: { lineStyle: { color: '#2a3c48' } },
     },
@@ -168,7 +176,7 @@ export default function Explore({
                           values={rows.map((r) => ({
                             zone: r.zone_id,
                             value: r.pickup_count,
-                            reason: r.availability_reason,
+                            reason: explain(r.availability_reason),
                           }))}
                           visible={visible.map((z) => z.zone_id)}
                           selected={selection.zone}
@@ -209,7 +217,7 @@ export default function Explore({
             {selected
               ? selected.target_available
                 ? 'Observed · available'
-                : `Unavailable · ${selected.availability_reason}`
+                : `Unavailable · ${explain(selected.availability_reason)}`
               : 'Observation not loaded'}
           </p>
           <div className="zone-list-heading">
@@ -303,7 +311,10 @@ export default function Explore({
                     <td>{'timestamp_local' in r ? r.timestamp_local : r.local_bucket}</td>
                     <td>{format(r.pickup_count, 0)}</td>
                     <td>
-                      {r.target_available ? 'Available' : r.availability_reason}
+                      {r.target_available ? 'Available' : explain(r.availability_reason)}
+                      {!r.target_available && (
+                        <small>Code: {r.availability_reason ?? 'not recorded'}</small>
+                      )}
                       {'available_hours' in r &&
                         ` · ${r.available_hours}/${r.expected_hours} hours; partial subtotal ${format(r.available_pickup_sum, 0)}`}
                     </td>
@@ -346,7 +357,7 @@ export default function Explore({
                       {r
                         ? r.target_available
                           ? 'Available'
-                          : r.availability_reason
+                          : explain(r.availability_reason)
                         : 'Not loaded'}
                     </td>
                   </tr>

@@ -22,3 +22,15 @@ export const localLabel = (value: string) =>
 export const inputHour = (value: string) => value.slice(0, 16);
 export const format = (value: number | null | undefined, digits = 1) =>
   value == null ? 'Unavailable' : value.toLocaleString('en-US', { maximumFractionDigits: digits });
+
+/** Display only; keys and elapsed-hour arithmetic continue to use exact UTC timestamps. */
+export const utcLabel = (value: string) =>
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'UTC',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date(value)) + ' UTC';

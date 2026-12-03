@@ -66,8 +66,8 @@ test('evidence preserves undefined metrics, A/B scales and supplementary validat
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Evidence and Provenance', exact: false }).click();
-  await expect(page.getByText('32.4828% lower h1 MAE')).toBeVisible();
-  await expect(page.getByText('Undefined · zero_training_scale').first()).toBeVisible();
+  await expect(page.getByText('32.48%', { exact: true })).toBeVisible();
+  await expect(page.getByText('Undefined · Training scale is zero').first()).toBeVisible();
   await expect(page.getByText('MASE scale: B-full-2025').first()).toBeVisible();
   await page
     .getByRole('combobox', { name: 'Evidence experiment', exact: true })
@@ -79,6 +79,11 @@ test('evidence preserves undefined metrics, A/B scales and supplementary validat
     page.getByText('Six validation macro-pinball fields', { exact: false }),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Validation supplement ↗' })).toBeVisible();
+  await expect(page.getByText('32.48%', { exact: true })).toBeVisible();
+  await expect(page.getByText('567,817 scored zone-hours', { exact: false })).toBeVisible();
+  await expect(
+    page.getByText('Fixed research reference, independent', { exact: false }),
+  ).toBeVisible();
   await page.getByRole('combobox', { name: 'Evidence horizon', exact: true }).selectOption('3');
   await expect(
     page.getByText('U01 uncertainty diagnostics exist only at h1.', { exact: false }),

@@ -6,6 +6,7 @@ import {
   TooltipComponent,
   LegendComponent,
   AriaComponent,
+  MarkLineComponent,
 } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import type { EChartsCoreOption } from 'echarts/core';
@@ -18,6 +19,7 @@ use([
   TooltipComponent,
   LegendComponent,
   AriaComponent,
+  MarkLineComponent,
   CanvasRenderer,
 ]);
 export default function TimeChart({ option, label }: { option: EChartsCoreOption; label: string }) {
@@ -40,9 +42,9 @@ export default function TimeChart({ option, label }: { option: EChartsCoreOption
       {
         useUTC: true,
         backgroundColor: 'transparent',
-        textStyle: { fontFamily: 'system-ui', color: '#b8cbd3' },
+        textStyle: { fontFamily: 'system-ui', color: '#c5d5de', fontSize: 13 },
         aria: { enabled: true },
-        grid: { left: 46, right: 20, top: 40, bottom: 45 },
+        grid: { left: 62, right: 24, top: 52, bottom: 58 },
         ...option,
       },
       true,

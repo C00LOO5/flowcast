@@ -235,3 +235,113 @@ release, public deployment, Phase06 or new scientific experiments.
 Final targeted visual remediation increased forecast chart top spacing to separate the narrow legend/axis label;17 unit tests, strict build and read-only native pointer/narrow/desktop checks passed again. m059-layout-* captures this final spacing. Actual map hover/click selected Midtown Center, then restored Newark; no additional computation. Main resource figures precede this display-only spacing adjustment.
 
 Final storage snapshot2026-12-03T14:42:59Z:7,948,042,220 logical workspace bytes; identified new C roots720,893,273 bytes. Frontend dependencies220,693,895 bytes, current compiled build2,548,597 bytes, browser tooling304,943,006 bytes.52 retained local screenshots9,576,699 bytes include failed/successful evidence.42 exact synthetic/cache candidates162,804,252 bytes require separate owner approval; actual recovered0. Snapshot precedes final documentation/commit, no exact overall start-C growth delta is claimed. Final67-file local Markdown link check and nine JSON examples pass; no broken links.
+
+
+## Bounded Checkpoint C product refinement — 2026-12-03
+
+Owner technically accepted C and authorized this presentation refinement before M05.10.
+Starting checkout was clean development/phase-05 at
+0d9315da3f011e15ebfa114b28ff4e21cfb07caa. No new milestone, architecture, dependency,
+scientific estimator, artifact, selection or evaluation population was introduced.
+M05.10 remains unauthorized. The local refinement commit is recorded in the handoff.
+
+Observed CSS used many8–11px labels. Shared tokens now establish16px root/15px body,
+14px controls (minimum42px height),15px desktop navigation,13px secondary/table text
+and12px technical labels. Headings/numerical references have stronger hierarchy;
+chart axes use12px, chart text/HTML legend13px. Muted text is brighter. Spacing and
+padding preserve the navy/mint analytical layout. No CSS zoom, global transform,
+forced browser zoom or viewport scaling workaround. Resizing is only for the four
+explicitly requested verification viewports. Charts/maps remain bounded/responsive.
+
+A small presentation metadata module labels every B00–B06/ML01–ML03/U01 model with
+its immutable ID. Stable ordering starts ML03/B05, then other advanced models;
+fixed colors are shared by computed/replay charts, selected-zone results and evidence.
+Mint observations, pale dashed retrospective actuals and lavender independent quantiles
+remain distinct. Contracts/provenance IDs and underlying values are unchanged.
+
+Forecast comparisons mark selected-origin logical issuance at origin+1 elapsed UTC hour.
+Observation intervals completed before it are mint; separately retrieved actuals from
+issuance onward are pale/dashed. This is a display partition, not altered inference.
+Rolling replay explicitly states that every prediction has its own issuance and that
+the marker/split refer to the selected origin only; an observation before that marker
+is not implied to have been an input to an earlier rolling prediction. Direct horizons
+remain sparse scatter points at exact target-hour keys. Missing hours remain null and
+break lines; no interpolation/ML fallback/interval containment or aggregation is added.
+The wrapping HTML legend shows complete labels on narrow screens. Exact native/failure/
+metadata codes remain in detailed diagnostics; ordinary availability messages use concise
+explanations. Absent actual-query rows remain availability unknown, distinct from
+unavailable observations, unqueried actuals, undefined metrics, not-recorded fields and zero.
+UTC display formatting is clearer; exact API keys/arithmetic and New York offsets remain.
+
+The fixed accepted reference now emphasizes32.48% lower h1 MAE, with ML03=3.25 and
+B05=4.81 pickups/zone-hour,567,817 scored zone-hours/263 zones, pooled final all-point-model
+common support, Experiment B January–March2026. Display values are rounded; exact accepted
+MAEs3.249910/4.813456 and32.4828% are retained in supporting text, taken from report016.
+No scientific metric or comparison was recomputed. It explicitly stays fixed while the
+selected evidence experiment changes, with existing aggregate/future/significance caveats.
+
+Focused verification:23 Vitest tests pass, strict TypeScript/production build and frontend
+Prettier pass; six synthetic Chromium browser tests pass (final6.6s). Added regression
+coverage checks all model names/order/colors, fixed reference population, UTC/DST offsets,
+issuance boundary including h1 actuals, null gaps, no input mutation, actual availability,
+legend semantics, readable unscaled controls at all four sizes, selection independence
+and retained diagnostic codes. Ruff lint/211-file formatting, OpenAPI drift and whitespace
+checks pass. Unchanged Python/backend regression and performance evidence above is reused:
+380 combined tests/93.05% coverage, unchanged90% gate. No backend/scientific tests or
+performance populations were rerun for presentation-only changes. No coverage manipulation.
+
+Actual retained-artifact browser runs used native integrated Windows/Chromium159.0.8154.6,
+CPU software WebGL. Explore, missing autumn hour/Newark, retained B replay, computed
+full-2025 ML03+B05 at2026-01-02T03:00:00Z (all263 zones/four horizons/U01), separate
+actuals, B evidence, validation supplement and provenance all passed. Exactly one explicit
+computed request occurred per workflow (two bounded smoke workflows total); neither is a
+scientific benchmark rerun or fit. External HTTP attempts/WebSockets/console errors/page
+errors were zero in both workflows; non-loopback HTTP was actively blocked. No frontend
+server was spawned. Map hover/click, persistent map/chart instances, navigation and focus
+checks pass. No changes to the accepted300-entry catalog/43 capabilities/30 bundles.
+
+Desktop1920×1080/1440×900/1366×768 and narrow390×844 were captured at100% browser zoom,
+devicePixelRatio1, visualViewport.scale1, CSS zoom1, with no document overflow. Evidence
+includes viewport captures (actual density), full-page captures and forecast comparison
+panel captures. Representative rendered images were visually inspected, including final
+narrow computed Forecast, desktop Replay, desktop/narrow Evidence, Explore and DST nulls.
+This remains targeted Chromium/keyboard verification, not a complete WCAG/assistive-device
+or cross-browser audit. Color-pair sRGB contrast checks: body14.75:1, secondary9.43:1,
+chart axes10.04:1, chart legend11.11:1, primary-button text8.99:1; no full WCAG claim.
+
+Evidence is retained locally under data/processed/phase05-frontend-verification-v1:
+
+| Evidence | Purpose |
+|---|---|
+|c-refinement-browser.json|Initial four-size matrix for all five representative states;60 screenshots|
+|c-refinement-final-browser.json|Final wrapping legend, all-size computed/replay captures and complete real-artifact smoke;36 screenshots|
+|c-refinement-explore-1440x900-viewport.png|Comfortable desktop Explore at100% zoom|
+|c-refinement-explore-1920x1080-viewport.png|Wide desktop density/263-zone map|
+|c-refinement-missing-dst-1366x768-viewport.png|Explicit ambiguous-hour unavailability/Newark|
+|c-refinement-evidence-1440x900-viewport.png|Fixed accepted result and separate selected evidence controls|
+|c-refinement-evidence-390x844-full.png|Narrow evidence/tables/scientific qualifications|
+|c-refinement-final-forecast-390x844-comparison.png|Final complete wrapping legend/issuance/direct points/retrospective actuals|
+|c-refinement-final-forecast-390x844-full.png|Final narrow computed Forecast full page|
+|c-refinement-final-forecast-1366x768-viewport.png|Compact desktop controls and time semantics|
+|c-refinement-final-replay-1440x900-comparison.png|Rolling replay, own-issuance qualification, same model colors|
+|refinement-unit/build/final-synthetic-browser logs|Focused reproducible verification outcomes|
+|refinement-preservation/readiness/contrast/storage JSON|Protected bytes, readiness, text-color pairs, file sizes/hashes|
+
+The first narrow canvas scroll legend truncated long labels; visual inspection prompted the
+single targeted wrapping-legend correction, then focused tests/browser captures passed.
+An edit-script encoding/substitution error and strict-TS test-union error were corrected
+before verification; no corrupted encoding or loosened types remain. The final addition
+of conditional exact reason codes in expanded diagnostics was built/tested; successful
+real-artifact captures have no such failure codes, so their visible content is unchanged.
+No unrestricted redesign/review/optimization cycle was undertaken.
+
+Preservation checks: all182 original protected files hash-match, including accepted
+freeze/generalization/independent-review anchors; root lock remains exact
+7a03a5d039077017e62da1d550ffe7fd0a21733acc063969a7174bfb29e71555. Python locks and frontend
+lock are unchanged, source/scientific/backend tracked diff is empty. Verification-only
+readiness reports all43 capabilities ready. Ledger SHA remains293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d,
+55/55; no scientific fits, publication changes, downloads, external transfers or deletion.
+
+The existing large-chunk warning/TD21 and accepted replay p95/TD20 remain unchanged in
+scope; no optimization was attempted. Hosted CI/native Ubuntu and full browser RSS remain
+pending/unmeasured as documented above. M05.10 is ready for owner authorization, not begun.

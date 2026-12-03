@@ -40,3 +40,40 @@ test('missing backend has an explicit error and usable navigation', async ({ pag
   await expect(page.getByRole('alert')).toContainText('Local artifacts are unavailable.');
   await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
 });
+
+test('comfortable unscaled typography and bounded layouts across approved viewport sizes', async ({
+  page,
+}) => {
+  await page.route('**/api/v1/catalog', (r) => r.fulfill({ json: envelope(catalog) }));
+  await page.route('**/api/v1/zones', (r) => r.fulfill({ json: envelope(zones) }));
+  await page.route('**/api/v1/observations?*', (r) =>
+    r.fulfill({ json: envelope([], 'observations') }),
+  );
+  await page.route('**/api/v1/evaluations?*', (r) =>
+    r.fulfill({ json: envelope([], 'evaluation') }),
+  );
+  await page.goto('/');
+  for (const [width, height] of [
+    [1920, 1080],
+    [1440, 900],
+    [1366, 768],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width: width!, height: height! });
+    for (const name of ['Explore', 'Forecast and Replay', 'Evidence and Provenance']) {
+      await page.getByRole('navigation').getByRole('button', { name, exact: false }).click();
+      await expect(page.locator('h1')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      expect(await page.locator('body').evaluate((e) => getComputedStyle(e).fontSize)).toBe('15px');
+      expect(await page.locator('body').evaluate((e) => getComputedStyle(e).zoom)).toBe('1');
+      const control = page.locator('main select').first();
+      await expect(control).toBeVisible();
+      expect(
+        await control.evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
+      ).toBeGreaterThanOrEqual(14);
+      expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(42);
+    }
+  }
+});

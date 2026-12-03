@@ -20,7 +20,17 @@ test('computed inference submits explicitly, joins actuals separately and preser
     computations++;
     const body = route.request().postDataJSON();
     expect(body.origin_utc).toBe('2026-01-02T03:00:00Z');
-    return route.fulfill({ json: envelope(predictionData(), 'computed_inference') });
+    const data = predictionData();
+    data.points[1] = {
+      ...data.points[1]!,
+      native_prediction: null,
+      native_prediction_available: false,
+      native_unavailable_reason: 'missing_training_statistic',
+      prediction_status: 'fallback',
+      fallback_used: true,
+      fallback_id: 'B01',
+    };
+    return route.fulfill({ json: envelope(data, 'computed_inference') });
   });
   await page.route('**/api/v1/provenance/*', (route) =>
     route.fulfill({
@@ -37,6 +47,21 @@ test('computed inference submits explicitly, joins actuals separately and preser
   await expect(
     page.getByRole('heading', { name: 'One origin · direct-horizon points' }),
   ).toBeVisible();
+  await expect(
+    page.getByText('Dashed marker: selected origin’s logical issuance', { exact: false }),
+  ).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Map point model', exact: true })).toHaveValue(
+    'ML03',
+  );
+  await expect(
+    page.getByRole('combobox', { name: 'Map point model', exact: true }).locator('option').first(),
+  ).toHaveText('LightGBM Poisson · ML03');
+  await expect(page.getByRole('list', { name: 'Forecast comparison legend' })).toContainText(
+    'LightGBM Poisson · ML03',
+  );
+  await expect(page.getByRole('list', { name: 'Forecast comparison legend' })).toContainText(
+    'Independent quantile median · U01 q50',
+  );
   expect(computations).toBe(1);
   expect(futureActualQueries).toBe(0);
   await expect(page.getByText('Actuals: not queried.', { exact: false })).toBeVisible();
@@ -47,6 +72,12 @@ test('computed inference submits explicitly, joins actuals separately and preser
     .getByText('Prediction diagnostics, target availability and provenance', { exact: true })
     .click();
   await expect(page.getByRole('heading', { name: 'U01 · independent h1 quantiles' })).toBeVisible();
+  await expect(
+    page.getByText('Native reason code: missing_training_statistic', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Required frozen training statistic unavailable', { exact: false }),
+  ).toBeVisible();
   await expect(page.getByText('q10 0 · q50 2 · q90 5', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Model identity ↗' }).first().click();
   await expect(page.getByRole('dialog')).toBeVisible();

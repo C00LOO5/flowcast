@@ -45,6 +45,27 @@ try {
     if (r.url().endsWith('/api/v1/zones/geometry')) void r.json().then(v=>{report.identities.geometry={version:v.geometry_version,derived_sha256:v.derived_sha256,source_sha256:v.source_sha256,features:v.features.length};}).catch(()=>{});
   });
   const screenshot = async name => { const path = resolve(evidence, `${prefix}-${name}.png`); await page.evaluate(()=>window.scrollTo(0,0));await pause(150); await page.screenshot({ path, fullPage: true }); report.screenshots.push(path); report.screenshotContext.push({name, captured_at_utc:new Date().toISOString(),viewport:page.viewportSize(), heading:await page.locator('h1').textContent()}); const metrics=await cdp.send('Performance.getMetrics');report.heapSnapshots.push({name,...Object.fromEntries(metrics.metrics.filter(m=>m.name.startsWith('JSHeap')).map(m=>[m.name,m.value]))}); };
+  const refinementViews = async name => {
+    if (process.env.FLOWCAST_REFINEMENT !== '1') return;
+    if (process.env.FLOWCAST_REFINEMENT_VIEWS && !process.env.FLOWCAST_REFINEMENT_VIEWS.split(',').includes(name)) return;
+    for (const [width,height] of [[1920,1080],[1440,900],[1366,768],[390,844]]) {
+      await page.setViewportSize({width,height});await pause(250);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), `${name}: overflow at ${width}`);
+      const typography=await page.evaluate(()=>({body:getComputedStyle(document.body).fontSize,root:getComputedStyle(document.documentElement).fontSize,zoom:getComputedStyle(document.body).zoom,visualScale:visualViewport.scale,devicePixelRatio,control:document.querySelector('main select,input') ? getComputedStyle(document.querySelector('main select,input')).fontSize:null}));
+      assert.equal(typography.body,'15px');assert.equal(typography.root,'16px');assert.equal(typography.zoom,'1');assert.equal(typography.visualScale,1);assert.equal(typography.devicePixelRatio,1);
+      report.viewports.push({name,width,height,typography});
+      await page.evaluate(()=>window.scrollTo(0,0));await pause(100);
+      const label=`${name}-${width}x${height}`;
+      const path=resolve(evidence,`${prefix}-${label}-viewport.png`);
+      await page.screenshot({path,fullPage:false});report.screenshots.push(path);report.screenshotContext.push({name:label+'-viewport',captured_at_utc:new Date().toISOString(),viewport:page.viewportSize(),zoom:100,heading:await page.locator('h1').textContent()});
+      await screenshot(label+'-full');
+      if(name==='forecast'||name==='replay') {
+        const path=resolve(evidence,`${prefix}-${label}-comparison.png`);
+        await page.locator('.series-panel').screenshot({path});report.screenshots.push(path);report.screenshotContext.push({name:label+'-comparison',captured_at_utc:new Date().toISOString(),viewport:page.viewportSize(),zoom:100});
+      }
+    }
+    await page.setViewportSize({width:1440,height:900});await pause(200);
+  };
   const initialStart=performance.now();await page.goto(baseURL+'/');
   await page.locator('.map-frame[data-render-state="ready"]').waitFor({ timeout: 60000 });
   await page.locator('.time-chart canvas').waitFor();report.interactions.initialMapAndChartReadyMs=performance.now()-initialStart; await pause(700);
@@ -52,7 +73,7 @@ try {
   assert.equal(await page.getByRole('group', { name: 'Select a mapped zone' }).getByRole('button').count(), 263);
   report.viewports.push({ width: 1440, height: 1000 });
   report.observations.initialHour = await page.locator('.map-panel .tag').textContent();
-  await screenshot('explore-desktop');
+  await screenshot('explore-desktop');await refinementViews('explore');
   const mapElement=await page.locator('.map-canvas').elementHandle(),chartElement=await page.locator('.time-chart').elementHandle();
   let actionStart=performance.now();await page.getByLabel('Search zones').fill('Newark');await page.getByRole('group',{name:'Select a mapped zone'}).getByRole('button').first().waitFor();report.interactions.zoneFilterAutomationMs=performance.now()-actionStart;
   actionStart=performance.now();await page.getByRole('group', { name: 'Select a mapped zone' }).getByRole('button', { name: /Newark/ }).click();await page.locator('.series-panel .loading').waitFor({state:'hidden'});report.interactions.zoneHistoryAutomationMs=performance.now()-actionStart;
@@ -69,10 +90,10 @@ try {
   }
   actionStart=performance.now();await page.getByLabel('Observation hour · UTC').fill('2025-11-02T05:00');
   await page.getByRole('button', { name: 'Explore hour', exact: true }).click();
-  await page.getByText('Unavailable · dst_ambiguous', { exact: true }).waitFor({ timeout: 30000 });
+  await page.getByText('Unavailable · Repeated New York hour; observation unavailable', { exact: true }).waitFor({ timeout: 30000 });
   report.interactions.hourQueryToAvailabilityMs=performance.now()-actionStart;
   assert(await mapElement.evaluate(e=>e.isConnected));assert(await chartElement.evaluate(e=>e.isConnected));report.observations.persistentMapAndChart=true;
-  await screenshot('missing-dst');
+  await screenshot('missing-dst');await refinementViews('missing-dst');
   report.observations.missing = await page.locator('.availability').textContent();
   await page.setViewportSize({ width: 390, height: 844 }); await pause(400); report.viewports.push({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await screenshot('explore-narrow');
@@ -99,7 +120,7 @@ try {
     await page.locator('.series-panel .loading').waitFor({state:'hidden'});
     await page.getByRole('button',{name:'Load actual comparison'}).click();
     await page.getByText('Actuals: queried separately.',{exact:false}).waitFor();
-    await pause(500); await screenshot('retained-replay');
+    await pause(500); await screenshot('retained-replay');await refinementViews('replay');
     await page.getByRole('button',{name:'Computed inference',exact:true}).click();
     await page.getByLabel('Request all four direct horizons').check();
     await page.getByLabel('Independent U01 h1 interval').check();
@@ -113,7 +134,7 @@ try {
     assert.equal(computations,1);
     await page.getByRole('button',{name:'Load actual comparison'}).click();
     await page.getByText('Actuals: queried separately.',{exact:false}).waitFor();
-    await pause(600);await screenshot('forecast-desktop');
+    await pause(600);await screenshot('forecast-desktop');await refinementViews('forecast');
     await page.getByText('Prediction diagnostics, target availability and provenance',{exact:true}).click();
     await page.getByRole('heading',{name:'U01 · independent h1 quantiles'}).waitFor();
     await screenshot('forecast-diagnostics');
@@ -124,7 +145,7 @@ try {
     await page.getByRole('combobox',{name:'Evidence horizon',exact:true}).selectOption('1');
     await page.locator('.evidence-chart .time-chart canvas').waitFor();
     await page.locator('.evidence-panel .loading').waitFor({state:'hidden'});
-    await pause(500);await screenshot('evidence-desktop');
+    await pause(500);await screenshot('evidence-desktop');await refinementViews('evidence');
     await page.getByRole('combobox',{name:'Evidence experiment',exact:true}).selectOption('validation-2025');
     await page.getByRole('combobox',{name:'Uncertainty aggregation',exact:true}).selectOption('macro');
     await page.getByText('Six validation macro-pinball fields',{exact:false}).waitFor();
