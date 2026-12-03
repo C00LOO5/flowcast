@@ -30,7 +30,9 @@ export const catalog = {
     'full-2025-ML01-h01',
     'full-2025-ML02-h01',
     'original-2025-jan-aug-ML03-h01',
-    'uncertainty:full-2025',
+    'full-2025-U01-q10',
+    'full-2025-U01-q50',
+    'full-2025-U01-q90',
   ].map((id) => ({ id, status: 'ready', reason: null, required_for_default: true })),
   model_versions: ['original-2025-jan-aug', 'full-2025'].map((id, i) => ({
     id,

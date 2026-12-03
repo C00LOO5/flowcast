@@ -1,10 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { catalog, zones } from './api/client';
 import { useLoad } from './state/load';
-import { Section, Status } from './components/Shared';
+import { Status } from './components/Shared';
+import { Provenance } from './components/Provenance';
 import { shift } from './state/time';
 import type { Selection } from './state/explore';
 const Explore = lazy(() => import('./views/Explore'));
+const Forecast = lazy(() => import('./views/Forecast'));
+const Evidence = lazy(() => import('./views/Evidence'));
 
 const pages = ['Explore', 'Forecast and Replay', 'Evidence and Provenance'] as const;
 export default function App() {
@@ -12,10 +15,9 @@ export default function App() {
   const title = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
   const [selection, select] = useState<Selection>({ zone: 161, hour: '' });
-  const data = useLoad(
-    async (signal) => ({ catalog: await catalog(signal), zones: (await zones(signal)).data }),
-    'metadata',
-  );
+  const data = useLoad((signal) => catalog(signal), 'metadata');
+  const zoneData = useLoad((signal) => zones(signal), 'zones', !!data.data);
+  const [provenanceID, showProvenance] = useState('');
   useEffect(() => {
     if (mounted.current) title.current?.focus();
     mounted.current = true;
@@ -75,38 +77,50 @@ export default function App() {
             >
               {page === 0 ? (
                 <Explore
-                  catalog={data.data.catalog}
-                  zones={data.data.zones}
+                  catalog={data.data}
+                  zones={zoneData.data?.data ?? []}
                   selection={{
                     ...selection,
-                    hour:
-                      selection.hour || shift(data.data.catalog.observation_bounds.end_utc, -24),
+                    hour: selection.hour || shift(data.data.observation_bounds.end_utc, -24),
                   }}
                   select={select}
                 />
+              ) : page === 1 ? (
+                <Forecast
+                  catalog={data.data}
+                  zones={zoneData.data?.data ?? []}
+                  selection={{
+                    ...selection,
+                    hour: selection.hour || shift(data.data.observation_bounds.end_utc, -24),
+                  }}
+                  select={select}
+                  showProvenance={showProvenance}
+                />
               ) : (
-                <div className="panel">
-                  <Section eyebrow="WORKSPACE FOUNDATION" title={pages[page] ?? 'Explore'} />
-                  <p>
-                    Verified API connected. {data.data.zones.length} mapped zones;{' '}
-                    {data.data.catalog.capabilities.filter((c) => c.status === 'ready').length}{' '}
-                    capabilities available.
-                  </p>
-                  <p>
-                    {page === 1
-                      ? 'Retained replay and explicitly submitted inference will share this workspace.'
-                      : 'Accepted validation, A/B evidence and curated provenance will be available here.'}
-                  </p>
-                </div>
+                <Evidence
+                  catalog={data.data}
+                  zones={zoneData.data?.data ?? []}
+                  selection={selection}
+                  select={select}
+                  showProvenance={showProvenance}
+                />
               )}
             </Suspense>
           )}
         </Status>
+        {zoneData.error && (
+          <p className="notice" role="status">
+            Zone metadata is unavailable. {zoneData.error.message}
+          </p>
+        )}
         <footer>
           Retrospective analysis under a timely completed-hour observation assumption. UTC is
           authoritative.
         </footer>
       </main>
+      {provenanceID && (
+        <Provenance id={provenanceID} close={() => showProvenance('')} open={showProvenance} />
+      )}
     </div>
   );
 }

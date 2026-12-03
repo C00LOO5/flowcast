@@ -18,7 +18,7 @@ const backend = spawn(resolve(root, 'apps/backend/.venv/Scripts/python.exe'), ['
 backend.stdout.pipe(log, { end: false }); backend.stderr.pipe(log, { end: false });
 const frontend = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { cwd: resolve(root, 'apps/frontend'), stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
 frontend.stdout.pipe(log, { end: false }); frontend.stderr.pipe(log, { end: false });
-const report = { revision: process.env.FLOWCAST_REVISION ?? 'working tree', prefix, browser: '', screenshots: [], requests: [], externalRequests: [], consoleErrors: [], pageErrors: [], viewports: [], observations: {} };
+const report = { captured_at_utc: new Date().toISOString(), revision: process.env.FLOWCAST_REVISION ?? 'working tree', prefix, browser: '', screenshots: [], screenshotContext: [], requests: [], externalRequests: [], consoleErrors: [], pageErrors: [], viewports: [], observations: {} };
 let browser;
 try {
   for (const url of ['http://127.0.0.1:8000/health/ready', 'http://127.0.0.1:4173/']) {
@@ -37,7 +37,7 @@ try {
   page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text()); });
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('response', r => { report.requests.push({ url: r.url(), status: r.status() }); });
-  const screenshot = async name => { const path = resolve(evidence, `${prefix}-${name}.png`); await page.screenshot({ path, fullPage: true }); report.screenshots.push(path); };
+  const screenshot = async name => { const path = resolve(evidence, `${prefix}-${name}.png`); await page.evaluate(()=>window.scrollTo(0,0));await pause(150); await page.screenshot({ path, fullPage: true }); report.screenshots.push(path); report.screenshotContext.push({name, captured_at_utc:new Date().toISOString(),viewport:page.viewportSize(), heading:await page.locator('h1').textContent()}); };
   await page.goto('http://127.0.0.1:4173/');
   await page.locator('.map-frame[data-render-state="ready"]').waitFor({ timeout: 60000 });
   await page.locator('.time-chart canvas').waitFor(); await pause(700);
@@ -55,6 +55,52 @@ try {
   report.observations.missing = await page.locator('.availability').textContent();
   await page.setViewportSize({ width: 390, height: 844 }); await pause(400); report.viewports.push({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await screenshot('explore-narrow');
+  if (process.env.FLOWCAST_FULL_VIEWS === '1') {
+    await page.setViewportSize({width:1440,height:1000});
+    await page.getByRole('button',{name:'Forecast and Replay',exact:false}).click();
+    await page.getByLabel('Origin hour · UTC').fill('2026-01-02T03:00');
+    await page.getByRole('button',{name:'Load retained replay',exact:true}).click();
+    await page.locator('.forecast-grid .map-frame[data-render-state="ready"]').waitFor();
+    await page.locator('.series-panel .time-chart canvas').waitFor();
+    await page.getByRole('combobox',{name:'Inspect zone',exact:true}).selectOption('161');
+    await page.locator('.series-panel .loading').waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Load actual comparison'}).click();
+    await page.getByText('Actuals: queried separately.',{exact:false}).waitFor();
+    await pause(500); await screenshot('retained-replay');
+    await page.getByRole('button',{name:'Computed inference',exact:true}).click();
+    await page.getByLabel('Request all four direct horizons').check();
+    await page.getByLabel('Independent U01 h1 interval').check();
+    let computations=0;
+    page.on('request',r=>{if(r.url().endsWith('/api/v1/forecasts')) {computations++;report.observations.computedRequest=r.postDataJSON();}});
+    assert.equal(computations,0);
+    await page.getByRole('button',{name:'Compute forecast',exact:true}).click();
+    await page.getByRole('heading',{name:'One origin · direct-horizon points'}).waitFor({timeout:60000});
+    await page.locator('.series-panel .loading').waitFor({state:'hidden'});
+    assert.equal(computations,1);
+    await page.getByRole('button',{name:'Load actual comparison'}).click();
+    await page.getByText('Actuals: queried separately.',{exact:false}).waitFor();
+    await pause(600);await screenshot('forecast-desktop');
+    await page.getByText('Prediction diagnostics, target availability and provenance',{exact:true}).click();
+    await page.getByRole('heading',{name:'U01 · independent h1 quantiles'}).waitFor();
+    await screenshot('forecast-diagnostics');
+    await page.getByRole('combobox',{name:'Displayed horizon',exact:true}).selectOption('3');
+    await page.getByLabel('Request all four direct horizons').uncheck();
+    assert(await page.getByLabel('Independent U01 h1 interval').isDisabled());assert.equal(computations,1);
+    await page.getByRole('button',{name:'Evidence and Provenance',exact:false}).click();
+    await page.getByRole('combobox',{name:'Evidence horizon',exact:true}).selectOption('1');
+    await page.locator('.evidence-chart .time-chart canvas').waitFor();
+    await page.locator('.evidence-panel .loading').waitFor({state:'hidden'});
+    await pause(500);await screenshot('evidence-desktop');
+    await page.getByRole('combobox',{name:'Evidence experiment',exact:true}).selectOption('validation-2025');
+    await page.getByRole('combobox',{name:'Uncertainty aggregation',exact:true}).selectOption('macro');
+    await page.getByText('Six validation macro-pinball fields',{exact:false}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Validation supplement ↗'}).count(),6);
+    await page.getByRole('button',{name:'Validation supplement ↗'}).first().click();
+    await page.getByRole('dialog').waitFor();await page.getByRole('dialog').getByText('validation-supplement',{exact:true}).first().waitFor();await screenshot('provenance');
+    await page.keyboard.press('Escape');await screenshot('validation-supplement');
+    await page.setViewportSize({width:390,height:844});await pause(400);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await screenshot('evidence-narrow');
+    report.observations.computations=computations;
+  }
   report.observations.runtimeResources = await page.evaluate(() => performance.getEntriesByType('resource').map(e => ({ name: e.name, duration: e.duration, transferSize: e.transferSize, encodedBodySize: e.encodedBodySize })));
   report.observations.browserHeap = await page.evaluate(() => 'memory' in performance ? performance.memory : null);
   assert.deepEqual(report.externalRequests, []); assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []);

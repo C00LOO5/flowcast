@@ -118,7 +118,7 @@ export class ApiError extends Error {
     super(message);
   }
 }
-export async function request<T>(
+async function readEnvelope<T>(
   path: string,
   schemaName: string,
   signal?: AbortSignal,
@@ -159,6 +159,37 @@ export async function request<T>(
     );
   return value as Envelope<T>;
 }
+let previousRequest = Promise.resolve();
+let pendingRequests = 0;
+/** Small client-side admission; cancelled queued work never reaches the backend. */
+async function serial<T>(operation: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (pendingRequests >= 8)
+    throw new ApiError(
+      'Too many pending selections. Wait and submit again.',
+      429,
+      'client_capacity_exceeded',
+    );
+  const previous = previousRequest;
+  let release = () => {};
+  previousRequest = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  pendingRequests++;
+  try {
+    await previous;
+    signal?.throwIfAborted();
+    return await operation();
+  } finally {
+    pendingRequests--;
+    release();
+  }
+}
+export const request = <T>(
+  path: string,
+  schemaName: string,
+  signal?: AbortSignal,
+  body?: unknown,
+) => serial(() => readEnvelope<T>(path, schemaName, signal, body), signal);
 export const query = (path: string, params: Record<string, string | number | boolean>) =>
   path + '?' + new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
 export async function catalog(signal?: AbortSignal): Promise<Catalog> {
@@ -255,30 +286,32 @@ export type Geometry = FeatureCollection<
 };
 let geometryCache: Promise<Geometry> | undefined;
 export function geometry(): Promise<Geometry> {
-  geometryCache ??= fetch('/api/v1/zones/geometry', { signal: AbortSignal.timeout(60000) })
-    .then(async (response) => {
-      if (!response.ok)
-        throw new ApiError('Verified taxi-zone boundaries are unavailable.', response.status);
-      const data = (await response.json()) as Geometry;
-      if (
-        data.type !== 'FeatureCollection' ||
-        !Array.isArray(data.features) ||
-        data.features.length !== 263 ||
-        new Set(data.features.map((f) => f.id)).size !== 263 ||
-        data.features.some(
-          (f) =>
-            !Number.isInteger(f.id) ||
-            Number(f.id) < 1 ||
-            Number(f.id) > 263 ||
-            !['Polygon', 'MultiPolygon'].includes(f.geometry.type),
+  geometryCache ??= serial(() =>
+    fetch('/api/v1/zones/geometry', { signal: AbortSignal.timeout(60000) }).then(
+      async (response) => {
+        if (!response.ok)
+          throw new ApiError('Verified taxi-zone boundaries are unavailable.', response.status);
+        const data = (await response.json()) as Geometry;
+        if (
+          data.type !== 'FeatureCollection' ||
+          !Array.isArray(data.features) ||
+          data.features.length !== 263 ||
+          new Set(data.features.map((f) => f.id)).size !== 263 ||
+          data.features.some(
+            (f) =>
+              !Number.isInteger(f.id) ||
+              Number(f.id) < 1 ||
+              Number(f.id) > 263 ||
+              !['Polygon', 'MultiPolygon'].includes(f.geometry.type),
+          )
         )
-      )
-        throw new ApiError('Geometry does not match the 263-zone contract.', 0, 'contract_error');
-      return data;
-    })
-    .catch((error) => {
-      geometryCache = undefined;
-      throw error;
-    });
+          throw new ApiError('Geometry does not match the 263-zone contract.', 0, 'contract_error');
+        return data;
+      },
+    ),
+  ).catch((error) => {
+    geometryCache = undefined;
+    throw error;
+  });
   return geometryCache;
 }

@@ -262,3 +262,29 @@ ambiguous-hour nulls, chart readability, no horizontal overflow, no console/page
 or non-loopback requests verified. Evidence: m057-responsive-* in ignored frontend
 verification root. Full scientific/backend375 passed/178.34s/92.95%; Ruff lint/208-file
 formatting pass. M05.7 complete; M05.8 proceeds. No backend/scientific behavior changed.
+
+## M05.8 forecast/evidence visualization, 2026-12-03
+
+M05.7 committede687016. Implemented retained/computed modes, explicit submission,
+catalog eligibility/capabilities, model/version/horizon/single/all-zone controls, advanced
+point comparisons, geographical final predictions, raw/native/final/fallback diagnostics,
+independent h1 U01 and separate retrospective actual queries. Rolling-origin lines differ
+from sparse direct points; absent/unqueried hours create null gaps. Shared selection and
+abort/generation guards prevent stale display. Client admission is bounded/sequential.
+
+Evidence supports validation/A/B, metric support/counts/undefined reasons, A/B MASE scales,
+all accepted uncertainty dimensions and six supplemented validation pinball values.
+Curated provenance uses a native focus-trapped dialog. Optional metadata/evidence failures
+remain explicit; no substitute observations, forecasts or geometries. Accepted32.4828%
+headline remains experiment/horizon/metric/comparator-qualified. No backend scientific edit.
+
+Strict typecheck/build,17 Vitest and five synthetic Chromium tests pass. Initial JSX
+nesting error corrected before successful build. Actual-artifact Chromium159 workflow
+passed with ten local screenshots: one retained load, one all-zone ML03/B05 four-horizon
+computation plus U01, separate actuals, validation supplement/provenance and narrow evidence.
+Observed one compute only; request shape/provenance recorded, no external requests or
+console/page errors. Rendered forecast/evidence/narrow views visually inspected. Full-page
+sticky capture positioning was corrected in the harness for final M05.9 captures; hidden
+skip link and legend colors improved. Native peak RSS352514048 bytes, seven model bundles,
+sampled spill0 for this bounded workflow, not another Checkpoint B benchmark population.
+Full scientific/backend375 passed/178.21s/92.95%. M05.8 complete; native integration follows.

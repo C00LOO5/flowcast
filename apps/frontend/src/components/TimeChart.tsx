@@ -1,25 +1,23 @@
 import { useEffect, useRef } from 'react';
 import { init, use } from 'echarts/core';
-import { LineChart, ScatterChart, CustomChart } from 'echarts/charts';
+import { LineChart, ScatterChart, BarChart } from 'echarts/charts';
 import {
   GridComponent,
   TooltipComponent,
   LegendComponent,
   AriaComponent,
-  DataZoomComponent,
 } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import type { EChartsCoreOption } from 'echarts/core';
 
 use([
+  BarChart,
   LineChart,
   ScatterChart,
-  CustomChart,
   GridComponent,
   TooltipComponent,
   LegendComponent,
   AriaComponent,
-  DataZoomComponent,
   CanvasRenderer,
 ]);
 export default function TimeChart({ option, label }: { option: EChartsCoreOption; label: string }) {
@@ -40,6 +38,7 @@ export default function TimeChart({ option, label }: { option: EChartsCoreOption
   useEffect(() => {
     chart.current?.setOption(
       {
+        useUTC: true,
         backgroundColor: 'transparent',
         textStyle: { fontFamily: 'system-ui', color: '#b8cbd3' },
         aria: { enabled: true },

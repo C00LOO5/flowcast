@@ -9,6 +9,9 @@ test('real browser shell navigation, focus and narrow layout with synthetic API 
   await page.route('**/api/v1/observations?*', (route) =>
     route.fulfill({ json: envelope([], 'observations') }),
   );
+  await page.route('**/api/v1/evaluations?*', (route) =>
+    route.fulfill({ json: envelope([], 'evaluation') }),
+  );
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'An hour across the city' })).toBeVisible();
   await page.getByRole('button', { name: 'Evidence and Provenance' }).click();

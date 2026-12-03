@@ -105,6 +105,24 @@ it('rejects stale completion even if a transport ignores cancellation', () => {
   gate.cancel();
   expect(second.current()).toBe(false);
 });
+it('does not send cancelled queued selections to the API', async () => {
+  let release: (response: Response) => void = () => {};
+  const firstResponse = new Promise<Response>((resolve) => {
+    release = resolve;
+  });
+  const fetch = vi.fn().mockReturnValueOnce(firstResponse);
+  vi.stubGlobal('fetch', fetch);
+  const first = request('/api/v1/zones', 'Envelope_list_ZoneRow__');
+  const controller = new AbortController();
+  const second = request('/api/v1/zones', 'Envelope_list_ZoneRow__', controller.signal).catch(
+    (error) => error,
+  );
+  controller.abort();
+  release(new Response(JSON.stringify(envelope([]))));
+  await first;
+  expect((await second).name).toBe('AbortError');
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
 it('UTC arithmetic distinguishes repeated autumn hours and skips nonexistent local spring hours', () => {
   expect(localLabel('2025-11-02T05:00:00Z')).toContain('GMT-04:00');
   expect(localLabel('2025-11-02T06:00:00Z')).toContain('GMT-05:00');

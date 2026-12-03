@@ -66,3 +66,28 @@ worker bundling fixed it. Desktop1440×1000 and390×844 captures are retained lo
 data/processed/phase05-frontend-verification-v1/m057-responsive-*.png. All263 zones render,
 Newark is selectable, unavailable autumn observations remain gray/null, no external
 runtime requests or browser-console errors were observed in the successful check.
+
+## Forecast and evidence behavior
+
+Forecast and Replay requires explicit submission in both modes. Retained predictions are
+read from accepted artifacts; computed inference calls frozen estimators for one origin.
+Shared zone/hour/version/horizon selection survives navigation; result caches do not.
+Changing request controls hides stale results. Presentation changes can inspect already
+returned all-zone/all-horizon values without another inference. Client requests are
+sequenced with at most eight pending selections; cancelled queued work is skipped.
+429 is displayed without automatic retries. Native server work may continue after abort.
+
+Retained chart history uses up to24 rolling origins at the displayed horizon. Computed
+charts use sparse direct-horizon scatter points, never an invented trajectory. Missing
+or unqueried intermediate hours break observation/retained lines. Actual comparison
+requires a separate button/query and distinguishes not queried, unavailable, query
+failure and available zero. U01 h1 uses independent quantile estimators, an uncalibrated
+nominal80% interval and separate q50 marker; no forced ML03 containment or citywide sum.
+Diagnostics expose raw/native/final, clipping, fallback, failures and model identities.
+
+Evidence reads accepted metrics/support/counts, separates A/B MASE scales and labels
+validation as diagnostics. Six macro-pinball values retain supplementary provenance;
+original nulls remain undefined. Curated provenance opens a keyboard-trapped native
+dialog with Escape/Close and dependency links. No arbitrary local paths are accepted.
+The32.4828% reference is explicitly Experiment B, h1 MAE, ML03 versus B05 and carries
+the accepted aggregate/future/significance qualifications.

@@ -1,5 +1,23 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.8 forecast, uncertainty and accepted evidence
+
+After M05.7 e687016, implemented explicit retained/computed modes around actual schemas,
+eligible model versions, advanced point/horizon/scope controls, shared selection,
+target-aligned maps/charts and separate actual queries. Raw/native/final diagnostics,
+no ML fallback and independent U01 median/interval are preserved. Rolling retained and
+sparse direct forecasts remain distinct; nulls break missing/unqueried time-grid gaps.
+Client requests are bounded/sequenced; no automatic retry/inference on control movement.
+Evidence reads accepted support/counts/MASE scales and TD16 supplement; native dialog
+exposes curated identities. Seventeen Vitest/five browser tests pass, strict build passes.
+An initial JSX nesting error was corrected. Actual Chromium159 workflow generated ten
+local screenshots, visually inspected; exactly one ML03/B05×four-horizon all-zone request
+plus h1 U01, separate actual queries, validation supplement and provenance verified.
+No external requests or console/page errors. Peak backend RSS352514048 bytes, seven
+cached bundles, zero sampled spill for this bounded flow. Screenshot scroll positioning,
+skip-link clipping and legend colors refined for final integrated captures. Full375-test
+regression178.21s/92.95%; no scientific code/lock/artifact edits or added experimental fits.
+
 ## 2026-12-03 - M05.7 historical geographical exploration
 
 Following M05.6 commit2a6d60b, implemented official offline map, zone/borough/search

@@ -1,7 +1,7 @@
-import type { Catalog, ObservationRow, AggregateRow, ZoneRow } from '../api/client';
+import type { Catalog, ObservationRow, AggregateRow, ZoneRow, Version } from '../api/client';
 import { HOUR, shift } from './time';
 
-export type Selection = { zone: number; hour: string };
+export type Selection = { zone: number; hour: string; version?: Version; horizon?: number };
 export const COLORS = ['#e1ece1', '#a6d9c6', '#6cc5ae', '#38a38f', '#277c76', '#1d5d65', '#104650'];
 export const MISSING = '#677987';
 export const color = (value: number | null | undefined) =>

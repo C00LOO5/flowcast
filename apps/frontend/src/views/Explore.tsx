@@ -260,7 +260,12 @@ export default function Explore({
         </Status>
         <details>
           <summary>Accessible history table and availability</summary>
-          <div className="table-scroll">
+          <div
+            className="table-scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Scrollable data table"
+          >
             <table>
               <caption>Observed values; incomplete totals remain unavailable</caption>
               <thead>
@@ -291,7 +296,7 @@ export default function Explore({
       </section>
       <details className="panel">
         <summary>All displayed zones · accessible map data</summary>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable data table">
           <table>
             <caption>Recorded fulfilled pickups for {selection.hour}</caption>
             <thead>
