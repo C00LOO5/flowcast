@@ -1,5 +1,24 @@
 # FlowCast development log
 
+## 2026-12-04 — M06.2 deterministic replay foundation
+
+Owner accepted M06.1 at77c5cd1 and authorized autonomous B through M06.5, exact R01 smoke
+and local milestone commits. Starting development/phase-06/main/origin-main and clean
+tree matched the request. Protected332-file aggregate d145c100aefafded192ca3e1aa475dd8bb92a536966ed775d415d3ac80c9a9e7
+and closure/55-of-55 ledger match. Added backend-only versioned identities/envelopes,
+seed-v1 scenario primitives, bounded verified source reads, UTC/New York calendar and
+monotonic paced/accelerated clock. No accepted scientific source or dependency changed.
+
+Targeted replay25 tests pass. Standalone scientific327 passed in182.20s,93.08% combined
+statement/branch coverage. Full combined working-checkout suite430 passed in205.97s,
+90.95% coverage (includes in-progress M06.3/4 tests, not a claim those milestones are
+complete);90% gate unchanged. Ruff lint/format pass. Evidence under ignored
+data/tmp/phase06b-checks/m062-*. The initial sandboxed combined run stalled after existing
+application CLI tests and was interrupted; native scoped-escalation rerun completed.
+Targeted snapshot test initially compared unordered SQL rows; explicit logical key
+selection corrected that fixture. No scientific failure or changed forecasting formula.
+Runtime state/prediction/evaluation work continues under B; no C implementation.
+
 ## 2026-12-03–04 — Phase06 M06.1 architecture and methodology
 
 Owner authorized Checkpoint A documentation, development/phase-06 from accepted main

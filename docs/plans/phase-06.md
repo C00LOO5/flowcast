@@ -1,5 +1,14 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## Checkpoint B implementation authority — 2026-12-04
+
+The owner formally accepted M06.1 and authorized autonomous M06.2–M06.5 implementation,
+meaningful tests, the exact R01 smoke, bounded causal/recovery checks and four descriptive
+local milestone commits. M06.2 replay primitives are implemented; M06.3–5 are in progress.
+Earlier A-only/pending statements below retain their historical context. Frozen contracts,
+thresholds, experiments and limits are unchanged. No C/drift/alerts/dashboard, monthly
+control, full fault matrix, dependencies, fits, cleanup, push/merge or Phase07 authority.
+
 **Date:** 2026-12-04. **Status:** M06.1 documentation complete for owner acceptance.
 Only Checkpoint A is authorized; M06.2 and runtime work await explicit owner acceptance.
 Branch: development/phase-06, created from main c308c9ae96b6d624566b572e012d2fb8aaa4bc21.
