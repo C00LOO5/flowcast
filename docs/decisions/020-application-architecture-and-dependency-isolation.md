@@ -1,7 +1,7 @@
 # ADR 020: Application architecture and dependency isolation
 
 **Date:** 2026-12-03. **Status:** Accepted by owner at checkpoint A. Checkpoint B
-backend implementation is authorized; frontend remains a later gate.
+backend locally accepted; authorized frontend Checkpoint C is locally implemented.
 
 ## Context
 
@@ -46,3 +46,12 @@ microservices, authentication service, cloud or paid APIs; containers deferred.
 Extra installed packages are not proof of compatibility. A future wheel/container package
 needs explicit source/artifact path design. M05.1 specifies rather than demonstrates the
 new environment and checkout behavior. ADR019 source and artifact requirements remain.
+
+## Checkpoint C implementation evidence
+
+Frontend has its own exact npm lock/Node24.23.0 policy; scientific/backend/geography locks
+remain byte-identical to B. Compiled UI paths derive from the editable source checkout,
+independent of configurable artifact workspace. No frontend dependency enters Python
+resolution or scientific fingerprints. Native integrated verification is in
+[report022](../research/022-phase05-frontend-integration-verification.md); hosted verification
+and owner C acceptance remain pending. No new architecture decision supersedes this ADR.

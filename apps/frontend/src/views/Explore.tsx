@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { geometry, observations, ready } from '../api/client';
 import type { Catalog, ZoneRow, ObservationRow } from '../api/client';
 import { useLoad } from '../state/load';
@@ -34,6 +34,8 @@ export default function Explore({
         signal,
       ),
     selection.hour,
+    true,
+    true,
   );
   const window = seriesWindow(selection.hour, aggregation, catalog);
   const series = useLoad(
@@ -51,6 +53,11 @@ export default function Explore({
     setDraft(inputHour(hour));
   };
   const chartRows = series.data?.data ?? [];
+  const [chartReady, setChartReady] = useState(false);
+  useEffect(() => {
+    if (series.data?.data.length) setChartReady(true);
+  }, [series.data]);
+  const displayedHour = rows[0]?.interval_start_utc ?? selection.hour;
   const chartOption = {
     tooltip: { trigger: 'axis' },
     xAxis: {
@@ -138,10 +145,18 @@ export default function Explore({
       <div className="atlas-grid">
         <section className="panel map-panel">
           <Section eyebrow="OBSERVED FULFILLED PICKUPS" title="An hour across the city">
-            <span className="tag">{selection.hour}</span>
+            <span className="tag">{displayedHour}</span>
           </Section>
-          <p className="local-time">New York · {localLabel(selection.hour)}</p>
-          <Status state={mapData}>
+          <p className="local-time">New York · {localLabel(displayedHour)}</p>
+          {mapData.loading && mapData.data && (
+            <p className="form-issue" role="status">
+              Loading selected hour; previous map is stale and remains labelled with its original
+              UTC hour.
+            </p>
+          )}
+          <Status
+            state={mapData.data && mapData.loading ? { ...mapData, loading: false } : mapData}
+          >
             {mapData.data && (
               <>
                 {ready(catalog, 'geometry') ? (
@@ -190,6 +205,7 @@ export default function Explore({
             <span>recorded pickups / hour</span>
           </div>
           <p className="availability">
+            {mapData.loading && mapData.data && 'Previous hour · '}
             {selected
               ? selected.target_available
                 ? 'Observed · available'
@@ -247,17 +263,21 @@ export default function Explore({
           unavailable.
         </p>
         <Status state={series}>
-          {chartRows.length ? (
+          <span />
+        </Status>
+        {chartReady && (
+          <div hidden={series.loading || !!series.error || !chartRows.length}>
             <Suspense fallback={<Empty>Loading analytical renderer…</Empty>}>
               <TimeChart
                 option={chartOption}
                 label="Selected-zone observed pickups. Missing intervals are gaps; exact values are in the table."
               />
             </Suspense>
-          ) : (
-            <Empty>No completed history buckets precede this selection.</Empty>
-          )}
-        </Status>
+          </div>
+        )}
+        {!series.loading && !series.error && !chartRows.length && (
+          <Empty>No completed history buckets precede this selection.</Empty>
+        )}
         <details>
           <summary>Accessible history table and availability</summary>
           <div

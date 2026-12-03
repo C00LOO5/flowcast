@@ -3,7 +3,8 @@
 **Date:** 2026-12-03. **Status:** Checkpoint A accepted. Owner authorized backend
 Checkpoint B, M05.2–M05.5; local implementation and verification recorded below.
 Checkpoint B is locally accepted. The owner authorized sequential M05.6–M05.9
-frontend/integration Checkpoint C. M05.10 remains unauthorized.
+frontend/integration Checkpoint C, now locally complete and verified. Owner C review
+and M05.10 authorization remain pending.
 
 ## Authority and fixed baseline
 
@@ -288,3 +289,38 @@ sticky capture positioning was corrected in the harness for final M05.9 captures
 skip link and legend colors improved. Native peak RSS352514048 bytes, seven model bundles,
 sampled spill0 for this bounded workflow, not another Checkpoint B benchmark population.
 Full scientific/backend375 passed/178.21s/92.95%. M05.8 complete; native integration follows.
+
+## M05.9 native integration and local Checkpoint C completion, 2026-12-03
+
+M05.8 committedf883b69. Backend serves compiled frontend/API/health from one loopback
+origin/one worker, no Node serving process. Explicit UI routes and bounded generated
+assets reject traversal/links and never expose data roots or intercept API errors.
+Known view reload/back navigation works. Missing/disabled builds remain explicit;
+existing ten API endpoints/300 catalog entries/43 capabilities/30 bundles are preserved.
+Framework404/405 normalization and persistent Explore map/chart lifecycles are focused
+application-layer integration corrections, not scientific changes.
+
+Final comprehensive checks: scientific327 passed/215.95s/93.00% combined coverage;
+scientific+backend380 passed/212.37s/93.05%, app subset92.95%, unchanged90% gate. Reproducible
+npm ci77 packages, strict TS/build/Prettier,17 Vitest/five synthetic Chromium tests,
+Ruff211-file checks and offline Python lock/schema checks pass. Initial deployment
+fixture-scope errors were corrected; failed logs retained. CI design extended for Node,
+frontend and synthetic Ubuntu browser checks; no hosted run triggered.
+
+Actual native Chromium159 workflow passes with ten final screenshots, real263-zone map,
+Newark/missing DST, one explicit four-horizon ML03/B05+U01 inference, separate actuals,
+validation supplement/provenance and narrow views. Additional targeted narrow retained
+replay and map hover/click checks use reads only. Zero external HTTP/WebSocket attempts,
+console/page errors; map/chart element identity persists across loads. Desktop/narrow
+rendered captures visually inspected. Native peak RSS357687296 bytes, seven bundles,
+sampled spill0; main-renderer JS heap snapshots up to40846448 bytes (not full browser RSS).
+One-sample automation map/chart-ready1.478s, cold multi-horizon+U01 result7.605s; no p95
+claim or repeated B benchmark. TD20 accepted unchanged; large lazy chunks tracked TD21.
+
+All182 protected files,300 catalog files,30 bundles and accepted anchors verify unchanged;
+three Python locks preserved, scientific tracked diff empty, ledger55/55. Local operator,
+application/API specs, ADR evidence, README and retention inventory updated. See
+[report022](../research/022-phase05-frontend-integration-verification.md) for exact evidence,
+limitations and screenshot contexts. No cleanup, scientific fits, frontend artifact
+distribution, public deployment, hosted CI, independent review, push/merge or Phase06.
+Stop at C; M05.10 awaits explicit owner authorization.

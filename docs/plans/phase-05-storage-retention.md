@@ -76,3 +76,83 @@ listed absolute target beneath this workspace, inspect links without following t
 and verify protected hashes. Never expand this list into broad data/tmp or Git garbage
 deletion. .git garbage, dependencies and accepted scientific/publication roots are not
 cleanup candidates. No geometry/source redistribution or archive transfer is authorized.
+
+## Checkpoint C updated snapshot, 2026-12-03
+
+Measured 2026-12-03T14:42:59.840893+00:00; logical file bytes, links/junctions skipped, before final documentation/commit.
+Workspace **7,948,042,220 bytes**. Identified new roots total **720,893,273 bytes**.
+No matching complete start-C snapshot exists, so an exact overall C growth delta is not claimed.
+The preceding B snapshot/candidate list remains historical evidence; this is the current list.
+
+| Retained new root | Logical bytes |
+|---|---:|
+| `apps/frontend` | 223,507,096 |
+| `data/tmp/phase05-node24` | 182,035,012 |
+| `data/tmp/phase05-browsers` | 304,943,775 |
+| `data/processed/phase05-frontend-verification-v1` | 10,407,390 |
+
+Frontend components (subsets, not additional totals):
+- `apps/frontend/node_modules`: 220,711,139 bytes.
+- `apps/frontend/dist`: 2,548,597 bytes.
+- `apps/frontend/test-results`: 45 bytes.
+- 52 screenshots: 9,576,699 bytes, including failed/successful evidence.
+
+Retain frontend lock/source/current build, Node/browser and Python environments, all source/reference/
+scientific publications/weights/transforms/ledgers, accepted evidence and Git history. Screenshot hashes
+are in screenshots-index.json and capture context in browser JSON. Raw storage inventory is under
+data/processed/phase05-frontend-verification-v1. No screenshot/model/geography distribution authorized.
+
+### Current exact candidates, no deletion authorized
+
+| Exact repository-relative path | Logical bytes |
+|---|---:|
+| `.ruff_cache` | 266 |
+| `apps/frontend/test-results` | 45 |
+| `data/tmp/phase05-c-final-combined` | 14,573,813 |
+| `data/tmp/phase05-c-final-combined-cache` | 34,279 |
+| `data/tmp/phase05-c-final-scientific` | 12,805,534 |
+| `data/tmp/phase05-c-final-scientific-cache` | 29,799 |
+| `data/tmp/phase05-checkout-gate` | 738,645 |
+| `data/tmp/phase05-final-combined-02` | 14,449,382 |
+| `data/tmp/phase05-final-combined-cache` | 33,603 |
+| `data/tmp/phase05-final-combined-cache-02` | 33,809 |
+| `data/tmp/phase05-final-scientific` | 12,805,205 |
+| `data/tmp/phase05-final-scientific-cache` | 29,799 |
+| `data/tmp/phase05-m052-cache` | 30,446 |
+| `data/tmp/phase05-m052-full-01` | 13,549,255 |
+| `data/tmp/phase05-m052-targeted-03` | 744,689 |
+| `data/tmp/phase05-m052-targeted-04` | 744,689 |
+| `data/tmp/phase05-m052-tests-01` | 2,744 |
+| `data/tmp/phase05-m052-tests-02` | 744,689 |
+| `data/tmp/phase05-m053-cache` | 31,021 |
+| `data/tmp/phase05-m053-full-01` | 13,673,233 |
+| `data/tmp/phase05-m053-tests-01` | 868,665 |
+| `data/tmp/phase05-m054-cache` | 33,625 |
+| `data/tmp/phase05-m054-cache-final` | 33,464 |
+| `data/tmp/phase05-m054-full-01` | 13,964,298 |
+| `data/tmp/phase05-m054-full-02` | 14,448,452 |
+| `data/tmp/phase05-m054-http-01` | 123,976 |
+| `data/tmp/phase05-m054-targeted-05` | 487,459 |
+| `data/tmp/phase05-m054-tests-02` | 1,159,743 |
+| `data/tmp/phase05-m054-tests-03` | 1,159,743 |
+| `data/tmp/phase05-m054-tests-04` | 1,644,043 |
+| `data/tmp/phase05-m055-cache` | 2,847 |
+| `data/tmp/phase05-m055-targeted-02` | 124,089 |
+| `data/tmp/phase05-m056-cache` | 33,809 |
+| `data/tmp/phase05-m056-tests` | 14,448,220 |
+| `data/tmp/phase05-m057-cache` | 33,809 |
+| `data/tmp/phase05-m057-tests` | 14,448,225 |
+| `data/tmp/phase05-m058-cache` | 33,809 |
+| `data/tmp/phase05-m058-tests` | 14,448,225 |
+| `data/tmp/phase05-m059-targeted` | 124,099 |
+| `data/tmp/phase05-m059-targeted-02` | 124,475 |
+| `data/tmp/phase05-m059-targeted-cache` | 3,318 |
+| `data/tmp/phase05-m059-targeted-cache-02` | 914 |
+
+Gross **162,804,252 bytes**, estimated net same if no extra evidence copies are required.
+Actual recovered **0 bytes**. Candidates are synthetic fixtures/cache and transient browser test output;
+retained logs, coverage data, screenshots and scientific evidence are excluded. Regenerate with the
+unique-basetemp regression and frontend/browser commands in [report022](../research/022-phase05-frontend-integration-verification.md).
+No Node/browser/dependency environment or current compiled deployment build is proposed for removal.
+Recheck job idleness, exact containment, links and protected identities before any separately approved
+cleanup. Never broaden this list to data/tmp, artifact roots, system caches or Git garbage.

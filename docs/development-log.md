@@ -1,5 +1,37 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.9 native deployment and local Checkpoint C completion
+
+After M05.8 f883b69, integrated compiled frontend with one loopback Uvicorn worker;
+controlled index/view/asset routes preserve API404s and reject links/traversal/data roots.
+Normal navigation/reload/back works; Node/Vite is unnecessary after build. Missing build
+503 remains separate from backend readiness. Concrete framework404/405 envelope mismatch
+corrected; no product/scientific semantic changes. Integration inspection found temporary
+loads remounted Explore widgets; persistent instances, stale original-hour labels and
+hidden/cleared chart states now verified by actual browser element identity checks.
+
+Final scientific327 tests215.95s/93.00%; combined380 tests212.37s/93.05%, application
+subset92.95%, unchanged90% gate. Five new deployment tests; initial fixture-scope failure
+corrected after25 passes/three setup errors. Final npm ci77 packages, strict TS/build,
+Prettier,17 Vitest/five synthetic browser tests, Ruff211 files, schema/lock checks pass.
+Windows/Ubuntu CI design extended without triggering hosted execution. Native Chromium159
+full workflow passes, ten final screenshots visually inspected across desktop/narrow;
+targeted narrow replay and real map hover/click also verified without extra inference.
+No external HTTP/WebSockets, page/console errors. Exactly one all-zone ML03/B05×four
+horizon+U01 inference in the final comprehensive flow, actuals separately queried.
+Final worker native peak357687296 bytes; seven bundles, zero sampled spill. Ten JS heap
+snapshots max40846448 bytes excludes browser worker/native/GPU memory. Map/chart-ready
+single sample1.478s; cold multi-horizon/U01 submit-to-result7.605s, not a warm-h1 p95.
+
+Protected182 files/300 catalog identities/43 capabilities/all30 bundles and three Python
+locks unchanged. Ledger55 completed calls; scientific src/tests/pyproject/root-lock diff
+empty against accepted main. TD13/15 preserved, TD14/16 deferred, TD17 local Windows
+preserved/hosted pending; TD20 not reopened, TD21 records large-library chunk warning.
+[Report022](research/022-phase05-frontend-integration-verification.md) and updated retention
+inventory preserve actual measurements/failures/screenshots. No retained artifact cleanup,
+scientific fits, external artifact distribution, independent review, hosted run, push/merge
+or M05.10. Stop at C for owner review/authorization.
+
 ## 2026-12-03 - M05.8 forecast, uncertainty and accepted evidence
 
 After M05.7 e687016, implemented explicit retained/computed modes around actual schemas,

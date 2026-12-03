@@ -10,8 +10,14 @@ const Forecast = lazy(() => import('./views/Forecast'));
 const Evidence = lazy(() => import('./views/Evidence'));
 
 const pages = ['Explore', 'Forecast and Replay', 'Evidence and Provenance'] as const;
+const routes = ['/explore', '/forecast', '/evidence'];
+const routePage = () => Math.max(0, routes.indexOf(window.location.pathname));
 export default function App() {
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(routePage);
+  const navigate = (page: number) => {
+    window.history.pushState(null, '', routes[page] ?? '/explore');
+    setPage(page);
+  };
   const title = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
   const [selection, select] = useState<Selection>({ zone: 161, hour: '' });
@@ -22,13 +28,25 @@ export default function App() {
     if (mounted.current) title.current?.focus();
     mounted.current = true;
   }, [page]);
+  useEffect(() => {
+    const changed = () => setPage(routePage());
+    window.addEventListener('popstate', changed);
+    return () => window.removeEventListener('popstate', changed);
+  }, []);
   return (
     <div className="application">
       <a className="skip" href="#workspace">
         Skip to workspace
       </a>
       <aside className="sidebar">
-        <a href="#explore" className="brand" onClick={() => setPage(0)}>
+        <a
+          href="/explore"
+          className="brand"
+          onClick={(event) => {
+            event.preventDefault();
+            navigate(0);
+          }}
+        >
           <span className="brand-mark">F</span>FLOWCAST
           <span className="brand-sub">MOBILITY ATLAS</span>
         </a>
@@ -38,7 +56,7 @@ export default function App() {
             <button
               key={name}
               aria-current={page === i ? 'page' : undefined}
-              onClick={() => setPage(i)}
+              onClick={() => navigate(i)}
             >
               <span className="nav-number">0{i + 1}</span>
               {name}

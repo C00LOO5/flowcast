@@ -109,6 +109,7 @@ export function predictionOption(
     models = [...new Set(points.map((p) => p.model_id))];
   const palette = ['#e5b878', '#83b6ee', '#e899ac'];
   return {
+    grid: { left: 46, right: 20, top: 65, bottom: 45 },
     tooltip: { trigger: 'item' },
     legend: { type: 'scroll', top: 0, textStyle: { color: '#b8cbd3', fontSize: 10 } },
     xAxis: {

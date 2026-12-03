@@ -11,6 +11,7 @@ from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException
 
 from flowcast_app.config import Settings
 from flowcast_app.contracts import (
@@ -110,6 +111,26 @@ def create_app(settings=None, services=None):
                 ],
             ),
         )
+
+    @app.exception_handler(HTTPException)
+    async def routing_error(request, error):
+        response = await app_error(
+            request,
+            AppError(
+                error.status_code,
+                "resource_not_found"
+                if error.status_code == 404
+                else "method_not_allowed"
+                if error.status_code == 405
+                else "http_error",
+                "Resource not found."
+                if error.status_code == 404
+                else "Request could not be completed.",
+            ),
+        )
+        if error.headers and "Allow" in error.headers:
+            response.headers["Allow"] = error.headers["Allow"]
+        return response
 
     @app.exception_handler(Exception)
     async def internal(request, error):
@@ -355,4 +376,7 @@ def create_app(settings=None, services=None):
 
         return await work(request, "provenance", query, dict)
 
+    from flowcast_app.frontend import frontend_routes
+
+    frontend_routes(app, settings)
     return app

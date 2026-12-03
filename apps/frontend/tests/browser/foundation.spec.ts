@@ -16,8 +16,12 @@ test('real browser shell navigation, focus and narrow layout with synthetic API 
   await expect(page.getByRole('heading', { name: 'An hour across the city' })).toBeVisible();
   await page.getByRole('button', { name: 'Evidence and Provenance' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Evidence and Provenance');
+  await expect(page).toHaveURL(/\/evidence$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.getByRole('button', { name: 'Explore', exact: false }).click();
+  await expect(page).toHaveURL(/\/explore$/);
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Evidence and Provenance');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

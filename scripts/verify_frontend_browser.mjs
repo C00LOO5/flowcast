@@ -11,17 +11,19 @@ const root = resolve(import.meta.dirname, '..');
 const evidence = resolve(root, 'data/processed/phase05-frontend-verification-v1');
 await mkdir(evidence, { recursive: true });
 const prefix = process.env.FLOWCAST_EVIDENCE_PREFIX ?? 'm057';
+const integrated = process.env.FLOWCAST_INTEGRATED === '1';
+const baseURL = integrated ? 'http://127.0.0.1:8000' : 'http://127.0.0.1:4173';
 const resources = resolve(evidence, `${prefix}-server-resources.json`);
 await writeFile(resources.replace('.json', '.stop'), 'run');
 const log = createWriteStream(resolve(evidence, `${prefix}-server.log`));
 const backend = spawn(resolve(root, 'apps/backend/.venv/Scripts/python.exe'), ['-B', 'scripts/run_application_server.py', '--port', '8000', '--report', resources], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
 backend.stdout.pipe(log, { end: false }); backend.stderr.pipe(log, { end: false });
-const frontend = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { cwd: resolve(root, 'apps/frontend'), stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
-frontend.stdout.pipe(log, { end: false }); frontend.stderr.pipe(log, { end: false });
-const report = { captured_at_utc: new Date().toISOString(), revision: process.env.FLOWCAST_REVISION ?? 'working tree', prefix, browser: '', screenshots: [], screenshotContext: [], requests: [], externalRequests: [], consoleErrors: [], pageErrors: [], viewports: [], observations: {} };
+const frontend = integrated ? undefined : spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { cwd: resolve(root, 'apps/frontend'), stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+if (frontend) { frontend.stdout.pipe(log, { end: false }); frontend.stderr.pipe(log, { end: false }); }
+const report = { captured_at_utc: new Date().toISOString(), revision: process.env.FLOWCAST_REVISION ?? 'working tree', prefix, integrated, frontendServerSpawned:!!frontend, baseURL, browser: '', screenshots: [], screenshotContext: [], requests: [], externalRequests: [], consoleErrors: [], pageErrors: [], webSockets:[], viewports: [], observations: {}, identities: {}, heapSnapshots: [], interactions:{} };
 let browser;
 try {
-  for (const url of ['http://127.0.0.1:8000/health/ready', 'http://127.0.0.1:4173/']) {
+  for (const url of ['http://127.0.0.1:8000/health/ready', baseURL+'/']) {
     let ready = false;
     for (let i = 0; i < 120; i++) { try { const r = await fetch(url); if (r.ok) { ready = true; break; } } catch {} await pause(500); }
     assert(ready, `Local server did not become ready: ${url}`);
@@ -30,31 +32,62 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
   await context.route('**/*', route => {
     const url = route.request().url();
-    if (/^https?:/.test(url) && !url.startsWith('http://127.0.0.1:4173/')) { report.externalRequests.push(url); return route.abort(); }
+    if (/^https?:/.test(url) && !url.startsWith(baseURL+'/')) { report.externalRequests.push(url); return route.abort(); }
     return route.continue();
   });
   const page = await context.newPage();
+  const cdp = await context.newCDPSession(page); await cdp.send('Performance.enable');
   page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text()); });
   page.on('pageerror', error => report.pageErrors.push(error.message));
-  page.on('response', r => { report.requests.push({ url: r.url(), status: r.status() }); });
-  const screenshot = async name => { const path = resolve(evidence, `${prefix}-${name}.png`); await page.evaluate(()=>window.scrollTo(0,0));await pause(150); await page.screenshot({ path, fullPage: true }); report.screenshots.push(path); report.screenshotContext.push({name, captured_at_utc:new Date().toISOString(),viewport:page.viewportSize(), heading:await page.locator('h1').textContent()}); };
-  await page.goto('http://127.0.0.1:4173/');
+  page.on('websocket', socket => report.webSockets.push(socket.url()));
+  page.on('response', r => { report.requests.push({ url: r.url(), status: r.status() });
+    if (r.url().endsWith('/api/v1/catalog')) void r.json().then(v=>{report.identities.catalog_sha256=v.data.catalog_sha256;}).catch(()=>{});
+    if (r.url().endsWith('/api/v1/zones/geometry')) void r.json().then(v=>{report.identities.geometry={version:v.geometry_version,derived_sha256:v.derived_sha256,source_sha256:v.source_sha256,features:v.features.length};}).catch(()=>{});
+  });
+  const screenshot = async name => { const path = resolve(evidence, `${prefix}-${name}.png`); await page.evaluate(()=>window.scrollTo(0,0));await pause(150); await page.screenshot({ path, fullPage: true }); report.screenshots.push(path); report.screenshotContext.push({name, captured_at_utc:new Date().toISOString(),viewport:page.viewportSize(), heading:await page.locator('h1').textContent()}); const metrics=await cdp.send('Performance.getMetrics');report.heapSnapshots.push({name,...Object.fromEntries(metrics.metrics.filter(m=>m.name.startsWith('JSHeap')).map(m=>[m.name,m.value]))}); };
+  const initialStart=performance.now();await page.goto(baseURL+'/');
   await page.locator('.map-frame[data-render-state="ready"]').waitFor({ timeout: 60000 });
-  await page.locator('.time-chart canvas').waitFor(); await pause(700);
+  await page.locator('.time-chart canvas').waitFor();report.interactions.initialMapAndChartReadyMs=performance.now()-initialStart; await pause(700);
   assert.equal(await page.locator('.map-frame').getAttribute('data-zone-count'), '263');
   assert.equal(await page.getByRole('group', { name: 'Select a mapped zone' }).getByRole('button').count(), 263);
   report.viewports.push({ width: 1440, height: 1000 });
   report.observations.initialHour = await page.locator('.map-panel .tag').textContent();
   await screenshot('explore-desktop');
-  await page.getByLabel('Search zones').fill('Newark'); await page.getByRole('group', { name: 'Select a mapped zone' }).getByRole('button', { name: /Newark/ }).click();
+  const mapElement=await page.locator('.map-canvas').elementHandle(),chartElement=await page.locator('.time-chart').elementHandle();
+  let actionStart=performance.now();await page.getByLabel('Search zones').fill('Newark');await page.getByRole('group',{name:'Select a mapped zone'}).getByRole('button').first().waitFor();report.interactions.zoneFilterAutomationMs=performance.now()-actionStart;
+  actionStart=performance.now();await page.getByRole('group', { name: 'Select a mapped zone' }).getByRole('button', { name: /Newark/ }).click();await page.locator('.series-panel .loading').waitFor({state:'hidden'});report.interactions.zoneHistoryAutomationMs=performance.now()-actionStart;
   await page.getByLabel('Search zones').fill('');
-  await page.getByLabel('Observation hour · UTC').fill('2025-11-02T05:00');
+  if (process.env.FLOWCAST_POINTER_CHECK === '1') {
+    const box=await page.locator('.map-canvas').boundingBox();let inspected='';
+    for (const [x,y] of [[.5,.4],[.5,.5],[.55,.45],[.6,.5],[.45,.65]]) {
+      await page.mouse.move(box.x+box.width*x,box.y+box.height*y);await pause(80);
+      if (await page.locator('.map-hover').count()) {inspected=await page.locator('.map-hover').evaluate(e=>e.firstChild.textContent.trim());if(inspected!=='Newark Airport') {await page.mouse.click(box.x+box.width*x,box.y+box.height*y);break;}}
+    }
+    assert(inspected&&inspected!=='Newark Airport');
+    await page.getByRole('heading',{name:inspected,exact:true}).waitFor();report.observations.mapHoverAndClick=inspected;
+    await page.getByRole('group',{name:'Select a mapped zone'}).getByRole('button',{name:/Newark Airport/}).click();
+  }
+  actionStart=performance.now();await page.getByLabel('Observation hour · UTC').fill('2025-11-02T05:00');
   await page.getByRole('button', { name: 'Explore hour', exact: true }).click();
   await page.getByText('Unavailable · dst_ambiguous', { exact: true }).waitFor({ timeout: 30000 });
+  report.interactions.hourQueryToAvailabilityMs=performance.now()-actionStart;
+  assert(await mapElement.evaluate(e=>e.isConnected));assert(await chartElement.evaluate(e=>e.isConnected));report.observations.persistentMapAndChart=true;
   await screenshot('missing-dst');
   report.observations.missing = await page.locator('.availability').textContent();
   await page.setViewportSize({ width: 390, height: 844 }); await pause(400); report.viewports.push({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await screenshot('explore-narrow');
+  if (process.env.FLOWCAST_NARROW_FORECAST === '1') {
+    await page.getByRole('button',{name:'Forecast and Replay',exact:false}).click();
+    await page.getByLabel('Origin hour · UTC').fill('2026-01-02T03:00');
+    await page.getByLabel('Independent U01 h1 interval').check();
+    await page.getByRole('button',{name:'Load retained replay',exact:true}).click();
+    await page.locator('.forecast-grid .map-frame[data-render-state="ready"]').waitFor();
+    await page.locator('.series-panel .time-chart canvas').waitFor();
+    await page.locator('.series-panel .loading').waitFor({state:'hidden'});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await pause(500);await screenshot('forecast-narrow');
+    await page.setViewportSize({width:1440,height:1000});await pause(300);await screenshot('forecast-layout-desktop');
+  }
   if (process.env.FLOWCAST_FULL_VIEWS === '1') {
     await page.setViewportSize({width:1440,height:1000});
     await page.getByRole('button',{name:'Forecast and Replay',exact:false}).click();
@@ -73,8 +106,9 @@ try {
     let computations=0;
     page.on('request',r=>{if(r.url().endsWith('/api/v1/forecasts')) {computations++;report.observations.computedRequest=r.postDataJSON();}});
     assert.equal(computations,0);
-    await page.getByRole('button',{name:'Compute forecast',exact:true}).click();
+    actionStart=performance.now();await page.getByRole('button',{name:'Compute forecast',exact:true}).click();
     await page.getByRole('heading',{name:'One origin · direct-horizon points'}).waitFor({timeout:60000});
+    report.interactions.coldMultiHorizonSubmitToResultMs=performance.now()-actionStart;
     await page.locator('.series-panel .loading').waitFor({state:'hidden'});
     assert.equal(computations,1);
     await page.getByRole('button',{name:'Load actual comparison'}).click();
@@ -102,8 +136,14 @@ try {
     report.observations.computations=computations;
   }
   report.observations.runtimeResources = await page.evaluate(() => performance.getEntriesByType('resource').map(e => ({ name: e.name, duration: e.duration, transferSize: e.transferSize, encodedBodySize: e.encodedBodySize })));
-  report.observations.browserHeap = await page.evaluate(() => 'memory' in performance ? performance.memory : null);
-  assert.deepEqual(report.externalRequests, []); assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []);
+  report.observations.browserMemoryQualification = 'CDP main-renderer JS heap snapshots only; not full browser RSS or a true peak, excludes worker/native/WebGL allocations.';
+  if (integrated) {
+    for (const path of ['/explore','/forecast','/evidence']) {const r=await page.request.get(baseURL+path);assert.equal(r.status(),200);}
+    for (const path of ['/api/v1/not-found','/assets/not-found.js','/data/raw/taxi_zone_lookup.csv','/arbitrary']) {const r=await page.request.get(baseURL+path);assert.equal(r.status(),404);assert((await r.json()).error);}
+    await page.goto(baseURL+'/evidence');await page.getByRole('heading',{level:1,name:'Evidence and Provenance'}).waitFor();
+    await page.goBack();
+  }
+  assert.deepEqual(report.externalRequests, []); assert.deepEqual(report.webSockets,[]); assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []);
   report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.failure = error.stack; throw error; }
 finally {
@@ -111,7 +151,7 @@ finally {
   await writeFile(resources.replace('.json', '.stop'), 'stop');
   await Promise.race([new Promise(done => backend.once('exit', done)), pause(30000, undefined, { ref: false })]);
   if (backend.exitCode === null) backend.kill();
-  frontend.kill(); log.end();
+  frontend?.kill(); log.end();
   await writeFile(resolve(evidence, `${prefix}-browser.json`), JSON.stringify(report, null, 2));
 }
 console.log(`Actual browser verification: ${report.status}; screenshots ${report.screenshots.length}`);

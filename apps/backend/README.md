@@ -1,8 +1,9 @@
-# Local backend
+# Local application operator guide
 
-Checkpoint B implements the historical API. The frontend is a later checkpoint.
+Checkpoint B implements the historical API; Checkpoint C adds its compiled local frontend.
 Read the [API contracts](../../docs/api-specification.md) and
 [verification report](../../docs/research/021-phase05-backend-verification.md).
+Frontend/integration evidence is in [report022](../../docs/research/022-phase05-frontend-integration-verification.md).
 
 ## Install and artifacts
 
@@ -110,6 +111,48 @@ uv run ruff format --check .
 ```
 
 The parity/performance scripts require retained artifacts and are explicit local
-verification tools, not normal CI tasks. They perform no fits. Development frontend
-proxy/build and serving a compiled frontend belong to Checkpoint C. Containers remain
-deferred. No frontend or externally hosted deployment is included here.
+verification tools, not normal CI tasks. They perform no scientific fits. Containers,
+streaming and external hosting remain deferred.
+
+## Build and integrated deployment
+
+Use the pinned Node24.23.0 baseline/npm11 for reproducible builds:
+
+```powershell
+npm --prefix apps/frontend ci
+npm --prefix apps/frontend run build
+uv run --project apps/backend --locked python -m flowcast_app verify
+uv run --project apps/backend --locked python -m flowcast_app serve --port 8000
+```
+
+Open `http://127.0.0.1:8000/`. One backend worker serves compiled assets and all API/health
+routes on this origin. There is no Vite/Node serving process and Node is unnecessary
+after the build. Ctrl+C drains active work and stops the application. Windows verification
+is actual; Ubuntu setup/CI design is documented but hosted execution remains pending.
+
+The build is resolved from the editable scientific source checkout at apps/frontend/dist,
+independent of relocated artifact workspace. Only `/`, `/explore`, `/forecast`, `/evidence`
+and controlled generated asset filenames are served. Unknown routes/files/API paths remain
+404 JSON errors; no catch-all exposes artifact directories. Links/junctions and traversal
+are rejected. Index uses no-cache; hashed assets use immutable caching. A missing build
+returns503 frontend_unavailable at UI routes while the existing backend readiness contract
+continues to describe its model/data profile. Build the UI, not models, to resolve it.
+Set `"serve_frontend": false` in local JSON config for API-only use. There is no HTTP
+configuration mutation or arbitrary static-directory option.
+
+Development uses two loopback processes: start the backend, then
+`npm --prefix apps/frontend run dev`. Vite proxies `/api` and `/health` to backend8000;
+no broad CORS setup is required. Stop both terminals with Ctrl+C. Port conflicts require
+stopping the process you own or selecting a consistent local port/proxy configuration.
+
+Essential production maps, charts, fonts and API flows require only local artifacts and
+the loopback server. The optional FastAPI `/docs` developer UI can use external CDN assets;
+it is not loaded by the product. Use `/openapi.json` for offline contract inspection.
+No inference occurs until explicit submission.429 requires a bounded manual retry after
+active work ends; aborting a browser fetch cannot kill a native estimator thread. Wrong
+origin/version409, missing artifacts503, missing observation nulls and actuals not queried
+are separate states. Import only authorized local artifacts; never disable identity checks.
+
+Scientific/backend tests are unchanged in purpose. Frontend typecheck, unit/browser and
+build commands are in the [frontend guide](../frontend/README.md). Local screenshots and
+real-artifact verification remain ignored; no external distribution is authorized.

@@ -17,7 +17,7 @@ npm --prefix apps/frontend run build
 
 Vite binds127.0.0.1 and proxies /api and /health to the loopback backend on8000. Start
 the backend using its [operator guide](../backend/README.md). Production integration
-comes in M05.9; Vite is a development server, not a public deployment.
+now serves the compiled build from backend8000; Vite is for development only.
 
 Contracts come from actual `create_app().openapi()` using the small maintained exporter:
 
@@ -35,8 +35,10 @@ software environment, not retained scientific artifacts. No large code-generatio
 Browser tests use synthetic API responses, not ignored publications or downloads:
 
 ```powershell
-npx --prefix apps/frontend playwright install chromium --only-shell
-npm --prefix apps/frontend run test:browser
+cd apps/frontend
+npx playwright install chromium --only-shell
+npm run test:browser
+cd ../..
 ```
 
 Playwright uses a compiled Vite preview on127.0.0.1:4173 and one browser worker.
@@ -91,3 +93,18 @@ original nulls remain undefined. Curated provenance opens a keyboard-trapped nat
 dialog with Escape/Close and dependency links. No arbitrary local paths are accepted.
 The32.4828% reference is explicitly Experiment B, h1 MAE, ML03 versus B05 and carries
 the accepted aggregate/future/significance qualifications.
+
+Native navigation uses /explore, /forecast and /evidence, with reload/back behavior.
+No frontend router/state/UI kit is required. The server serves only these known UI paths
+and bounded compiled assets; API404s and arbitrary file paths never become an HTML fallback.
+Explore retains map/chart instances across loads, marks previous map values stale and
+keeps their original UTC label. Charts are cleared/hidden during a new selection load.
+
+Checkpoint C real-artifact evidence is in [report022](../../docs/research/022-phase05-frontend-integration-verification.md).
+The native verification harness can run with FLOWCAST_INTEGRATED=1 and
+FLOWCAST_FULL_VIEWS=1 using the existing local artifacts and installed Playwright browser;
+it launches no frontend serving process. Runtime inspection blocks all non-loopback HTTP
+requests and records attempts, WebSockets, errors, identities and screenshot contexts.
+The17 unit/integration and five mocked browser tests remain separate from this local smoke.
+No frontend percentage coverage gate is invented. Large MapLibre/ECharts bundle warnings
+remain disclosed (TD21); no speculative rewrite or threshold suppression.

@@ -64,3 +64,15 @@ schema. This avoids a large code-generation system and permits --check drift det
 Browser tests use pinned Playwright1.65.2/Chromium159, one worker; actual-artifact visual
 checks remain separate from synthetic CI. Local fonts, CSS and blank geometry-backed
 maps preserve offline rendering. Runtime dependencies remain limited to the approved stack.
+
+## Native deployment evidence
+
+M05.9 serves only known UI paths and bounded compiled assets from source-derived
+apps/frontend/dist. No catch-all intercepts API errors or arbitrary files; symlinks,
+junctions and traversal are rejected. Product API remains ten endpoints/unchanged schema.
+Actual Chromium159/Windows verification covers all263 boundaries, separate replay/inference,
+independent U01, evidence/provenance, desktop/narrow screens and zero external requests.
+The integrated run starts no frontend serving process; Node is a build/test requirement.
+Source/locks/scientific identities are preserved; see
+[report022](../research/022-phase05-frontend-integration-verification.md). Ubuntu/hosted
+checks, final independent review and owner acceptance remain later gates.

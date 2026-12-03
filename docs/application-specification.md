@@ -1,8 +1,8 @@
 # FlowCast application specification
 
-**Version:** 1.0, M05.1, 2026-12-03. **Status:** Accepted at checkpoint A.
-Checkpoint B backend M05.2–M05.5 is locally complete; owner acceptance is pending.
-Frontend Checkpoint C remains unauthorized. Historical prospective instructions retain their
+**Version:** 1.1, M05.9, 2026-12-03. **Status:** Architecture accepted at checkpoint A;
+Checkpoint B locally accepted. Authorized Checkpoint C is locally implemented and verified,
+awaiting owner review. M05.10 remains unauthorized. Historical prospective instructions retain their
 original milestone context; current authority is recorded in the Phase05 plan.
 
 This document owns product behavior, scientific serving and artifact lifecycle.
@@ -195,9 +195,9 @@ and unavailable hours. Never share mutable advancing state between origins/reque
 truncate B02 to ML context. First implementation may replay the bounded retained history;
 checkpoints/derived indexes require measured justification and targeted equivalence tests.
 
-## 6. Dependency isolation and exact-byte checkout policy (not implemented)
+## 6. Dependency isolation and exact-byte checkout policy
 
-Proposed future layout:
+Implemented layout (M05.1 descriptions below preserve historical evidence):
 
 ```text
 uv.lock                         # accepted scientific lock, preserved
@@ -467,19 +467,21 @@ navigation, map/list/chart linking, explicit submit, offline assets and displaye
 avoid full-library snapshots or implementation-mirroring tests. Browser tooling choice
 (e.g. Playwright) and exact versions are checkpoint C implementation choices.
 
-## 10. Local operator procedure and later frontend integration
+## 10. Local operator procedure and implemented frontend integration
 
 The backend install/import/verify/start/stop procedures now exist in the
 [operator guide](../apps/backend/README.md), with local Windows evidence in
 [verification021](research/021-phase05-backend-verification.md). Native Ubuntu/hosted
-checks remain pending. M05.9 must deliver the complete frontend procedure below:
+checks remain pending. M05.9 implements the complete procedure below, with
+[verification022](research/022-phase05-frontend-integration-verification.md) recording
+actual local browser/offline/resource evidence:
 
 1. Clone the accepted checkout; verify exact root-lock bytes, Python3.12 and pinned Node24.
 2. Import local owner-provided artifacts using the catalog procedure; report optional gaps.
 3. `uv sync --project apps/backend --locked`; validate package versions, reference relocation
    and default model compatibility. The original scientific environment remains separate.
 4. `npm --prefix apps/frontend ci`, then `npm --prefix apps/frontend run build`.
-5. Start from any CWD with explicit project/config paths using the later application module;
+5. Start from any CWD with explicit project/config paths using `python -m flowcast_app serve`;
    bind `127.0.0.1`, one worker, no reload in deployment. Backend serves compiled frontend,
    `/api/v1` and health on one origin; Node is not needed to serve the built assets.
 6. Development alone uses Vite plus FastAPI and `/api`/`/health` development proxy to loopback.

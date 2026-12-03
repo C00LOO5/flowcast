@@ -1,7 +1,7 @@
 # ADR 021: Artifact catalog, model lifecycle and temporal serving
 
 **Date:** 2026-12-03. **Status:** Accepted by owner at checkpoint A. Checkpoint B
-backend implementation is authorized; frontend remains a later gate.
+backend locally accepted; authorized frontend Checkpoint C is locally implemented.
 
 ## Context
 

@@ -3,6 +3,10 @@
 **Version:** `phase05-api-v1`, 2026-12-03, M05.1. **Status:** Accepted at checkpoint A;
 ten endpoints implemented locally in M05.4. This document defines their contract, while
 checkpoint B verification records actual acceptance evidence.
+Checkpoint C uses these same ten product endpoints. Compiled UI routes `/`, `/explore`,
+`/forecast`, `/evidence` and bounded `/assets/{filename}` are deployment routes outside
+the product API/OpenAPI schema. Unknown routes/assets return404 in the same error envelope;
+405 retains the Allow header. No broad SPA fallback intercepts API errors or arbitrary files.
 The [application specification](application-specification.md) owns model/artifact,
 scientific and UI behavior. [ADR022](decisions/022-api-bounds-and-local-resources.md)
 records bounds/resources. `/api/v1` versions product HTTP behavior independently from

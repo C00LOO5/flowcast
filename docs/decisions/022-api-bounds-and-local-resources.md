@@ -1,7 +1,7 @@
 # ADR 022: API contracts, request bounds and local resources
 
 **Date:** 2026-12-03. **Status:** Accepted by owner at checkpoint A. Checkpoint B
-backend implementation is authorized; frontend remains a later gate.
+backend locally accepted; authorized frontend Checkpoint C is locally implemented.
 
 ## Context
 
@@ -59,3 +59,10 @@ completion. DuckDB spill is monitored every50ms with interruption above the shar
 The model cache is bounded at eight bundles, and all horizons execute sequentially.
 Actual measurements and remaining limitations are in
 [verification021](../research/021-phase05-backend-verification.md).
+
+Checkpoint C keeps server limits unchanged. Native fetch sequences one active request
+with at most eight pending selections, skipping cancelled queued work and checking
+generation identity. It does not retry429 automatically or claim native cancellation.
+Static routes are controlled, outside product OpenAPI; framework404/405 now use the
+consistent error envelope, preserving Allow. Actual integration/resource evidence is in
+[report022](../research/022-phase05-frontend-integration-verification.md).

@@ -27,6 +27,7 @@ class Settings(BaseModel):
     hourly_hours: int = Field(default=744, ge=1, le=744)
     operation_budget_seconds: float = Field(default=60, gt=0, le=300)
     default_version: Literal["full-2025", "original-2025-jan-aug"] = "full-2025"
+    serve_frontend: bool = True
 
     @model_validator(mode="after")
     def scoped(self):

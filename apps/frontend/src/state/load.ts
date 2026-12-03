@@ -24,6 +24,7 @@ export function useLoad<T>(
   loader: (signal: AbortSignal) => Promise<T>,
   key: string,
   enabled = true,
+  retainWhileLoading = false,
 ): Load<T> {
   const latest = useRef(new LatestRequest());
   const [state, set] = useState<Load<T>>({ data: undefined, loading: false, error: undefined });
@@ -33,7 +34,11 @@ export function useLoad<T>(
       return;
     }
     const task = latest.current.start();
-    set({ data: undefined, loading: true, error: undefined });
+    set((previous) => ({
+      data: retainWhileLoading ? previous.data : undefined,
+      loading: true,
+      error: undefined,
+    }));
     void loader(task.signal).then(
       (data) => {
         if (task.current()) set({ data, loading: false, error: undefined });
