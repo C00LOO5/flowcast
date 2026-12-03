@@ -238,3 +238,27 @@ is retained under data/processed/phase05-frontend-verification-v1.
 M05.6 full regression375 passed/164.65s/92.95% combined statement+branch coverage;
 unchanged90% gate, Ruff lint/207-file formatting and OpenAPI export drift check pass.
 M05.6 is locally complete; M05.7 proceeds under existing C authority.
+
+## M05.7 geographical Explore, 2026-12-03
+
+M05.6 committed2a6d60b. Explore now serves one-hour all-zone maps, search/borough filters,
+all263 keyboard-accessible zones including Newark, selected-zone chart and data tables.
+UTC controls submit explicitly; local offset labels and23/25-hour calendar aggregation
+retain accepted semantics. Fixed shared color bins distinguish zero/positive/unavailable;
+filtered zones fade. History requests bound48h/28 local days/12 local months for one zone.
+Geometry is cached once; map/chart instances dispose and resize; extents refit on resize.
+
+First strict MapLibre build needed named imports for6.20. Initial browser run caught
+the default worker URL resolving to HTML; explicit local worker asset corrected it.
+First synthetic test used an unsuitable exact-label selector for a native select;
+accessible-role selection fixed the test. Prettier3.10.2 development-only formatting
+keeps hand-maintained TS/JSX/CSS readable. Vite reports large map/chart chunks; imports
+are already lazy and selective, warning remains visible without arbitrary threshold changes.
+
+Eleven Vitest and three synthetic Chromium tests pass. Actual-artifact Chromium159
+desktop1440×1000 and390×844 rendered views were captured and visually inspected;
+responsive map refit fixed cropped extent. Official263-zone map, Newark selection,
+ambiguous-hour nulls, chart readability, no horizontal overflow, no console/page errors
+or non-loopback requests verified. Evidence: m057-responsive-* in ignored frontend
+verification root. Full scientific/backend375 passed/178.34s/92.95%; Ruff lint/208-file
+formatting pass. M05.7 complete; M05.8 proceeds. No backend/scientific behavior changed.

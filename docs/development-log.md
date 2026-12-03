@@ -1,5 +1,21 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.7 historical geographical exploration
+
+Following M05.6 commit2a6d60b, implemented official offline map, zone/borough/search
+interactions, UTC controls, selected-zone ECharts history and accessible tables. Bounded
+48-hour/28-day/12-month single-zone history preserves partial/missing totals and local
+calendar/DST boundaries. Fixed hourly bins remain comparable across subsequent maps.
+Real Chromium inspection caught a MapLibre worker URL served as HTML; named exports and
+explicit worker asset fixed package integration. Successful desktop/narrow screenshots
+visually inspected, including263 zones/Newark and missing autumn hour. Responsive refit
+corrected clipped map bounds; no fabricated geometry, external requests or console errors.
+Synthetic select-label timeout corrected with accessible-role selector. Eleven Vitest,
+three browser tests, strict build/typecheck and full375-test regression pass (178.34s,
+92.95% combined coverage); Ruff208-file checks pass. Large map/chart chunk warning is
+retained; no speculative optimization or warning suppression. Added pinned development
+formatter for readable source. Actual screenshots and logs remain ignored/local.
+
 ## 2026-12-03 - M05.6 frontend foundation
 
 Owner accepted Checkpoint B locally and authorized M05.6–M05.9. Verified clean expected
