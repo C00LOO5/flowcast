@@ -1,6 +1,30 @@
 # FlowCast
 ![Continuous Integration](https://github.com/C00LOO5/flowcast/actions/workflows/ci.yml/badge.svg)
 
+## Phase 05 application architecture
+
+Phase 04 is accepted and administratively closed. The owner accepted Phase 05 onboarding
+and authorized **M05.1 documentation only** on `development/phase-05`. The detailed
+[application specification](docs/application-specification.md),
+[API specification](docs/api-specification.md), [milestone plan](docs/plans/phase-05.md)
+and ADRs [020](docs/decisions/020-application-architecture-and-dependency-isolation.md)–
+[023](docs/decisions/023-frontend-geography-and-local-deployment.md) are prepared for
+architecture acceptance. M05.2 implementation remains unauthorized.
+
+The approved local stack is FastAPI/Pydantic/Uvicorn with React/TypeScript/Vite,
+MapLibre GL JS and Apache ECharts, reusing DuckDB/Parquet and fitted FlowCast models.
+Explore, Forecast and Replay, and Evidence and Provenance are the three product views.
+ML03 Poisson/F04 and B05 remain defaults. Historical TLC observations are not live data;
+recorded fulfilled pickups do not measure latent passenger demand. U01 h1 intervals
+remain separate from the Poisson estimator. All 55 experimental fits remain consumed.
+
+No application is implemented yet. Fresh-clone application use will require explicit
+verified local artifacts, a separate application dependency lock and resolution of TD-17's
+exact-lock CRLF checkout mismatch; no training fallback or external redistribution is
+authorized. The proposed root-lock checkout policy, geometry acquisition and native
+loopback deployment are specified for later implementation, not performed here.
+Historical checkpoint descriptions below do not authorize further work.
+
 An end-to-end predictive intelligence platform for urban mobility, combining data engineering, machine learning, real-time analytics, and resource optimization.
 
 ## Project Overview

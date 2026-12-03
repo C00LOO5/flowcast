@@ -1,0 +1,100 @@
+# Phase 05: API and dashboard development
+
+**Date:** 2026-12-03. **Status:** Onboarding accepted; M05.1 architecture/documentation
+authorized and prepared for checkpoint A review. Implementation remains unauthorized.
+
+## Authority and fixed baseline
+
+The owner accepted the read-only onboarding report and approved the application stack,
+three product views, model/temporal contracts, dependency isolation, offline map direction,
+native loopback deployment and initial bounds. Starting state was verified clean `main`
+at `69d0bc205f6e36c104905e305be6d16610986124`. Work is on `development/phase-05`.
+Current authority permits only specifications, documentation, branch creation and a
+descriptive local milestone commit. No push/merge, implementation, dependency install,
+checkout correction, geometry download, training or publication regeneration.
+
+Phase04 is formally accepted/closed. Preserve ML03 Poisson/F04/B05, both fitted versions,
+all scientific evidence, TD13/15 behavior and the **55/55 completed** experimental ledger.
+TD14 and TD16 implementation remain deferred. No Phase04 benchmark or new audit is needed.
+Source of truth: [application specification](../application-specification.md),
+[API specification](../api-specification.md), ADRs
+[020](../decisions/020-application-architecture-and-dependency-isolation.md),
+[021](../decisions/021-artifact-catalog-and-temporal-serving.md),
+[022](../decisions/022-api-bounds-and-local-resources.md),
+[023](../decisions/023-frontend-geography-and-local-deployment.md).
+
+## Milestones and acceptance
+
+Every milestone below has its own bounded scope. Later rows describe proposed authorized
+execution blocks, not present implementation permission. Resources and verification in
+the common rules apply to every implementation row in addition to row-specific details.
+
+| Milestone | Scope and deliverables | Dependencies | Acceptance and verification | Resource constraints and explicit exclusions |
+|---|---|---|---|---|
+| M05.1 Architecture and specifications | Product/application/API specifications, four ADRs, phase plan, README/roadmap/log/debt updates, local commit | Accepted onboarding; clean baseline; owner documentation authority | Coherent endpoint/types/examples; model/version/issuance/context and request arithmetic checked; links/ADRs/whitespace; protected identities; documentation-only diff; checkpoint A owner review | Read-only artifact inspection and proportionate prose checks; no backend/frontend/config code, `.gitattributes` edit, catalog implementation, install/download, benchmark/training |
+| M05.2 Application services and artifact lifecycle | Standalone backend project/lock; exact-lock policy; tracked catalog/import verification; config, registry/readiness, full-year/statistical adapters | Checkpoint A acceptance and explicit B authority, including package installation/lock and checkout correction scope | Frozen lock committed/working/freeze hashes agree on Windows/Ubuntu; source identity unchanged; compatible imports; mandatory/optional/corrupt capability tests; full15+15 registry/schema/scope/transform rejection; local import no overwrite; no fitting on serving path | One process; lazy cache<=8 bundles; bounded imports/validation; no new model fit, frozen artifact edits, generic framework or automatic data acquisition |
+| M05.3 Historical and geographical access | Bounded observation/replay repositories; cross-year context; approved original/derived geometry with provenance | M05.2; separate official geometry acquisition/conversion-tool authority | Exact keys/masks/null/zero/DST and local aggregation tests using DuckDB; 672-grid/all-zone F04 context; bounded path/reference relocation; all IDs1–263 including Newark; no264/265; source/derived hashes and terms; offline asset readback | <=2 reads,1GB DuckDB/operation,1GiB active spill; no raw preprocessing rerun, invented geometry, concurrent downloads, basemap service or unapproved data redistribution |
+| M05.4 Forecast-serving API | All approved endpoints/Pydantic contracts; origin eligibility, sequential inference and isolated statistical state; errors/provenance | M05.2–3 | All B00–B06/ML01–ML03 horizons plus U01 h1; single/all-zone requests; original/full-year gates; no issuance bypass; raw/native/final/null/failure semantics; retained versus computed evidence; API examples/OpenAPI agreement | One origin,<=3 point models,<=4 horizons; no fit/publication/startup statistical refit, batch origins or unbounded queries |
+| M05.5 API verification and performance | API integration/admission/error tests; bounded retained-row parity; representative latency/RSS/spill report | M05.4 | Meaningful synthetic and actual bounded inference checks; health responsive under heavy work; row/span/backpressure rejection; documented30-sample warm/five-start cold protocol and all failures; owner reviews target deviations | Engineering targets1s/3s/30s/<4GiB provisional, not scientific gates; no scientific benchmark regeneration, model tuning or speculative caching/index work |
+| M05.6 Frontend foundation | Pinned Node24/package lock; strict TS/Vite; typed fetch client, shared state/navigation/styles and test setup | Approved API contracts; explicit C authority including frontend installation | Reproducible `npm ci`, typecheck/build/Vitest; typed errors/nulls; stale-response and explicit-submission controls; keyboard loading/error/empty states | Small React/CSS structure; no UI kit/global state framework/second chart library, streaming transport or unnecessary page proliferation |
+| M05.7 Interactive geographical dashboard | Explore map/list/table, borough/search/time controls, zone series and legends | M05.3, M05.6 | All mapped IDs accessible; map/list/chart state linking; missing versus zero; readable units; keyboard/list alternatives; local style/assets work offline | Bounded requests; no mandatory external tiles/fonts/sprites, polygon invention or arbitrary spatial queries |
+| M05.8 Forecast and evidence visualization | Forecast/replay UI, model/version/horizon controls, U01 overlays, accepted comparison/evidence/provenance views | M05.4, M05.7 | Correct UTC target alignment and offset display; original/full-year restrictions; validation diagnostic badge; support counts/A-B MASE distinction; independent U01 identity/no forced ML03 containment; TD16 supplement; unavailable/stale states | Same query/inference bounds; no recalibration/reselection, citywide summed marginal intervals, latent-demand/live-data claims or arbitrary metric reruns |
+| M05.9 End-to-end integration and local deployment | One-origin compiled deployment; dev proxy; local import/build/start/stop/troubleshooting guide; targeted browser flows | M05.5, M05.8 | Native Windows/Ubuntu setup; checkout/artifact relocation; current full builds/checks; offline runtime, keyboard flow, health/startup/missing-artifact failure, graceful shutdown; fresh-clone software plus explicit local artifacts | One loopback process, no reload in deployment; no containers/cloud/auth service; no external artifact transfer or invented clean-clone artifact availability |
+| M05.10 Final verification and acceptance | Phase05 completion report, one independent review and targeted remediation, current hosted CI, storage/retention inventory and owner decision | M05.9; separate review/remote authority | No unresolved critical/high or supported-use material medium/mandatory failures; unchanged90% Python gate; frontend type/build/behavior checks; current Windows/Ubuntu CI; measured limitations/debt; owner acceptance | No repeated unrestricted audit cycles; no Phase04 audit/experiments; exact cleanup proposal only, deletion/push/merge/releases require their own owner authority |
+
+## Common verification and resources
+
+Implementation milestones add meaningful network-free synthetic tests and execute real
+DuckDB transformations where relevant. Include boundaries, errors, invariants, future/target
+perturbation, prefix equivalence, cross-year/DST/missing-zero distinctions, relocation,
+schema/digest rejection and request-lifecycle controls. Full pytest with unchanged90%
+combined statement/branch coverage, Ruff lint and formatting are required. Use existing
+`.venv/Scripts/python.exe`/`.venv/Scripts/ruff.exe` for scientific checks, unique ignored
+`data/tmp/` pytest basetemp/cache/coverage paths, and the separately locked app environment
+for API integration once authorized. No coverage manipulation or redundant mirrored tests.
+The later application-environment full regression must include both scientific and
+application tests and measure both `flowcast` and `flowcast_app` with branch coverage
+and the90% combined gate (for example explicit `--cov=flowcast --cov=flowcast_app
+--cov-branch --cov-fail-under=90`). Root coverage's existing `source=flowcast` must not
+silently omit new application code. Preserve the existing standalone scientific check too.
+Frontend uses strict typecheck, reproducible production build, focused Vitest and targeted
+browser tests; no invented percentage gate displacing meaningful behavior verification.
+
+CPU-first16GB machine; one Uvicorn worker, one active inference or<=2 reads, no unbounded
+queue, lightweight health outside heavy gate, sequential horizons, lazy bounded bundles,
+managed DuckDB and isolated spill. Both31-day hourly span and50000-row bounds apply;
+daily/monthly aggregation is explicit. Exact benchmark populations/methods and provisional
+targets live in the application specification. Measure before optimizing. Unexpected
+material incompatibility/resource infeasibility pauses dependent expansion for owner
+decision, preserving valid completed work and honest negative results.
+
+At phase boundary measure repository/ignored storage and inventory generated outputs.
+Report exact candidate paths/bytes, retained evidence, regeneration and estimated net
+savings. Preserve raw/reference/canonical/accepted model/evaluation/review/source/lock/
+environment/history evidence. No deletion until owner approves an exact list and idle,
+containment/link/hash checks pass. No broad cache/Git cleanup is implied.
+
+## Execution checkpoints and exclusions
+
+| Checkpoint | Owner review/authorization boundary |
+|---|---|
+| A | Accept M05.1 detailed architecture/contracts, then explicitly authorize B, necessary app resolution/install and scoped exact-byte checkout correction; settle geometry/tool acquisition authority |
+| B | Autonomous sequential M05.2–M05.5 within accepted scope; present concrete API, artifact checks and measurements; obtain C authorization |
+| C | Autonomous M05.6–M05.9 frontend/integration within accepted contracts and approved dependencies; present local application and evidence |
+| D | Authorize M05.10 final verification, one independent review, targeted fixes, hosted CI and owner acceptance; push/merge/release remain explicit external decisions |
+
+Resolve routine implementation choices without repeated confirmations within an authorized
+block. Escalate major architecture/method changes, substantial unapproved dependencies,
+external actions, credentials/raw changes and material scientific ambiguities. No technology
+or dependency approval for Phase06/07 is inferred. Stop when accepted criteria pass;
+nonblocking improvements become debt rather than an endless audit cycle.
+
+## M05.1 execution record
+
+Verified clean expected main and created `development/phase-05`; initial normal branch
+creation failed at the sandbox `.git` write boundary, then the authorized operation succeeded
+through escalation. Next available ADR IDs were020–023 and debt ID17. Read-only inspection
+confirmed expected immutable anchors and exact lock mismatch. No checkout rule was applied.
+Documentation verification/results and final local commit are recorded in the
+[development log](../development-log.md). M05.1 completion is distinct from checkpoint A
+owner acceptance. Stop after the local completion report; M05.2–M05.5 remain unauthorized.

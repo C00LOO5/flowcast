@@ -1,5 +1,25 @@
 # FlowCast technical debt
 
+## Phase 05 M05.1 architecture checkpoint, 2026-12-03
+
+Onboarding accepted; M05.1 specifies application behavior without implementation.
+TD-13's exact/declared CRLF-normalized source checks and TD-15's explicit reference
+relocation with mandatory original digest remain unchanged. TD-14 remains deferred
+with alpha1; TD-16 reporting implementation correction remains deferred. The application
+will read the accepted supplementary validation macro-pinball evidence with separate
+provenance, preserving null/undefined meanings and original publications. No concurrent
+download endpoint is planned; TD-05 is outside request-serving scope.
+
+| ID | Severity and impact | Concrete evidence | Planned treatment and status |
+|---|---|---|---|
+| TD-17 | Medium for application readiness: clean Windows checkout rejects strict frozen loading; does not invalidate accepted model/results | `ml_inference.load_freeze()` raises `Frozen dependency lock identity mismatch`. Root `uv.lock`: Git `i/lf`, working `w/crlf`; committed/freeze/LF-normalized SHA-256 `7a03a5d039077017e62da1d550ffe7fd0a21733acc063969a7174bfb29e71555`; raw working SHA-256 `3a48e3f88890e937e5385217027dde3e6cca4270502d338f066b085422e54392`. Working534125 bytes/2846 CRLF pairs, committed531279 bytes. | M05.2: exact root `/uv.lock -text` checkout rule and byte-identical materialization of accepted Git blob, Windows/Ubuntu checkout/load tests; separate application lock. Preserve strict loader, original root-lock blob and source identities. Specified only; no `.gitattributes`/lock/source change in M05.1. |
+
+See [application specification](application-specification.md) and
+[ADR020](decisions/020-application-architecture-and-dependency-isolation.md).
+TD-17 is distinct from TD-13: the freeze's exact dependency-lock byte check, not the
+versioned scientific source matcher. No automatic normalization bypass or lock regeneration.
+Earlier “no Phase05 work” entries below describe preserved historical checkpoints.
+
 **Administrative closure completed:** PR3 regular merge50e0872 and merged-main CI passed. Exact77-root cleanup recovered273,830,595 logical bytes; all2,551 protected file hashes/165 links and anchor manifests verified unchanged. All deferred debt statuses below remain unchanged. No TD-14/TD-16 work or Phase05 implementation occurred.
 
 ## Phase 04 formal acceptance

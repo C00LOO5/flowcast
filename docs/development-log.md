@@ -1,5 +1,62 @@
 # FlowCast development log
 
+## 2026-12-03 - Phase 05 M05.1 architecture and API specifications
+
+The owner accepted read-only onboarding and authorized architecture/specifications,
+documentation, `development/phase-05` creation and one descriptive local milestone commit.
+Verified clean main at `69d0bc205f6e36c104905e305be6d16610986124`. Normal branch creation
+failed because the sandbox could not create the `.git` ref; the already-authorized
+command succeeded through the permission mechanism. No additional scope was requested.
+
+Created application/API specifications and Phase05 plan plus next available ADRs020–023.
+They define the approved FastAPI/Pydantic/Uvicorn and React/TypeScript/Vite/MapLibre/ECharts
+architecture, local editable FlowCast dependency with separate app lock, catalog/import
+and full-year bundle adapter, three product views, model/temporal/availability contracts,
+bounded API/resources, geometry provenance and native one-origin deployment. Detailed
+contracts await checkpoint A owner acceptance; M05.2 implementation remains unauthorized.
+
+Recorded TD-17 with the concrete exact-lock mismatch: expected/committed/LF-normalized
+hash7a03a5d0… versus working CRLF3a48e3f8…;534125 working bytes,531279 committed bytes,
+2846 CRLF pairs. Proposed future `/uv.lock -text` rule preserves exact accepted bytes
+and strict loader; no checkout policy/lock correction was applied. TD13/15 behavior and
+original fingerprints remain unchanged, TD14/16 implementation remains deferred. The
+dashboard contract consumes TD16's accepted supplement separately, never null-as-zero.
+
+Read-only identity checkpoint retained102 hashes in session memory: root working lock,
+lookup, accepted observation/freeze/refitted-index/A-B/reviewer/supplement anchors and
+all30 final bundle file inventories. No accepted scientific artifact was generated or
+modified. Engineering targets1s warm query/3s primary inference/30s cold readiness/<4GiB
+RSS remain provisional; no application performance is claimed. Node24 LTS is the planned
+frontend verification baseline; the observed Node26 installation is not an implemented
+environment change.
+
+M05.1 verification used inline `.venv/Scripts/python.exe -B -c` checks:11 affected
+documents,81 local Markdown links with zero missing targets, six parsed JSON examples,
+ten unique approved endpoints, ten milestone rows and four complete ADR structures.
+Checked example origin/issuance/target intervals,672-position context, local autumn
+offset, both model cutoffs,0/526/1315/6049 exclusions and744h/50000-row arithmetic.
+Both15-key model registries match; ten distinct source-identity sets passed existing
+`verify_identity` with exact/portable-line-ending outcomes. All102 protected file hashes
+match the pre-edit checkpoint. Root working lock bytes remain unchanged and its exact
+freeze-load mismatch is intentionally unresolved until M05.2.
+
+`.venv/Scripts/ruff.exe check --no-cache .` passed; `.venv/Scripts/ruff.exe format
+--check --no-cache .` reported173 files already formatted. `git diff --check` and explicit
+comparison of src/tests/scripts/pyproject/uv.lock/workflow/AGENTS against the baseline
+passed. A documentation verifier initially expected11 endpoints rather than the approved10
+and matched dependency cells as milestone rows; corrected count/anchored matching passed.
+No product or scientific failure was inferred from that verifier mistake. No pytest suite
+was rerun for prose-only changes, and no new test/coverage/performance result is claimed.
+Official Git attributes, uv editable-path and Node release documentation informed the
+proposed setup; resolver/checkout/browser verification remains later implementation work.
+
+No backend/frontend code,
+tracked runtime catalog, `.gitattributes`, dependency/lock change, install/download,
+training/refit, benchmark rerun, additional Phase04 audit, cleanup, push or merge is
+authorized or performed. Experimental ledger remains55/55 completed.
+The authorized local milestone commit and final clean status are reported in the completion
+handoff. Stop for checkpoint A acceptance and explicit B authorization.
+
 ## 2026-12-03 - Phase 04 merged and authorized cleanup completed
 
 Closure commit07827c2a7641482192a1fa2803a701f7973cf63f passed [final PR3 run47017118870](https://github.com/C00LOO5/flowcast/actions/runs/47017118870): Windows327/155.88s/93.12% combined coverage; Ubuntu327/93.15s/92.24%; Ruff passed,90% gate unchanged. PR3 was merged with regular two-parent commit50e0872c400b3959382723d83f6cf641ddc40914 (parents97b553b3 and07827c2a). Development branch/milestone history preserved; no squash/rebase/branch deletion. Local main fast-forwarded to origin/main at50e0872 and was clean. [Merged-main run47017721549](https://github.com/C00LOO5/flowcast/actions/runs/47017721549) passed Windows327/165.40s/93.12%, Ubuntu327/65.43s/92.24%, Ruff passed.
