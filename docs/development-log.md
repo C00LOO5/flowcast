@@ -1,5 +1,49 @@
 # FlowCast development log
 
+## 2026-12-03–04 — Phase06 M06.1 architecture and methodology
+
+Owner authorized Checkpoint A documentation, development/phase-06 from accepted main
+c308c9ae96b6d624566b572e012d2fb8aaa4bc21 and a local descriptive commit. Starting main
+and local origin/main matched exactly; index/tree clean. Read AGENTS.md and the accepted
+onboarding proposal/refinements. Closure SHA-256 matched
+b8c8b578ca8bac18f174f200a0bec5e2265811b20a460eb23f25f4416979d2bd.
+Before edits, 332 protected catalog/closure/lock/ledger files verified with no mismatch;
+aggregate SHA-256 d145c100aefafded192ca3e1aa475dd8bb92a536966ed775d415d3ac80c9a9e7.
+Branch creation first encountered sandbox .git/index.lock permission denial; the same
+owner-authorized branch creation then succeeded with scoped escalation. No lock deletion
+or Git maintenance. No failed scientific experiment or runtime bug is inferred.
+
+Created ADR024–028, operational simulation/monitoring specifications and Phase06 plan;
+extended application/API specs and roadmap without changing accepted historical ADRs.
+Defined native SQLite WAL/FULL/foreign-key architecture, shared host ownership and heavy
+admission, effective Panel masks, immutable ledger-based snapshot reconstruction, fixed
+issuance and transactional predictions. Separated 24h inference correction from seven-day
+outcome eligibility and append-only provisional/final windows. January-origin reference
+includes February-maturing longer horizons and activates only February2T05Z.
+
+Frozen engineering JS/MAE/coverage/delivery thresholds, calendar/support weighting,
+unknown/persistence/resolution and alert lifecycle; exact 48h smoke, February control,
+seven-day faults, synthetic monitor fixtures and November DST case. Seven-day real
+faults cannot generally supply two full seven-day daily windows; this sensitivity limit
+is explicit, not disguised as detector success. The 31-day extension needs separate
+owner approval. Resource caps and smoke-based feasibility gate remain unmeasured design.
+
+Documentation verification on 2026-12-04: existing .venv/Scripts/python.exe -B in-memory
+checks covered all12 changed/new Markdown files,92 local links/anchors, final newlines,
+trailing whitespace, docs-only scope and unique ADR024–028 identities; zero errors.
+Parsed real experiment bounds measured R01=48h,R02=672h,R03=168h,R04=48h. Calendar
+arithmetic confirmed the last January-origin h24 outcome ends February2T04Z before
+reference activation February2T05Z. Checked all10 milestone/F01–F09 identities and
+263-zone delivery threshold counts (three warning,14 immediate alert). git diff --check
+passed. Protected332-file aggregate matches the pre-edit digest above, with zero
+mismatches; ledger52 completed entries plus three recorded StageA calls remains55/55.
+Final verification repeats these scoped checks after documentation edits and stages
+only the12 named documentation files before the authorized local commit. No full
+Python/frontend suite or benchmark was run for this documentation-only milestone.
+No runtime, dependencies, datasets, fits/calibration, accepted publication regeneration,
+cleanup, push/merge or Phase07 work. Deferred debt unchanged; 55/55 ledger protected.
+Stop at A completion and await owner acceptance before M06.2.
+
 ## 2026-12-03 - M05.9 native deployment and local Checkpoint C completion
 
 After M05.8 f883b69, integrated compiled frontend with one loopback Uvicorn worker;

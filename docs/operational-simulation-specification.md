@@ -1,0 +1,371 @@
+# FlowCast operational simulation specification
+
+**Version:** phase06-simulation-v1. **Date:** 2026-12-04.
+**Status:** M06.1 design complete for owner acceptance; only Checkpoint A authorized.
+Normative future behavior, not implemented or measured runtime behavior.
+
+## 1. Scope and authority
+
+Forecast unreconciled recorded fulfilled Yellow Taxi pickups per mapped zone-hour,
+IDs 1–263 including Newark, excluding 264/265. Preserve canonical sources, masks,
+accepted estimators/transforms/F04 features, U01 semantics and 55/55 training ledger.
+No live TLC ingestion, historical physical issuance, latent-demand claim, new data,
+training, calibration, model reselection, publication regeneration or Phase 07 work.
+
+ADRs [024](decisions/024-local-simulation-architecture-and-sqlite-state.md),
+[025](decisions/025-operational-events-clock-and-availability.md),
+[026](decisions/026-operational-predictions-checkpoints-and-recovery.md),
+[027](decisions/027-delayed-evaluation-monitoring-and-alerts.md) and
+[028](decisions/028-operations-api-ui-and-local-controls.md) extend accepted ADRs 013–023.
+The [monitoring specification](operational-monitoring-specification.md) owns reference,
+window, outcome-scoring and alert mathematics. The [plan](plans/phase-06.md) owns exact
+experiments, verification and authority checkpoints.
+
+## 2. Components and reuse
+
+One native loopback application host, one controlled simulation worker, one active run,
+one heavy operation globally. A headless host uses the same runner/state contracts.
+HTTP and headless hosts contend for the same held workspace OS lock; only the winner
+can own heavy resources. The app host uses existing shared admission for simulation,
+computed forecasts and analytical reads. No second application worker or headless
+process can independently admit work in that workspace. Index active-run reservation
+is transactional under that host lock; PID metadata is diagnostic, not authority.
+
+Reuse validated Observations source reads, UTC/New York helpers, Registry frozen loading,
+ml_inference.inference_features/predict/predict_quantiles, saved B05 summaries, metrics,
+resource admission, API contracts and frontend components. Do not call Stage C fit/
+publication orchestration. Do not use Forecasts.compute unchanged for faulted history:
+its source-time-only repository must be replaced by the operational history adapter.
+No generic forecasting framework or new feature implementation.
+
+Proposed small operational modules separate configuration/events/clock, SQLite state,
+history/snapshots, scheduling, evaluation and monitoring. Placement must preserve frozen
+source fingerprints; do not edit accepted engine files merely to attach orchestration.
+Exact filenames are routine implementation choices, not a new architecture gate.
+
+## 3. Identity, serialization and configuration
+
+All protocol timestamps are UTC integer microseconds in durable state, RFC3339 Z in
+JSON; origin/target labels are exact hours. Local displays use America/New_York with
+offset, never host timezone. All intervals are half-open unless a deadline says inclusive.
+Canonical hashing uses UTF-8 sorted-key compact JSON, no NaN/Infinity, integer counts,
+explicit nulls, normalized UTC timestamps and a version/domain prefix. Store protocol
+version with every digest. Arrays use canonical zone/time order and explicit finite/
+null encoding; native float bytes alone are not a cross-platform digest contract.
+
+| Identity | Definition |
+|---|---|
+| source_event_id | SHA-256 of event-v1, canonical publication digest, partition digest, baseline policy, zone_id and source interval start. Delivery/scenario fields excluded. |
+| payload_digest | Hash of delivered immutable payload, including counts/source masks/local label/policy and source identity. A corrupted variant retains its claimed source identity but a different payload digest. |
+| delivery_id | Hash of scenario identity, source_event_id, delivery ordinal and payload variant identity. Stable for retry/recovery; duplicates have distinct delivery ordinals. |
+| scenario_id | Hash of frozen scenario parameters, seed version and intervention definition. |
+| simulation_spec_id | Hash of logical period/model/reference/configuration/scenario inputs, excluding wall pacing and run-specific IDs. |
+| run_id | Opaque server-created unique execution ID. Resume keeps it; a new execution gets a new ID. |
+| attempt_id | Distinct inference attempt; never part of scientific comparison keys. |
+
+Seed algorithm seed-v1: hash canonical [integer_seed, scenario_family, source_event_id,
+purpose, ordinal]. Interpret the first eight digest bytes as unsigned big-endian u64;
+selection fraction is u64/2^64. Integer delay in [a,b] is a+u64 modulo (b-a+1).
+Each decision has an independent purpose domain; iteration order cannot consume a shared
+PRNG stream differently. No Python hash()/platform-default RNG. Selection uses strict
+fraction < configured probability; scenarios retain the selected-ID digest/count.
+
+Immutable run configuration includes all periods, model versions/keys/digests, reference
+IDs, partitions, warm seed, scenario, deadlines, evaluation protocol, limits and versions.
+No hot model/configuration changes. Requested pacing is a separately revisioned control.
+Changing logical/scientific configuration requires a fresh run; migrations cannot
+reinterpret an old schema/configuration silently.
+
+## 4. Observation envelope and time
+
+Each zone-hour envelope contains source identity/partition, zone, source_start_utc,
+source_end_utc=start+1h, preserved local label, nullable count, canonical target_available,
+source_coverage_available, dst_ambiguous, baseline policy, payload digest, delivery ID,
+simulated_arrival_utc, class/ordinal and scenario identity. Actual receipt/commit time
+is separately recorded. Raw trip timestamps remain only in accepted raw sources.
+
+Available counts must be nonnegative integral and non-null; unavailable counts null.
+Validate delivered payload against the immutable source identity and expected zone/grid.
+Canonical target_available=source_coverage_available AND NOT dst_ambiguous. Do not
+invent zero, split autumn counts or fabricate spring local 02:00. Repeated autumn
+UTC hours retain distinct keys and unavailable targets. Literal reference N/A survives.
+
+| Timestamp | Contract |
+|---|---|
+| simulated_arrival | Source end plus configured nonnegative delay; never before source completion. |
+| origin o | Scheduled completed-hour label, even if its observation is unavailable. |
+| logical issuance I | Exactly o+1h, derived by runner, not supplied by client. |
+| target | [o+h,o+h+1h), h in 1/3/6/24 elapsed UTC hours. |
+| computation start/end | Actual current execution time, not historical issuance. |
+| outcome availability | Earliest valid delivery after target completion; optional outcome-release delay can only increase it. Initial experiment delay is zero beyond delivery. |
+
+Default timely arrival is source_end. The January/full-year gate is I>=2026-01-01T05Z;
+original gate is I>=2025-11-01T04Z. These are retrospective logical availability gates,
+not evidence that December 2026 artifacts physically existed then.
+
+## 5. Clock and total ordering
+
+Clock-v1 supports step-one-boundary, paced run, accelerated run, pause/resume and stop.
+Paced speeds are 1, 60 or 3600 virtual seconds per wall second; accelerated mode waits
+only for required work. Record requested/achieved pace and actual operation durations.
+Speed affects waiting only. Virtual time cannot skip work, move backward or advance
+past an unfinished phase; wall clock changes do not affect ordering (monotonic pacing).
+One step processes all phases at the next scheduled instant, then pauses.
+
+At instant C, process classes in this stable order; checkpoint phase/sequence on commit:
+
+1. Delivered envelopes, ordered by delivery_id lexicographically (including duplicates,
+   invalid variants and warm-seed deliveries if at that boundary).
+2. Outcome release/matching for previously and newly delivered valid envelopes.
+3. Completeness and individual outcome-deadline transitions. Inclusive deadlines mean
+   same-instant valid delivery wins before expiry.
+4. Forecast snapshot reservations, ordered version then origin then horizon/model key;
+   seal the original boundary and ledger cutoffs before any later arrival can be applied.
+5. Sequential forecast computation/publication, points then U01 q10/q50/q90 at h1.
+6. Monitoring evaluations/revisions/finalization, ordered window end, monitor key and
+   revision; alerts follow committed monitor results.
+7. Boundary checkpoint and pending control application. Stop/pause can also prevent
+   beginning the next native job once the current job commits; resume preserves phase.
+
+Commands arriving during work receive an actual receipt and monotonic control sequence;
+accepted controls apply in that sequence at a safe boundary. This external command
+schedule is part of reproducibility evidence. Resource-triggered pause records its
+boundary/phase rather than fabricating a simulated data event. Unsupported event classes
+are rejected, not assigned an accidental ordering.
+
+## 6. Delivery dispositions, completeness and inference history
+
+Persist each generated delivery once by delivery_id; repeated transport of that ID is
+an idempotent retry with a receipt-attempt counter. Distinct duplicate delivery IDs are
+retained independently. Dispositions: applied, identical_duplicate, rejected_invalid,
+quarantined_conflict, valid_outcome_only, valid_beyond_outcome_deadline. Persist overlapping
+reason flags and one primary disposition; totals count each delivery once. Dropped
+envelopes have scenario/expected-inventory evidence but no fabricated received delivery.
+
+First valid payload for a source key is authoritative. Validity includes the canonical
+source payload digest, supplied by verified source-envelope preparation and held outside
+inference; matching only the scenario-supplied digest is insufficient. Payload validation
+may inspect the delivered row's source, never expose other undelivered values. A differing
+later payload is
+quarantined; no source revision is inferred. Invalid first delivery does not prevent
+a later valid original payload being accepted. Duplicate validity never fills another key.
+
+For source end s, delivery is on time when arrival<=s, late when arrival>s, overdue
+when no valid envelope has arrived by s+2h inclusive processing. At C=s+2h, after arrivals,
+mark an absent/invalid-only key overdue. An identical duplicate cannot reset its age.
+Maintain orthogonal flags: expected/delivered/late/overdue/rejected/conflict, canonical
+unavailable reason and effective inference availability. A source-unavailable envelope
+still counts as a delivery; DST ambiguity is not a missing-delivery event. Completeness
+is transport inventory completeness, never verified TLC reporting completeness.
+
+At issuance I with o=I-1h, inference can see only valid payloads with source_start<=o,
+arrival<=I, ledger sequence<=sealed cutoff, and arrival<=source_end+24h. Warm-history
+seed is explicit separately. Source values outside these predicates never enter features.
+For [max(fit_start,o-671h),o], construct the full 263-zone UTC grid. Temporary projection:
+
+- value = delivered canonical count if history-eligible and canonical available; else null;
+- effective_coverage = history-eligible AND delivered source_coverage_available;
+- ambiguous = deterministic accepted New York UTC ambiguity rule, even without payload;
+- effective_available = effective_coverage AND NOT ambiguous;
+- available counts/masks must agree exactly with finite/null values.
+
+The source coverage/target flags are unknown until delivered (not filled from future
+files). Preserve delivered originals unchanged in the ledger. Effective Panel.coverage
+means operational visibility combined with source coverage, not canonical completeness.
+Provenance includes operational-effective-panel-v1, original publication digests, snapshot
+boundary/cutoff, masks/reasons and grid schema. Generated grid positions carry no inferred
+source values. F04 computes from the full effective all-zone grid, filtering output last.
+
+Late eligible history changes future snapshots only. B02/B06 are not scheduled in core
+experiments; reuse candidates must preserve unlimited B02 age and training-only SES
+initialization. If implemented later within an approved supported scope, rebuild relevant
+state chronologically from the immutable seed/delivery ledger on late history corrections;
+do not apply out-of-order BaselineState.update. B05 uses frozen statistics, never fit().
+
+## 7. Warm history and immutable snapshots
+
+Before first issuance I0, bootstrap the exact 672-hour context ending at I0-1h from
+verified baseline partitions. Each seed row gets a durable bootstrap identity, preserved
+payload/masks and declared simulated visibility at I0; all seed intervals have completed
+by I0. Bootstrap is an explicit assumed pre-existing historical context, not a claim
+of newly observed deliveries. No faults apply to bootstrap in the frozen matrix.
+Seed rows are excluded from scored operational delivery/forecast populations. Preserve
+their canonical source identities and label actual bootstrap computation separately.
+
+Snapshot-v1 stores run/config/source/model/reference IDs, I/o/h, complete ordered grid
+digest, warm-seed digest, maximum committed delivery sequence and snapshot schema/mask
+version. The ledger retains immutable payloads for all received/seed rows for the entire
+bounded run. No lossy ring-buffer eviction of reconstruction evidence.
+
+Reconstruction: validate seed/source digests; rebuild grid; select first valid payload
+per key using the original cutoff and arrival<=original I, apply the 24h eligibility
+predicate, derive exact effective masks, order by UTC then zone, and verify snapshot
+digest. Current latest state or later valid deliveries cannot replace this selection.
+Digest mismatch fails recovery before inference. Retained source files validate lineage;
+they do not authorize replacing a missing ledger payload. In-memory history can be
+bounded, since the durable ledger reconstructs older snapshots.
+
+## 8. State machine, transactions and commands
+
+State-machine-v1 states: initializing, paused, running, pausing, stopping, stopped,
+completed, failed. Reasons distinguish user, resource and recovered pauses.
+
+| From | Allowed transition |
+|---|---|
+| initializing | paused after validated setup; failed on unrecoverable setup error |
+| paused | running by start/resume/step after admission; stopping by stop |
+| running | pausing by pause/resource trigger; stopping by stop; completed after forecast/drain/finalization; failed on unrecoverable integrity error |
+| pausing | paused after safe commit; failed on unrecoverable error |
+| stopping | stopped after current work committed and index reconciled; failed on unrecoverable error |
+| stopped/completed/failed | terminal; restore is a separate explicit recovery operation, not a normal resume |
+
+An interrupted nonterminal run is validated at host restart and exposed as paused with
+recovered reason and prior phase; interrupted initializing must finish safe setup or fail.
+An interrupted stop finishes stopping before new commands. All changes increment a
+run state revision. Clock/cursor, dispositions, jobs, outcomes and monitor/alert revisions
+are durable, with transactional foreign-key/unique constraints and schema version.
+
+Control body: command_id, expected_state_revision, action, bounded action parameters.
+Persist command payload hash and result. Same ID/same payload returns its original result
+without reapplying, even if expected revision is now old; same ID/different payload=409.
+New stale expected revision=409. Invalid transition=409. Competing start for another run
+=409 active_run_conflict, no hidden queue. Admission resource failure=503, active heavy
+API capacity=429 with existing Retry-After. Controls are not HTTP inference requests.
+Start/resume of the already running run with a new command is a conflict, not a new worker.
+
+Index reservation, per-run creation and terminal release cannot be one cross-database
+atomic transaction: hold workspace lock, write index reservation, create/validate run,
+then mark index ready. On interruption reconcile by exact IDs/schema and per-run state;
+uncertain/orphaned/incomplete entries remain disabled for explicit inspection, never
+deleted or auto-started. Terminal run commit precedes index active reservation release;
+restart may safely reconcile that completed release. Maximum 64 retained descriptors;
+full index rejects creation without deleting older runs.
+
+## 9. Prediction publication and equivalence
+
+Reserve immutable job/snapshot first. Compute outside write transaction. Commit complete
+job population (including failed/unavailable statuses) plus job completion atomically.
+Unique point key: (run_id, model identity, zone, origin, horizon, point). U01 has a unique
+interval key plus q0.1/q0.5/q0.9 members within the same publication transaction. No
+partial triple. Preserve raw/constrained/final/clipping/crossing/fallback/failure fields.
+No ML fallback, integer rounding, estimator/transform adaptation or model substitution.
+
+Job status: reserved, computing, completed, failed. Attempts record actual start/end and
+errors; a recovered unfinished computing attempt is interrupted and can retry the same
+reserved snapshot. Deterministic output failure is a published failure, not a retry loop.
+Unexpected unrecoverable integrity failure pauses/fails visibly according to class.
+Insertion conflicting with an already completed job returns existing verified rows if
+equivalent; conflicting values/statuses fail, never replace published rows.
+
+Recovery comparison within a run: exact logical keys, payload/snapshot identities,
+masks/statuses/nulls/targets, counts/support and alert decisions; exact statistical
+values; finite ML/quantile values atol=rtol=1e-6. Across runs normalize away run/delivery
+scenario IDs where appropriate, attempt IDs, receipts and actual times; compare source
+keys, scheduled origin/horizon/model/output kind and scientific fields. Control vs
+fault runs need not have equal snapshots/values; equality expectations are scenario-specific.
+Aggregated floating summaries allow atol=rtol=1e-12; no tolerance relaxes leakage or
+threshold semantics. Deterministic seeds/order must agree across Windows/Ubuntu.
+
+## 10. Outcome eligibility, drain and revisions
+
+Valid original outcomes are eligible if source target is in the declared scored period
+and valid delivery/outcome release<=target_end+7d, inclusive. Outcomes arriving after
+24h but by seven days are outcome-only and cannot change active inference history.
+Outcome release never precedes target_end or valid delivery. Every delivery/disposition
+is retained even if too late to score. Invalid/conflicting payloads never become truth.
+
+Statuses are pending (not yet released), matched_late/on_time, source_unavailable
+(with DST/coverage reason), rejected_only_pending, missing_final after deadline,
+beyond_deadline_unscored, and outside_period. A rejected delivery is not proof of an
+unavailable source target. Delivered source-unavailable outcomes finalize without error.
+Use the exact original prediction-target key, not nearest time, arrival hour or local label.
+One valid outcome may match many forecasts; each prediction/outcome pair is unique.
+
+Forecasting stops at configured issuance_end. Then drain only deliveries/releases for
+source intervals within the scored period until scored_end+7d. No new forecasts, no
+March targets added to February scores. Targets outside scored period are outside_period,
+even if their immutable source exists. Unreleased in-period outcomes remain pending
+until individual deadlines; aborted/early-stopped runs expose right-censoring explicitly.
+At drain end finalize all windows; no still-unmatured value becomes an error or zero.
+
+Statistical windows are append-only revisions while provisional, final at window_end+7d.
+Late eligible truth can revise sufficient statistics/support and produce a current-time
+evidence update, but cannot rewrite an old alert transition. No post-finalization automatic
+revision: retain later evidence as beyond-deadline/unscored. A different finalization
+policy requires a new protocol/run and owner methodology approval, not retroactive editing.
+
+## 11. Restart, backup and database/WAL recovery
+
+On startup acquire workspace lock, validate index/schema/config/accepted identities,
+open WAL with foreign_keys=ON and synchronous=FULL, set bounded busy timeout (1s), run
+quick_check and foreign_key_check. Require integrity_check before restore/acceptance.
+Reconcile cursor/phase and unfinished attempts/jobs; expose paused before operator resume.
+Never discard WAL/SHM to make a database open. If checks fail, disable mutation, retain
+evidence and require explicit recovery; no automatic deletion/repair.
+
+Backup only at paused/quiescent state with no computing job or open write transaction.
+Use sqlite3.Connection.backup to a fresh file, then integrity/foreign-key checks, schema,
+run revision/config and scientific anchor verification, file hash and manifest-last
+backup record. Do not simply copy a live DB without WAL. Backup/export stays in the
+aggregate storage budget. Restore requires explicit local command into a fresh recovery
+destination, verifies backup and immutable ledger identities, retains original DB/WAL,
+reacquires exclusive workspace ownership, reconciles index and starts paused. A recovery
+generation records parent backup/run/revision; old visible evidence is not overwritten.
+No live migrations; future schema changes require a paused validated backup and explicit
+versioned migration acceptance. Unsupported schema fails closed.
+
+## 12. Resource admission and retention
+
+| Resource | Required initial bound |
+|---|---|
+| Runtime | One active run, one heavy operation; existing at-most-two analytical reads only when no heavy operation owns admission |
+| DuckDB | 1GB memory setting, two SQL threads, isolated data/tmp/phase06/<run>/<operation>/ spill; 1 GiB shared active-spill ceiling |
+| Cache/execution | Existing eight-bundle cache; sequential horizons/quantiles; no nested jobs |
+| Memory | Target process RSS <4 GiB; request cooperative pause if RSS >6 GiB or system available <3 GiB |
+| Duration | Default seven days, maximum 31 days scored/issuance period; separate bounded warm context and seven-day drain |
+| Per-run DB | Combined DB+WAL <=2 GiB; include SHM/other state in aggregate budget |
+| Logs | <=100 MiB/run, ten <=10 MiB segments; advance to unused segment, no purging/overwriting evidence |
+| Export | <=1 GiB/run, included in aggregate cap; no full feature archive by default |
+| Workspace additions | <=10 GiB Phase 06 generated state/logs/spill/evidence/backup combined; index <=64 entries |
+| Disk | >=10 GiB free before start/resume |
+| Buffers | At most 24h of ordinary scheduled deliveries plus one <=2630-row batch; seven-day delayed cases read scheduled ledger rows in <=2630-row batches, never materialize a seven-day heap |
+
+Sample actual worker RSS/system available memory/spill every 100ms, plus native lifetime
+peak where available; record method/platform/PID and missed-transient limitations. Sample
+DB/WAL/log/disk at each boundary and before each write/export. Start/resume validates
+identities, free space, index ownership and configuration caps; project transaction growth
+from conservative row estimates (initial 2048 bytes/ledger or prediction row including
+indexes) then observed high-water bytes/row. Include warm seed, pending horizon rows,
+monitor revisions and backup/export headroom. Reject obviously infeasible runs before work.
+
+Pause before DB or log reaches 90% of its cap, or projected next operation exceeds that
+90% threshold; reserve remaining headroom for current transaction/control/pause records.
+Similarly pause before aggregate 90% budget or free disk <10 GiB. Resource thresholds
+are cooperative: finish current native work, preserve pending phase, and record pause
+when safe. No guaranteed process cap or hard cancellation. Disk-full/write failure may
+prevent a final record: retain last committed boundary and report host-level failure.
+Long SQLite reads are bounded to 1s soft budget and close promptly to avoid WAL pinning;
+the budget does not force native cancellation. Checkpoint WAL at quiescent boundaries,
+never drop it; inspect busy results rather than claiming successful truncation.
+
+Resume is explicit and requires validated state, no unresolved integrity fault, memory
+RSS<4 GiB and available>=3 GiB at a quiescent check, free disk>=10 GiB and projected work
+within approved caps. Permanent cap exhaustion cannot be bypassed by repeated resume;
+requires owner-approved revised limits or a separately approved retention action. No
+existing files, stale spill, Git objects or accepted artifacts are cleanup candidates.
+Normal owned temporary lifecycles follow existing managed connections; no broad cleanup.
+
+The real 48h smoke must precede monthly execution. Measure total/peak and per-row growth,
+latency/throughput and monitoring costs; project the 28-day control with 2x measured
+storage growth plus fixed overhead. Proceed only if projected DB/aggregate caps and
+memory envelope pass; otherwise record limitation and seek a material scope/resource
+decision. Do not silently drop zones, U01, horizons or evidence to fit.
+
+## 13. Guarantees and verification boundary
+
+Deterministic logical schedule; transactional committed state; bounded idempotent visible
+publication; arrival-causal snapshots; explicit support and reproducible recovery within
+declared tolerances. No end-to-end exactly-once, hard real-time latency, hard memory
+cap, production readiness, high availability or source-completeness guarantee.
+The plan defines later synthetic/real tests. M06.1 runs documentation/reference/whitespace
+checks only, preserving accepted science and all deferred technical debt.

@@ -1,0 +1,195 @@
+# Phase 06: Streaming simulation, monitoring and MLOps
+
+**Date:** 2026-12-04. **Status:** M06.1 documentation complete for owner acceptance.
+Only Checkpoint A is authorized; M06.2 and runtime work await explicit owner acceptance.
+Branch: development/phase-06, created from main c308c9ae96b6d624566b572e012d2fb8aaa4bc21.
+Phases 00–05 remain formally closed. Experimental training calls remain 55/55.
+
+## 1. Authority, contracts and exclusions
+
+The owner accepted the read-only onboarding architecture subject to the detailed
+Checkpoint A refinements. This plan and the
+[simulation](../operational-simulation-specification.md),
+[monitoring](../operational-monitoring-specification.md),
+[application](../application-specification.md#phase-06-operations-view--m061-design) and
+[API](../api-specification.md#phase-06-operations-contract--m061-design) specifications
+implement that documentation scope. ADRs
+[024](../decisions/024-local-simulation-architecture-and-sqlite-state.md),
+[025](../decisions/025-operational-events-clock-and-availability.md),
+[026](../decisions/026-operational-predictions-checkpoints-and-recovery.md),
+[027](../decisions/027-delayed-evaluation-monitoring-and-alerts.md) and
+[028](../decisions/028-operations-api-ui-and-local-controls.md) record decisions.
+
+No runtime implementation, installation, new dataset, training/calibration/reselection,
+accepted publication regeneration/modification, cleanup/Git maintenance, external
+deployment or Phase 07. No push/merge; M06.1 local natural-language commit authorized.
+No unrestricted audit of accepted phases. Existing CLI and three accepted views remain.
+Deferred debt stays deferred, including TD-14/16/18/19/20/21; preserve TD-13/15 identity/
+relocation behavior and TD-17 strict lock policy. New operational gaps are requirements,
+not asserted defects in accepted phases. No technical-debt rewrite is needed for M06.1.
+
+## 2. Architecture and acceptance invariants
+
+Native loopback host, one controlled worker, shared headless runner; standard-library
+SQLite WAL/FULL/foreign keys per run and bounded index. One workspace ownership lock,
+one active run and one globally admitted heavy operation. Existing DuckDB/Parquet,
+frozen registry/estimators, FastAPI/Pydantic and React/ECharts/MapLibre. No mandatory
+broker, database server, MLflow, external observability, container or workflow service.
+
+Default full-2025 ML03/F04+B05, all 263 mapped zones, h1/3/6/24; U01 h1 is enabled in
+primary control. No ML fallback. Source/arrival/issuance/target/computation/outcome times
+remain distinct. Issuance=o+1h, same-boundary arrivals before snapshot sealing. Canonical
+and effective masks remain separate. Snapshot recovery uses immutable ledger payloads
+and original boundary/cutoff, not digest-only/current history. No published prediction
+is changed by late arrivals. Outcome eligibility is seven days, inference correction
+24h, completeness deadline two hours. All experiments are exposed historical operation.
+
+## 3. Exact frozen experiment matrix
+
+Bounds below are half-open UTC. For real runs, issuance period and scored target period
+are [A,B); origins [A-1h,B-1h). Targets outside [A,B) are recorded outside_period, not
+silently added to scores. Warm seed is [A-672h,A), source-hour starts, ending at origin
+A-1h; bootstrap visibility=A and excluded from scored populations. Outcome drain ends
+B+7d, no new forecasts. P/E/U-Jan reference activates February 2 at 05Z as specified;
+before that, not_active. Actual execution times are always separately reported.
+
+| ID | A / B | Model scope and purpose | Seed |
+|---|---|---|---|
+| S00 | Synthetic fixtures, explicit UTC keys around 2025-03-09 and 2025-11-02, cross-month/year and a second year's calendar | Small independent contract fixtures: zeros, nulls, invalids, boundaries, masks, support and identity | 6001 |
+| R01 | 2026-02-03T05:00:00Z / 2026-02-05T05:00:00Z (48h) | Full-2025 ML03/B05 all four horizons + U01 h1, all zones, no faults; measure before monthly run | 6002 |
+| R02 | 2026-02-01T05:00:00Z / 2026-03-01T05:00:00Z (28d) | Primary full-2025 ML03/B05 four horizons + U01 h1, all zones, no faults; daily/weekly monitoring and resource evidence | 6003 |
+| R03 | 2026-02-09T05:00:00Z / 2026-02-16T05:00:00Z (7d) | Identical-window no-fault control shared by F01–F09; same complete model scope as R02 | 6004 |
+| F01–F09 | Same A/B as R03 | One intervention family at a time; model scope identical to R03 | 6004, purpose-domain per family |
+| R04 | 2025-11-01T04:00:00Z / 2025-11-03T04:00:00Z (48h) | Original ML03/B05 four horizons + U01 h1, all zones; autumn ambiguity and availability gates; no January B reference | 6005 |
+
+No optional 31-day experiment is authorized. It needs a demonstrated additional purpose
+and owner approval, despite the generic run configuration's 31-day maximum.
+All real sources are accepted baseline 2025/Q1 partitions, consumed through verified
+catalog entries. Original/full bundles, F04 and saved statistics/scales remain frozen.
+No source acquisition, preprocessing, experimental fit or scientific benchmark rerun.
+
+| Scenario | Frozen intervention and expected result |
+|---|---|
+| F01 duplicates | Select 10% by seed-v1; add one identical delivery at original arrival+60s. More deliveries, same applied source keys; predictions/scoring match R03 after normalized identities. |
+| F02 delays/reordering | Select 10%; delay by seed-v1 integer 3600…10800s. Deliver in arrival order, making source order differ. No early features; changed future snapshots allowed; overdue/late counters and matching remain correct. |
+| F03 outage | Drop all zones whose source_start is in [2026-02-11T05Z,2026-02-11T07Z). Complete transport gap, effective nulls, no invented zeros; missing outcomes finalize explicitly. |
+| F04 selected drops | Drop source rows for zones {1,161,263} in [2026-02-12T05Z,2026-02-13T05Z). Preserve geographical aggregate missingness; quantify sparse/geographical support. |
+| F05 invalid/conflict | At source_start=2026-02-10T12Z: zone161 original then count+1 conflicting delivery at end+60s; zone1 replace original by negative count; zone263 replace original by wrong availability/null mask; add envelope claiming zone264 at end+120s. No corrupted values enter history/outcomes; invalid-only originals remain missing unless separately valid. |
+| F06 crash/recovery | Four separate child executions at first affected boundary 2026-02-10T05Z: immediately before/after ingestion commit and immediately before/after prediction publication commit. Terminate only the owned test worker. Compare each recovered run with R03; no extra scientific predictions visible. Synthetic tests additionally crash after snapshot seal and after newer arrivals before retry. |
+| F07 controls | At boundary 2026-02-10T05Z submit pause twice with one ID/body, then same ID/different body and a new stale-revision command. Race start of a different paused run against resume using a barrier; exactly one active reservation. Test headless/HTTP host ownership conflict. Retain command ordering/results; no second worker. |
+| F08 inference fault | At origin=2026-02-10T04Z, inject ML03 h3 exception before estimator output for that job. Publish failed statuses, no B05 substitution; subsequent unaffected jobs execute. Compare remaining keys with R03 and report failure/support loss. |
+| F09 resource/late truth | Separate subcases: injected 61s soft-budget overrun via controlled fixture (no runaway compute); synthetic sampler memory/disk-limit response (no real RAM/disk exhaustion); and zones {1,161,263} source_start=2026-02-10T05Z deliveries at end+25h, end+7d, end+7d+1s respectively. Last subcase validates distinct history/outcome deadlines; beyond-run delivery is handled in drain. Each subcase has its own scenario identity. |
+
+F09's unrelated subcases are independent executions, never combined faults. The 61s
+case records soft-budget reporting after completion, not cancellation. The seven-day
+delay remains bounded in the durable schedule rather than requiring a large memory heap.
+Faults never modify canonical files; variants are labelled scenario payloads. Invalid
+source IDs are controlled synthetic envelopes, not expansion of supported geography.
+
+Synthetic monitor perturbations M01–M04 use separate fixtures, not modified estimator
+outputs: two complete seven-day daily windows ending 2026-02-15T00Z and 2026-02-16T00Z
+(fixture key coverage February 8–16), each with >=1000 rows and >=144 relevant hours.
+M01 disjoint constant histograms produces JS=1; M02 errors move from constant 1 to 4
+pickups/hour (both MAE alert conditions); M03 empirical coverage moves 0.8 to 0.6 with
+complete triples; M04 removes support below 1000/144 and must report unknown, not healthy.
+Use zero-change controls and exact threshold/support boundary fixtures as well. These
+are monitor-only synthetic values with synthetic_fixture IDs; never label them actual
+ML03/U01 predictions. No actual historical detector success is inferred from them.
+
+Seven-day real fault runs generally cannot supply two full consecutive seven-day daily
+windows without an additional forecast warm-up. Do not silently add such a population:
+their statistical alert sensitivity may remain warmup/insufficient persistence. Verify
+statistical persistence with the explicit synthetic fixtures and observe full statistical
+behavior/false alerts in the 28-day control. Report this detection limitation, not a
+successful real statistical detection. Transport/integrity/recovery assertions remain
+fully testable in seven days. Additional real sensitivity windows need owner approval.
+
+## 4. Comparisons and retained evidence
+
+Compare normalized (source key, origin, model/version, horizon, output kind, zone), exact
+masks/statuses/nulls/identities and declared numerical tolerances. Resume retains run ID;
+separate executions do not need identical run/scenario/attempt IDs or wall times. No-fault
+bounded retained prediction parity uses accepted 1e-6 absolute/relative ML tolerance;
+B05/statistical controls exact. Duplicate/control-only cases must preserve predictions;
+delays/drops may correctly change features/predictions, so test causal invariants rather
+than demanding false parity. Scoring agreement uses explicit identical common support.
+
+Each execution retains configuration/seed/source/model/reference hashes, delivery/decision
+ledger, snapshots/jobs/predictions, outcome/status/support, metric revisions, alert/control
+history, timing/RSS/spill/DB growth, failures and command outcomes. Seal JSON/Parquet evidence
+manifest last into a fresh destination, read back and verify. No per-origin files or full
+feature archive. Include reference activation, bootstrap exclusions, drain/right-censoring,
+false alerts, missed detections, detection delays and negative results. No threshold tuning
+against these scenarios. Failed attempts are retained within budget or stop for direction.
+
+## 5. Milestones and measurable acceptance
+
+| Milestone | Scope, dependencies and deliverables | Acceptance and verification | Exclusions |
+|---|---|---|---|
+| M06.1 | Owner request; ADR024–028, simulation/monitoring specs, plan, API/app extensions, roadmap/log | Complete time/state/recovery/support/scenario/resource contracts; local links, consistency and whitespace pass; owner accepts A | Runtime, installations, experiments |
+| M06.2 | After A acceptance; replay/configuration/clock | Same logical schedule across speeds/seeds/platforms; complete deterministic tie ordering; boundary/DST/drop/reordering fixtures; step/pause semantics | Brokers/live ingestion |
+| M06.3 | M06.2; SQLite/index/lock/history/dispositions/recovery | Real SQLite WAL/FULL/foreign-key/uniqueness tests; dispositions conserve counts; inclusive 2h/24h/7d boundaries; shared host exclusion and crash reconciliation | Multi-host/multi-writer/source revisions |
+| M06.4 | M06.3; scheduled frozen jobs/snapshots/predictions | Original-boundary reconstruction after later arrivals; no-fault retained parity, future perturbation/all-zone tests; atomic complete population and retries; no ML fallback | Fits/calibration/model changes |
+| M06.5 | M06.4; outcomes, rolling stats/support/finalization | Exact delayed matching, no early scoring, manual/batch agreement, seven-day deadline/revision/zero/undefined tests; full required gates | New ranking/independent generalization |
+| M06.6 | M06.5; frozen references/binning/monitor statistics | Reference cutoff/activation and February-maturing January targets; exact JS/constants/missing/strata/minimum/equality fixtures; negative detector results allowed | Adaptive tuning/causal claims |
+| M06.7 | M06.3–6; health/log/resource/alerts | Restart preserves alerts/revisions; pending/escalation/unknown/resolution/ack/suppression/recurrence tests; bounded logs/status responsiveness | External notifications/automatic model actions |
+| M06.8 | Stable M06.4–7 contracts; Operations API/view | Contract export/types/runtime validation, controls/origin/host/cursor bounds, stale polling, keyboard/narrow/browser checks; accepted views preserved | Frontend redesign/extra dashboard stack |
+| M06.9 | M06.2–8; execute R01 then feasibility-gated R02/R03/faults/R04 | Exact frozen matrix and all outcomes reported; restart equivalence/identity checks; resource estimates replaced by measurements; no silent reductions | New sources/31-day extension/threshold search |
+| M06.10 | M06.9 plus D approval; one independent review and targeted remediation, acceptance/retention report | No critical/high or supported-use blocking medium defects; meaningful checks and >=90% combined coverage; Windows/Ubuntu hosted evidence; owner acceptance | Repeated unrestricted audits/cleanup/release/Phase07 |
+
+Implementation milestones require meaningful network-free synthetic tests and real
+DuckDB/SQLite transformations where relevant; full scientific+backend tests, Ruff lint
+and format, unchanged 90% combined statement+branch gate. Frontend milestones require
+unit/type/build/format/contract checks and targeted browser regression. Use existing
+.venv/Scripts/python.exe and Ruff for sandboxed scientific checks; application checks
+follow its isolated-environment operator procedure, with unique ignored data/tmp basetemp.
+Do not install anything as part of A. Hosted CI/external actions retain explicit authority.
+
+## 6. Resource feasibility and storage
+
+Normative bounds are in simulation section 12: 1GB DuckDB/two threads/1GiB spill,
+existing eight-bundle cache, RSS target<4GiB/cooperative pause>6GiB or available<3GiB,
+2GiB DB+WAL/run, 100MiB logs/run, 1GiB export/run, aggregate additions<=10GiB and
+free disk>=10GiB. No hard cancellation/process-memory-cap claim. Backups and failed
+runs count in the same budget. R01 measured growth with 2x storage projection gates R02.
+Do not consume the whole allowance merely because it exists; stop for a material owner
+decision if projections fail, without removing zones/horizons/U01 or accepted evidence.
+
+Onboarding measured 8,028,864,184 logical workspace bytes, 87,203,397,632 free disk bytes,
+1,718 skipped reparse points. These are historical onboarding observations, not current
+M06.1 physical allocation or runtime measurements. Retained source environment/workspace
+roots remain protected. Historical Phase05 backend peak RSS901,111,808 bytes and four-
+horizon ML03/B05 warm p95=2.3311s are context only, not Phase06 throughput guarantees.
+Earlier estimated monthly DB0.6–1.8GiB and tens-of-minutes runtime remain unverified.
+
+At implementation checkpoints/phase closure inventory generated paths/sizes, retained
+hashes/manifests, regeneration commands and any exact cleanup candidates/net savings.
+No deletion is authorized; never remove existing temporary/Git garbage, environments,
+publications or logs to pass a budget. A documentation checkpoint needs no cleanup.
+
+## 7. Autonomous checkpoints and owner gates
+
+- A: M06.1 documentation and local commit only. Stop for owner acceptance.
+- B: M06.2–M06.5 after explicit A acceptance/authorization. Routine implementation,
+  fixes and required checks proceed autonomously within frozen contracts.
+- C: M06.6–M06.9 after B acceptance/authorization. Implement monitoring/dashboard and
+  run only the frozen, feasibility-gated matrix; no additional sensitivity search.
+- D: M06.10 after C acceptance/authorization. One comprehensive independent review,
+  targeted remediation/verification and formal acceptance; no repeated unrestricted audit.
+
+Escalate material architecture/methodology/identity/retention/resource-envelope changes,
+substantial dependencies, external/destructive actions or a scientifically indefensible
+ambiguity. Routine indexes/helper names/synthetic fixture corrections need no repeated
+approval once a checkpoint is authorized. Optional external observability and 31-day
+extension are separate owner decisions. No Phase 07 work.
+
+## 8. M06.1 evidence and current status
+
+Starting main/origin-main c308c9ae96b6d624566b572e012d2fb8aaa4bc21, clean index/tree,
+verified closure hash b8c8b578ca8bac18f174f200a0bec5e2265811b20a460eb23f25f4416979d2bd.
+Before edits, 332 protected files (catalog-resolved artifacts, closure members/manifest,
+scientific/backend/frontend locks and training ledger) hash-verified with zero mismatches.
+Ledger SHA-256 293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+Documentation verification and final protected aggregate are recorded in the development
+log after execution. No new test/coverage, runtime/resource or experiment result is claimed.
+M06.1 completion is not owner acceptance or permission to begin M06.2.

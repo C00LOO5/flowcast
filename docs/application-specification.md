@@ -1,5 +1,63 @@
 # FlowCast application specification
 
+## Phase 06 Operations view — M06.1 design
+
+**2026-12-04:** This M06.1 design records the owner's architecture/documentation authority on
+development/phase-06. The Phase05 text below retains its accepted historical scope;
+its earlier prohibitions/pending closure statements do not revoke this new authority.
+No new view, endpoint, runner or dependency is implemented by this addition.
+
+Add Operations — Simulation at `/operations`, preserving Explore, Forecast and Replay,
+and Evidence and Provenance. Extend the explicit native route allowlist during M06.8;
+do not introduce a catch-all. Use existing React/ECharts/MapLibre, runtime schemas,
+stale-request protection, tables and provenance. No separate dashboard or frontend redesign.
+
+The view always displays **SIMULATED HISTORICAL OPERATION**, including paused, failed,
+loading and narrow layouts. Show source period, virtual clock, actual execution times,
+logical issuance, target interval, reference activation, run/scenario/model identities,
+requested/achieved pace and run state/reason. Never label this live TLC ingestion or
+actual historical forecast issuance. Keep existing retained replay/computed inference
+distinct from durable operational runs.
+
+Provide bounded run selection/creation, start/pause/resume/step/stop controls, current
+phase and last committed boundary. No delete/reset/training/model-swap controls. Primary
+profile is full-2025 ML03/F04+B05, all zones, h1/3/6/24, with optional independent U01
+h1 (enabled in the primary monitoring control). Server derives issuance/gates; clients
+cannot upload bundles, choose paths or bypass eligibility. A changed scientific/run
+configuration creates a new run rather than mutating old evidence.
+
+Panels: delivery/late/overdue/rejected counts and coverage; job/prediction failures and
+backlog; rolling MAE with B05 paired support and separate own-support diagnostics;
+feature/prediction JS, U01 coverage/width/pinball/crossing; durable alert timeline;
+zone/cohort drill-down and provenance. Distinguish source-unavailable, missing delivery,
+effective missing feature, observed zero, pending outcome, insufficient support,
+not-active reference, provisional revision and finalized window. Do not interpolate
+missing counts or sum zone intervals into citywide uncertainty. Acknowledgement does
+not resolve a condition; suppression needs reason and expiry and never hides evidence.
+
+Poll one bounded summary request at a time every 2 wall seconds while running, 10s
+while paused/stopped, stopping in a hidden/unmounted view and on terminal completed/failed
+states unless manually refreshed. Browser poll cadence is not simulated arrival latency.
+Abort obsolete requests and check generation/run/revision before applying responses.
+Detail reads are explicit/paged, not every poll. Controls disable while pending, retain
+command IDs for retries and refresh after revision conflict without auto-reissuing actions.
+No automatic 429 retries, SSE or WebSockets. Small status reads bypass heavy inference
+admission; native work cannot be cancelled by closing the view.
+
+Loopback Host/Origin checks and a same-origin per-start control token protect mutations,
+without claiming user authentication. Frontend bootstrap supplies the token in memory;
+no URL/localStorage/logging. The headless runner shares workspace ownership and state;
+it is not a second concurrent host. Existing scientific lock/cache/versions stay fixed.
+
+Normative definitions: [simulation](operational-simulation-specification.md),
+[monitoring](operational-monitoring-specification.md),
+[Operations API](api-specification.md#phase-06-operations-contract--m061-design),
+[Phase06 plan](plans/phase-06.md), ADRs
+[024](decisions/024-local-simulation-architecture-and-sqlite-state.md)–
+[028](decisions/028-operations-api-ui-and-local-controls.md).
+
+## Accepted Phase 05 specification
+
 **Version:** 1.2, formal acceptance,2026-12-03. **Status:** M05.1–M05.10 accepted.
 The product merge/main CI and retention checks are complete; the closure-record PR and
 final-main CI complete the administrative record. See [acceptance025](research/025-phase05-formal-acceptance.md).

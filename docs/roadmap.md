@@ -1,5 +1,20 @@
 # FlowCast roadmap
 
+## Phase 06 Checkpoint A authority — 2026-12-04
+
+Phases 00–05 are formally closed; Phase05 immutable completion evidence verifies the
+accepted main c308c9ae96b6d624566b572e012d2fb8aaa4bc21. The owner accepted the Phase06
+onboarding architecture with methodological refinements and authorized M06.1 documentation,
+development/phase-06 and a local commit. The [Phase06 plan](plans/phase-06.md),
+[simulation contract](operational-simulation-specification.md),
+[monitoring protocol](operational-monitoring-specification.md) and ADRs024–028 specify it.
+M06.1 documentation is complete for owner acceptance; no runtime has been implemented.
+Only A is authorized. B=M06.2–5, C=M06.6–9, D=M06.10 each require the stated owner gate.
+All 2025/Q1 replay is exposed historical operation; 55/55 training ledger and accepted
+publications remain unchanged. No installation, cleanup, push/merge or Phase07 work.
+Earlier Phase05/Phase06 authority entries below are historical and superseded only for
+the explicitly authorized Checkpoint A documentation/local Git actions.
+
 ## Current formal acceptance status — 2026-12-03
 
 The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
@@ -23,7 +38,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
-| 06 | Streaming simulation, monitoring, drift detection, and MLOps | Directional |
+| 06 | Streaming simulation, monitoring, drift detection, and MLOps | M06.1 architecture/documentation complete for owner acceptance; runtime M06.2 onward not authorized. See [plan](plans/phase-06.md). |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
