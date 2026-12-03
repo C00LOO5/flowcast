@@ -4,8 +4,9 @@
 
 The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
 [Formal acceptance025](research/025-phase05-formal-acceptance.md) records the decision, exact evidence, known limitations
-and boundaries. Administrative closure remains pending regular PR5 merge, new exact-head
-and merged-main hosted CI, verified approved-only cleanup and final synchronized main.
+and boundaries. Administrative closure checks are complete after regular PR5 merge, exact-head/main CI
+and approved-only cleanup verification; the small closure-record PR and its final-main CI
+complete the tracked administrative record.
 The development branch/history, scientific identities and55/55 ledger are preserved.
 No additional audit, dependency/scientific change or Phase06 work is authorized.
 Earlier milestone authority/status entries below are historical records superseded by
@@ -21,7 +22,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 02 | Data engineering and reproducible preprocessing | Complete. M02.1â€“M02.10 accepted on 2026-12-01 following targeted verification and successful Windows/Ubuntu CI. |
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
-| 05 | Prediction API, visualization, and analytical dashboard | Checkpoint B locally accepted; authorized M05.6–M05.9 frontend/integration locally complete. Owner Checkpoint C review and M05.10 authorization pending. |
+| 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Directional |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
@@ -32,7 +33,7 @@ Phase 04 follows the [plan](plans/phase-04.md), [ML specification](ml-forecastin
 
 See the [Phase 02 execution plan](plans/phase-02.md), [development log](development-log.md), and [technical debt register](technical-debt.md).
 
-## Phase 05 current authority
+## Phase 05 historical Checkpoint C authority
 
 The owner accepted Checkpoint B locally and authorized sequential frontend Checkpoint C.
 M05.1 produced the [application specification](application-specification.md),
@@ -47,7 +48,7 @@ Preserve accepted Phase04 artifacts and55/55 fits; containers remain deferred,
 streaming/MLOps stays Phase06 and decision optimization stays Phase07.
 
 
-## Phase05 acceptance gate update
+## Phase05 historical remediation gate update
 
 Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
 corrected and verified. See [independent review023](research/023-phase05-independent-review.md)
@@ -57,3 +58,11 @@ and eight browser tests pass. No new fits; ledger55/55, protected182 files uncha
 Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
 No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
 TD13/15/17 identity checks are preserved. No unrelated debt remediation.
+
+
+Phase05 is formally accepted and administratively verified closed: PR5 two-parent merge
+07e2def, hosted main run47182839435,42 removed/20 retained roots,56,429,500 logical bytes
+removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
+55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
+and its immutable local completion manifest for final documentation PR/main CI identities.
+Phase06 has not started.

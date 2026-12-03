@@ -136,3 +136,52 @@ two-parent PR5 merge, branch preservation, successful exact PR/main CI, approved
 cleanup with unchanged protected files/links and readiness, then final clean synchronized
 main and immutable completion record. Any post-merge tracked cleanup documentation must
 use a follow-up PR and existing CI gates. No Phase06 onboarding or implementation starts.
+
+
+## Administrative closure verification — 2026-12-03
+
+Acceptance documentation commit0cbefc00fefafe6918b9a810e3758f662cec0d6f received successful
+Windows/Ubuntu run47181810124. PR5 was regularly merged at
+07e2def560c6dddb82eb3bf8737a39c510183815, exactly two parents:
+69d0bc205f6e36c104905e305be6d16610986124 and0cbefc00fefafe6918b9a810e3758f662cec0d6f.
+The development branch is preserved locally/remotely. Merged-main run47182839435 passed
+both platforms. These are newly verified closure checks, not substitutes for the older
+accepted implementation evidence.
+
+Owner-authorized retention reconciliation considered only62 roots explicitly listed in
+the current C/M05.10 inventory.42 verified disposable roots were removed;20 roots containing
+nested Git metadata or supporting retained links were conservatively retained. No repository
+Git internal/temporary object, environment, scientific/model/geographical publication,
+accepted review/remediation evidence or unclassified root was removed.42 roots had verified
+ownership and8,058 candidate records. Deletion enumerated no reparse target; links were
+unlinked directly. Source documentation for the native non-recursive deletion primitive:
+https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.delete.
+
+Removed logical bytes: **56,429,500**. Workspace before **8,084,320,211** and after
+**8,027,907,535** logical bytes, at recorded cleanup measurement points. The net workspace
+decrease56,412,676 is16,824 bytes less than gross removal because retained closure evidence
+was added during cleanup. Later documentation/CI/closure records add further bytes. These
+are logical sizes; physical allocation/reclaimed disk blocks were not measured.
+
+Post-cleanup:2,283 protected accepted-data/source/lock/review files hash-match,1,718 retained
+link targets match, six dependency environment roots retain identities/counts/logical sizes,
+all42 removed roots are absent and all20 skipped roots remain. Installed dependency files
+were not exhaustively rehashed; they are outside every deletion root, and their size/count/
+identity/link records are preserved. Accepted182-file/300-entry identities are covered by
+the separate exact checks. Lightweight existing application verification reports ready with
+all43 capabilities. No benchmark or new scientific fit was used for cleanup verification.
+
+The first broad inventory attempt was interrupted before deletion; hashing was narrowed to
+accepted data/evidence and tracked source/locks, with efficient metadata records for preserved
+environments. No incomplete baseline authorized deletion. Exact before/after inventories,
+file hashes, link text, ownership/process/containment checks, deletion script/results and
+readiness are retained under data/processed/phase05-closure-v1. Reports/scripts of the
+accepted independent review/remediation were not overwritten. Original Git garbage remains
+explicitly outside cleanup authorization. Known deferred debt/limitations remain unchanged.
+
+Phase05/M05.1–M05.10 are **formally accepted and administratively verified closed** after the
+required product merge, merged-main CI and retention checks. This small follow-up documentation
+PR records the observed outcomes and must pass unchanged hosted gates before its regular
+merge; the final main revision must also pass hosted CI. The immutable completion-manifest.json
+is written only after that final verification and records all exact commits/runs/hashes.
+No Phase06 onboarding or implementation has started. Stop after final closure synchronization.

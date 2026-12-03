@@ -1,9 +1,10 @@
 # FlowCast application specification
 
-**Version:** 1.1, M05.9, 2026-12-03. **Status:** Architecture accepted at checkpoint A;
-Checkpoint B locally accepted. Authorized Checkpoint C is locally implemented and verified,
-awaiting owner review. M05.10 remains unauthorized. Historical prospective instructions retain their
-original milestone context; current authority is recorded in the Phase05 plan.
+**Version:** 1.2, formal acceptance,2026-12-03. **Status:** M05.1–M05.10 accepted.
+The product merge/main CI and retention checks are complete; the closure-record PR and
+final-main CI complete the administrative record. See [acceptance025](research/025-phase05-formal-acceptance.md).
+Earlier prospective instructions retain their historical milestone context; scientific
+and application contracts are unchanged.
 
 This document owns product behavior, scientific serving and artifact lifecycle.
 The [API specification](api-specification.md) owns HTTP contracts; the

@@ -4,8 +4,9 @@
 
 The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
 [Formal acceptance025](research/025-phase05-formal-acceptance.md) records the decision, exact evidence, known limitations
-and boundaries. Administrative closure remains pending regular PR5 merge, new exact-head
-and merged-main hosted CI, verified approved-only cleanup and final synchronized main.
+and boundaries. Administrative closure checks are complete after regular PR5 merge, exact-head/main CI
+and approved-only cleanup verification; the small closure-record PR and its final-main CI
+complete the tracked administrative record.
 The development branch/history, scientific identities and55/55 ledger are preserved.
 No additional audit, dependency/scientific change or Phase06 work is authorized.
 Earlier milestone authority/status entries below are historical records superseded by
@@ -158,3 +159,11 @@ and eight browser tests pass. No new fits; ledger55/55, protected182 files uncha
 Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
 No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
 TD13/15/17 identity checks are preserved. No unrelated debt remediation.
+
+
+Phase05 is formally accepted and administratively verified closed: PR5 two-parent merge
+07e2def, hosted main run47182839435,42 removed/20 retained roots,56,429,500 logical bytes
+removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
+55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
+and its immutable local completion manifest for final documentation PR/main CI identities.
+Phase06 has not started.
