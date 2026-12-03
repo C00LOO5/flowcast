@@ -1,0 +1,44 @@
+"""Local verification/import and loopback serving commands."""
+
+import argparse
+import json
+from pathlib import Path
+
+from flowcast_app.catalog import Catalog
+from flowcast_app.config import Settings
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["verify", "import", "serve"])
+    parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--source-workspace", type=Path)
+    parser.add_argument("--catalog", type=Path)
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    settings = Settings(
+        **{
+            k: v
+            for k, v in {"workspace": args.workspace, "catalog_path": args.catalog}.items()
+            if v is not None
+        }
+    )
+    if args.command == "serve":
+        import uvicorn
+
+        from flowcast_app.http import create_app
+
+        uvicorn.run(create_app(settings), host="127.0.0.1", port=args.port, workers=1)
+    else:
+        catalog = Catalog(settings)
+        if args.command == "import":
+            if args.source_workspace is None:
+                parser.error("--source-workspace required for import")
+            result = catalog.import_local(args.source_workspace)
+        else:
+            result = {"catalog_sha256": catalog.identity, "capabilities": catalog.statuses()}
+        print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

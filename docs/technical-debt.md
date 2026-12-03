@@ -1,5 +1,13 @@
 # FlowCast technical debt
 
+## M05.2 local checkout correction
+
+TD-17 is locally resolved on Windows: exact-root -text policy, accepted Git/working/freeze
+bytes agree, strict selected freeze and30 bundles load. Local Git fixture autocrlf
+true/false/input checks pass. Native Ubuntu/hosted evidence remains pending; preserve
+this distinction. TD13/15 behavior unchanged; TD14/16 implementation remains deferred.
+
+
 ## Phase 05 M05.1 architecture checkpoint, 2026-12-03
 
 Onboarding accepted; M05.1 specifies application behavior without implementation.

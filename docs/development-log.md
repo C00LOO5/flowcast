@@ -1,5 +1,31 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.2 application lifecycle and dependency gate
+
+Verified clean development/phase-05 at6358cb6. Checkpoint A accepted and B implementation
+authorized. Added only /uv.lock -text and materialized the accepted root Git blob: committed,
+working and freeze SHA-256 all7a03a5d039077017e62da1d550ffe7fd0a21733acc063969a7174bfb29e71555.
+The original CRLF bytes are retained separately in ignored verification evidence. Strict
+load_freeze succeeds; no reader/fingerprint/freeze/scientific lock regeneration occurred.
+Local Git fixture autocrlf true/false/input checks pass; no actual Ubuntu/hosted claim.
+
+Separate apps/backend environment resolves51 packages,40 common versions unchanged,
+123 scientific lock constraints, editable FlowCast PROJECT_ROOT remains this checkout.
+FastAPI0.165.0/Pydantic2.14.4/Uvicorn0.55.0 installed. Sandbox DNS initially blocked
+resolution/download; authorized escalated retries succeeded. Initial editable build expected
+a default module name; explicit flowcast_app module fixed it without dependency changes.
+All30 original/refitted bundles loaded. Catalog293 pinned files/42 capabilities, verified
+local import, safe paths, typed config/errors, cache, statistics and resource/logging
+foundations implemented outside scientific components. A saved-statistics alias and import
+child-order verification failed during local smoke; corrected alias and completion-last
+copy ordering passed focused tests. No scientific result was changed.
+
+Combined original327+backend8 regression335 passed in125.21s,91.71% combined statement/
+branch coverage. Final focused8 passed/3.70s after the bounded import correction; Ruff
+lint/format passed. Evidence: phase05-backend-verification-v1/dependency-gate.json,
+m052-regression.txt, protected-before.json and original lock bytes. No scientific fits;
+55/55 unchanged. M05.3 next; no frontend/push/merge/download of geography yet.
+
 ## 2026-12-03 - Phase 05 M05.1 architecture and API specifications
 
 The owner accepted read-only onboarding and authorized architecture/specifications,

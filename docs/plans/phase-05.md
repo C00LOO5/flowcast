@@ -98,3 +98,24 @@ confirmed expected immutable anchors and exact lock mismatch. No checkout rule w
 Documentation verification/results and final local commit are recorded in the
 [development log](../development-log.md). M05.1 completion is distinct from checkpoint A
 owner acceptance. Stop after the local completion report; M05.2–M05.5 remain unauthorized.
+
+## Checkpoint B authority and M05.2 local completion, 2026-12-03
+
+The owner accepted M05.1/checkpoint A and authorized sequential M05.2–M05.5, including
+app dependencies, scoped lock checkout correction, official geometry/tool acquisition,
+local HTTP/inference verification and local milestone commits. Earlier no-implementation
+statements are historical. No frontend, training, push/merge or external distribution.
+
+M05.2 implemented the standalone editable backend environment, exact root-lock rule,
+pinned runtime catalog, local import/verification, safe paths, capability checks, full-year
+registry adapter, bounded lazy cache, saved statistics and managed admission/DuckDB resources.
+Selected freeze and all30 bundles load. All40 shared installed lock packages preserve
+scientific versions. Local Windows Git fixture checks with autocrlf true/false/input retain
+the accepted lock hash; actual Ubuntu/hosted execution remains pending. Root Git blob,
+scientific dependency declarations, source checks and original publications are unchanged.
+
+Combined regression:335 passed/125.21s/91.71% combined coverage; final focused lifecycle
+checks8 passed/3.70s after import ordering correction. Ruff lint/format passed. Dependency
+and preserved-before evidence is under data/processed/phase05-backend-verification-v1.
+The catalog pins293 files/42 capabilities at this milestone. No estimator was fitted.
+M05.3 proceeds under the existing checkpoint B authority.

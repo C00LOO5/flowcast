@@ -1,7 +1,7 @@
 # ADR 022: API contracts, request bounds and local resources
 
-**Date:** 2026-12-03. **Status:** Owner-approved architecture direction; detailed M05.1
-specification awaits checkpoint A acceptance. No implementation authorized.
+**Date:** 2026-12-03. **Status:** Accepted by owner at checkpoint A. Checkpoint B
+backend implementation is authorized; frontend remains a later gate.
 
 ## Context
 
