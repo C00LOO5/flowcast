@@ -1,5 +1,26 @@
 # Phase 04 consolidated storage retention checkpoint
 
+## Actual authorized cleanup completed,2026-12-03
+
+The owner formally accepted Phase04/M04.10 and authorized the exact77-root inventory. PR3 was regularly merged at `50e0872c400b3959382723d83f6cf641ddc40914` after successful final-revision CI; [merged-main run47017721549](https://github.com/C00LOO5/flowcast/actions/runs/47017721549) also passed Windows/Ubuntu before deletion. Local main and origin/main were synchronized and clean. The development branch and complete milestone history remain preserved.
+
+**Removed77 approved roots; skipped0. Actual logical recovery:273,830,595 bytes.** Every approved root matched its recorded bytes, regular-file count and skipped-link count. All77 paths are now absent. No extra root or newly discovered file outside those roots was deleted. Full per-root outcomes and exact paths are retained in `data/processed/phase04-closure-v1/cleanup/outcomes.json`; the original immutable77-root authority remains unchanged at `phase04-review-retention-v1/inventory.json`, SHA-256 `3904f4e534b243a42ce2e8f037df2735102c150454c22bd6aea1ad153430d09c`.
+
+| Actual measurement | Logical regular-file bytes |
+|---|---:|
+| Workspace immediately before removal | 6,252,876,886 |
+| Workspace immediately after removal | 5,979,046,291 |
+| Measured difference | 273,830,595 |
+| Sum of removed roots | 273,830,595 |
+
+No audit-file writes intervened between the paired workspace measurements. Subsequent outcome manifests, documentation and Git/CI evidence add retained storage afterward; these numbers are the cleanup checkpoint, not a promise about later workspace size. Physical allocated/free-space recovery is not claimed.
+
+Native PowerShell revalidated absolute paths inside the workspace, rejected traversal/root/ancestor links, confirmed idle training/verification/notebook processes, verified retained reviewer children/anchors and copied superseded StageA manifests/measurement, and saved `protected-before.json`. It removed regular files/directories and unlinked950 existing link/junction entries without traversing targets. Post-checks verified **2,551 protected file hashes and165 protected link targets, zero mismatches**. Freeze, generalization and independent-review manifest anchors remain the accepted hashes. All required raw/reference/canonical/Phase03/StageA-B-C/model/transform/freeze/ledger/resource/prediction/reviewer/supplement/hosted evidence and reproducibility inputs remain retained. The Python environment, original authority/manifests, Git history and branches were preserved; no Git GC or broad cleanup occurred.
+
+Required cleanup evidence: `data/processed/phase04-closure-v1/cleanup/` contains the exact authority copy and digest, executed PowerShell source, merged-main CI gate, per-root preflight with link targets, protected pre-hashes, actual per-root outcomes and completion manifest. Outcomes SHA-256: `a218ea910fb280b1a3abdd6aa28cf7045bf27ac34e1be909fadaa03c29fb4d22`; completion manifest: `bc5cca633265cc0befde884747e641511097c07c16836237a828fe44b2305fe3`. This is required retained verification evidence, not a disposable fixture. Closure-specific hosted logs/manifests are retained alongside it in `phase04-closure-v1/ci/`.
+
+The historical proposal tables below remain for provenance and regeneration; their77 approved roots have now been removed and must not be interpreted as a fresh deletion list. No further deletion is authorized. Actual-outcome documentation follows a normal branch/PR/CI process. Phase05 has not started.
+
 ## Owner-authorized closure cleanup,2026-12-03
 
 The owner formally accepted Phase04 and authorized removal of **only the77 exact roots /273,830,595 logical bytes** in `data/processed/phase04-review-retention-v1/inventory.json`, after successful regular PR3 merge and merged-main verification. Original inventory/publications/manifests stay immutable. This supersedes earlier no-deletion authority below, not the exact path list or evidence protections. Actual removal/skips, bytes and before/after workspace measurements will be recorded after execution; no prospective savings are claimed as recovered. Preserve reviewer/supplement/hosted evidence, raw/reference/canonical inputs, required StageA/B/C artifacts, models, freeze, ledgers and reproducibility inputs. Revalidate path populations and links, confirm idle processes and retain pre/post protected hashes. Materially changed roots must be skipped. No broad cleanup, Git GC, branch deletion or Phase05 work is authorized.
