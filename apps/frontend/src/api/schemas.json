@@ -1,0 +1,1678 @@
+{
+  "AggregateRow": {
+    "properties": {
+      "zone_id": {
+        "type": "integer",
+        "title": "Zone Id"
+      },
+      "interval_start_utc": {
+        "type": "string",
+        "title": "Interval Start Utc"
+      },
+      "interval_end_utc": {
+        "type": "string",
+        "title": "Interval End Utc"
+      },
+      "local_bucket": {
+        "type": "string",
+        "title": "Local Bucket"
+      },
+      "expected_hours": {
+        "type": "integer",
+        "title": "Expected Hours"
+      },
+      "available_hours": {
+        "type": "integer",
+        "title": "Available Hours"
+      },
+      "missing_hours": {
+        "type": "integer",
+        "title": "Missing Hours"
+      },
+      "available_pickup_sum": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Available Pickup Sum"
+      },
+      "pickup_count": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Pickup Count"
+      },
+      "target_available": {
+        "type": "boolean",
+        "title": "Target Available"
+      },
+      "availability_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Availability Reason"
+      },
+      "policy": {
+        "type": "string",
+        "const": "baseline",
+        "title": "Policy"
+      },
+      "provenance_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Provenance Ids"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "zone_id",
+      "interval_start_utc",
+      "interval_end_utc",
+      "local_bucket",
+      "expected_hours",
+      "available_hours",
+      "missing_hours",
+      "available_pickup_sum",
+      "pickup_count",
+      "target_available",
+      "availability_reason",
+      "policy",
+      "provenance_ids"
+    ],
+    "title": "AggregateRow"
+  },
+  "CatalogData": {
+    "properties": {
+      "catalog_sha256": {
+        "type": "string",
+        "title": "Catalog Sha256"
+      },
+      "capabilities": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array",
+        "title": "Capabilities"
+      },
+      "model_versions": {
+        "items": {
+          "$ref": "#/components/schemas/ModelVersionInfo"
+        },
+        "type": "array",
+        "title": "Model Versions"
+      },
+      "evidence": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/EvidenceInfo"
+        },
+        "type": "object",
+        "title": "Evidence"
+      },
+      "defaults": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Defaults"
+      },
+      "observation_bounds": {
+        "$ref": "#/components/schemas/UtcBounds"
+      },
+      "model_bundles": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Model Bundles"
+      },
+      "scientific_schemas": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Scientific Schemas"
+      },
+      "limits": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object",
+        "title": "Limits"
+      },
+      "qualifications": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Qualifications"
+      },
+      "provenance_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Provenance Ids"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "catalog_sha256",
+      "capabilities",
+      "model_versions",
+      "evidence",
+      "defaults",
+      "observation_bounds",
+      "model_bundles",
+      "scientific_schemas",
+      "limits",
+      "qualifications",
+      "provenance_ids"
+    ],
+    "title": "CatalogData"
+  },
+  "Envelope_CatalogData_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "$ref": "#/components/schemas/CatalogData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[CatalogData]"
+  },
+  "Envelope_ForecastData_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "$ref": "#/components/schemas/ForecastData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[ForecastData]"
+  },
+  "Envelope_dict_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[dict]"
+  },
+  "Envelope_list_MetricRow__": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/MetricRow"
+        },
+        "type": "array",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[list[MetricRow]]"
+  },
+  "Envelope_list_Union_ObservationRow__AggregateRow___": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ObservationRow"
+            },
+            {
+              "$ref": "#/components/schemas/AggregateRow"
+            }
+          ]
+        },
+        "type": "array",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[list[Union[ObservationRow, AggregateRow]]]"
+  },
+  "Envelope_list_ZoneRow__": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/ZoneRow"
+        },
+        "type": "array",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[list[ZoneRow]]"
+  },
+  "EvidenceInfo": {
+    "properties": {
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "target_start_utc": {
+        "type": "string",
+        "title": "Target Start Utc"
+      },
+      "target_end_utc": {
+        "type": "string",
+        "title": "Target End Utc"
+      },
+      "diagnostic": {
+        "type": "boolean",
+        "title": "Diagnostic"
+      },
+      "origin_ranges": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/UtcBounds"
+        },
+        "type": "object",
+        "title": "Origin Ranges"
+      },
+      "evaluation_dimensions": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Evaluation Dimensions"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "model_version",
+      "target_start_utc",
+      "target_end_utc",
+      "diagnostic",
+      "origin_ranges",
+      "evaluation_dimensions"
+    ],
+    "title": "EvidenceInfo"
+  },
+  "ForecastData": {
+    "properties": {
+      "points": {
+        "items": {
+          "$ref": "#/components/schemas/PointRow"
+        },
+        "type": "array",
+        "title": "Points"
+      },
+      "uncertainty": {
+        "items": {
+          "$ref": "#/components/schemas/UncertaintyRow"
+        },
+        "type": "array",
+        "title": "Uncertainty"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "points",
+      "uncertainty"
+    ],
+    "title": "ForecastData"
+  },
+  "ForecastRequest": {
+    "properties": {
+      "origin_utc": {
+        "type": "string",
+        "title": "Origin Utc"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "model_ids": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "B00",
+            "B01",
+            "B02",
+            "B03",
+            "B04",
+            "B05",
+            "B06",
+            "ML01",
+            "ML02",
+            "ML03"
+          ]
+        },
+        "type": "array",
+        "title": "Model Ids"
+      },
+      "horizons": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "title": "Horizons"
+      },
+      "zones": {
+        "$ref": "#/components/schemas/Zones"
+      },
+      "include_uncertainty": {
+        "type": "boolean",
+        "title": "Include Uncertainty",
+        "default": false
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "origin_utc",
+      "model_version",
+      "model_ids",
+      "horizons",
+      "zones"
+    ],
+    "title": "ForecastRequest"
+  },
+  "HTTPValidationError": {
+    "properties": {
+      "detail": {
+        "items": {
+          "$ref": "#/components/schemas/ValidationError"
+        },
+        "type": "array",
+        "title": "Detail"
+      }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+  },
+  "Meta": {
+    "properties": {
+      "row_count": {
+        "type": "integer",
+        "title": "Row Count"
+      },
+      "provenance_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Provenance Ids"
+      },
+      "warnings": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array",
+        "title": "Warnings",
+        "default": []
+      },
+      "schedule_gaps": {
+        "items": {
+          "$ref": "#/components/schemas/ScheduleGap"
+        },
+        "type": "array",
+        "title": "Schedule Gaps",
+        "default": []
+      }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+      "row_count",
+      "provenance_ids"
+    ],
+    "title": "Meta"
+  },
+  "MetricRow": {
+    "properties": {
+      "evidence_id": {
+        "type": "string",
+        "enum": [
+          "validation-2025",
+          "A-2025",
+          "B-2026"
+        ],
+        "title": "Evidence Id"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "model_id": {
+        "type": "string",
+        "title": "Model Id"
+      },
+      "horizon_hours": {
+        "type": "integer",
+        "title": "Horizon Hours"
+      },
+      "scoring_mode": {
+        "type": "string",
+        "title": "Scoring Mode"
+      },
+      "aggregation": {
+        "type": "string",
+        "title": "Aggregation"
+      },
+      "zone_id": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Zone Id"
+      },
+      "group": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Group"
+      },
+      "metric": {
+        "type": "string",
+        "title": "Metric"
+      },
+      "value": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Value"
+      },
+      "units": {
+        "type": "string",
+        "title": "Units"
+      },
+      "undefined_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Undefined Reason"
+      },
+      "sample_count": {
+        "type": "integer",
+        "title": "Sample Count"
+      },
+      "zone_count": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Zone Count"
+      },
+      "excluded_zone_count": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Excluded Zone Count"
+      },
+      "support_id": {
+        "type": "string",
+        "title": "Support Id"
+      },
+      "numerator": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Numerator"
+      },
+      "denominator": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Denominator"
+      },
+      "training_scale_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Training Scale Id"
+      },
+      "provenance_id": {
+        "type": "string",
+        "title": "Provenance Id"
+      },
+      "supplement_provenance_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Supplement Provenance Id"
+      },
+      "population_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Population Id"
+      },
+      "population_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Population Name"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "evidence_id",
+      "model_version",
+      "model_id",
+      "horizon_hours",
+      "scoring_mode",
+      "aggregation",
+      "zone_id",
+      "group",
+      "metric",
+      "value",
+      "units",
+      "undefined_reason",
+      "sample_count",
+      "zone_count",
+      "excluded_zone_count",
+      "support_id",
+      "numerator",
+      "denominator",
+      "training_scale_id",
+      "provenance_id",
+      "supplement_provenance_id"
+    ],
+    "title": "MetricRow"
+  },
+  "ModelVersionInfo": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Id"
+      },
+      "earliest_origin_utc": {
+        "type": "string",
+        "title": "Earliest Origin Utc"
+      },
+      "fit_start_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Fit Start Utc"
+      },
+      "fit_end_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Fit End Utc"
+      },
+      "selection_available_at_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Selection Available At Utc"
+      },
+      "provenance_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Provenance Id"
+      },
+      "models": {
+        "additionalProperties": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "type": "object",
+        "title": "Models"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "id",
+      "earliest_origin_utc",
+      "fit_start_utc",
+      "fit_end_utc",
+      "selection_available_at_utc",
+      "provenance_id",
+      "models"
+    ],
+    "title": "ModelVersionInfo"
+  },
+  "ObservationRow": {
+    "properties": {
+      "zone_id": {
+        "type": "integer",
+        "title": "Zone Id"
+      },
+      "interval_start_utc": {
+        "type": "string",
+        "title": "Interval Start Utc"
+      },
+      "interval_end_utc": {
+        "type": "string",
+        "title": "Interval End Utc"
+      },
+      "timestamp_local": {
+        "type": "string",
+        "title": "Timestamp Local"
+      },
+      "timezone": {
+        "type": "string",
+        "const": "America/New_York",
+        "title": "Timezone"
+      },
+      "pickup_count": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Pickup Count"
+      },
+      "target_available": {
+        "type": "boolean",
+        "title": "Target Available"
+      },
+      "source_coverage_available": {
+        "type": "boolean",
+        "title": "Source Coverage Available"
+      },
+      "dst_ambiguous": {
+        "type": "boolean",
+        "title": "Dst Ambiguous"
+      },
+      "availability_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Availability Reason"
+      },
+      "policy": {
+        "type": "string",
+        "const": "baseline",
+        "title": "Policy"
+      },
+      "provenance_id": {
+        "type": "string",
+        "title": "Provenance Id"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "zone_id",
+      "interval_start_utc",
+      "interval_end_utc",
+      "timestamp_local",
+      "timezone",
+      "pickup_count",
+      "target_available",
+      "source_coverage_available",
+      "dst_ambiguous",
+      "availability_reason",
+      "policy",
+      "provenance_id"
+    ],
+    "title": "ObservationRow"
+  },
+  "PointRow": {
+    "properties": {
+      "zone_id": {
+        "type": "integer",
+        "title": "Zone Id"
+      },
+      "origin_utc": {
+        "type": "string",
+        "title": "Origin Utc"
+      },
+      "logical_issued_at_utc": {
+        "type": "string",
+        "title": "Logical Issued At Utc"
+      },
+      "horizon_hours": {
+        "type": "integer",
+        "title": "Horizon Hours"
+      },
+      "target_start_utc": {
+        "type": "string",
+        "title": "Target Start Utc"
+      },
+      "target_end_utc": {
+        "type": "string",
+        "title": "Target End Utc"
+      },
+      "model_id": {
+        "type": "string",
+        "enum": [
+          "B00",
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "ML01",
+          "ML02",
+          "ML03"
+        ],
+        "title": "Model Id"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "model_identity_id": {
+        "type": "string",
+        "title": "Model Identity Id"
+      },
+      "model_bundle_sha256": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model Bundle Sha256"
+      },
+      "raw_prediction": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Raw Prediction"
+      },
+      "native_prediction": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Native Prediction"
+      },
+      "prediction": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Prediction"
+      },
+      "native_prediction_available": {
+        "type": "boolean",
+        "title": "Native Prediction Available"
+      },
+      "prediction_available": {
+        "type": "boolean",
+        "title": "Prediction Available"
+      },
+      "prediction_status": {
+        "type": "string",
+        "enum": [
+          "native",
+          "fallback",
+          "unavailable",
+          "failed"
+        ],
+        "title": "Prediction Status"
+      },
+      "native_unavailable_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Native Unavailable Reason"
+      },
+      "failure_code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Failure Code"
+      },
+      "clipped": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Clipped"
+      },
+      "constraint_version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Constraint Version"
+      },
+      "fallback_used": {
+        "type": "boolean",
+        "title": "Fallback Used"
+      },
+      "fallback_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Fallback Id"
+      },
+      "history_timestamp_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "History Timestamp Utc"
+      },
+      "history_age_hours": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "History Age Hours"
+      },
+      "raw_failure_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Raw Failure Reason"
+      },
+      "metadata_unavailable_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Metadata Unavailable Reason"
+      },
+      "target_available": {
+        "type": "null",
+        "title": "Target Available"
+      },
+      "target_availability_reason": {
+        "type": "string",
+        "const": "not_queried",
+        "title": "Target Availability Reason",
+        "default": "not_queried"
+      },
+      "provenance_id": {
+        "type": "string",
+        "title": "Provenance Id"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "zone_id",
+      "origin_utc",
+      "logical_issued_at_utc",
+      "horizon_hours",
+      "target_start_utc",
+      "target_end_utc",
+      "model_id",
+      "model_version",
+      "model_identity_id",
+      "model_bundle_sha256",
+      "raw_prediction",
+      "native_prediction",
+      "prediction",
+      "native_prediction_available",
+      "prediction_available",
+      "prediction_status",
+      "native_unavailable_reason",
+      "failure_code",
+      "clipped",
+      "constraint_version",
+      "fallback_used",
+      "fallback_id",
+      "history_timestamp_utc",
+      "history_age_hours",
+      "raw_failure_reason",
+      "metadata_unavailable_reason",
+      "provenance_id"
+    ],
+    "title": "PointRow"
+  },
+  "Quantiles": {
+    "properties": {
+      "alphas": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array",
+        "title": "Alphas"
+      },
+      "raw": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "array",
+        "title": "Raw"
+      },
+      "constrained": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "array",
+        "title": "Constrained"
+      },
+      "final": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "array",
+        "title": "Final"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "alphas",
+      "raw",
+      "constrained",
+      "final"
+    ],
+    "title": "Quantiles"
+  },
+  "ScheduleGap": {
+    "properties": {
+      "model_id": {
+        "type": "string",
+        "enum": [
+          "B00",
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "ML01",
+          "ML02",
+          "ML03"
+        ],
+        "title": "Model Id"
+      },
+      "horizon_hours": {
+        "type": "integer",
+        "title": "Horizon Hours"
+      },
+      "origin_start_utc": {
+        "type": "string",
+        "title": "Origin Start Utc"
+      },
+      "origin_end_utc": {
+        "type": "string",
+        "title": "Origin End Utc"
+      },
+      "reason": {
+        "type": "string",
+        "title": "Reason"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "model_id",
+      "horizon_hours",
+      "origin_start_utc",
+      "origin_end_utc",
+      "reason"
+    ],
+    "title": "ScheduleGap"
+  },
+  "UncertaintyRow": {
+    "properties": {
+      "zone_id": {
+        "type": "integer",
+        "title": "Zone Id"
+      },
+      "origin_utc": {
+        "type": "string",
+        "title": "Origin Utc"
+      },
+      "logical_issued_at_utc": {
+        "type": "string",
+        "title": "Logical Issued At Utc"
+      },
+      "target_start_utc": {
+        "type": "string",
+        "title": "Target Start Utc"
+      },
+      "target_end_utc": {
+        "type": "string",
+        "title": "Target End Utc"
+      },
+      "horizon_hours": {
+        "type": "integer",
+        "const": 1,
+        "title": "Horizon Hours",
+        "default": 1
+      },
+      "model_id": {
+        "type": "string",
+        "const": "U01",
+        "title": "Model Id",
+        "default": "U01"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "estimator_identity_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Estimator Identity Ids"
+      },
+      "model_bundle_sha256": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Model Bundle Sha256"
+      },
+      "quantiles": {
+        "$ref": "#/components/schemas/Quantiles"
+      },
+      "native_prediction_available": {
+        "items": {
+          "type": "boolean"
+        },
+        "type": "array",
+        "title": "Native Prediction Available"
+      },
+      "interval_available": {
+        "type": "boolean",
+        "title": "Interval Available"
+      },
+      "lower": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Lower"
+      },
+      "upper": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Upper"
+      },
+      "nominal_coverage": {
+        "type": "number",
+        "const": 0.8,
+        "title": "Nominal Coverage",
+        "default": 0.8
+      },
+      "calibration": {
+        "type": "string",
+        "const": "none",
+        "title": "Calibration",
+        "default": "none"
+      },
+      "raw_crossing": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Raw Crossing"
+      },
+      "raw_crossing_magnitude": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Raw Crossing Magnitude"
+      },
+      "failure_code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Failure Code"
+      },
+      "provenance_id": {
+        "type": "string",
+        "title": "Provenance Id"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "zone_id",
+      "origin_utc",
+      "logical_issued_at_utc",
+      "target_start_utc",
+      "target_end_utc",
+      "model_version",
+      "estimator_identity_ids",
+      "model_bundle_sha256",
+      "quantiles",
+      "native_prediction_available",
+      "interval_available",
+      "lower",
+      "upper",
+      "raw_crossing",
+      "raw_crossing_magnitude",
+      "failure_code",
+      "provenance_id"
+    ],
+    "title": "UncertaintyRow"
+  },
+  "UtcBounds": {
+    "properties": {
+      "start_utc": {
+        "type": "string",
+        "title": "Start Utc"
+      },
+      "end_utc": {
+        "type": "string",
+        "title": "End Utc"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "start_utc",
+      "end_utc"
+    ],
+    "title": "UtcBounds"
+  },
+  "ValidationError": {
+    "properties": {
+      "loc": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "type": "array",
+        "title": "Location"
+      },
+      "msg": {
+        "type": "string",
+        "title": "Message"
+      },
+      "type": {
+        "type": "string",
+        "title": "Error Type"
+      },
+      "input": {
+        "title": "Input"
+      },
+      "ctx": {
+        "type": "object",
+        "title": "Context"
+      }
+    },
+    "type": "object",
+    "required": [
+      "loc",
+      "msg",
+      "type"
+    ],
+    "title": "ValidationError"
+  },
+  "ZoneRow": {
+    "properties": {
+      "zone_id": {
+        "type": "integer",
+        "title": "Zone Id"
+      },
+      "zone_name": {
+        "type": "string",
+        "title": "Zone Name"
+      },
+      "borough": {
+        "type": "string",
+        "title": "Borough"
+      },
+      "service_zone": {
+        "type": "string",
+        "title": "Service Zone"
+      },
+      "geometry_available": {
+        "type": "boolean",
+        "title": "Geometry Available"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "zone_id",
+      "zone_name",
+      "borough",
+      "service_zone",
+      "geometry_available"
+    ],
+    "title": "ZoneRow"
+  },
+  "Zones": {
+    "properties": {
+      "zone_id": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "maximum": 263.0,
+            "minimum": 1.0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Zone Id"
+      },
+      "all": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "All"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Zones"
+  }
+}

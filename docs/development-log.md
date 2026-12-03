@@ -1,5 +1,243 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.9 native deployment and local Checkpoint C completion
+
+After M05.8 f883b69, integrated compiled frontend with one loopback Uvicorn worker;
+controlled index/view/asset routes preserve API404s and reject links/traversal/data roots.
+Normal navigation/reload/back works; Node/Vite is unnecessary after build. Missing build
+503 remains separate from backend readiness. Concrete framework404/405 envelope mismatch
+corrected; no product/scientific semantic changes. Integration inspection found temporary
+loads remounted Explore widgets; persistent instances, stale original-hour labels and
+hidden/cleared chart states now verified by actual browser element identity checks.
+
+Final scientific327 tests215.95s/93.00%; combined380 tests212.37s/93.05%, application
+subset92.95%, unchanged90% gate. Five new deployment tests; initial fixture-scope failure
+corrected after25 passes/three setup errors. Final npm ci77 packages, strict TS/build,
+Prettier,17 Vitest/five synthetic browser tests, Ruff211 files, schema/lock checks pass.
+Windows/Ubuntu CI design extended without triggering hosted execution. Native Chromium159
+full workflow passes, ten final screenshots visually inspected across desktop/narrow;
+targeted narrow replay and real map hover/click also verified without extra inference.
+No external HTTP/WebSockets, page/console errors. Exactly one all-zone ML03/B05×four
+horizon+U01 inference in the final comprehensive flow, actuals separately queried.
+Final worker native peak357687296 bytes; seven bundles, zero sampled spill. Ten JS heap
+snapshots max40846448 bytes excludes browser worker/native/GPU memory. Map/chart-ready
+single sample1.478s; cold multi-horizon/U01 submit-to-result7.605s, not a warm-h1 p95.
+
+Protected182 files/300 catalog identities/43 capabilities/all30 bundles and three Python
+locks unchanged. Ledger55 completed calls; scientific src/tests/pyproject/root-lock diff
+empty against accepted main. TD13/15 preserved, TD14/16 deferred, TD17 local Windows
+preserved/hosted pending; TD20 not reopened, TD21 records large-library chunk warning.
+[Report022](research/022-phase05-frontend-integration-verification.md) and updated retention
+inventory preserve actual measurements/failures/screenshots. No retained artifact cleanup,
+scientific fits, external artifact distribution, independent review, hosted run, push/merge
+or M05.10. Stop at C for owner review/authorization.
+
+## 2026-12-03 - M05.8 forecast, uncertainty and accepted evidence
+
+After M05.7 e687016, implemented explicit retained/computed modes around actual schemas,
+eligible model versions, advanced point/horizon/scope controls, shared selection,
+target-aligned maps/charts and separate actual queries. Raw/native/final diagnostics,
+no ML fallback and independent U01 median/interval are preserved. Rolling retained and
+sparse direct forecasts remain distinct; nulls break missing/unqueried time-grid gaps.
+Client requests are bounded/sequenced; no automatic retry/inference on control movement.
+Evidence reads accepted support/counts/MASE scales and TD16 supplement; native dialog
+exposes curated identities. Seventeen Vitest/five browser tests pass, strict build passes.
+An initial JSX nesting error was corrected. Actual Chromium159 workflow generated ten
+local screenshots, visually inspected; exactly one ML03/B05×four-horizon all-zone request
+plus h1 U01, separate actual queries, validation supplement and provenance verified.
+No external requests or console/page errors. Peak backend RSS352514048 bytes, seven
+cached bundles, zero sampled spill for this bounded flow. Screenshot scroll positioning,
+skip-link clipping and legend colors refined for final integrated captures. Full375-test
+regression178.21s/92.95%; no scientific code/lock/artifact edits or added experimental fits.
+
+## 2026-12-03 - M05.7 historical geographical exploration
+
+Following M05.6 commit2a6d60b, implemented official offline map, zone/borough/search
+interactions, UTC controls, selected-zone ECharts history and accessible tables. Bounded
+48-hour/28-day/12-month single-zone history preserves partial/missing totals and local
+calendar/DST boundaries. Fixed hourly bins remain comparable across subsequent maps.
+Real Chromium inspection caught a MapLibre worker URL served as HTML; named exports and
+explicit worker asset fixed package integration. Successful desktop/narrow screenshots
+visually inspected, including263 zones/Newark and missing autumn hour. Responsive refit
+corrected clipped map bounds; no fabricated geometry, external requests or console errors.
+Synthetic select-label timeout corrected with accessible-role selector. Eleven Vitest,
+three browser tests, strict build/typecheck and full375-test regression pass (178.34s,
+92.95% combined coverage); Ruff208-file checks pass. Large map/chart chunk warning is
+retained; no speculative optimization or warning suppression. Added pinned development
+formatter for readable source. Actual screenshots and logs remain ignored/local.
+
+## 2026-12-03 - M05.6 frontend foundation
+
+Owner accepted Checkpoint B locally and authorized M05.6–M05.9. Verified clean expected
+e9f13aa/development/phase-05. Node24.23.0 installed in ignored workspace tooling; host
+Node26 unchanged. Separate exact frontend package-lock; no Python lock/source changes.
+Actual OpenAPI inspected/captured and used for lightweight generated TypeScript/schema
+contracts with runtime validation. React shell/navigation/tokens, error/loading states,
+focus, UTC labels, typed fetch and stale/cancel guards established. Approved packages
+and pinned Chromium159 installed; npm sandbox DNS failure retried through permissioned
+network. First strict build exposed schema weak-type and CSS declaration errors, fixed
+with schema title support and Vite ambient types. Six Vitest and two mocked Chromium
+tests pass; real scientific/map verification follows later milestones. No fabricated data
+is shown by the application; CI fixtures are explicit synthetic responses. Full regression
+results follow in the milestone record. No frontend/cloud release, scientific fits or deletion.
+
+M05.6 full scientific+backend regression375 passed/164.65s/92.95% combined coverage.
+Unchanged90% gate, Ruff lint/207-file formatting and schema drift check pass. Foundation
+build239.45kB JS/76.24kB CSS before later map/chart code; gzip73.43/11.80kB. No claim
+of completed geographical/forecast interactions at this foundation milestone.
+
+## 2026-12-03 - M05.5 and local Checkpoint B completion
+
+Owner-authorized M05.2–M05.5 completed sequentially on development/phase-05. Previous
+local milestone commits bb30093/b5ffab6/7d4a4c2 establish isolated dependencies and
+verified artifacts, historical/geographical access, then causal forecast/evidence HTTP.
+M05.5 adds bounded parity/performance harnesses, CLI JSON configuration and verify exit
+status, soft operation-budget reporting, meaningful tests, CI design and operator guide.
+The [verification report021](research/021-phase05-backend-verification.md) is the
+consolidated evidence; [retention inventory](plans/phase-05-storage-retention.md) lists
+exact bytes/candidates without deleting anything.
+
+Final scientific327 tests passed/171.23s/93.08% combined statement+branch coverage;
+combined scientific+backend375 passed/234.47s/92.95%, application subset92.52%.
+Ruff lint and206-file formatting pass; offline backend/geography lock checks pass.
+First combined collection failed on duplicate test_cli basename; renamed only the new
+application test module, reran successfully. Sandbox uv cache persistence failed;
+permissioned offline check succeeded without lock regeneration. Known Starlette warning
+remains visible. Source/tests/root dependencies unchanged against accepted main.
+
+Retained-row parity: six A/B origins, both versions,263 zones,10 point models×4 horizons,
+63120 point rows,1578 U01 triples/4734 raw quantiles,789 fallback rows; max absolute
+difference0.0. No fits or full scientific benchmark regeneration. First verifier spent
+excessive time rechecking provenance per row; trace isolated harness path/stat repetition,
+then unique-provenance checking completed. Accepted forecasting code stayed unchanged.
+
+Native HTTP performance: five cold-process starts median8.459s/max10.560s, OS cache not
+controlled;30 warm samples each after three warmups. ML03 h1 p951.130s, U01 option2.517s,
+multi-horizon ML03+B052.331s; observation0.641s/replay1.018s. Slight replay target miss
+recorded TD20; one targeted profile identified response normalization cost, no optimization
+loop. Peak actual worker RSS901111808 bytes; cache8,323 hits/8 misses, sampled spill0.
+Health200 in3.36ms during heavy work, read429; two reads200/200, third429. Initial two
+benchmark startup attempts timed out; tracing located inherited stdin/Git subprocess
+stall in the harness. File-based harness stop signaling and DEVNULL stdin resolved it,
+preserving all strict scientific checks and failed logs. Diagnostic server stopped.
+
+Final actual-artifact HTTP smoke passes all ten endpoints plus geometry304 and invalid
+origin409; default readiness and all43 capabilities ready. All182 protected files,
+300 catalog identities and30 bundles verify; original freeze/generalization/review
+anchors unchanged. TD13/15 preserved, TD14/16 deferred, TD17 locally Windows resolved
+with Ubuntu/hosted pending. No scientific experiments added; ledger55/55. No frontend,
+independent review, hosted run, push/merge, distribution or deletion. Stop at B for owner
+review and Checkpoint C authorization.
+
+## M05.3 historical and geographical access, 2026-12-03
+
+Implemented bounded projected DuckDB reads, exact UTC/mask validation, cross-year origin
+context, explicit local-calendar aggregation, and verified retained-artifact/geometry access.
+Hourly span and row limits reject before file access. Focused16 tests passed/3.40s.
+Real readback includes autumn unavailable counts,25-hour incomplete day, December zone1
+monthly712 pickups on744 available hours, and672×263 cross-year history. Full regression
+evidence follows in the development log.
+
+Official TLC boundary ZIP acquired2026-12-03T08:32:26Z from
+https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip,1022574 bytes,
+SHA-256 f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17.
+Requests received403 from the official HTML page; browsing verified its exact archive link,
+and the authorized direct archive request succeeded. Original bytes/status/headers retained.
+Isolated pyshp3.1.11/pyproj3.8.0/Shapely2.2.0 convert observed EPSG2263 to WGS84 lon/lat,
+network grids disabled, stated transform accuracy4m. All263 unique IDs, Newark, source/
+derived geometry validity and borough metadata reconcile; no missing/duplicate/unexpected
+IDs, no264/265, no repair or simplification. Shapely emitted a deprecation warning for
+ops.transform; execution succeeded and the exact conversion outputs remain immutable.
+GeoJSON3871682 bytes/SHA-256 e04a9fcee14b03e2dd88ee77ab8a7196ef48bfcfd47bce973a01bea2ceec887a.
+Publication manifest236acbf7ee3b23d666ec08c7d779e360e35252486a62bcea406439c539e7d7a2.
+Original/source-page/acquisition/attribute/conversion evidence retained under ignored
+data/reference/taxi-zones-v1. Applicable NYC terms/attribution recorded; no standalone
+redistribution license established and no external redistribution authorized/performed.
+Catalog now300 pinned files/43 capabilities. No scientific dependency/source/artifact change.
+
+## 2026-12-03 - M05.2 application lifecycle and dependency gate
+
+Verified clean development/phase-05 at6358cb6. Checkpoint A accepted and B implementation
+authorized. Added only /uv.lock -text and materialized the accepted root Git blob: committed,
+working and freeze SHA-256 all7a03a5d039077017e62da1d550ffe7fd0a21733acc063969a7174bfb29e71555.
+The original CRLF bytes are retained separately in ignored verification evidence. Strict
+load_freeze succeeds; no reader/fingerprint/freeze/scientific lock regeneration occurred.
+Local Git fixture autocrlf true/false/input checks pass; no actual Ubuntu/hosted claim.
+
+Separate apps/backend environment resolves51 packages,40 common versions unchanged,
+123 scientific lock constraints, editable FlowCast PROJECT_ROOT remains this checkout.
+FastAPI0.165.0/Pydantic2.14.4/Uvicorn0.55.0 installed. Sandbox DNS initially blocked
+resolution/download; authorized escalated retries succeeded. Initial editable build expected
+a default module name; explicit flowcast_app module fixed it without dependency changes.
+All30 original/refitted bundles loaded. Catalog293 pinned files/42 capabilities, verified
+local import, safe paths, typed config/errors, cache, statistics and resource/logging
+foundations implemented outside scientific components. A saved-statistics alias and import
+child-order verification failed during local smoke; corrected alias and completion-last
+copy ordering passed focused tests. No scientific result was changed.
+
+Combined original327+backend8 regression335 passed in125.21s,91.71% combined statement/
+branch coverage. Final focused8 passed/3.70s after the bounded import correction; Ruff
+lint/format passed. Evidence: phase05-backend-verification-v1/dependency-gate.json,
+m052-regression.txt, protected-before.json and original lock bytes. No scientific fits;
+55/55 unchanged. M05.3 next; no frontend/push/merge/download of geography yet.
+
+## 2026-12-03 - Phase 05 M05.1 architecture and API specifications
+
+The owner accepted read-only onboarding and authorized architecture/specifications,
+documentation, `development/phase-05` creation and one descriptive local milestone commit.
+Verified clean main at `69d0bc205f6e36c104905e305be6d16610986124`. Normal branch creation
+failed because the sandbox could not create the `.git` ref; the already-authorized
+command succeeded through the permission mechanism. No additional scope was requested.
+
+Created application/API specifications and Phase05 plan plus next available ADRs020–023.
+They define the approved FastAPI/Pydantic/Uvicorn and React/TypeScript/Vite/MapLibre/ECharts
+architecture, local editable FlowCast dependency with separate app lock, catalog/import
+and full-year bundle adapter, three product views, model/temporal/availability contracts,
+bounded API/resources, geometry provenance and native one-origin deployment. Detailed
+contracts await checkpoint A owner acceptance; M05.2 implementation remains unauthorized.
+
+Recorded TD-17 with the concrete exact-lock mismatch: expected/committed/LF-normalized
+hash7a03a5d0… versus working CRLF3a48e3f8…;534125 working bytes,531279 committed bytes,
+2846 CRLF pairs. Proposed future `/uv.lock -text` rule preserves exact accepted bytes
+and strict loader; no checkout policy/lock correction was applied. TD13/15 behavior and
+original fingerprints remain unchanged, TD14/16 implementation remains deferred. The
+dashboard contract consumes TD16's accepted supplement separately, never null-as-zero.
+
+Read-only identity checkpoint retained102 hashes in session memory: root working lock,
+lookup, accepted observation/freeze/refitted-index/A-B/reviewer/supplement anchors and
+all30 final bundle file inventories. No accepted scientific artifact was generated or
+modified. Engineering targets1s warm query/3s primary inference/30s cold readiness/<4GiB
+RSS remain provisional; no application performance is claimed. Node24 LTS is the planned
+frontend verification baseline; the observed Node26 installation is not an implemented
+environment change.
+
+M05.1 verification used inline `.venv/Scripts/python.exe -B -c` checks:11 affected
+documents,81 local Markdown links with zero missing targets, six parsed JSON examples,
+ten unique approved endpoints, ten milestone rows and four complete ADR structures.
+Checked example origin/issuance/target intervals,672-position context, local autumn
+offset, both model cutoffs,0/526/1315/6049 exclusions and744h/50000-row arithmetic.
+Both15-key model registries match; ten distinct source-identity sets passed existing
+`verify_identity` with exact/portable-line-ending outcomes. All102 protected file hashes
+match the pre-edit checkpoint. Root working lock bytes remain unchanged and its exact
+freeze-load mismatch is intentionally unresolved until M05.2.
+
+`.venv/Scripts/ruff.exe check --no-cache .` passed; `.venv/Scripts/ruff.exe format
+--check --no-cache .` reported173 files already formatted. `git diff --check` and explicit
+comparison of src/tests/scripts/pyproject/uv.lock/workflow/AGENTS against the baseline
+passed. A documentation verifier initially expected11 endpoints rather than the approved10
+and matched dependency cells as milestone rows; corrected count/anchored matching passed.
+No product or scientific failure was inferred from that verifier mistake. No pytest suite
+was rerun for prose-only changes, and no new test/coverage/performance result is claimed.
+Official Git attributes, uv editable-path and Node release documentation informed the
+proposed setup; resolver/checkout/browser verification remains later implementation work.
+
+No backend/frontend code,
+tracked runtime catalog, `.gitattributes`, dependency/lock change, install/download,
+training/refit, benchmark rerun, additional Phase04 audit, cleanup, push or merge is
+authorized or performed. Experimental ledger remains55/55 completed.
+The authorized local milestone commit and final clean status are reported in the completion
+handoff. Stop for checkpoint A acceptance and explicit B authorization.
+
 ## 2026-12-03 - Phase 04 merged and authorized cleanup completed
 
 Closure commit07827c2a7641482192a1fa2803a701f7973cf63f passed [final PR3 run47017118870](https://github.com/C00LOO5/flowcast/actions/runs/47017118870): Windows327/155.88s/93.12% combined coverage; Ubuntu327/93.15s/92.24%; Ruff passed,90% gate unchanged. PR3 was merged with regular two-parent commit50e0872c400b3959382723d83f6cf641ddc40914 (parents97b553b3 and07827c2a). Development branch/milestone history preserved; no squash/rebase/branch deletion. Local main fast-forwarded to origin/main at50e0872 and was clean. [Merged-main run47017721549](https://github.com/C00LOO5/flowcast/actions/runs/47017721549) passed Windows327/165.40s/93.12%, Ubuntu327/65.43s/92.24%, Ruff passed.
@@ -373,3 +611,100 @@ Record milestone scope, commit or worktree context, commands actually executed, 
 - **Historical checks confirmed by the owner.** 84 tests passed, combined statement and branch coverage was 98.02%, and Ruff lint and formatting passed. Windows and Ubuntu CI passed for the preceding main-branch implementation. Exact execution times were not supplied.
 - **Independent onboarding evidence.** `python -B -m pytest --collect-only -q -p no:cacheprovider` in the local virtual environment collected 84 tests in 0.51 seconds without executing them. `python -B -m coverage report --rcfile=pyproject.toml` read the existing coverage data and reported 98.02%. The existing HTML report displayed 95%. Ruff lint and formatting checks with `--no-cache` passed. Parquet footers verified all twelve 2025 inputs and 48,722,602 total rows. The CSV contained IDs 1â€“265. The data inspection did not establish completeness at zone-hour level.
 - **Configuration task.** Confirmed the starting branch was `development/phase-02` at `29e2273` with a clean worktree. Added project instructions and planning documentation. The next implementation milestone is M02.3. Source coverage, the appropriate reference contract for later periods, and handling of records with impossible local times remain open. See the [Phase 02 plan](plans/phase-02.md).
+
+M05.3 full combined regression:343 passed in118.98s,91.62% combined statement/branch
+coverage; Ruff lint and190-file formatting passed. No training or full scientific
+evaluation populations were rerun. M05.4 proceeds under checkpoint B authority.
+
+## M05.4 forecast-serving API, 2026-12-03
+
+Implemented all ten approved product endpoints with typed Pydantic contracts, worker-thread
+execution, admission/backpressure, request IDs/logging, JSON-safe errors and responsive health.
+Forecasts reuse accepted feature/model functions and saved statistical summaries. B02/B06
+replay isolated full history, B03/B04 preserve exact seasonal references, F04 single-zone
+responses retain all-zone context. Original/full-year gates derive issuance server-side.
+U01 h1 is separately identified; no training/fitting/ML fallback or scientific publication.
+Retained replay is read-only and validation remains diagnostics; evaluation reads accepted
+support/scales and TD16 supplement. Catalog/provenance expose verified identities without
+workstation paths. Native frontend implementation remains unauthorized.
+
+Permissioned real HTTP smoke passed all ten endpoints, including geometry304, A/validation
+replay, actual uncertainty supplement and computed ML03/B05+U01. First sandbox attempts
+stalled in Python Windows event-loop socketpair creation before application startup;
+faulthandler located it, own stalled processes were interrupted, permissioned execution
+succeeded. Direct lifecycle construction took about5.14s in a diagnostic run, not a
+performance-tail benchmark. Synthetic41-test run passed/28.55s, app-only combined87.82%.
+First full combined run368 passed/130.52s but89.77% missed the unchanged90% gate.
+Added saved-statistics immutable-array/shape/zone and successful/failed lifecycle tests;
+a misplaced test block was corrected after lint detection. Targeted five integrity/lifecycle
+tests passed/2.69s. Final full regression evidence is recorded separately below.
+Starlette warns that its existing httpx test-client path is deprecated; it remains
+functional at the locked versions. No package upgrade/bypass was used to hide the warning.
+
+M05.4 final combined regression371 passed/164.37s/92.34% statement+branch coverage;
+unchanged90% gate passed, Ruff lint and199-file formatting passed. The prior89.77%
+run remains recorded. Catalog generation is byte-idempotent, identity
+b3e68de594df97e0f11117e4546de4ac79910bb4279b654abd9ee2f760228608.
+M05.4 is locally complete; M05.5 bounded parity/performance verification follows.
+
+
+### 2026-12-03 — Checkpoint C bounded product refinement
+
+Owner technically accepted C and requested readability/model/chart presentation refinement
+before M05.10. Verified clean development/phase-05 at0d9315d. Implemented shared15px body/
+14px controls/13px secondary/12px technical/chart-label scale, brighter text, comfortable
+control sizing and proportional spacing without zoom scaling. Preserved navy/mint identity.
+Human-readable immutable model labels, stable order/colors, selected issuance marker,
+completed-context versus retrospective-actual styling and full wrapping legend now agree
+across computed/replay/evidence. Fixed B h1 reference emphasizes32.48%, accepted comparator
+MAEs and567,817 zone-hours independently of selected evidence. Human-readable reasons retain
+exact codes in diagnostics; UTC keys, New York offsets, null/zero/undefined states persist.
+
+23 Vitest tests/strict TypeScript/production build/Prettier and six targeted Chromium tests
+pass; final browser suite6.6s. Native accepted-artifact workflow and targeted legend follow-up
+pass; zero external runtime requests/WebSockets/console/page errors. Captured viewport and
+full-page evidence at1920×1080,1440×900,1366×768,390×844 at100% zoom and inspected representative
+rendered states. Initial narrow legend truncation was corrected within this focused pass.
+Transient edit-script encoding/substitution and strict-TS test typing failures were fixed
+before final checks. Contrast, protected182-file identities/all43 ready capabilities,
+unchanged locks and55/55 ledger verified. Reused unaffected380-test/93.05% backend/scientific
+regression and accepted performance evidence; no scientific benchmark rerun or new fit.
+
+See the refinement appendix in [report022](research/022-phase05-frontend-integration-verification.md)
+and updated [retention inventory](plans/phase-05-storage-retention.md). No dependency addition,
+architecture change, unrelated debt remediation, deletion, push/merge or M05.10 work.
+
+
+## 2026-12-03 — M05.10 targeted remediation
+
+Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
+corrected and verified. See [independent review023](research/023-phase05-independent-review.md)
+and [remediation024](research/024-phase05-targeted-remediation.md).
+387 combined tests/92.82% coverage (unchanged90% gate),327 scientific tests,24 frontend tests
+and eight browser tests pass. No new fits; ledger55/55, protected182 files unchanged.
+Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
+No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
+TD13/15/17 identity checks are preserved. No unrelated debt remediation.
+
+
+### 2026-12-03 — Hosted Windows frontend checkout correction
+
+First PR5 run47176358927: Ubuntu fully passed. Windows327 scientific/387 combined tests
+and coverage gates passed, then Prettier rejected CRLF frontend checkouts. Added only
+/apps/frontend/** text=auto eol=lf, preserving exact-root /uv.lock -text. Synthetic
+core.autocrlf=true frontend/root-lock checkout and local formatter verification pass.
+Original CI failure/logs remain retained; no dependency/scientific/test-threshold change.
+The corrected PR head is resubmitted to both platform jobs before owner acceptance.
+
+
+## 2026-12-03 — Phase05 formal acceptance
+
+Owner formally accepted M05.1–M05.10 after one independent review, targeted M1/L1–L4
+remediation and successful hosted run47178090836 at1a1dc58. Starting checkout/remote PR5
+are verified clean/synchronized against main69d0bc2. New verification-only checks confirm
+182 protected files,300 catalog entries, review/remediation manifest members, geometry,
+freeze/generalization/Phase04 review anchors and55/55 ledger unchanged.
+[Acceptance025](research/025-phase05-formal-acceptance.md) records accepted functionality,
+scientific qualifications, historical versus new evidence and deferred debt. M05.10 is
+accepted/complete; administrative closure waits for authorized merge, final CI and
+approved-only retention checks. No extra audit, fit, benchmark or Phase06 work.

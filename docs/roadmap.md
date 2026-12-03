@@ -1,5 +1,17 @@
 # FlowCast roadmap
 
+## Current formal acceptance status — 2026-12-03
+
+The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
+[Formal acceptance025](research/025-phase05-formal-acceptance.md) records the decision, exact evidence, known limitations
+and boundaries. Administrative closure remains pending regular PR5 merge, new exact-head
+and merged-main hosted CI, verified approved-only cleanup and final synchronized main.
+The development branch/history, scientific identities and55/55 ledger are preserved.
+No additional audit, dependency/scientific change or Phase06 work is authorized.
+Earlier milestone authority/status entries below are historical records superseded by
+this owner decision; they do not restrict the explicitly authorized merge/closure work.
+
+
 FlowCast develops a reproducible urban mobility forecasting system around recorded Yellow Taxi pickups per zone-hour. These counts describe fulfilled trips. In later phases, any simulated demand or allocation assumptions need to be documented separately.
 
 | Phase | Scope | Status |
@@ -9,13 +21,39 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 02 | Data engineering and reproducible preprocessing | Complete. M02.1â€“M02.10 accepted on 2026-12-01 following targeted verification and successful Windows/Ubuntu CI. |
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
-| 05 | Prediction API, visualization, and analytical dashboard | Directional |
+| 05 | Prediction API, visualization, and analytical dashboard | Checkpoint B locally accepted; authorized M05.6–M05.9 frontend/integration locally complete. Owner Checkpoint C review and M05.10 authorization pending. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Directional |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
 Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence.
 
-Phase 04 follows the [plan](plans/phase-04.md), [ML specification](ml-forecasting-specification.md) and ADRs 016-019. Stages A/B are accepted. Stage C completed frozen exposed 2025 historical comparison, approved Q1-2026 acquisition/preprocessing, fifteen full-2025 refits and separate generalization, followed by local verification. All 55 experimental calls completed. ML03 Poisson remains validation-selected primary; B05 remains preselected comparator. See [final benchmark016](research/016-phase04-final-benchmark.md), [local verification017](research/017-phase04-local-verification.md) and [retention](plans/phase-04-storage-retention.md). The owner accepted [independent review018](research/018-phase04-independent-review.md), with no blocking findings. The [Low reporting omission is supplemented](research/019-phase04-validation-uncertainty-supplement.md); TD-16 correction is deferred. The owner formally accepted all Phase04 milestones following successful run46993581521 at6d64a25. See [acceptance020](research/020-phase04-formal-acceptance.md). PR3 was regularly merged at50e0872; merged-main CI passed. All77 authorized roots were removed (273,830,595 logical bytes), protected evidence unchanged. Closure is complete; Phase05 has not started.
+Phase 04 follows the [plan](plans/phase-04.md), [ML specification](ml-forecasting-specification.md) and ADRs 016-019. Stages A/B are accepted. Stage C completed frozen exposed 2025 historical comparison, approved Q1-2026 acquisition/preprocessing, fifteen full-2025 refits and separate generalization, followed by local verification. All 55 experimental calls completed. ML03 Poisson remains validation-selected primary; B05 remains preselected comparator. See [final benchmark016](research/016-phase04-final-benchmark.md), [local verification017](research/017-phase04-local-verification.md) and [retention](plans/phase-04-storage-retention.md). The owner accepted [independent review018](research/018-phase04-independent-review.md), with no blocking findings. The [Low reporting omission is supplemented](research/019-phase04-validation-uncertainty-supplement.md); TD-16 correction is deferred. The owner formally accepted all Phase04 milestones following successful run46993581521 at6d64a25. See [acceptance020](research/020-phase04-formal-acceptance.md). PR3 was regularly merged at50e0872; merged-main CI passed. All77 authorized roots were removed (273,830,595 logical bytes), protected evidence unchanged. That Phase04 closure preceded Phase05; it is a historical record.
 
 See the [Phase 02 execution plan](plans/phase-02.md), [development log](development-log.md), and [technical debt register](technical-debt.md).
+
+## Phase 05 current authority
+
+The owner accepted Checkpoint B locally and authorized sequential frontend Checkpoint C.
+M05.1 produced the [application specification](application-specification.md),
+[API specification](api-specification.md), [Phase 05 plan](plans/phase-05.md) and ADRs020–023.
+This status supersedes earlier closure descriptions. M05.2–M05.5 deliver the local backend;
+see [verification021](research/021-phase05-backend-verification.md) and the
+[operator guide](../apps/backend/README.md). M05.6–M05.9 now deliver the integrated local
+application; [verification022](research/022-phase05-frontend-integration-verification.md)
+records actual browser/resource evidence. M05.10 final verification has a later owner gate.
+No hosted CI or independent Phase05 review has been initiated during B/C.
+Preserve accepted Phase04 artifacts and55/55 fits; containers remain deferred,
+streaming/MLOps stays Phase06 and decision optimization stays Phase07.
+
+
+## Phase05 acceptance gate update
+
+Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
+corrected and verified. See [independent review023](research/023-phase05-independent-review.md)
+and [remediation024](research/024-phase05-targeted-remediation.md).
+387 combined tests/92.82% coverage (unchanged90% gate),327 scientific tests,24 frontend tests
+and eight browser tests pass. No new fits; ledger55/55, protected182 files unchanged.
+Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
+No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
+TD13/15/17 identity checks are preserved. No unrelated debt remediation.

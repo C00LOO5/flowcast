@@ -1,0 +1,8 @@
+[project]
+name = "flowcast-geography"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pyshp", "pyproj", "shapely"]
+
+[tool.uv]
+package = false

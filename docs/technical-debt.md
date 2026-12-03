@@ -1,5 +1,45 @@
 # FlowCast technical debt
 
+## Current formal acceptance status — 2026-12-03
+
+The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
+[Formal acceptance025](research/025-phase05-formal-acceptance.md) records the decision, exact evidence, known limitations
+and boundaries. Administrative closure remains pending regular PR5 merge, new exact-head
+and merged-main hosted CI, verified approved-only cleanup and final synchronized main.
+The development branch/history, scientific identities and55/55 ledger are preserved.
+No additional audit, dependency/scientific change or Phase06 work is authorized.
+Earlier milestone authority/status entries below are historical records superseded by
+this owner decision; they do not restrict the explicitly authorized merge/closure work.
+
+
+## M05.2 local checkout correction
+
+TD-17 is locally resolved on Windows: exact-root -text policy, accepted Git/working/freeze
+bytes agree, strict selected freeze and30 bundles load. Local Git fixture autocrlf
+true/false/input checks pass. Native Ubuntu/hosted evidence remains pending; preserve
+this distinction. TD13/15 behavior unchanged; TD14/16 implementation remains deferred.
+
+
+## Phase 05 M05.1 architecture checkpoint, 2026-12-03
+
+Onboarding accepted; M05.1 specifies application behavior without implementation.
+TD-13's exact/declared CRLF-normalized source checks and TD-15's explicit reference
+relocation with mandatory original digest remain unchanged. TD-14 remains deferred
+with alpha1; TD-16 reporting implementation correction remains deferred. The application
+will read the accepted supplementary validation macro-pinball evidence with separate
+provenance, preserving null/undefined meanings and original publications. No concurrent
+download endpoint is planned; TD-05 is outside request-serving scope.
+
+| ID | Severity and impact | Concrete evidence | Planned treatment and status |
+|---|---|---|---|
+| TD-17 | Medium for application readiness: clean Windows checkout rejects strict frozen loading; does not invalidate accepted model/results | `ml_inference.load_freeze()` raises `Frozen dependency lock identity mismatch`. Root `uv.lock`: Git `i/lf`, working `w/crlf`; committed/freeze/LF-normalized SHA-256 `7a03a5d039077017e62da1d550ffe7fd0a21733acc063969a7174bfb29e71555`; raw working SHA-256 `3a48e3f88890e937e5385217027dde3e6cca4270502d338f066b085422e54392`. Working534125 bytes/2846 CRLF pairs, committed531279 bytes. | M05.2: exact root `/uv.lock -text` checkout rule and byte-identical materialization of accepted Git blob, Windows/Ubuntu checkout/load tests; separate application lock. Preserve strict loader, original root-lock blob and source identities. Specified only; no `.gitattributes`/lock/source change in M05.1. |
+
+See [application specification](application-specification.md) and
+[ADR020](decisions/020-application-architecture-and-dependency-isolation.md).
+TD-17 is distinct from TD-13: the freeze's exact dependency-lock byte check, not the
+versioned scientific source matcher. No automatic normalization bypass or lock regeneration.
+Earlier “no Phase05 work” entries below describe preserved historical checkpoints.
+
 **Administrative closure completed:** PR3 regular merge50e0872 and merged-main CI passed. Exact77-root cleanup recovered273,830,595 logical bytes; all2,551 protected file hashes/165 links and anchor manifests verified unchanged. All deferred debt statuses below remain unchanged. No TD-14/TD-16 work or Phase05 implementation occurred.
 
 ## Phase 04 formal acceptance
@@ -97,3 +137,24 @@ New Phase 04 source identities explicitly verify exact or CRLF-normalized bytes 
 ## Stage A completion checkpoint
 
 TD-13 and TD-15 scoped new-interface implementations are verified; original legacy source fingerprints/loader and publications remain unchanged. Exact old replay still has its documented portability limitations; no legacy benchmark was rerun. TD-14 is deferred with alpha1 fixed. The Windows venv launcher RSS observation was corrected with a worker PID handshake and synthetic allocation/termination checks; it is not an unresolved production defect. Ridge's original supervisor sample remains launcher-only evidence, with a separate valid native worker peak. Full-fold resources/performance and fresh Ubuntu execution are unverified, not fabricated successful results or confirmed defects. See report 014 and the Stage A retention inventory for retained evidence and superseded outputs; no cleanup has been performed.
+
+## Checkpoint B tooling warnings
+
+| ID | Severity | Finding and treatment | Status |
+|---|---|---|---|
+| TD-18 | Low | Locked Starlette1.10.0 warns its httpx0.29.0 TestClient path is deprecated. Current synthetic/real HTTP tests pass. Consider the supported replacement transport during a later dependency maintenance change, preserving scientific httpx identity. | Nonblocking; no suppression/version bypass. |
+| TD-19 | Low | Isolated Shapely2.2.0 warns about ops.transform used by the one-off geographical converter. All263 original/derived geometries passed and conversion evidence is retained. Use supported API when creating a future authorized geographical version; do not overwrite v1. | Nonblocking tooling maintenance. |
+| TD-20 | Low | Representative6312-row retained replay measured p95=1.0181s/max1.2340s across30 warm requests, slightly above provisional1s. One targeted profile identifies row/timestamp/finite-value response normalization as the main cost; artifact read is smaller. | Nonblocking disclosed engineering target miss. Revisit only if dashboard use shows material impact; no speculative index/cache rewrite. See [verification021](research/021-phase05-backend-verification.md). |
+| TD-21 | Low | Vite reports MapLibre1077.64kB and selective ECharts542.84kB chunks above its default500kB warning; map worker556.63kB is a separate local asset. Routes/renderers are already lazy and measured local loading is practical. | Nonblocking disclosed dependency/bundle size. Warning retained, not hidden by raising thresholds. Revisit only on measured supported-use regressions or dependency maintenance; no speculative library rewrite. See [verification022](research/022-phase05-frontend-integration-verification.md). |
+
+
+## M05.10 finding dispositions
+
+Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
+corrected and verified. See [independent review023](research/023-phase05-independent-review.md)
+and [remediation024](research/024-phase05-targeted-remediation.md).
+387 combined tests/92.82% coverage (unchanged90% gate),327 scientific tests,24 frontend tests
+and eight browser tests pass. No new fits; ledger55/55, protected182 files unchanged.
+Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
+No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
+TD13/15/17 identity checks are preserved. No unrelated debt remediation.
