@@ -184,3 +184,55 @@ weights, ledgers, geography, prior evidence and dependency environments remain r
 No new deletion proposal; the prior42 exact synthetic/cache candidates remain a separate
 approval item. No artifact removal occurred; actual recovered0 bytes. Existing inventory
 and benchmark evidence remain historical measurements rather than updated performance claims.
+
+
+## M05.10 review and targeted remediation inventory
+
+Measured 2026-12-03T18:35:18.207197+00:00; logical bytes, links skipped, before final documentation/commit.
+Retained independent evidence 4,129,702 bytes (47 selected originals plus
+retention manifest); remediation evidence 2,191,153 bytes at snapshot;
+current build 2,583,438 bytes. Logs/CI evidence may subsequently grow.
+Ignored retained roots: data/processed/phase05-independent-review-v1 and
+data/processed/phase05-targeted-remediation-v1. Exact file hashes/provenance in their
+retention/evidence manifests; original review directory is preserved. No indiscriminate
+copy of fixture/build/spill directories. Regeneration commands and reused evidence are
+in reports023/024. Protected scientific datasets/publications/weights/geography/ledger,
+locks and environments remain retained; no dependency installation or artifact deletion.
+
+Additional exact cleanup candidates, **not approved for deletion**:
+
+| Path | Logical bytes |
+|---|---:|
+| `data/tmp/m0510-review-20261203/browser-isolated-final` | 45 |
+| `data/tmp/m0510-review-20261203/browser-native` | 45 |
+| `data/tmp/m0510-review-20261203/browser-native-final` | 45 |
+| `data/tmp/m0510-review-20261203/build` | 2,577,376 |
+| `data/tmp/m0510-review-20261203/combined` | 13,836,321 |
+| `data/tmp/m0510-review-20261203/combined-native` | 14,576,269 |
+| `data/tmp/m0510-review-20261203/combined-native-cache` | 34,279 |
+| `data/tmp/m0510-review-20261203/science` | 12,806,312 |
+| `data/tmp/m0510-review-20261203/science-cache` | 29,799 |
+| `data/tmp/m0510-review-20261203/spill` | 0 |
+| `data/tmp/m0510-review-20261203/spill-direct` | 0 |
+| `data/tmp/m0510-remediation-targeted` | 170,822 |
+| `data/tmp/m0510-remediation-targeted-native` | 463,436 |
+| `data/tmp/m0510-remediation-targeted-native-2` | 463,436 |
+| `data/tmp/m0510-remediation-native-cache` | 3,643 |
+| `data/tmp/m0510-science-final` | 12,804,373 |
+| `data/tmp/m0510-science-cache` | 29,799 |
+| `data/tmp/m0510-combined-final-2` | 14,745,845 |
+| `data/tmp/m0510-combined-cache` | 35,255 |
+| `data/tmp/m0510-remediation-spill` | 0 |
+
+Gross 72,577,100 bytes; estimated net same after retained evidence verification.
+Actual recovered0 bytes. These are isolated synthetic fixtures/caches, inactive spill
+directories and the independent review duplicate compiled build. Regenerate through the
+unique-basetemp commands in report024; no accepted scientific publication is a candidate.
+Prior candidate inventories remain historical and separate; do not broaden them.
+
+Read-only git count-objects reports3 temporary garbage objects,713760KiB, at
+.git/objects/6e/tmp_obj_TeFhpn, .git/objects/85/tmp_obj_HjccDO and
+.git/objects/a3/tmp_obj_YoOvhc. This is a separate Git-internals approval item, excluded
+from every ordinary cleanup list. No Git object was removed and no destructive Git
+maintenance was run. Recheck exact paths, sizes and process idleness before any later
+owner-approved cleanup.

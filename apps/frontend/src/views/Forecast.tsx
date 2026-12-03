@@ -79,7 +79,7 @@ export default function Forecast({
     include_uncertainty: uncertainty && horizons.includes(1),
   };
   const key = JSON.stringify({ mode, evidence: mode === 'computed' ? null : evidence, body });
-  const scope = c.evidence[evidence].origin_ranges[String(Math.max(...horizons))]!;
+  const scope = c.evidence[evidence].origin_ranges[String(Math.min(...horizons))]!;
   const minimum =
     mode === 'computed'
       ? c.model_versions.find((v) => v.id === version)!.earliest_origin_utc
@@ -353,6 +353,26 @@ export default function Forecast({
         )}
         {valid && result.data && submission && (
           <>
+            {Array.isArray(result.data.meta.schedule_gaps) &&
+              result.data.meta.schedule_gaps.length > 0 && (
+                <div className="notice" role="status">
+                  <strong>Some retained horizons are unavailable</strong>
+                  {(
+                    result.data.meta.schedule_gaps as Array<{
+                      model_id: string;
+                      horizon_hours: number;
+                      reason: string;
+                    }>
+                  ).map((gap, i) => (
+                    <p key={i}>
+                      {modelLabel(gap.model_id)} · h{gap.horizon_hours}:{' '}
+                      {gap.reason === 'boundary_excluded'
+                        ? 'Excluded by the retained evaluation boundary; no prediction recorded.'
+                        : explain(gap.reason)}
+                    </p>
+                  ))}
+                </div>
+              )}
             <div className="temporal-strip">
               <div>
                 <span>ORIGIN HOUR</span>
@@ -541,17 +561,26 @@ export default function Forecast({
                 </ul>
               )}
               <Status state={history}>
-                {plotted && (
-                  <Suspense fallback={<Empty>Loading analytical chart…</Empty>}>
-                    <TimeChart
-                      option={predictionOption(plotted, selection.zone, mode === 'retained', [
-                        ...context,
-                        ...actualRows,
-                      ])}
-                      label="Target-aligned predictions and separately queried observations; U01 interval and median are independent."
-                    />
-                  </Suspense>
-                )}
+                {plotted &&
+                  (plotted.points.some((p) => p.zone_id === selection.zone) ? (
+                    <Suspense fallback={<Empty>Loading analytical chart…</Empty>}>
+                      <TimeChart
+                        option={predictionOption(
+                          plotted,
+                          selection.zone,
+                          mode === 'retained',
+                          [...context, ...actualRows],
+                          shift(submission.body.origin_utc, 1),
+                        )}
+                        label="Target-aligned predictions and separately queried observations; U01 interval and median are independent."
+                      />
+                    </Suspense>
+                  ) : (
+                    <Empty>
+                      No retained prediction at the displayed horizon. Inspect the explicit schedule
+                      gap above.
+                    </Empty>
+                  ))}
               </Status>
               <Status state={actuals}>
                 <span />

@@ -494,3 +494,15 @@ lock CRLF rejection (TD-17), incompatible versions, reference relocation mismatc
 origin/context (409), oversized query (422), busy service (429), missing built frontend
 and occupied port. Do not suggest retraining, editing original manifests or disabling
 identity checks. Native deployment is the acceptance path; no Docker/cloud setup now.
+
+
+## M05.10 bounded remediation state
+
+Independent verdict accepted by owner: Accept with targeted remediation (M1/L1–L4).
+Application/API changes are confined to crossing-population presentation, model-specific
+own support, configured preflight population limits, verified catalog discovery and mixed
+retained-horizon eligibility/gaps. Evidence displays both retained A/B pooled crossing
+populations with distinct supports/sources; it does not fabricate validation or grouped
+all-finite statistics. Earlier model/scientific/temporal/availability contracts remain.
+See reports023/024. M05.10 remains pending hosted CI and formal acceptance; no closure,
+merge, cleanup or Phase06 authorization follows from a local pass.

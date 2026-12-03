@@ -1,3 +1,4 @@
+import type { Catalog, Evidence } from '../src/api/client';
 export const envelope = (data: unknown, mode = 'metadata') => ({
   schema_version: 'phase05-api-v1',
   request_id: 'synthetic',
@@ -12,6 +13,9 @@ export const envelope = (data: unknown, mode = 'metadata') => ({
 });
 export const catalog = {
   catalog_sha256: 'synthetic',
+  model_bundles: {},
+  scientific_schemas: {},
+  qualifications: [],
   capabilities: [
     'observations-2025',
     'observations-q1-2026',
@@ -34,8 +38,12 @@ export const catalog = {
     'full-2025-U01-q50',
     'full-2025-U01-q90',
   ].map((id) => ({ id, status: 'ready', reason: null, required_for_default: true })),
-  model_versions: ['original-2025-jan-aug', 'full-2025'].map((id, i) => ({
+  model_versions: (['original-2025-jan-aug', 'full-2025'] as const).map((id, i) => ({
     id,
+    fit_start_utc: '2025-01-01T05:00:00Z',
+    fit_end_utc: i ? '2026-01-01T05:00:00Z' : '2025-09-01T04:00:00Z',
+    selection_available_at_utc: i ? '2026-01-01T05:00:00Z' : '2025-11-01T04:00:00Z',
+    provenance_id: 'synthetic',
     earliest_origin_utc: i ? '2026-01-01T04:00:00Z' : '2025-11-01T03:00:00Z',
     models: Object.fromEntries([
       ...['ML01', 'ML02', 'ML03', 'B00', 'B01', 'B02', 'B03', 'B04', 'B05', 'B06'].map((m) => [
@@ -51,6 +59,11 @@ export const catalog = {
       {
         model_version: i === 2 ? 'full-2025' : 'original-2025-jan-aug',
         diagnostic: i === 0,
+        target_start_utc:
+          i === 2 ? '2026-01-01T05:00:00Z' : i ? '2025-11-01T04:00:00Z' : '2025-09-01T04:00:00Z',
+        target_end_utc:
+          i === 2 ? '2026-04-01T04:00:00Z' : i ? '2026-01-01T05:00:00Z' : '2025-11-01T04:00:00Z',
+        evaluation_dimensions: null,
         origin_ranges: Object.fromEntries(
           [1, 3, 6, 24].map((h) => [
             h,
@@ -61,13 +74,17 @@ export const catalog = {
                   : i
                     ? '2025-11-01T03:00:00Z'
                     : '2025-09-01T03:00:00Z',
-              end_utc: i === 2 ? '2026-04-01T03:00:00Z' : '2026-01-01T04:00:00Z',
+              end_utc: new Date(
+                Date.parse(i === 2 ? '2026-04-01T04:00:00Z' : '2026-01-01T05:00:00Z') - h * 3600000,
+              )
+                .toISOString()
+                .replace('.000Z', 'Z'),
             },
           ]),
         ),
       },
     ]),
-  ),
+  ) as Record<Evidence, Catalog['evidence'][Evidence]>,
   defaults: { model: 'ML03', comparator: 'B05', model_version: 'full-2025' },
   observation_bounds: { start_utc: '2025-01-01T05:00:00Z', end_utc: '2026-04-01T04:00:00Z' },
   limits: { hourly_hours: 744, rows: 50000 },

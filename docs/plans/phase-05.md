@@ -333,3 +333,15 @@ refinement before M05.10. That refinement is locally implemented and verified; i
 not create another milestone or expand checkpoint D authority. Evidence and remaining
 limitations are in the refinement appendix of [report022](../research/022-phase05-frontend-integration-verification.md).
 M05.10/final independent review/hosted CI remain pending owner authorization.
+
+
+## M05.10 targeted remediation and hosted CI
+
+Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
+corrected and verified. See [independent review023](../research/023-phase05-independent-review.md)
+and [remediation024](../research/024-phase05-targeted-remediation.md).
+387 combined tests/92.82% coverage (unchanged90% gate),327 scientific tests,24 frontend tests
+and eight browser tests pass. No new fits; ledger55/55, protected182 files unchanged.
+Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
+No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
+TD13/15/17 identity checks are preserved. No unrelated debt remediation.

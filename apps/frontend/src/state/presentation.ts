@@ -80,6 +80,11 @@ const EXPLANATIONS: Record<string, string> = {
 export const explain = (code: string | null | undefined) =>
   code == null ? 'Reason not recorded' : (EXPLANATIONS[code] ?? `Unclassified reason (${code})`);
 const METRICS: Record<string, string> = {
+  raw_crossing_count: 'Raw crossings · available targets',
+  raw_crossing_rate: 'Raw crossing rate · available targets',
+  finite_triples: 'Finite prediction triples',
+  raw_crossing_count_all_finite: 'Raw crossings · all finite predictions',
+  raw_crossing_rate_all_finite: 'Raw crossing rate · all finite predictions',
   mae: 'MAE',
   rmse: 'RMSE',
   mase: 'MASE',

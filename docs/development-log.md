@@ -673,3 +673,15 @@ regression and accepted performance evidence; no scientific benchmark rerun or n
 See the refinement appendix in [report022](research/022-phase05-frontend-integration-verification.md)
 and updated [retention inventory](plans/phase-05-storage-retention.md). No dependency addition,
 architecture change, unrelated debt remediation, deletion, push/merge or M05.10 work.
+
+
+## 2026-12-03 — M05.10 targeted remediation
+
+Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
+corrected and verified. See [independent review023](research/023-phase05-independent-review.md)
+and [remediation024](research/024-phase05-targeted-remediation.md).
+387 combined tests/92.82% coverage (unchanged90% gate),327 scientific tests,24 frontend tests
+and eight browser tests pass. No new fits; ledger55/55, protected182 files unchanged.
+Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
+No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
+TD13/15/17 identity checks are preserved. No unrelated debt remediation.

@@ -109,10 +109,13 @@ export function predictionOption(
   zone: number,
   rolling: boolean,
   actuals: ObservationRow[],
+  selectedIssuance?: string,
 ) {
   const points = data.points.filter((p) => p.zone_id === zone),
     models = orderedModels(points.map((p) => p.model_id));
-  const issuance = Math.max(...points.map((p) => Date.parse(p.logical_issued_at_utc)));
+  const issuance = selectedIssuance
+    ? Date.parse(selectedIssuance)
+    : Math.max(...points.map((p) => Date.parse(p.logical_issued_at_utc)));
   const observed = hourlyPairs(
     actuals
       .filter((r) => r.zone_id === zone)

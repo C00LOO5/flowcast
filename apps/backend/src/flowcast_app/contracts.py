@@ -198,11 +198,20 @@ class ForecastData(Contract):
     uncertainty: list[UncertaintyRow]
 
 
+class ScheduleGap(Contract):
+    model_id: PointModel
+    horizon_hours: int
+    origin_start_utc: str
+    origin_end_utc: str
+    reason: str
+
+
 class Meta(Contract):
     model_config = ConfigDict(extra="allow")
     row_count: int
     provenance_ids: list[str]
     warnings: list[dict] = []
+    schedule_gaps: list[ScheduleGap] = []
 
 
 class Envelope[T](Contract):
@@ -253,6 +262,44 @@ class ZoneRow(Contract):
     geometry_available: bool
 
 
+class UtcBounds(Contract):
+    start_utc: str
+    end_utc: str
+
+
+class ModelVersionInfo(Contract):
+    id: Version
+    earliest_origin_utc: str
+    fit_start_utc: str | None
+    fit_end_utc: str | None
+    selection_available_at_utc: str | None
+    provenance_id: str | None
+    models: dict[str, list[int]]
+
+
+class EvidenceInfo(Contract):
+    model_version: Version
+    target_start_utc: str
+    target_end_utc: str
+    diagnostic: bool
+    origin_ranges: dict[str, UtcBounds]
+    evaluation_dimensions: dict | None
+
+
+class CatalogData(Contract):
+    catalog_sha256: str
+    capabilities: list[dict]
+    model_versions: list[ModelVersionInfo]
+    evidence: dict[str, EvidenceInfo]
+    defaults: dict[str, str]
+    observation_bounds: UtcBounds
+    model_bundles: dict[str, str]
+    scientific_schemas: dict[str, str]
+    limits: dict[str, int]
+    qualifications: list[str]
+    provenance_ids: list[str]
+
+
 class MetricRow(Contract):
     evidence_id: Evidence
     model_version: Version
@@ -275,3 +322,5 @@ class MetricRow(Contract):
     training_scale_id: str | None
     provenance_id: str
     supplement_provenance_id: str | None
+    population_id: str | None = None
+    population_name: str | None = None

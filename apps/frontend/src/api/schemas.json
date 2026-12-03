@@ -98,6 +98,135 @@
     ],
     "title": "AggregateRow"
   },
+  "CatalogData": {
+    "properties": {
+      "catalog_sha256": {
+        "type": "string",
+        "title": "Catalog Sha256"
+      },
+      "capabilities": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array",
+        "title": "Capabilities"
+      },
+      "model_versions": {
+        "items": {
+          "$ref": "#/components/schemas/ModelVersionInfo"
+        },
+        "type": "array",
+        "title": "Model Versions"
+      },
+      "evidence": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/EvidenceInfo"
+        },
+        "type": "object",
+        "title": "Evidence"
+      },
+      "defaults": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Defaults"
+      },
+      "observation_bounds": {
+        "$ref": "#/components/schemas/UtcBounds"
+      },
+      "model_bundles": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Model Bundles"
+      },
+      "scientific_schemas": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Scientific Schemas"
+      },
+      "limits": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object",
+        "title": "Limits"
+      },
+      "qualifications": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Qualifications"
+      },
+      "provenance_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Provenance Ids"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "catalog_sha256",
+      "capabilities",
+      "model_versions",
+      "evidence",
+      "defaults",
+      "observation_bounds",
+      "model_bundles",
+      "scientific_schemas",
+      "limits",
+      "qualifications",
+      "provenance_ids"
+    ],
+    "title": "CatalogData"
+  },
+  "Envelope_CatalogData_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase05-api-v1",
+        "title": "Schema Version",
+        "default": "phase05-api-v1"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Mode"
+      },
+      "data": {
+        "$ref": "#/components/schemas/CatalogData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/Meta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "mode",
+      "data",
+      "meta"
+    ],
+    "title": "Envelope[CatalogData]"
+  },
   "Envelope_ForecastData_": {
     "properties": {
       "schema_version": {
@@ -309,6 +438,60 @@
     ],
     "title": "Envelope[list[ZoneRow]]"
   },
+  "EvidenceInfo": {
+    "properties": {
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "target_start_utc": {
+        "type": "string",
+        "title": "Target Start Utc"
+      },
+      "target_end_utc": {
+        "type": "string",
+        "title": "Target End Utc"
+      },
+      "diagnostic": {
+        "type": "boolean",
+        "title": "Diagnostic"
+      },
+      "origin_ranges": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/UtcBounds"
+        },
+        "type": "object",
+        "title": "Origin Ranges"
+      },
+      "evaluation_dimensions": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Evaluation Dimensions"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "model_version",
+      "target_start_utc",
+      "target_end_utc",
+      "diagnostic",
+      "origin_ranges",
+      "evaluation_dimensions"
+    ],
+    "title": "EvidenceInfo"
+  },
   "ForecastData": {
     "properties": {
       "points": {
@@ -427,6 +610,14 @@
         },
         "type": "array",
         "title": "Warnings",
+        "default": []
+      },
+      "schedule_gaps": {
+        "items": {
+          "$ref": "#/components/schemas/ScheduleGap"
+        },
+        "type": "array",
+        "title": "Schedule Gaps",
         "default": []
       }
     },
@@ -602,6 +793,28 @@
           }
         ],
         "title": "Supplement Provenance Id"
+      },
+      "population_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Population Id"
+      },
+      "population_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Population Name"
       }
     },
     "additionalProperties": false,
@@ -630,6 +843,88 @@
       "supplement_provenance_id"
     ],
     "title": "MetricRow"
+  },
+  "ModelVersionInfo": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Id"
+      },
+      "earliest_origin_utc": {
+        "type": "string",
+        "title": "Earliest Origin Utc"
+      },
+      "fit_start_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Fit Start Utc"
+      },
+      "fit_end_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Fit End Utc"
+      },
+      "selection_available_at_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Selection Available At Utc"
+      },
+      "provenance_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Provenance Id"
+      },
+      "models": {
+        "additionalProperties": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "type": "object",
+        "title": "Models"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "id",
+      "earliest_origin_utc",
+      "fit_start_utc",
+      "fit_end_utc",
+      "selection_available_at_utc",
+      "provenance_id",
+      "models"
+    ],
+    "title": "ModelVersionInfo"
   },
   "ObservationRow": {
     "properties": {
@@ -1045,6 +1340,52 @@
     ],
     "title": "Quantiles"
   },
+  "ScheduleGap": {
+    "properties": {
+      "model_id": {
+        "type": "string",
+        "enum": [
+          "B00",
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "ML01",
+          "ML02",
+          "ML03"
+        ],
+        "title": "Model Id"
+      },
+      "horizon_hours": {
+        "type": "integer",
+        "title": "Horizon Hours"
+      },
+      "origin_start_utc": {
+        "type": "string",
+        "title": "Origin Start Utc"
+      },
+      "origin_end_utc": {
+        "type": "string",
+        "title": "Origin End Utc"
+      },
+      "reason": {
+        "type": "string",
+        "title": "Reason"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "model_id",
+      "horizon_hours",
+      "origin_start_utc",
+      "origin_end_utc",
+      "reason"
+    ],
+    "title": "ScheduleGap"
+  },
   "UncertaintyRow": {
     "properties": {
       "zone_id": {
@@ -1209,6 +1550,25 @@
       "provenance_id"
     ],
     "title": "UncertaintyRow"
+  },
+  "UtcBounds": {
+    "properties": {
+      "start_utc": {
+        "type": "string",
+        "title": "Start Utc"
+      },
+      "end_utc": {
+        "type": "string",
+        "title": "End Utc"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "start_utc",
+      "end_utc"
+    ],
+    "title": "UtcBounds"
   },
   "ValidationError": {
     "properties": {

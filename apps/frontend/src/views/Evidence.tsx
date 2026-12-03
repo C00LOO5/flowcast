@@ -136,11 +136,17 @@ export default function Evidence({
             <tr key={`${r.model_id}/${r.metric}/${i}`}>
               <td>
                 {modelLabel(r.model_id)} · {metricLabel(r.metric)}
+                {r.population_name && <small>{r.population_name}</small>}
               </td>
               <td>
                 {r.value === null
                   ? `Undefined · ${explain(r.undefined_reason)}`
                   : format(r.value, 5)}
+                {r.population_id && (
+                  <small>
+                    Crossings {format(r.numerator, 0)} / {format(r.denominator, 0)}
+                  </small>
+                )}
                 {r.value === null && <small>Code: {r.undefined_reason ?? 'not recorded'}</small>}
               </td>
               <td>
@@ -365,7 +371,10 @@ export default function Evidence({
         <p className="qualification">
           Nominal 80% marginal interval, no calibration; separate quantile estimators.
           Coverage/width refer to accepted support, not operational guarantees. Crossing and
-          unavailable counts have their own retained denominators.
+          unavailable counts have their own retained denominators. All finite predictions include
+          triples with unavailable targets; available-target predictions require scoring actuals.
+          Separate all-finite counts/rates are retained only for A/B pooled evidence, not inferred
+          for validation, macro or grouped dimensions.
         </p>
         {horizon !== 1 ? (
           <Empty>U01 uncertainty diagnostics exist only at h1. Select h1 to inspect them.</Empty>
@@ -379,6 +388,64 @@ export default function Evidence({
                     Original missing fields remain unchanged and are never zero.
                   </div>
                 )}
+                <div
+                  className="table-scroll"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Raw crossing population comparison"
+                >
+                  <table>
+                    <caption>Raw quantile crossing populations · retained evidence</caption>
+                    <thead>
+                      <tr>
+                        <th>Population</th>
+                        <th>Crossings / eligible triples</th>
+                        <th>Crossing rate</th>
+                        <th>Source</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {quantileMetrics.data.data
+                        .filter(
+                          (r) =>
+                            r.metric === 'raw_crossing_rate' ||
+                            r.metric === 'raw_crossing_rate_all_finite',
+                        )
+                        .map((r) => (
+                          <tr key={r.metric}>
+                            <td>
+                              {r.population_name ?? 'Available-target predictions'}
+                              <small>{explain(r.aggregation)}</small>
+                            </td>
+                            <td>
+                              {r.numerator === null ? 'Not recorded' : format(r.numerator, 0)} /{' '}
+                              {r.denominator === null ? 'Not recorded' : format(r.denominator, 0)}
+                            </td>
+                            <td>
+                              {r.value === null
+                                ? `Undefined · ${explain(r.undefined_reason)}`
+                                : new Intl.NumberFormat('en-US', {
+                                    style: 'percent',
+                                    maximumFractionDigits: 6,
+                                  }).format(r.value)}
+                              <small>
+                                Retained ratio: {r.value === null ? 'undefined' : String(r.value)}
+                              </small>
+                            </td>
+                            <td>
+                              <button
+                                className="table-link"
+                                onClick={() => showProvenance(r.provenance_id)}
+                              >
+                                Crossing source ↗
+                              </button>
+                              <small>{r.support_id}</small>
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
                 {metricTable(quantileMetrics.data.data)}
               </>
             )}

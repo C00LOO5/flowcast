@@ -2,6 +2,7 @@ import definitions from './schemas.json';
 import type { FeatureCollection, Polygon, MultiPolygon } from 'geojson';
 import type {
   ForecastRequest,
+  CatalogData,
   ForecastData,
   PointRow,
   ObservationRow,
@@ -27,22 +28,10 @@ export type Capability = {
   reason: string | null;
   required_for_default: boolean;
 };
-export type Catalog = {
-  catalog_sha256: string;
+export type Catalog = Omit<CatalogData, 'evidence' | 'capabilities' | 'defaults'> & {
+  evidence: Record<Evidence, CatalogData['evidence'][string]>;
   capabilities: Capability[];
-  model_versions: { id: Version; earliest_origin_utc: string; models: Record<string, number[]> }[];
-  evidence: Record<
-    Evidence,
-    {
-      model_version: Version;
-      diagnostic: boolean;
-      origin_ranges: Record<string, { start_utc: string; end_utc: string }>;
-    }
-  >;
   defaults: { model: string; comparator: string; model_version: Version };
-  observation_bounds: { start_utc: string; end_utc: string };
-  limits: { hourly_hours: number; rows: number };
-  provenance_ids: string[];
 };
 export type Meta = {
   row_count: number;
@@ -193,58 +182,8 @@ export const request = <T>(
 export const query = (path: string, params: Record<string, string | number | boolean>) =>
   path + '?' + new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
 export async function catalog(signal?: AbortSignal): Promise<Catalog> {
-  const result = await request<Record<string, unknown>>(
-    '/api/v1/catalog',
-    'Envelope_dict_',
-    signal,
-  );
-  const v = result.data;
-  const string: Schema = { type: 'string' };
-  const number: Schema = { type: 'integer' };
-  const object = (properties: Record<string, Schema>): Schema => ({
-    type: 'object',
-    properties,
-    required: Object.keys(properties),
-  });
-  const array = (items: Schema): Schema => ({ type: 'array', items });
-  const bounds = object({ start_utc: string, end_utc: string });
-  const shape = object({
-    catalog_sha256: string,
-    capabilities: array(
-      object({
-        id: string,
-        status: string,
-        reason: { anyOf: [string, { type: 'null' }] },
-        required_for_default: { type: 'boolean' },
-      }),
-    ),
-    model_versions: array(
-      object({
-        id: { enum: ['original-2025-jan-aug', 'full-2025'], type: 'string' },
-        earliest_origin_utc: string,
-        models: { type: 'object' },
-      }),
-    ),
-    evidence: object(
-      Object.fromEntries(
-        ['A-2025', 'B-2026', 'validation-2025'].map((k) => [
-          k,
-          object({
-            model_version: string,
-            diagnostic: { type: 'boolean' },
-            origin_ranges: { type: 'object' },
-          }),
-        ]),
-      ),
-    ),
-    observation_bounds: bounds,
-    defaults: object({ model: string, comparator: string, model_version: string }),
-    limits: object({ hourly_hours: number, rows: number }),
-    provenance_ids: array(string),
-  });
-  if (!conforms(v, shape))
-    throw new ApiError('Catalog metadata is incomplete.', 0, 'contract_error');
-  return v as Catalog;
+  const result = await request<Catalog>('/api/v1/catalog', 'Envelope_CatalogData_', signal);
+  return result.data;
 }
 export const zones = (signal?: AbortSignal) =>
   request<ZoneRow[]>('/api/v1/zones', 'Envelope_list_ZoneRow__', signal);

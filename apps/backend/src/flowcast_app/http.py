@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException
 from flowcast_app.config import Settings
 from flowcast_app.contracts import (
     AggregateRow,
+    CatalogData,
     Envelope,
     EvaluationQuery,
     ForecastData,
@@ -206,79 +207,125 @@ def create_app(settings=None, services=None):
             status_code=200 if result["status"] == "ready" else 503,
         )
 
-    @app.get("/api/v1/catalog", response_model=Envelope[dict])
+    @app.get("/api/v1/catalog", response_model=Envelope[CatalogData])
     async def catalog(request: Request):
-        s = svc()
-        data = {
-            "catalog_sha256": s.catalog.identity,
-            "capabilities": s.readiness()["capabilities"],
-            "model_versions": [
-                {
-                    "id": version,
-                    "earliest_origin_utc": iso(EARLIEST[version]),
-                    "models": {
-                        **{
-                            m: [1, 3, 6, 24]
-                            for m in [*[f"B{i:02}" for i in range(7)], "ML01", "ML02", "ML03"]
+        if request.query_params:
+            raise AppError(422, "invalid_request", "Catalog accepts no query parameters.")
+
+        def build():
+            s = svc()
+
+            def scope(version):
+                identity = version + "-ML03-h01"
+                entry = s.catalog.entries.get(identity)
+                if entry is None:
+                    return dict(
+                        fit_start_utc=None,
+                        fit_end_utc=None,
+                        selection_available_at_utc=None,
+                        provenance_id=None,
+                    )
+                try:
+                    s.catalog.verify(identity)
+                except AppError:
+                    return dict(
+                        fit_start_utc=None,
+                        fit_end_utc=None,
+                        selection_available_at_utc=None,
+                        provenance_id=None,
+                    )
+                return dict(
+                    fit_start_utc=iso(entry.metadata["fit_start"])
+                    if entry.metadata.get("fit_start")
+                    else None,
+                    fit_end_utc=iso(entry.metadata["fit_end"])
+                    if entry.metadata.get("fit_end")
+                    else None,
+                    selection_available_at_utc=entry.metadata.get("selection_available_at_utc"),
+                    provenance_id=identity,
+                )
+
+            def dimensions(evidence_id):
+                try:
+                    return s.evidence.dimensions(evidence_id)
+                except (AppError, KeyError):
+                    return None
+
+            data = {
+                "catalog_sha256": s.catalog.identity,
+                "capabilities": s.readiness()["capabilities"],
+                "model_versions": [
+                    {
+                        "id": version,
+                        "earliest_origin_utc": iso(EARLIEST[version]),
+                        **scope(version),
+                        "models": {
+                            **{
+                                m: [1, 3, 6, 24]
+                                for m in [*[f"B{i:02}" for i in range(7)], "ML01", "ML02", "ML03"]
+                            },
+                            "U01": [1],
                         },
-                        "U01": [1],
-                    },
-                }
-                for version in (ORIGINAL, FULL)
-            ],
-            "evidence": {
-                k: {
-                    "model_version": v[0],
-                    "target_start_utc": v[1],
-                    "target_end_utc": v[2],
-                    "diagnostic": k == "validation-2025",
-                    "origin_ranges": {
-                        str(h): {
-                            "start_utc": iso(hour(v[1]) - pd.Timedelta(hours=1)),
-                            "end_utc": iso(hour(v[2]) - pd.Timedelta(hours=h)),
-                        }
-                        for h in (1, 3, 6, 24)
-                    },
-                }
-                for k, v in EVIDENCE.items()
-            },
-            "defaults": {
-                "model": "ML03",
-                "comparator": "B05",
-                "model_version": settings.default_version,
-            },
-            "observation_bounds": {"start_utc": iso(START), "end_utc": iso(END)},
-            "model_bundles": {
-                k: entry.sha256
-                for k, entry in s.catalog.entries.items()
-                if entry.role == "model" and not k.endswith("-identity")
-            },
-            "scientific_schemas": {
-                "features": "phase04-features-v1",
-                "model": "phase04-model-v1",
-                "predictions": "phase04-predictions-v1",
-            },
-            "limits": {
-                "hourly_hours": settings.hourly_hours,
-                "rows": settings.row_limit,
-                "cache_bundles": settings.cache_bundles,
-                "reads": settings.read_concurrency,
-                "inferences": 1,
-                "spill_bytes": settings.spill_bytes,
-            },
-            "qualifications": [
-                "Historical recorded fulfilled pickups, not latent demand or live TLC data.",
-                "U01 intervals are separate, marginal and uncalibrated.",
-            ],
-            "provenance_ids": list(s.catalog.entries),
-        }
-        return envelope(
-            request,
-            "metadata",
-            data,
-            {"row_count": len(data["capabilities"]), "provenance_ids": [], "warnings": []},
-            dict,
-        )
+                    }
+                    for version in (ORIGINAL, FULL)
+                ],
+                "evidence": {
+                    k: {
+                        "model_version": v[0],
+                        "target_start_utc": v[1],
+                        "target_end_utc": v[2],
+                        "diagnostic": k == "validation-2025",
+                        "evaluation_dimensions": dimensions(k),
+                        "origin_ranges": {
+                            str(h): {
+                                "start_utc": iso(hour(v[1]) - pd.Timedelta(hours=1)),
+                                "end_utc": iso(hour(v[2]) - pd.Timedelta(hours=h)),
+                            }
+                            for h in (1, 3, 6, 24)
+                        },
+                    }
+                    for k, v in EVIDENCE.items()
+                },
+                "defaults": {
+                    "model": "ML03",
+                    "comparator": "B05",
+                    "model_version": settings.default_version,
+                },
+                "observation_bounds": {"start_utc": iso(START), "end_utc": iso(END)},
+                "model_bundles": {
+                    k: entry.sha256
+                    for k, entry in s.catalog.entries.items()
+                    if entry.role == "model" and not k.endswith("-identity")
+                },
+                "scientific_schemas": {
+                    "features": "phase04-features-v1",
+                    "model": "phase04-model-v1",
+                    "predictions": "phase04-predictions-v1",
+                },
+                "limits": {
+                    "hourly_hours": settings.hourly_hours,
+                    "rows": settings.row_limit,
+                    "cache_bundles": settings.cache_bundles,
+                    "reads": settings.read_concurrency,
+                    "inferences": 1,
+                    "spill_bytes": settings.spill_bytes,
+                },
+                "qualifications": [
+                    "Historical recorded fulfilled pickups, not latent demand or live TLC data.",
+                    "U01 intervals are separate, marginal and uncalibrated.",
+                ],
+                "provenance_ids": list(s.catalog.entries),
+            }
+            return envelope(
+                request,
+                "metadata",
+                data,
+                {"row_count": len(data["capabilities"]), "provenance_ids": [], "warnings": []},
+                CatalogData,
+            )
+
+        with svc().resources.admit():
+            return await run_in_threadpool(build)
 
     @app.get("/api/v1/zones", response_model=Envelope[list[ZoneRow]])
     async def zones(request: Request):

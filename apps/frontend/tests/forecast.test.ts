@@ -154,3 +154,9 @@ it('keeps model order and colors independent of payload order and retained/compu
   }
   expect(JSON.stringify(data)).toBe(before);
 });
+
+it('keeps the selected issuance marker when the latest replay origin is boundary-excluded', () => {
+  const issuance = '2026-03-31T13:00:00Z';
+  const chart = predictionOption(predictionData(), 161, true, [], issuance);
+  expect(chart.series[0]).toMatchObject({ markLine: { data: [{ xAxis: Date.parse(issuance) }] } });
+});

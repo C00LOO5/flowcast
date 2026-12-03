@@ -32,7 +32,12 @@ def typescript(schema):
             for k, v in schema.get("properties", {}).items()
         ]
         if not fields:
-            return "Record<string, unknown>"
+            additional = schema.get("additionalProperties")
+            return (
+                f"Record<string, {typescript(additional)}>"
+                if isinstance(additional, dict)
+                else "Record<string, unknown>"
+            )
         return "{ " + "; ".join(fields) + " }"
     return {
         "string": "string",

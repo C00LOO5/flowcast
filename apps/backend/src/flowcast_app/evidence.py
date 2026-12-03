@@ -178,6 +178,64 @@ class EvidenceRepository:
             "schedule_gaps": gaps,
         }
 
+    def dimensions(self, evidence_id):
+        """Discover only dimensions actually retained in verified small metric tables."""
+        _, _, _, root = EVIDENCE[evidence_id]
+        point_file = (
+            "final-validation-v1/metrics.parquet"
+            if evidence_id == "validation-2025"
+            else "metrics.parquet"
+        )
+        quantile_file = (
+            "uncertainty-validation-v1/metrics.parquet"
+            if evidence_id == "validation-2025"
+            else "uncertainty-metrics.parquet"
+        )
+        points, point_key = self.read(root + "/" + point_file)
+        quantiles, quantile_key = self.read(root + "/" + quantile_file)
+        mode = "mode" if evidence_id == "validation-2025" else "scoring_mode"
+
+        def values(frame, column):
+            return sorted(frame[column].dropna().unique().tolist())
+
+        population_keys = []
+        if evidence_id != "validation-2025":
+            try:
+                population_key = self.artifacts.key(
+                    "processed", root + "/uncertainty-populations.json"
+                )
+                self.catalog.verify(population_key)
+                population_keys = [population_key]
+            except (KeyError, AppError):
+                pass
+        return {
+            "point_models": values(points, "model_id"),
+            "point_horizons": values(points, "horizon"),
+            "scoring_modes": values(points, mode),
+            "point_aggregations": values(points, "aggregation"),
+            "point_metrics": values(points, "metric"),
+            "uncertainty_aggregations": values(quantiles, "aggregation"),
+            "uncertainty_metrics": [
+                n
+                for n in quantiles.columns
+                if n
+                not in ("aggregation", "group", "sample_count", "zone_count", "undefined_reason")
+            ],
+            "all_finite_crossing_metrics": [
+                "finite_triples",
+                "raw_crossing_count_all_finite",
+                "raw_crossing_rate_all_finite",
+            ]
+            if population_keys
+            else [],
+            "uncertainty_groups": {
+                a: values(quantiles[quantiles.aggregation == a], "group")
+                for a in ("activity", "borough")
+            },
+            "all_finite_crossing_aggregations": ["pooled"] if population_keys else [],
+            "provenance_ids": [point_key, quantile_key, *population_keys],
+        }
+
     def evaluations(self, request):
         version, _, _, root = EVIDENCE[request.evidence_id]
         self.catalog.require("evaluations:" + request.evidence_id)
@@ -224,6 +282,26 @@ class EvidenceRepository:
                 if n
                 not in ("aggregation", "group", "sample_count", "zone_count", "undefined_reason")
             ]
+            population_fields = [
+                "finite_triples",
+                "raw_crossing_count_all_finite",
+                "raw_crossing_rate_all_finite",
+            ]
+            populations = None
+            population_key = None
+            if request.evidence_id != "validation-2025" and request.aggregation == "pooled":
+                path = root + "/uncertainty-populations.json"
+                population_key = self.artifacts.key("processed", path)
+                populations = json.loads(
+                    self.catalog.verify(population_key).read_text(encoding="utf-8")
+                )
+                fields += population_fields
+            if request.metric in population_fields and populations is None:
+                raise AppError(
+                    404,
+                    "evidence_not_recorded",
+                    "All-finite crossing statistics are retained only for A/B pooled evidence.",
+                )
             if request.metric and request.metric not in fields:
                 raise AppError(422, "invalid_request", "Unknown uncertainty metric.")
             rows = []
@@ -242,11 +320,43 @@ class EvidenceRepository:
                     row = {
                         **source,
                         "metric": field,
-                        "value": source[field],
+                        "value": (
+                            {
+                                "finite_triples": populations["finite_triples"],
+                                "raw_crossing_count_all_finite": populations[
+                                    "raw_crossed_finite_triples"
+                                ],
+                                "raw_crossing_rate_all_finite": populations[
+                                    "raw_crossing_rate_all_finite"
+                                ],
+                            }[field]
+                            if field in population_fields
+                            else source[field]
+                        ),
                         "zone_id": int(source["group"])
                         if request.aggregation == "per_zone"
                         else None,
                     }
+                    if field in population_fields:
+                        row.update(
+                            population_id="all_finite_predictions",
+                            population_name="All finite predictions",
+                            sample_count=populations["finite_triples"],
+                            numerator=populations["raw_crossed_finite_triples"],
+                            denominator=populations["finite_triples"],
+                            provenance_id=population_key,
+                        )
+                    elif field in ("raw_crossing_count", "raw_crossing_rate"):
+                        row.update(
+                            population_id="available_target_predictions",
+                            population_name="Available-target predictions",
+                        )
+                        # Macro rates/counts are not pooled sufficient statistics.
+                        if request.aggregation != "macro":
+                            row.update(
+                                numerator=source["raw_crossing_count"],
+                                denominator=source["sample_count"],
+                            )
                     if supplement and field in supplement["metrics"]:
                         row["value"] = supplement["metrics"][field]["value"]
                         row["supplement_provenance_id"] = "validation-supplement"
@@ -276,7 +386,8 @@ class EvidenceRepository:
                         "metric": metric,
                         "value": value,
                         "units": "ratio"
-                        if metric in ("wape", "coverage", "raw_crossing_rate")
+                        if metric
+                        in ("wape", "coverage", "raw_crossing_rate", "raw_crossing_rate_all_finite")
                         else "dimensionless"
                         if metric == "mase"
                         else "count"
@@ -286,6 +397,8 @@ class EvidenceRepository:
                             "scheduled",
                             "interval_available",
                             "raw_crossing_count",
+                            "raw_crossing_count_all_finite",
+                            "finite_triples",
                             "postprocessed_crossing_count",
                         )
                         else "recorded_pickups_per_zone_hour",
@@ -296,7 +409,19 @@ class EvidenceRepository:
                         "excluded_zone_count": 263 - int(zones) if zones is not None else None,
                         "support_id": (
                             f"{request.evidence_id}:h{request.horizon_hours}:{request.scoring_mode}"
+                            + (
+                                f":{request.model_id}"
+                                if request.scoring_mode.endswith("_own")
+                                else ""
+                            )
+                            + (
+                                f":U01:{row['population_id']}:{request.aggregation}:{row.get('group')}"
+                                if row.get("population_id")
+                                else ""
+                            )
                         ),
+                        "population_id": row.get("population_id"),
+                        "population_name": row.get("population_name"),
                         "numerator": row.get("numerator"),
                         "denominator": row.get("denominator"),
                         "training_scale_id": (
@@ -304,7 +429,7 @@ class EvidenceRepository:
                         )
                         if metric == "mase"
                         else None,
-                        "provenance_id": key,
+                        "provenance_id": row.get("provenance_id", key),
                         "supplement_provenance_id": row.get("supplement_provenance_id"),
                     }
                 )
@@ -312,7 +437,7 @@ class EvidenceRepository:
         return result, {
             "row_count": len(result),
             "provenance_ids": sorted(
-                {key}
+                {row["provenance_id"] for row in result}
                 | {
                     row["supplement_provenance_id"]
                     for row in result

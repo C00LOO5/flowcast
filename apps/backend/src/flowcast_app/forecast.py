@@ -10,7 +10,7 @@ from flowcast.forecasting.ml_inference import inference_features, predict, predi
 from flowcast.forecasting.models import BaselineState, calendar_bucket, resolve_fallback
 from flowcast.preprocessing.settings import PreprocessingSettings
 from flowcast_app.config import safe_path
-from flowcast_app.data import END, hour, iso
+from flowcast_app.data import END, bounded, hour, iso
 from flowcast_app.errors import AppError
 from flowcast_app.registry import EARLIEST
 
@@ -123,6 +123,10 @@ class Forecasts:
 
     def compute(self, request):
         origin = hour(request.origin_utc)
+        population = (263 if request.zones.all else 1) * (
+            len(request.model_ids) * len(request.horizons) + int(request.include_uncertainty)
+        )
+        bounded(origin, origin + pd.Timedelta(hours=1), population, self.catalog.settings)
         version = request.model_version
         if origin < EARLIEST[version]:
             raise AppError(

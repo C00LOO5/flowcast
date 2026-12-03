@@ -134,3 +134,15 @@ TD-13 and TD-15 scoped new-interface implementations are verified; original lega
 | TD-19 | Low | Isolated Shapely2.2.0 warns about ops.transform used by the one-off geographical converter. All263 original/derived geometries passed and conversion evidence is retained. Use supported API when creating a future authorized geographical version; do not overwrite v1. | Nonblocking tooling maintenance. |
 | TD-20 | Low | Representative6312-row retained replay measured p95=1.0181s/max1.2340s across30 warm requests, slightly above provisional1s. One targeted profile identifies row/timestamp/finite-value response normalization as the main cost; artifact read is smaller. | Nonblocking disclosed engineering target miss. Revisit only if dashboard use shows material impact; no speculative index/cache rewrite. See [verification021](research/021-phase05-backend-verification.md). |
 | TD-21 | Low | Vite reports MapLibre1077.64kB and selective ECharts542.84kB chunks above its default500kB warning; map worker556.63kB is a separate local asset. Routes/renderers are already lazy and measured local loading is practical. | Nonblocking disclosed dependency/bundle size. Warning retained, not hidden by raising thresholds. Revisit only on measured supported-use regressions or dependency maintenance; no speculative library rewrite. See [verification022](research/022-phase05-frontend-integration-verification.md). |
+
+
+## M05.10 finding dispositions
+
+Owner accepted the independent verdict with targeted remediation: M1/L1–L4 are locally
+corrected and verified. See [independent review023](research/023-phase05-independent-review.md)
+and [remediation024](research/024-phase05-targeted-remediation.md).
+387 combined tests/92.82% coverage (unchanged90% gate),327 scientific tests,24 frontend tests
+and eight browser tests pass. No new fits; ledger55/55, protected182 files unchanged.
+Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
+No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
+TD13/15/17 identity checks are preserved. No unrelated debt remediation.

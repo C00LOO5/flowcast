@@ -475,3 +475,44 @@ The invalid-origin409 example above applies to a full-2025 request at
 `2025-12-31T23:00:00Z`. Adding an `issued_at` field instead yields422 unknown-field
 validation; it cannot change the gate. A missing count is neither this error nor a model
 failure. On-demand predictions with no future actual remain valid predictions.
+
+
+## M05.10 targeted contract corrections
+
+`GET /api/v1/catalog` rejects every query parameter with422 invalid_request. Its typed
+CatalogData/model_versions expose nullable fit_start_utc/fit_end_utc (exclusive) and
+selection_available_at_utc, plus provenance_id, from verified accepted model metadata.
+Missing/invalid source metadata stays null rather than receiving invented cutoffs.
+Each evidence record includes nullable evaluation_dimensions discovered from verified
+metric artifacts: point models/horizons/scoring modes/aggregations/metrics, uncertainty
+aggregations/metric fields, stored activity/borough groups and provenance IDs.
+all_finite_crossing_aggregations lists pooled only where the explicit A/B population
+artifact is present; no validation/group/macro sufficient statistics are inferred.
+Catalog discovery runs under bounded read admission off the event loop.
+
+MetricRow adds nullable population_id/population_name. Existing U01 raw_crossing_count
+and raw_crossing_rate retain available-target values and are explicitly labelled
+available_target_predictions. Numerator/denominator are the retained crossing count and
+sample_count for pooled/per-zone/stored groups; macro cells retain null sufficient
+statistics. A/B pooled additionally supports finite_triples,
+raw_crossing_count_all_finite and raw_crossing_rate_all_finite read from verified
+uncertainty-populations.json, labelled all_finite_predictions. Exact rates are never
+recomputed or rounded in the API. Unsupported all-finite dimensions return404
+ evidence_not_recorded; unknown metrics remain422. Source hashes are available through
+provenance IDs. Count/rate rows identify the crossing numerator and population denominator;
+finite_triples reports its retained count as value. Undefined values/reasons stay unchanged.
+Crossing supports include U01, population, aggregation and group so coincident B counts
+never imply identical populations. Point own supports append model_id; common supports
+remain shared across models. No metric values or frozen publications change.
+
+Forecast preflight counts response rows as zones × (point_models × horizons + h1 interval
+triples when requested). An interval triple is one UncertaintyRow, not three response rows.
+Apply configured row_limit before capability/model/context work; oversized requests return
+422 query_population_exceeded with requested_rows and limit. Defaults remain unchanged.
+
+Mixed-horizon replay may be submitted if any requested horizon is eligible within its
+retained origin range. UI upper bound uses the latest eligible end, not the earliest.
+Single-horizon controls retain that horizon's bound; computed-origin rules are unchanged.
+Typed Meta.schedule_gaps records model, horizon, origin interval and reason. A boundary gap
+has no fabricated PointRow/value. UI displays gaps explicitly even when other horizons
+succeed; the selected issuance marker is independent of the last retained rolling point.

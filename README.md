@@ -5,13 +5,15 @@
 
 Phase 04 is accepted and administratively closed. Checkpoint B is locally accepted;
 authorized Checkpoint C (M05.6–M05.9) is locally implemented on `development/phase-05`.
-M05.10 and owner final acceptance remain pending. The
+M05.10 targeted remediation is locally verified; hosted CI and owner final acceptance remain pending. The
 [application specification](docs/application-specification.md),
 [API specification](docs/api-specification.md), [milestone plan](docs/plans/phase-05.md)
 and ADRs [020](docs/decisions/020-application-architecture-and-dependency-isolation.md)–
 [023](docs/decisions/023-frontend-geography-and-local-deployment.md) govern implementation.
 See the [operator guide](apps/backend/README.md), [frontend guide](apps/frontend/README.md)
 and [Checkpoint C verification](docs/research/022-phase05-frontend-integration-verification.md).
+See [independent review](docs/research/023-phase05-independent-review.md) and
+[targeted remediation](docs/research/024-phase05-targeted-remediation.md) for the five accepted findings and their dispositions.
 
 The approved local stack is FastAPI/Pydantic/Uvicorn with React/TypeScript/Vite,
 MapLibre GL JS and Apache ECharts, reusing DuckDB/Parquet and fitted FlowCast models.
