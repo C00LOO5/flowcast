@@ -1,8 +1,8 @@
 # FlowCast application specification
 
 **Version:** 1.0, M05.1, 2026-12-03. **Status:** Accepted at checkpoint A.
-Checkpoint B backend implementation is authorized; M05.2/M05.3 completed locally and
-M05.4/M05.5 are in progress. Historical prospective instructions below retain their
+Checkpoint B backend M05.2–M05.5 is locally complete; owner acceptance is pending.
+Frontend Checkpoint C remains unauthorized. Historical prospective instructions retain their
 original milestone context; current authority is recorded in the Phase05 plan.
 
 This document owns product behavior, scientific serving and artifact lifecycle.
@@ -384,7 +384,9 @@ The 16 GB machine is owner-supplied context. Measured onboarding storage: origin
 bytes. These are compressed disk sizes, not RAM. A 672×263 float64 values array plus
 three bool masks occupies 1,944,096 bytes before index/frame/features/copies. All-zone
 history, Arrow/pandas conversions and native booster memory are additional. Runtime
-latency/RSS have not been benchmarked for this application.
+latency/RSS measurements are now recorded in
+[verification021](research/021-phase05-backend-verification.md); compressed disk sizes
+remain distinct from measured memory.
 
 Provisional engineering targets: warm query/replay p95 <=1s; warm primary all-zone
 single-origin h1 inference p95 <=3s; cold default readiness <=30s; representative process
@@ -465,9 +467,12 @@ navigation, map/list/chart linking, explicit submit, offline assets and displaye
 avoid full-library snapshots or implementation-mirroring tests. Browser tooling choice
 (e.g. Playwright) and exact versions are checkpoint C implementation choices.
 
-## 10. Later local operator procedure (commands are planned interfaces)
+## 10. Local operator procedure and later frontend integration
 
-M05.9 must deliver and verify these procedures on Windows/Ubuntu; they do not exist yet:
+The backend install/import/verify/start/stop procedures now exist in the
+[operator guide](../apps/backend/README.md), with local Windows evidence in
+[verification021](research/021-phase05-backend-verification.md). Native Ubuntu/hosted
+checks remain pending. M05.9 must deliver the complete frontend procedure below:
 
 1. Clone the accepted checkout; verify exact root-lock bytes, Python3.12 and pinned Node24.
 2. Import local owner-provided artifacts using the catalog procedure; report optional gaps.

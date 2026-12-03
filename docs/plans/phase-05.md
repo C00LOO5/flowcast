@@ -1,7 +1,8 @@
 # Phase 05: API and dashboard development
 
-**Date:** 2026-12-03. **Status:** Onboarding accepted; M05.1 architecture/documentation
-authorized and prepared for checkpoint A review. Implementation remains unauthorized.
+**Date:** 2026-12-03. **Status:** Checkpoint A accepted. Owner authorized backend
+Checkpoint B, M05.2–M05.5; local implementation and verification recorded below.
+Checkpoint C/frontend remains unauthorized.
 
 ## Authority and fixed baseline
 
@@ -9,9 +10,9 @@ The owner accepted the read-only onboarding report and approved the application 
 three product views, model/temporal contracts, dependency isolation, offline map direction,
 native loopback deployment and initial bounds. Starting state was verified clean `main`
 at `69d0bc205f6e36c104905e305be6d16610986124`. Work is on `development/phase-05`.
-Current authority permits only specifications, documentation, branch creation and a
-descriptive local milestone commit. No push/merge, implementation, dependency install,
-checkout correction, geometry download, training or publication regeneration.
+Current authority permits sequential backend implementation, isolated dependencies,
+scoped root-lock correction, official geographical acquisition, local verification and
+milestone commits. No push/merge, frontend, training or scientific publication regeneration.
 
 Phase04 is formally accepted/closed. Preserve ML03 Poisson/F04/B05, both fitted versions,
 all scientific evidence, TD13/15 behavior and the **55/55 completed** experimental ledger.
@@ -25,8 +26,8 @@ Source of truth: [application specification](../application-specification.md),
 
 ## Milestones and acceptance
 
-Every milestone below has its own bounded scope. Later rows describe proposed authorized
-execution blocks, not present implementation permission. Resources and verification in
+Every milestone below has its own bounded scope. Rows beyond M05.5 describe future
+execution blocks requiring owner authorization. Resources and verification in
 the common rules apply to every implementation row in addition to row-specific details.
 
 | Milestone | Scope and deliverables | Dependencies | Acceptance and verification | Resource constraints and explicit exclusions |
@@ -180,3 +181,40 @@ unchanged90% gate passed, Ruff lint and199-file formatting passed. The prior89.7
 run remains recorded. Catalog generation is byte-idempotent, identity
 b3e68de594df97e0f11117e4546de4ac79910bb4279b654abd9ee2f760228608.
 M05.4 is locally complete; M05.5 bounded parity/performance verification follows.
+
+## M05.5 final local verification and Checkpoint B completion, 2026-12-03
+
+M05.2–M05.5 completed sequentially under owner authority. Milestone commits:
+M05.2 bb30093, M05.3 b5ffab6, M05.4 7d4a4c2; the M05.5 commit identity is supplied
+in the handoff. [Verification021](../research/021-phase05-backend-verification.md)
+records exact commands, populations, failures, qualifications and results.
+
+Final standalone scientific regression327 passed/171.23s/93.08% combined coverage;
+scientific+backend375 passed/234.47s/92.95%, application subset92.52%. Unchanged90%
+gate passes. Ruff lint/206-file formatting, offline backend/GIS locks, local links,
+JSON examples and protected identities pass. Added Windows/Ubuntu synthetic backend
+CI steps without triggering hosted execution. A new CLI test basename collision was
+corrected before the successful final run; failed evidence remains retained.
+
+Bounded parity covers63120 point rows and1578 independent interval triples across six
+A/B origins, both versions, all263 zones/all models/all point horizons, cross-year/DST
+and789 fallback rows. Maximum difference0.0 (statistical exact, ML1e-6 tolerance).
+No scientific benchmark population, fitting or accepted publication was regenerated.
+
+Five fresh-process starts median8.459s/max10.560s (OS cache uncontrolled). Thirty warm
+requests per population after three excluded warmups: primary h1 all-zone p951.130s,
+U01 option2.517s, four-horizon ML03+B052.331s;24h observation0.641s/replay1.018s.
+Replay slightly misses provisional1s; TD20 documents response normalization cost and
+practical impact. No speculative optimization. Actual peak worker RSS901111808 bytes,
+eight cached bundles,323 hits/8 misses, sampled spill0. Health during inference200 in
+3.36ms; overlapping read429; two reads200/200 and third429; oversized query422.
+
+All182 protected files,300 catalog files,30 bundles and accepted anchor identities
+verified. TD17 locally resolved Windows, Ubuntu/hosted pending; TD13/15 unchanged,
+TD14/16 correction deferred; supplement served without changing original null fields.
+No training, frontend, push/merge, hosted CI or independent review. Updated
+[storage inventory](phase-05-storage-retention.md): no deletion; owner approval required
+for27 exact synthetic/cache candidates totalling91661879 bytes. The local
+[operator guide](../../apps/backend/README.md) provides install/import/verify/start/stop.
+
+Checkpoint B is ready for owner review. Stop; M05.6–M05.9 requires Checkpoint C authority.

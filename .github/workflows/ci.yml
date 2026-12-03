@@ -45,3 +45,13 @@ jobs:
 
       - name: Run tests with coverage
         run: uv run pytest --cov --cov-report=term-missing
+
+      - name: Install isolated backend dependencies
+        run: uv sync --project apps/backend --locked
+
+      - name: Verify scientific and backend contracts with combined coverage
+        run: >-
+          uv run --project apps/backend --locked python -B -m pytest
+          tests apps/backend/tests --cov=flowcast --cov=flowcast_app --cov-branch
+          --cov-fail-under=90 --cov-report=term-missing
+          --basetemp=data/tmp/ci-backend -o cache_dir=data/tmp/ci-backend-cache

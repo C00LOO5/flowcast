@@ -25,6 +25,7 @@ class Settings(BaseModel):
     read_concurrency: int = Field(default=2, ge=1, le=2)
     row_limit: int = Field(default=50000, ge=1, le=50000)
     hourly_hours: int = Field(default=744, ge=1, le=744)
+    operation_budget_seconds: float = Field(default=60, gt=0, le=300)
     default_version: Literal["full-2025", "original-2025-jan-aug"] = "full-2025"
 
     @model_validator(mode="after")

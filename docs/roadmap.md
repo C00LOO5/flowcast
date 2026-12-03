@@ -9,7 +9,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 02 | Data engineering and reproducible preprocessing | Complete. M02.1â€“M02.10 accepted on 2026-12-01 following targeted verification and successful Windows/Ubuntu CI. |
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
-| 05 | Prediction API, visualization, and analytical dashboard | Onboarding accepted; M05.1 architecture/specifications prepared for checkpoint A acceptance. Implementation not authorized. |
+| 05 | Prediction API, visualization, and analytical dashboard | Checkpoint A accepted; authorized backend M05.2–M05.5 locally implemented and verified. Frontend/integration Checkpoint C awaits owner authorization. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Directional |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
@@ -22,12 +22,13 @@ See the [Phase 02 execution plan](plans/phase-02.md), [development log](developm
 
 ## Phase 05 current authority
 
-The owner accepted onboarding and approved the application stack, three views and bounded
-local serving direction. M05.1 produces the [application specification](application-specification.md),
+The owner accepted Checkpoint A and authorized sequential backend Checkpoint B.
+M05.1 produced the [application specification](application-specification.md),
 [API specification](api-specification.md), [Phase 05 plan](plans/phase-05.md) and ADRs020–023.
-This current planning status supersedes the earlier closure checkpoint's “Phase05 has not
-started” statement: architecture documentation has started, implementation has not.
-Checkpoint A acceptance precedes separately authorized M05.2–M05.5 backend work;
-M05.6–M05.9 frontend/integration and M05.10 final verification have later gates.
+This status supersedes earlier closure descriptions. M05.2–M05.5 deliver the local backend;
+see [verification021](research/021-phase05-backend-verification.md) and the
+[operator guide](../apps/backend/README.md). M05.6–M05.9 frontend/integration and M05.10
+final verification have later owner gates. No hosted CI or independent Phase05 review
+has been initiated during Checkpoint B.
 Preserve accepted Phase04 artifacts and55/55 fits; containers remain deferred,
 streaming/MLOps stays Phase06 and decision optimization stays Phase07.

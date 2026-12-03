@@ -1,5 +1,48 @@
 # FlowCast development log
 
+## 2026-12-03 - M05.5 and local Checkpoint B completion
+
+Owner-authorized M05.2–M05.5 completed sequentially on development/phase-05. Previous
+local milestone commits bb30093/b5ffab6/7d4a4c2 establish isolated dependencies and
+verified artifacts, historical/geographical access, then causal forecast/evidence HTTP.
+M05.5 adds bounded parity/performance harnesses, CLI JSON configuration and verify exit
+status, soft operation-budget reporting, meaningful tests, CI design and operator guide.
+The [verification report021](research/021-phase05-backend-verification.md) is the
+consolidated evidence; [retention inventory](plans/phase-05-storage-retention.md) lists
+exact bytes/candidates without deleting anything.
+
+Final scientific327 tests passed/171.23s/93.08% combined statement+branch coverage;
+combined scientific+backend375 passed/234.47s/92.95%, application subset92.52%.
+Ruff lint and206-file formatting pass; offline backend/geography lock checks pass.
+First combined collection failed on duplicate test_cli basename; renamed only the new
+application test module, reran successfully. Sandbox uv cache persistence failed;
+permissioned offline check succeeded without lock regeneration. Known Starlette warning
+remains visible. Source/tests/root dependencies unchanged against accepted main.
+
+Retained-row parity: six A/B origins, both versions,263 zones,10 point models×4 horizons,
+63120 point rows,1578 U01 triples/4734 raw quantiles,789 fallback rows; max absolute
+difference0.0. No fits or full scientific benchmark regeneration. First verifier spent
+excessive time rechecking provenance per row; trace isolated harness path/stat repetition,
+then unique-provenance checking completed. Accepted forecasting code stayed unchanged.
+
+Native HTTP performance: five cold-process starts median8.459s/max10.560s, OS cache not
+controlled;30 warm samples each after three warmups. ML03 h1 p951.130s, U01 option2.517s,
+multi-horizon ML03+B052.331s; observation0.641s/replay1.018s. Slight replay target miss
+recorded TD20; one targeted profile identified response normalization cost, no optimization
+loop. Peak actual worker RSS901111808 bytes; cache8,323 hits/8 misses, sampled spill0.
+Health200 in3.36ms during heavy work, read429; two reads200/200, third429. Initial two
+benchmark startup attempts timed out; tracing located inherited stdin/Git subprocess
+stall in the harness. File-based harness stop signaling and DEVNULL stdin resolved it,
+preserving all strict scientific checks and failed logs. Diagnostic server stopped.
+
+Final actual-artifact HTTP smoke passes all ten endpoints plus geometry304 and invalid
+origin409; default readiness and all43 capabilities ready. All182 protected files,
+300 catalog identities and30 bundles verify; original freeze/generalization/review
+anchors unchanged. TD13/15 preserved, TD14/16 deferred, TD17 locally Windows resolved
+with Ubuntu/hosted pending. No scientific experiments added; ledger55/55. No frontend,
+independent review, hosted run, push/merge, distribution or deletion. Stop at B for owner
+review and Checkpoint C authorization.
+
 ## M05.3 historical and geographical access, 2026-12-03
 
 Implemented bounded projected DuckDB reads, exact UTC/mask validation, cross-year origin

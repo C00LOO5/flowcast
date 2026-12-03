@@ -15,15 +15,18 @@ def main():
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--source-workspace", type=Path)
     parser.add_argument("--catalog", type=Path)
+    parser.add_argument("--config", type=Path)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    settings = Settings(
-        **{
+    values = json.loads(args.config.read_text(encoding="utf-8")) if args.config else {}
+    values.update(
+        {
             k: v
             for k, v in {"workspace": args.workspace, "catalog_path": args.catalog}.items()
             if v is not None
         }
     )
+    settings = Settings.model_validate(values)
     if args.command == "serve":
         import uvicorn
 
@@ -45,7 +48,8 @@ def main():
             result = {"catalog_sha256": catalog.identity, **services.readiness()}
             services.close()
         print(json.dumps(result, indent=2))
+        return 0 if args.command == "import" or result.get("status") == "ready" else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

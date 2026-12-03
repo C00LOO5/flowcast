@@ -315,3 +315,11 @@ def test_internal_failure_response_has_no_path(service, monkeypatch):
     ) as c:
         response = c.post("/api/v1/forecasts", json=body())
         assert response.status_code == 500 and "private" not in response.text
+
+
+def test_soft_budget_reports_after_work_and_releases_gate(client, service):
+    service.settings = service.settings.model_copy(update={"operation_budget_seconds": 1e-9})
+    response = client.post("/api/v1/forecasts", json=body())
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "resource_limit_exceeded"
+    assert not service.resources.inference

@@ -49,3 +49,13 @@ engineering targets to measure, not scientific gates or existing performance cla
 DuckDB's memory limit is not a process cap; sampled RSS/spill may miss peaks. Single
 row-group artifacts may limit filter efficiency. Optimize only demonstrated supported-use
 problems. Severe resource infeasibility requires owner direction, not model replacement.
+
+## Checkpoint B implementation record
+
+Application work runs in bounded worker threads; health bypasses admission. The configurable
+default60s operation budget returns503 after an over-budget native operation completes.
+This is a soft response budget, not native cancellation. Admission remains held until
+completion. DuckDB spill is monitored every50ms with interruption above the shared limit.
+The model cache is bounded at eight bundles, and all horizons execute sequentially.
+Actual measurements and remaining limitations are in
+[verification021](../research/021-phase05-backend-verification.md).

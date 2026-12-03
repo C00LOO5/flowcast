@@ -138,10 +138,19 @@ def create_app(settings=None, services=None):
         services = svc()
 
         def execute():
+            began = perf_counter()
             try:
                 data, meta = operation(services)
             except (OSError, ValueError, KeyError) as exc:
                 raise unavailable("inference" if heavy else "historical_access") from exc
+            elapsed = perf_counter() - began
+            if elapsed > services.settings.operation_budget_seconds:
+                raise AppError(
+                    503,
+                    "resource_limit_exceeded",
+                    "Operation exceeded its soft elapsed-time budget after native work completed.",
+                    limit_seconds=services.settings.operation_budget_seconds,
+                )
             result = envelope(request, mode, data, meta, kind)
             return Response(result.model_dump_json(), media_type="application/json")
 
