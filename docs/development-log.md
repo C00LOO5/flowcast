@@ -685,3 +685,13 @@ and eight browser tests pass. No new fits; ledger55/55, protected182 files uncha
 Hosted CI on development/phase-05 PR to main and formal owner acceptance remain required.
 No merge, closure, cleanup or Phase06 is authorized. TD14/16/20/21 remain deferred;
 TD13/15/17 identity checks are preserved. No unrelated debt remediation.
+
+
+### 2026-12-03 — Hosted Windows frontend checkout correction
+
+First PR5 run47176358927: Ubuntu fully passed. Windows327 scientific/387 combined tests
+and coverage gates passed, then Prettier rejected CRLF frontend checkouts. Added only
+/apps/frontend/** text=auto eol=lf, preserving exact-root /uv.lock -text. Synthetic
+core.autocrlf=true frontend/root-lock checkout and local formatter verification pass.
+Original CI failure/logs remain retained; no dependency/scientific/test-threshold change.
+The corrected PR head is resubmitted to both platform jobs before owner acceptance.

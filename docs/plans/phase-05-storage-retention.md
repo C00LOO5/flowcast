@@ -236,3 +236,9 @@ Read-only git count-objects reports3 temporary garbage objects,713760KiB, at
 from every ordinary cleanup list. No Git object was removed and no destructive Git
 maintenance was run. Recheck exact paths, sizes and process idleness before any later
 owner-approved cleanup.
+
+
+Hosted first-run logs/status and LF-checkout proof are retained under the remediation root.
+data/tmp/m0510-frontend-checkout contains the isolated synthetic Git checkout reproduction;
+it is retained, not an ordinary approved cleanup candidate. No temporary Git objects or
+other artifacts were deleted. Later hosted job logs increase the earlier snapshot size.

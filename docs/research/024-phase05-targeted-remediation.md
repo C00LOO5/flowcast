@@ -120,3 +120,21 @@ links and nine JSON examples parse. Ruff215-file formatting/lint and generated c
 checks pass. Offline backend/geography lock checks resolve51/6 packages with no lock
 changes. The initial uv sandbox cache permission failure was resolved using an isolated
 workspace UV_CACHE_DIR; it did not require dependency changes or weakened checks.
+
+
+### First hosted run and bounded checkout correction
+
+PR5 submitted2208d76; run https://github.com/C00LOO5/flowcast/actions/runs/47176358927.
+Ubuntu passed327 scientific tests/92.24% coverage and387 combined/92.52%, frontend24 tests,
+build and eight browser tests. Windows passed327/93.12% and387/93.17%, then failed frontend
+Prettier: Git's native CRLF checkout conflicted with the existing LF formatter policy in37
+files. Dependencies, scientific checks and backend gates passed; this was a checkout issue.
+Retained first-run job logs/status are ci-2208d76-{windows,ubuntu}.log and hosted-ci-2208d76.json.
+
+Bounded correction: .gitattributes adds only /apps/frontend/** text=auto eol=lf, preserving
+/uv.lock -text and every scientific lock/source identity. No formatter rule, threshold,
+dependency or test was weakened. Synthetic Git core.autocrlf=true checkout verifies all
+tracked frontend files and accepted root-lock exact bytes; frontend formatting passes.
+The initial fixture wrongly also expected LF for .gitattributes itself (outside the scoped
+rule); correcting that assertion preserved normal checkout behavior for other files.
+Subsequent exact-head CI outcomes are retained in hosted-ci.json and reported in the PR/handoff.
