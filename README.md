@@ -3,17 +3,17 @@
 
 ## Phase 05 local application
 
-Phase 04 is accepted and administratively closed. Checkpoint B is locally accepted;
-authorized Checkpoint C (M05.6–M05.9) is locally implemented on `development/phase-05`.
-M05.10 targeted remediation is locally verified; hosted CI and owner final acceptance remain pending. The
-[application specification](docs/application-specification.md),
-[API specification](docs/api-specification.md), [milestone plan](docs/plans/phase-05.md)
-and ADRs [020](docs/decisions/020-application-architecture-and-dependency-isolation.md)–
-[023](docs/decisions/023-frontend-geography-and-local-deployment.md) govern implementation.
-See the [operator guide](apps/backend/README.md), [frontend guide](apps/frontend/README.md)
-and [Checkpoint C verification](docs/research/022-phase05-frontend-integration-verification.md).
-See [independent review](docs/research/023-phase05-independent-review.md) and
-[targeted remediation](docs/research/024-phase05-targeted-remediation.md) for the five accepted findings and their dispositions.
+Phase 04 is accepted and administratively closed. The owner formally accepted all
+Phase 05 milestones, including M05.10. Administrative closure is pending regular PR5
+merge, exact-head/merged-main CI and verified storage retention.
+See [formal acceptance025](docs/research/025-phase05-formal-acceptance.md),
+[independent review023](docs/research/023-phase05-independent-review.md),
+[remediation024](docs/research/024-phase05-targeted-remediation.md) and the
+[retention inventory](docs/plans/phase-05-storage-retention.md).
+The [application specification](docs/application-specification.md),
+[API specification](docs/api-specification.md), [plan](docs/plans/phase-05.md) and ADRs020–023
+remain authoritative. [Backend operator guide](apps/backend/README.md) and
+[frontend guide](apps/frontend/README.md) describe local setup.
 
 The approved local stack is FastAPI/Pydantic/Uvicorn with React/TypeScript/Vite,
 MapLibre GL JS and Apache ECharts, reusing DuckDB/Parquet and fitted FlowCast models.
@@ -25,7 +25,7 @@ remain separate from the Poisson estimator. All 55 experimental fits remain cons
 The ten-endpoint backend uses a separate dependency lock, verified local artifact catalog,
 bounded causal inference and locally acquired authoritative taxi-zone geometry. TD-17's
 exact-lock checkout correction is locally verified on Windows; hosted Ubuntu/Windows
-evidence remains pending. Fresh-clone use requires owner-provided accepted artifacts;
+checkout and regression evidence is recorded in report025. Fresh-clone use requires owner-provided accepted artifacts;
 no training fallback or external redistribution is authorized. The three views use the
 compiled frontend from the same loopback origin as the API, with one backend worker.
 Runtime maps/charts/fonts require no external service.

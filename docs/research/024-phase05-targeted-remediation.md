@@ -138,3 +138,9 @@ tracked frontend files and accepted root-lock exact bytes; frontend formatting p
 The initial fixture wrongly also expected LF for .gitattributes itself (outside the scoped
 rule); correcting that assertion preserved normal checkout behavior for other files.
 Subsequent exact-head CI outcomes are retained in hosted-ci.json and reported in the PR/handoff.
+
+
+Owner formally accepted M05.10 and all Phase05 milestones after corrected run47178090836
+succeeded on both platforms at1a1dc5897bf2133d15d7fb55c57f9ee339fd4dd4. See
+[acceptance025](025-phase05-formal-acceptance.md) for the current decision and pending
+administrative merge/CI/retention steps. Earlier pending-authority statements are historical.

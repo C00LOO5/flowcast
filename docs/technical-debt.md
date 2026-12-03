@@ -1,5 +1,17 @@
 # FlowCast technical debt
 
+## Current formal acceptance status — 2026-12-03
+
+The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
+[Formal acceptance025](research/025-phase05-formal-acceptance.md) records the decision, exact evidence, known limitations
+and boundaries. Administrative closure remains pending regular PR5 merge, new exact-head
+and merged-main hosted CI, verified approved-only cleanup and final synchronized main.
+The development branch/history, scientific identities and55/55 ledger are preserved.
+No additional audit, dependency/scientific change or Phase06 work is authorized.
+Earlier milestone authority/status entries below are historical records superseded by
+this owner decision; they do not restrict the explicitly authorized merge/closure work.
+
+
 ## M05.2 local checkout correction
 
 TD-17 is locally resolved on Windows: exact-root -text policy, accepted Git/working/freeze

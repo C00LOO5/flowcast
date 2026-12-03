@@ -695,3 +695,16 @@ and coverage gates passed, then Prettier rejected CRLF frontend checkouts. Added
 core.autocrlf=true frontend/root-lock checkout and local formatter verification pass.
 Original CI failure/logs remain retained; no dependency/scientific/test-threshold change.
 The corrected PR head is resubmitted to both platform jobs before owner acceptance.
+
+
+## 2026-12-03 — Phase05 formal acceptance
+
+Owner formally accepted M05.1–M05.10 after one independent review, targeted M1/L1–L4
+remediation and successful hosted run47178090836 at1a1dc58. Starting checkout/remote PR5
+are verified clean/synchronized against main69d0bc2. New verification-only checks confirm
+182 protected files,300 catalog entries, review/remediation manifest members, geometry,
+freeze/generalization/Phase04 review anchors and55/55 ledger unchanged.
+[Acceptance025](research/025-phase05-formal-acceptance.md) records accepted functionality,
+scientific qualifications, historical versus new evidence and deferred debt. M05.10 is
+accepted/complete; administrative closure waits for authorized merge, final CI and
+approved-only retention checks. No extra audit, fit, benchmark or Phase06 work.

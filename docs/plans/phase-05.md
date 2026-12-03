@@ -1,5 +1,17 @@
 # Phase 05: API and dashboard development
 
+## Current formal acceptance status — 2026-12-03
+
+The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
+[Formal acceptance025](../research/025-phase05-formal-acceptance.md) records the decision, exact evidence, known limitations
+and boundaries. Administrative closure remains pending regular PR5 merge, new exact-head
+and merged-main hosted CI, verified approved-only cleanup and final synchronized main.
+The development branch/history, scientific identities and55/55 ledger are preserved.
+No additional audit, dependency/scientific change or Phase06 work is authorized.
+Earlier milestone authority/status entries below are historical records superseded by
+this owner decision; they do not restrict the explicitly authorized merge/closure work.
+
+
 **Date:** 2026-12-03. **Status:** Checkpoint A accepted. Owner authorized backend
 Checkpoint B, M05.2–M05.5; local implementation and verification recorded below.
 Checkpoint B is locally accepted. The owner authorized sequential M05.6–M05.9
