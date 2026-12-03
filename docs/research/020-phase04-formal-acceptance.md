@@ -1,6 +1,6 @@
 # Phase 04 formal acceptance
 
-**Date:** 2026-12-03 (Europe/Berlin). **Status:** Phase 04 and M04.10 formally accepted by the owner. Scientific and implementation work is complete. Merge and the exact authorized cleanup remain administrative closure actions; their actual outcomes will be recorded after execution. Phase 05 has not started.
+**Date:** 2026-12-03 (Europe/Berlin). **Status:** Phase 04 and M04.10 formally accepted by the owner. Scientific/implementation work, regular PR3 merge, merged-main verification and the exact authorized cleanup are complete. Actual outcomes are recorded below; final documentation follows normal PR/CI safeguards. Phase 05 has not started.
 
 ## Acceptance and milestone completion
 
@@ -74,3 +74,15 @@ TD-13 retains explicitly versioned exact-byte/CRLF-normalized identities without
 The owner formally accepts Phase04 and M04.10 now. A closure commit must pass both hosted jobs on its final PR revision before a regular two-parent PR3 merge. Verify synchronized clean local/origin main and merged-main CI before cleanup. The exact cleanup authority is `data/processed/phase04-review-retention-v1/inventory.json`: **77 roots /273,830,595 logical bytes**. Revalidate each path/population, skip material discrepancies, confirm idle processes, protect links and retain pre/post protected-artifact hashes. Actual cleanup counts/sizes must be recorded afterward in the [storage record](../plans/phase-04-storage-retention.md) and [development log](../development-log.md), through a normal follow-up branch/PR/CI if needed.
 
 No branch deletion, history rewriting, Git garbage collection, broad cleanup, additional independent audit, ML experiment or Phase05 implementation is authorized. Stop after closure and await owner authorization.
+
+## Executed merge and cleanup outcomes
+
+Closure commit `07827c2a7641482192a1fa2803a701f7973cf63f` passed [final PR3 CI47017118870](https://github.com/C00LOO5/flowcast/actions/runs/47017118870): Windows327 tests/155.88s/93.12% combined coverage, Ubuntu327/93.15s/92.24%; Ruff passed on both. PR3 merged with regular two-parent commit `50e0872c400b3959382723d83f6cf641ddc40914`, parents97b553b3 and07827c2a. Local main synchronized cleanly with origin/main; development/phase-04 and full milestone history were preserved. No squash, rebase or branch deletion.
+
+[Merged-main CI47017721549](https://github.com/C00LOO5/flowcast/actions/runs/47017721549) passed Windows327/165.40s/93.12% and Ubuntu327/65.43s/92.24%, Ruff passed. These subsequent hosted runs remain distinct from the original owner-accepted run and independent scientific checks. The unchanged90% gate passed throughout; no CI remediation or coverage changes occurred.
+
+After that successful merged-main verification, exact-authority cleanup removed **77 roots, zero skips,273,830,595 logical bytes**. Workspace measured6,252,876,886 bytes immediately before and5,979,046,291 after, matching the removed-byte sum. All2,551 protected file hashes and165 retained link targets matched; all three supplied anchors remained unchanged.950 links/junctions within approved roots were unlinked without following targets. Superseded StageA metadata copies, original raw/reference/canonical publications, required scientific/model/reviewer/supplement/hosted evidence, environment and Git were preserved. No extra root, cache outside the inventory or Git garbage was removed.
+
+See the [actual storage record](../plans/phase-04-storage-retention.md) for precise measurement semantics, paths and hashes. Required cleanup evidence is `data/processed/phase04-closure-v1/cleanup/`; outcomes SHA-256 `a218ea910fb280b1a3abdd6aa28cf7045bf27ac34e1be909fadaa03c29fb4d22`, completion manifest `bc5cca633265cc0befde884747e641511097c07c16836237a828fe44b2305fe3`. Actual-outcome documentation is being published through a normal follow-up branch/PR/hosted-CI process; subsequent final-main revision/check records are retained under `phase04-closure-v1` rather than claiming that a prior run validates a later commit.
+
+Phase04/M04.10 are accepted and complete, with merge and authorized cleanup executed. Outstanding TD-14/TD-16 deferrals and TD-13/TD-15 support scope remain unchanged. No additional experimental fits, benchmark reruns, independent audit or Phase05 work occurred.

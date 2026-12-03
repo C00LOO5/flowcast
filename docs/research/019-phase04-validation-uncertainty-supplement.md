@@ -1,6 +1,6 @@
 # Supplementary validation macro quantile pinball summary
 
-**Formal acceptance,2026-12-03:** the owner accepted all Phase04 milestones including M04.10 after successful independent review, supplementary reporting and hosted Windows/Ubuntu run46993581521 at6d64a25. See [acceptance020](020-phase04-formal-acceptance.md). This supersedes historical pending-acceptance statements below; original scientific evidence remains unchanged. Merge/exact cleanup are administrative closure actions. TD-16 implementation correction remains deferred; Phase05 has not started.
+**Formal acceptance,2026-12-03:** the owner accepted all Phase04 milestones including M04.10 after successful independent review, supplementary reporting and hosted Windows/Ubuntu run46993581521 at6d64a25. See [acceptance020](020-phase04-formal-acceptance.md). This supersedes historical pending-acceptance statements below; original scientific evidence remains unchanged. PR3 regular merge, merged-main CI and exact77-root cleanup are complete; report020 records actual outcomes. TD-16 implementation correction remains deferred; Phase05 has not started.
 
 **Date:** 2026-12-03 (Europe/Berlin). **Status:** reporting-only supplementation for independent review Low finding TD-16. This is an implementation-session calculation, separate from the independent reviewer calculations. No model was fitted, selected or calibrated.
 

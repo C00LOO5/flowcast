@@ -1,8 +1,10 @@
 # Phase 04: Machine learning forecasting and uncertainty
 
+**Executed administrative closure:** PR3 merged at50e0872 after final-revision Windows/Ubuntu run47017118870 passed. Merged-main run47017721549 passed. All77 authorized roots were removed, zero skipped;273,830,595 logical bytes recovered.2,551 protected file hashes and165 link targets remained unchanged; all three anchors match. Actual measurements and provenance are in [acceptance020](../research/020-phase04-formal-acceptance.md) and the storage record. Historical pending-action descriptions below are superseded. No new experiments or Phase05 work.
+
 **Formal owner acceptance,2026-12-03:** [report020](../research/020-phase04-formal-acceptance.md) records accepted independent review, supplementary Low reporting evidence and hosted run46993581521 (Windows327/90.75s/93.04%; Ubuntu327/86.75s/92.24%; Ruff passed,90% gate unchanged). This supersedes historical pending-acceptance/no-merge/no-cleanup statements below. Closure permits a regular two-parent merge after final-revision CI and only the inventoried77-root cleanup after merged-main verification. Preserve all frozen evidence;55/55 fits exhausted. TD-13/TD-15 scope unchanged; TD-14/TD-16 remain deferred. No Phase05 work.
 
-**Status:** All milestones M04.1-M04.10 and Stages A/B/C formally accepted; Phase04 scientific/implementation work complete. Final-revision merge and exact authorized cleanup remain administrative closure actions. Phase05 has not started.
+**Status:** All milestones M04.1-M04.10 and Stages A/B/C formally accepted; Phase04 scientific/implementation work complete. PR3 regular merge and merged-main CI completed; all77 authorized cleanup roots removed with protected evidence unchanged. Phase05 has not started.
 **Date:** 2026-12-02 (Europe/Berlin).
 
 ## Authority and starting evidence

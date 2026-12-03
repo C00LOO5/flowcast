@@ -1,9 +1,11 @@
 # FlowCast machine learning forecasting specification
 
+**Executed administrative closure:** PR3 merged at50e0872 after final-revision Windows/Ubuntu run47017118870 passed. Merged-main run47017721549 passed. All77 authorized roots were removed, zero skipped;273,830,595 logical bytes recovered.2,551 protected file hashes and165 link targets remained unchanged; all three anchors match. Actual measurements and provenance are in [acceptance020](research/020-phase04-formal-acceptance.md) and the storage record. Historical pending-action descriptions below are superseded. No new experiments or Phase05 work.
+
 **Formal owner acceptance,2026-12-03:** [report020](research/020-phase04-formal-acceptance.md) records accepted independent review, supplementary Low reporting evidence and hosted run46993581521 (Windows327/90.75s/93.04%; Ubuntu327/86.75s/92.24%; Ruff passed,90% gate unchanged). This supersedes historical pending-acceptance/no-merge/no-cleanup statements below. Closure permits a regular two-parent merge after final-revision CI and only the inventoried77-root cleanup after merged-main verification. Preserve all frozen evidence;55/55 fits exhausted. TD-13/TD-15 scope unchanged; TD-14/TD-16 remain deferred. No Phase05 work.
 
 **Version:** 1.0, accepted M04.1 methodology, 2026-12-02 (Europe/Berlin).
-**Status:** Accepted methodology unchanged. All Phase04 milestones including M04.10 are formally accepted and complete. Merge and exact authorized cleanup remain administrative actions; Phase05 has not started.
+**Status:** Accepted methodology unchanged. All Phase04 milestones including M04.10 are formally accepted and complete. Regular merge, merged-main CI and exact77-root cleanup completed; Phase05 has not started.
 
 Current pre-acceptance authority (2026-12-03) permits documentation, reporting-only supplementation, evidence retention, branch push and PR/hosted CI. See [independent review018](research/018-phase04-independent-review.md) and [macro pinball supplement019](research/019-phase04-validation-uncertainty-supplement.md). This supersedes historical pending-review/no-push statements below without changing the accepted methodology. Freeze, original publications and 55/55 completed fits remain unchanged; no additional training, merge, cleanup or Phase 05 is authorized.
 
