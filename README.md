@@ -24,13 +24,13 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
 
 ## Development Roadmap
 
-- [x] Phase 00 — Project initialization and engineering foundation
-- [x] Phase 01 — Data acquisition and exploratory data analysis
-- [x] Phase 02 — Data engineering and reproducible preprocessing
-  - [x] M02.1 — Preprocessing architecture and configuration
-  - [x] M02.2 — Automated taxi zone lookup ingestion
-  - [x] M02.3–M02.9 — Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
-  - [x] M02.10 — Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
+- [x] Phase 00 â€” Project initialization and engineering foundation
+- [x] Phase 01 â€” Data acquisition and exploratory data analysis
+- [x] Phase 02 â€” Data engineering and reproducible preprocessing
+  - [x] M02.1 â€” Preprocessing architecture and configuration
+  - [x] M02.2 â€” Automated taxi zone lookup ingestion
+  - [x] M02.3â€“M02.9 â€” Input eligibility, quality indicators, R3, aggregation, calendars, storage, and CLI
+  - [x] M02.10 â€” Integration, annual verification, targeted independent verification, and Windows/Ubuntu CI
 
 - [x] Phase 03 ? Statistical forecasting and baseline evaluation (M03.1-M03.10 accepted)
 
@@ -165,13 +165,32 @@ test. The command preserves canonical inputs, verifies selection/source identity
 the completion manifest last. Failed incomplete destinations require inspection and a new
 destination for retry. This command does not establish operational real-time availability.
 
+## Phase 04 machine learning specification
+
+Phase 04 M04.1 documents global direct-horizon Ridge and LightGBM forecasting,
+bounded h1 quantile uncertainty, causal feature contracts and separate 2025 historical
+comparison/2026 generalization experiments. See the [Phase 04 plan](docs/plans/phase-04.md),
+[ML forecasting specification](docs/ml-forecasting-specification.md) and ADRs 016-019.
+M04.1 methodology is formally accepted. Stage A (M04.2-M04.5) is locally implemented
+and verified, including approved dependencies and three bounded CPU pilots; see the
+[verification report](docs/research/014-phase04-stage-a-verification.md). November-December
+2025 are exposed historical evaluation. The owner confirmed 2026 non-exposure; January-March
+2026 are reserved, with access gated on M04.9 authorization and the completed freeze.
+The accepted Phase 02/03 publications and original frozen configuration remain unchanged.
+TD-13 can reject exact frozen CLI replay after line-ending conversion; preserve its original
+fingerprints and consult the [debt register](docs/technical-debt.md) before replay.
+
 ## Limitations
 
 Recorded taxi trips represent observed fulfilled demand rather than total customer demand. Future resource allocation experiments will use explicitly documented simulation assumptions.
 
 ## Project Status
 
-Phase 02 is complete. All ten milestones have passed their agreed acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), and [successful acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795). The [preprocessing specification](docs/preprocessing-specification.md) records the data contract and retained limitations. Phase 03 M03.2-M03.9 are implemented and verified locally. The frozen held-out benchmark and local verification are complete; Phase 03 and M03.10 are formally accepted on 2026-12-02 following the [independent review](docs/research/012-phase03-independent-review.md) and verified successful hosted Windows/Ubuntu CI at 088d2c9. See the [formal acceptance record](docs/research/013-phase03-formal-acceptance.md) for exact evidence and approved cleanup. See the [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and [local review record](docs/research/011-phase03-local-review.md).
+Phase 02 is complete. All ten milestones passed their acceptance criteria, including targeted independent verification and hosted Windows/Ubuntu CI. See the [closure record](docs/development-log.md), [final verification report](docs/research/007-phase02-final-verification.md), [acceptance CI run](https://github.com/C00LOO5/flowcast/actions/runs/46747470795) and [preprocessing specification](docs/preprocessing-specification.md).
+
+Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
+
+Phase 04 and M04.10 are **formally accepted and complete** on2026-12-03. See [formal acceptance020](docs/research/020-phase04-formal-acceptance.md), [benchmark016](docs/research/016-phase04-final-benchmark.md), [independent review018](docs/research/018-phase04-independent-review.md) and [supplement019](docs/research/019-phase04-validation-uncertainty-supplement.md). Frozen ML03 Poisson/F04 improves Q1-2026 MAE against preselected B05 by32.4828%/17.9223%/10.9142%/7.7745% at1/3/6/24h. These observed results retain all scientific qualifications. All55 experimental fits completed; no further experiments. Accepted hosted Windows/Ubuntu run46993581521 passed327 tests on each,93.04%/92.24% combined coverage and Ruff. TD-16 reporting is supplemented; its implementation correction remains deferred. Regular merge and exact77-root cleanup are authorized administrative closure actions, with outcomes tracked in the [development log](docs/development-log.md) and [retention record](docs/plans/phase-04-storage-retention.md). Phase05 has not started.
 
 ## License
 

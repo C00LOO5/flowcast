@@ -6,14 +6,16 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 |---|---|---|
 | 00 | Project initialization and engineering foundation | Complete |
 | 01 | Data acquisition and exploratory data analysis | Complete |
-| 02 | Data engineering and reproducible preprocessing | Complete. M02.1–M02.10 accepted on 2026-12-01 following targeted verification and successful Windows/Ubuntu CI. |
+| 02 | Data engineering and reproducible preprocessing | Complete. M02.1â€“M02.10 accepted on 2026-12-01 following targeted verification and successful Windows/Ubuntu CI. |
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
-| 04 | ML forecasting, uncertainty estimation, and experimental comparison | Directional |
+| 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. Merge/exact cleanup are administrative closure actions. |
 | 05 | Prediction API, visualization, and analytical dashboard | Directional |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Directional |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
-Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence. Phases 04 onward describe intended outcomes; their scope, technologies and research methods remain deferred until evidence and requirements are available.
+Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence.
+
+Phase 04 follows the [plan](plans/phase-04.md), [ML specification](ml-forecasting-specification.md) and ADRs 016-019. Stages A/B are accepted. Stage C completed frozen exposed 2025 historical comparison, approved Q1-2026 acquisition/preprocessing, fifteen full-2025 refits and separate generalization, followed by local verification. All 55 experimental calls completed. ML03 Poisson remains validation-selected primary; B05 remains preselected comparator. See [final benchmark016](research/016-phase04-final-benchmark.md), [local verification017](research/017-phase04-local-verification.md) and [retention](plans/phase-04-storage-retention.md). The owner accepted [independent review018](research/018-phase04-independent-review.md), with no blocking findings. The [Low reporting omission is supplemented](research/019-phase04-validation-uncertainty-supplement.md); TD-16 correction is deferred. The owner formally accepted all Phase04 milestones following successful run46993581521 at6d64a25. See [acceptance020](research/020-phase04-formal-acceptance.md). Regular merge and exact77-root cleanup are authorized administrative actions; Phase05 has not started.
 
 See the [Phase 02 execution plan](plans/phase-02.md), [development log](development-log.md), and [technical debt register](technical-debt.md).

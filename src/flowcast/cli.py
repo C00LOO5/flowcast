@@ -45,6 +45,12 @@ def handle_forecast(args: argparse.Namespace) -> int:
     return 0
 
 
+def handle_ml(args: argparse.Namespace) -> int:
+    from flowcast.forecasting.ml_inference import run_cli
+
+    return run_cli(args)
+
+
 def configure_logging(verbose: bool = False) -> None:
     """Configure application-wide logging."""
 
@@ -205,6 +211,21 @@ def build_parser() -> argparse.ArgumentParser:
     forecast_parser.add_argument("--memory-limit", default="4GB")
     forecast_parser.add_argument("--threads", type=int, default=4)
     forecast_parser.set_defaults(handler=handle_forecast)
+
+    for command in ("ml-validate", "ml-predict"):
+        ml_parser = subparsers.add_parser(command, help="Verify or use a frozen ML publication.")
+        ml_parser.add_argument("--freeze", type=Path, required=True)
+        ml_parser.add_argument("--reference", type=Path)
+        ml_parser.set_defaults(handler=handle_ml)
+        if command == "ml-predict":
+            ml_parser.add_argument(
+                "--model", choices=("ML01", "ML02", "ML03", "U01"), required=True
+            )
+            ml_parser.add_argument("--horizon", type=int, choices=(1, 3, 6, 24), required=True)
+            ml_parser.add_argument("--history", type=Path, required=True)
+            ml_parser.add_argument("--origin", required=True)
+            ml_parser.add_argument("--issued-at", required=True)
+            ml_parser.add_argument("--destination", type=Path, required=True)
 
     download_parser = subparsers.add_parser(
         "download",
