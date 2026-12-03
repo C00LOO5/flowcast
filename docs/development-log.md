@@ -1,5 +1,13 @@
 # FlowCast development log
 
+## 2026-12-03 - Phase 04 and M04.10 formally accepted
+
+The owner formally accepted Phase04 after independent review, supplementary reporting and hosted Windows/Ubuntu CI. Verified clean synchronized development/phase-04 at6d64a2566ebb79b79aeb0244769701bfcafa87e8; PR3 open/mergeable against main at the same head; accepted run46993581521 successful. Hosted Windows327 tests/90.75s/93.04% combined coverage and Ubuntu327/86.75s/92.24%, Ruff passed, unchanged90% gate. These hosted synthetic tests are separate from independently verified canonical scientific evidence and the reviewer's regression. The three supplied freeze/generalization/review-retention manifest anchors and accepted CI child hashes match.
+
+[Formal acceptance020](research/020-phase04-formal-acceptance.md) records all milestones, stages, independent verdict at3806e5a (Critical0/High0/Medium0/Low1), supplemented reporting, frozen ML03/F04/B05 configurations and Q1 MAE improvements32.4828%/17.9223%/10.9142%/7.7745%, plus all qualifications. TD-16 implementation and TD-14 remain deferred; TD-13/TD-15 scope unchanged.55/55 completed fits remain exhausted; no new experiments, benchmark reruns or independent audit.
+
+Owner authorizes a descriptive closure commit/push, final PR-revision CI, regular two-parent merge preserving milestone/development-branch history, synchronized main and merged-main CI, then only77 inventoried cleanup roots with process/path/link/hash preflight. Actual outcomes will follow; nothing is represented as merged/deleted before execution. Any post-cleanup documentation follows normal branch/PR/CI safeguards. Phase05 remains unstarted.
+
 ## 2026-12-03 - Phase 04 hosted CI passed; owner acceptance pending
 
 Committed pre-acceptance documentation/supplementation as34931d69a68a94e08f3b682c6df0b1264c5976c2 and pushed development/phase-04. Created [PR3](https://github.com/C00LOO5/flowcast/pull/3) targeting main, which triggered the unchanged existing workflow. [Hosted run46992975470](https://github.com/C00LOO5/flowcast/actions/runs/46992975470) passed both jobs: [Windows](https://github.com/C00LOO5/flowcast/actions/runs/46992975470/job/143864671305),327 tests/91.60s/93.04% combined coverage; [Ubuntu](https://github.com/C00LOO5/flowcast/actions/runs/46992975470/job/143864671647),327 tests/69.99s/92.24%. Ruff lint and formatting passed on both;90% gate unchanged. These are hosted results, distinct from reviewer327/116.98s/93.00% and prior local327/117.03s/93.00%. No remediation or CI change was required.

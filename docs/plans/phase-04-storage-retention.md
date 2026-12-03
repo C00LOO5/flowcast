@@ -1,5 +1,9 @@
 # Phase 04 consolidated storage retention checkpoint
 
+## Owner-authorized closure cleanup,2026-12-03
+
+The owner formally accepted Phase04 and authorized removal of **only the77 exact roots /273,830,595 logical bytes** in `data/processed/phase04-review-retention-v1/inventory.json`, after successful regular PR3 merge and merged-main verification. Original inventory/publications/manifests stay immutable. This supersedes earlier no-deletion authority below, not the exact path list or evidence protections. Actual removal/skips, bytes and before/after workspace measurements will be recorded after execution; no prospective savings are claimed as recovered. Preserve reviewer/supplement/hosted evidence, raw/reference/canonical inputs, required StageA/B/C artifacts, models, freeze, ledgers and reproducibility inputs. Revalidate path populations and links, confirm idle processes and retain pre/post protected hashes. Materially changed roots must be skipped. No broad cleanup, Git GC, branch deletion or Phase05 work is authorized.
+
 ## Independent-review retention update, 2026-12-03
 
 Post-inventory required evidence now also includes `data/processed/phase04-hosted-ci-v1/`: immutable run-specific API metadata, original Windows/Ubuntu logs, PR identity/body and completion manifests. First successful run:46992975470 at34931d6. Preserve subsequent current-HEAD run records too. These are new retained verification evidence after the measurement checkpoint, excluded from its byte totals and from all77 disposable roots. No cleanup or additional disposable proposal is implied.

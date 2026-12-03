@@ -1,5 +1,7 @@
 # Phase 04 final benchmark: exposed historical comparison and temporal generalization
 
+**Formal acceptance,2026-12-03:** the owner accepted all Phase04 milestones including M04.10 after successful independent review, supplementary reporting and hosted Windows/Ubuntu run46993581521 at6d64a25. See [acceptance020](020-phase04-formal-acceptance.md). This supersedes historical pending-acceptance statements below; original scientific evidence remains unchanged. Merge/exact cleanup are administrative closure actions. TD-16 implementation correction remains deferred; Phase05 has not started.
+
 **Hosted follow-up:** [Windows/Ubuntu run46992975470](https://github.com/C00LOO5/flowcast/actions/runs/46992975470) passed at34931d6 (327 tests each;93.04%/92.24% combined coverage; Ruff passed). This supersedes historical pending-CI status below. Formal owner acceptance remains pending; no merge or phase closure occurred.
 
 **Pre-acceptance update, 2026-12-03:** the owner accepted [independent review018](018-phase04-independent-review.md), with no blocking findings. [Supplement019](019-phase04-validation-uncertainty-supplement.md) supplies the six validation raw/final macro quantile pinball losses omitted from the original summary. Original publications, predictions, selection and freeze are unchanged. TD-16's reporting implementation correction is deferred. Hosted Windows/Ubuntu CI and formal owner acceptance remain pending; this update supersedes the historical pending-review status below. Phase 04 is not formally closed.

@@ -1,5 +1,9 @@
 # FlowCast technical debt
 
+## Phase 04 formal acceptance
+
+The owner formally accepted Phase04/M04.10 after independent review and hosted Windows/Ubuntu run46993581521. See [acceptance020](research/020-phase04-formal-acceptance.md). No blocking findings. TD-16 reporting evidence is supplemented; its Low implementation correction remains deferred until the reporting component is materially revised. TD-14 stays deferred at SES alpha1. TD-13/TD-15 retain existing explicitly versioned source identity/digest-validated relocation support without altering legacy fingerprints/manifests. None is reopened. Merge and exact inventoried cleanup are now authorized administrative actions; older pending-acceptance restrictions below are historical. No Phase05 work.
+
 ## Phase 04 independent review accepted
 
 The owner accepted [independent review 018](research/018-phase04-independent-review.md): no Critical, High or Medium findings; one Low reporting omission. The independent review gate is satisfied. Hosted Windows/Ubuntu CI passed at34931d6 (run46992975470); formal owner acceptance remains pending; Phase 04 is not formally closed. Original frozen artifacts and all 55 completed experimental calls remain unchanged.
