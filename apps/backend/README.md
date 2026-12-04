@@ -239,3 +239,25 @@ same environmental failure. V5 storage projection also exceeds the unchanged7.75
 alert history. Further affected execution needs suitable memory and owner resource-policy
 review. Backup of paused evidence remains supported. Report028 records exact measurements;
 no source/model/reference/threshold change or M06.10 authorization.
+
+
+### Protocol030 resource-constrained execution
+
+The owner-authorized fixed amendment is docs/research/030-phase06-resource-constrained-experiment-protocol.md
+(committed bd8b443 before execution). The existing R02 birth configuration never changes.
+Use scripts/run_resource_constrained_experiment.py primary --install-scope for its first
+admitted segment; later primary segments reload the persistent scope automatically.
+Normal HTTP/headless resumes also honor that scope. It stops February16 00Z at phase3,
+before the original pending forecast, and finalizes only due existing windows. R02 stays
+Paused, not Completed; a separate windowed publication describes primary336+auxiliary19
+origins and right-censoring. Only this completed bounded boundary can be explicitly parked
+under workspace ownership, with an index audit; ordinary paused reservations cannot.
+
+The operator driver supports fixed C12/F01–F06/F08/F09c12h cases and records versioned
+event-policy metadata/anchors, original legacy IDs separately, actual source head, attempt
+identity and process/system diagnostics. F07 uses its dedicated real control-race harness.
+No arbitrary new API path/model/config override. New fault caps2.5GiB/control2GiB are the
+smallest justified quarter-GiB caps under explicit owner conditional authority; aggregate20GiB
+and all memory/concurrency safeguards remain. Diagnostics use stdlib Windows counters;
+summed RSS may share pages, system cache is not process-specific, tracemalloc is bounded
+and adds overhead. No leak inference from available memory alone, no new dependency.

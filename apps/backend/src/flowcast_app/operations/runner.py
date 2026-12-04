@@ -9,7 +9,14 @@ import numpy as np
 
 from flowcast_app.errors import AppError
 from flowcast_app.forecast import now
-from flowcast_app.operations import alerts, evaluation, forecasting, health
+from flowcast_app.operations import (
+    alerts,
+    evaluation,
+    experiment_policy,
+    forecasting,
+    health,
+    scopes,
+)
 from flowcast_app.operations.codec import pack
 from flowcast_app.operations.events import (
     DAY,
@@ -62,19 +69,37 @@ class Runner:
             "operational_reference": reference["identity"] if reference else "unavailable",
         }
 
-    def create(self, config):
+    def expected_anchors(self, store):
+        anchors = self.anchors(store.config)
+        case = experiment_policy.load(store)
+        return anchors | {"event_policy": case.identity} if case else anchors
+
+    def create(self, config, *, case=None):
+        if case is not None and config != case.config:
+            raise ValueError("Protocol030 case configuration mismatch")
         if isinstance(self.budgets, Budgets):
-            self.budgets.storage = selected(config)
+            self.budgets.storage = case.storage if case else selected(config)
         self.budgets.check(resume=True, admission=True)
         estimated = projection(config)
-        cap = selected(config).database if isinstance(self.budgets, Budgets) else 2 * 1024**3
+        cap = (
+            case.storage.database
+            if case
+            else selected(config).database
+            if isinstance(self.budgets, Budgets)
+            else 2 * 1024**3
+        )
         if estimated["twofold_database_bytes"] >= 0.9 * cap:
             raise RuntimeError("Initial conservative database projection exceeds cap")
         self.budgets.check(
             projected=estimated["twofold_database_bytes"]
             + 2 * estimated["export_and_logs_allowance_bytes"]
         )
-        store = self.host.create(config, self.anchors(config))
+        anchors = self.anchors(config)
+        if case:
+            anchors |= {"event_policy": case.identity}
+        store = self.host.create(config, anchors)
+        if case:
+            case.install(store)
         forecasting.initialize(store)
         evaluation.initialize(store)
         initialize_monitoring(store)
@@ -113,7 +138,11 @@ class Runner:
             "INSERT INTO storage_policy VALUES(1,?)",
             [
                 json.dumps(
-                    {"limits": asdict(selected(config)), "projection": estimated}, sort_keys=True
+                    {
+                        "limits": asdict(case.storage if case else selected(config)),
+                        "projection": estimated,
+                    },
+                    sort_keys=True,
                 )
             ],
         )
@@ -134,6 +163,8 @@ class Runner:
                             )
                         ]
                         if bootstrap
+                        else case.deliveries(o)
+                        if case
                         else deliveries(o, config)
                     )
                     batch.append((o, ds))
@@ -197,7 +228,7 @@ class Runner:
             self.budgets.storage = selected(Configuration(**cfg))
         self.budgets.check(projected=backup.stat().st_size, resume=True, admission=True)
         store = self.host.restore(backup)
-        if json.loads(store.info()["anchors"]) != self.anchors(store.config):
+        if json.loads(store.info()["anchors"]) != self.expected_anchors(store):
             store.change("failed", "restore_anchor_mismatch")
             store.close()
             raise ValueError("Restored scientific anchors changed")
@@ -206,12 +237,24 @@ class Runner:
     def configure_storage(self, store, forecasting=True):
         if isinstance(self.budgets, Budgets):
             self.budgets.storage = persisted(store.db)
+            estimate = scopes.estimate(store) if forecasting else None
             if (
                 forecasting
-                and projection(store.config)["twofold_database_bytes"]
-                >= 0.9 * self.budgets.storage.database
+                and estimate["twofold_database_bytes"] >= 0.9 * self.budgets.storage.database
             ):
                 raise RuntimeError("Stored ceiling requires explicit storage readmission")
+            if forecasting and estimate.get("scope_identity"):
+                allocated = sum(
+                    p.stat().st_size
+                    for p in (store.path, store.path.with_name(store.path.name + "-wal"))
+                    if p.exists()
+                )
+                self.budgets.check(
+                    projected=max(0, estimate["twofold_database_bytes"] - allocated)
+                    + 2 * estimate["export_and_logs_allowance_bytes"],
+                    resume=True,
+                    admission=True,
+                )
 
     def run(self, store, speed=0, step=False, fault=lambda stage: None, stop=lambda: False):
         if store.read_only:
@@ -221,7 +264,7 @@ class Runner:
         self.configure_storage(store)
         if store.db.execute("SELECT 1 FROM blockers LIMIT 1").fetchone():
             raise ValueError("Integrity block requires verified restore, not acknowledgement")
-        if json.loads(store.info()["anchors"]) != self.anchors(store.config):
+        if json.loads(store.info()["anchors"]) != self.expected_anchors(store):
             raise ValueError("Run scientific anchors changed")
         self.host.activate(store.info()["run"])
         self.budgets.check(store, resume=True)
@@ -246,6 +289,7 @@ class Runner:
         self.budgets.start()
         heartbeat = health.Heartbeat(store, self.budgets, self.services, speed)
         cfg = store.config
+        scope = scopes.load(store)
         segment = uuid4().hex
         store.db.execute(
             "INSERT INTO segments VALUES(?,?,NULL,?,?,?,NULL)",
@@ -292,6 +336,9 @@ class Runner:
                     with self.services.resources.admit(heavy=True):
                         evaluation.match(store, current)
                     store.checkpoint(current, 3)
+                if scope and current == scope["hard_stop"]:
+                    scopes.finalize(self, store, scope, scales)
+                    break
                 if store.info()["phase"] < 5:
                     if cfg.start <= current < cfg.end and current % HOUR == 0:
                         with self.services.resources.admit(heavy=True):

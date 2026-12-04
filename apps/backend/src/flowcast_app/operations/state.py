@@ -137,6 +137,49 @@ class Workspace:
             self.db.execute("UPDATE active SET run=? WHERE id=1", [run])
 
     @serialized_index
+    def park(self, run, reason):
+        """Release only a finished bounded boundary; never change scientific/run state."""
+        from flowcast_app.operations import scopes
+
+        with transaction(self.db):
+            active = self.db.execute("SELECT run FROM active WHERE id=1").fetchone()[0]
+            if active is None:
+                return False
+            if active != run:
+                raise AppError(409, "active_run_conflict", "Another run owns the reservation.")
+            store = Store(safe_path(self.root, run + "/run.sqlite"), verify=False)
+            try:
+                if store.info()["state"] != "paused":
+                    raise ValueError("Only an explicitly paused quiescent run may be parked")
+                scope = scopes.load(store)
+                if (
+                    scope is None
+                    or store.info()["clock"] != scope["hard_stop"]
+                    or store.info()["phase"] != 3
+                    or store.info()["reason"] != "bounded_scope_complete"
+                ):
+                    raise ValueError("Only a completed bounded-scope boundary may be parked")
+                if (
+                    store.db.execute("SELECT 1 FROM sqlite_schema WHERE name='jobs'").fetchone()
+                    and store.db.execute(
+                        "SELECT 1 FROM jobs WHERE state IN ('reserved','computing') LIMIT 1"
+                    ).fetchone()
+                ):
+                    raise ValueError("Unfinished jobs prevent reservation parking")
+                self.db.execute(
+                    "CREATE TABLE IF NOT EXISTS parking(seq INTEGER PRIMARY KEY,"
+                    "run TEXT NOT NULL,actual TEXT NOT NULL,reason TEXT NOT NULL)"
+                )
+                self.db.execute(
+                    "INSERT INTO parking(run,actual,reason) VALUES(?,?,?)",
+                    [run, datetime.now(UTC).isoformat(), reason],
+                )
+                self.db.execute("UPDATE active SET run=NULL WHERE id=1")
+                return True
+            finally:
+                store.close()
+
+    @serialized_index
     def restore(self, backup):
         backup = Path(backup)
         manifest = json.loads(backup.with_suffix(".json").read_text(encoding="utf-8"))

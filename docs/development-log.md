@@ -1050,3 +1050,19 @@ outcome deadlines or thresholds. Original28-day/full-seven-day requirements are 
 deferred, not silently claimed complete. Shared12h h1/h3+U01 real control/fault matrix and
 minimal conditional2.5GiB fault caps are fixed before execution. Original R02 cap7.75GiB,
 aggregate20GiB and all memory limits stay. No heavy revised execution before local commit.
+
+
+### Bounded runtime preparation before revised heavy execution
+
+Added persisted scope validation, explicit conservative continuation admission and
+hard-stop finalization leaving original phase3 pending. Per-run config/policy remains
+immutable; actual allocation plus remaining populations/allowances is checked in addition
+to the component projection, including aggregate/free-space admission. Parking is limited
+to completed bounded boundaries with no unfinished job. Versioned new-case event policies
+bind amended fault parameters without changing legacy event/config definitions.
+Targeted28 passed12.75s; parking4 passed1.65s; native operational145 passed61.44s. Ruff280
+files pass. Initial restricted TestClient security test stalled; only verified owned test
+PID18372 stopped, fixture retained; native identical test passed1.59s. No product defect
+inferred or sandbox/global setting changed. First synthetic fixture tried to move a clock
+backwards; corrected by creating a fresh fixture, preserving the invariant. Source
+scientific code/locks/publications unchanged; no revised real execution yet.
