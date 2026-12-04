@@ -290,3 +290,17 @@ support boundaries, equality comparisons, zero-reference MAE and alert transitio
 Hand-calculated metric fixtures and accepted metric functions verify delayed scoring.
 Crash tests verify immutable window/alert revisions. Real controls establish behavior
 on exposed history only. See the Phase 06 plan for bounded execution and acceptance.
+
+## Continuation admission estimate correction — 2026-12-04
+
+Accepted caps remain allocated from the historical v4 capacity policy; revised estimates
+cannot automatically enlarge them. Read-only R02 measurement at131 origins reconciles
+942772224 bytes/230169 pages/freelist0. The earlier short-workload estimate predates the
+retained outcomes_status index and understates mature association storage. Admission v5
+uses rounded-up1156 bytes/prediction including outcome/table/index allocations and1070000
+bytes/evaluation revision, retaining full monitoring/WAL allowances and the2x margin.
+R02 projects7688503892>90%-of-approved7.75GiB7489349222; resume/readmission reject without
+mutating policy history or predictions. No storage layout/index/precision/durability,
+model/reference/statistical threshold or memory/concurrency change. Original v4 manifests
+remain historical evidence. See report028/component/projection evidence. Owner approval
+is required for any future ceiling change; none is made. M06.9 remains incomplete.

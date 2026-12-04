@@ -221,21 +221,19 @@ def test_storage_readmission_is_append_only_and_resume_uses_latest_policy(tmp_pa
     from dataclasses import asdict
 
     from flowcast_app.operations import resources
-    from flowcast_app.operations.events import encoded, instant
+    from flowcast_app.operations.events import encoded
     from flowcast_app.operations.limits import Storage, revise
 
     monkeypatch.setattr(resources, "process_rss", lambda pid: GIB)
     monkeypatch.setattr(resources, "system_memory", lambda: 4 * GIB)
     monkeypatch.setattr(resources.shutil, "disk_usage", lambda p: SimpleNamespace(free=40 * GIB))
-    cfg = replace(
-        config(), start=instant("2026-02-01T05Z"), end=instant("2026-03-01T05Z"), seed=6003
-    )
+    cfg = config()
     with Workspace(tmp_path) as host:
         r = runner(host)
         db = host.create(cfg, r.anchors(cfg))
         r.budgets = Budgets(host.root, tmp_path / "spill", tmp_path)
         prior = encoded(
-            {"limits": asdict(Storage("synthetic_previous", 7 * GIB, 20 * GIB, 30 * GIB, 20 * GIB))}
+            {"limits": asdict(Storage("synthetic_previous", 2 * GIB, 20 * GIB, 30 * GIB, 20 * GIB))}
         )
         db.db.execute("CREATE TABLE storage_policy(id INTEGER PRIMARY KEY,payload TEXT NOT NULL)")
         db.db.execute("INSERT INTO storage_policy VALUES(1,?)", [prior])
@@ -251,11 +249,11 @@ def test_storage_readmission_is_append_only_and_resume_uses_latest_policy(tmp_pa
         assert db.db.execute("SELECT payload FROM storage_policy").fetchone()[0] == prior
         assert db.db.execute("SELECT count(*) FROM storage_policy_revisions").fetchone()[0] == 2
         assert r.run(db, stop=lambda: True)["state"] == "paused"
-        assert r.budgets.storage.database == 31 * GIB // 4
+        assert r.budgets.storage.database == 13 * GIB // 4
         backup = (host.root / "readmission.sqlite").resolve()
         r.budgets.storage = Storage()
         r.backup(db, backup)
-        assert r.budgets.storage.database == 31 * GIB // 4
+        assert r.budgets.storage.database == 13 * GIB // 4
         from flowcast_app.operations.state import Store
 
         saved = Store(backup)
@@ -268,4 +266,39 @@ def test_storage_readmission_is_append_only_and_resume_uses_latest_policy(tmp_pa
             == second
         )
         saved.close()
+        db.close()
+
+
+def test_revised_monthly_projection_cannot_raise_cap_or_mutate_readmission(tmp_path):
+    from dataclasses import asdict
+
+    from flowcast_app.operations import forecasting
+    from flowcast_app.operations.events import encoded, instant
+    from flowcast_app.operations.limits import revise, selected
+
+    cfg = replace(
+        config(), start=instant("2026-02-01T05Z"), end=instant("2026-03-01T05Z"), seed=6003
+    )
+    with Workspace(tmp_path) as host:
+        r = runner(host)
+        db = host.create(cfg, r.anchors(cfg))
+        forecasting.initialize(db)
+        db.change("paused")
+        r.budgets = Budgets(host.root, tmp_path / "spill", tmp_path)
+        approved = selected(cfg)
+        assert approved.database == 31 * GIB // 4
+        prior = encoded({"limits": asdict(approved)})
+        db.db.execute("CREATE TABLE storage_policy(id INTEGER PRIMARY KEY,payload TEXT NOT NULL)")
+        db.db.execute("INSERT INTO storage_policy VALUES(1,?)", [prior])
+        revision = db.info()["revision"]
+        with pytest.raises(RuntimeError, match="explicit storage readmission"):
+            r.run(db, stop=lambda: True)
+        with pytest.raises(RuntimeError, match="owner-authorized storage ceiling"):
+            revise(db, r.budgets)
+        assert db.info()["state"] == "paused" and db.info()["revision"] == revision
+        assert db.db.execute("SELECT payload FROM storage_policy").fetchone()[0] == prior
+        assert not db.db.execute(
+            "SELECT name FROM sqlite_schema WHERE name='storage_policy_revisions'"
+        ).fetchone()
+        assert db.db.execute("SELECT count(*) FROM predictions").fetchone()[0] == 0
         db.close()

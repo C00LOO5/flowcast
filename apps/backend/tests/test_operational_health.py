@@ -61,14 +61,29 @@ def test_invalid_delivery_alert_is_immediate_at_nonhour_boundary(tmp_path):
     db.close()
 
 
-def test_storage_policy_retains_twofold_margin_and_selects_smallest_supported_cap():
+def test_storage_projection_preserves_approved_caps_and_twofold_margin():
     monthly = replace(
         config(), start=instant("2026-02-01T05Z"), end=instant("2026-03-01T05Z"), seed=6003
     )
     p = projection(monthly)
     policy = selected(monthly)
     assert p["twofold_database_bytes"] > 2 * 1024**3
-    assert p["twofold_database_bytes"] < 0.9 * policy.database <= 8 * 1024**3
+    assert p["twofold_database_bytes"] >= 0.9 * policy.database
+    assert p["method"] == "phase06-compact-projection-v5"
+    assert p["forecast_bytes"] == 1156 * 672 * 263 * 9
+    assert p["evaluation_bytes"] == 1_070_000 * 58
+    assert p["twofold_database_bytes"] == 2 * sum(
+        p[k]
+        for k in (
+            "source_bytes",
+            "forecast_bytes",
+            "job_bytes",
+            "evaluation_bytes",
+            "monitoring_allowance_bytes",
+            "wal_allowance_bytes",
+        )
+    )
+    assert projection(config())["twofold_database_bytes"] < 0.9 * selected(config()).database
     assert policy.aggregate < 24 * 1024**3 and policy.admission_free == 30 * 1024**3
     assert policy.database == 31 * 1024**3 // 4
     assert p["wal_allowance_bytes"] == 448 * 1024**2

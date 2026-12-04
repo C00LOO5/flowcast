@@ -19,9 +19,10 @@ class Storage:
 
 
 def selected(config):
-    # Smallest quarter-GiB ceiling fitting the2x projection and90% headroom.
+    # Preserve the owner-approved v4 capacity policy. New measurements must reject
+    # admission when necessary, never silently enlarge these accepted ceilings.
     quarter = GIB // 4
-    projected = projection(config)["twofold_database_bytes"]
+    projected = _capacity_basis(config)["twofold_database_bytes"]
     required = (projected * 10 // (9 * quarter) + 1) * quarter
     return Storage(
         "phase06-overnight-storage-v2",
@@ -33,6 +34,34 @@ def selected(config):
 
 
 def projection(config):
+    estimate = _capacity_basis(config)
+    hours = (config.end - config.start) // HOUR
+    predictions = hours * 263 * (2 * len(config.horizons) + int(config.uncertainty))
+    # R02 at131 origins: all prediction/outcome tables and indexes normalize to
+    # 1153.80 bytes/prediction; round up. The old short sample predated outcomes_status
+    # and had mostly outside-period outcomes. Keep precision, rows and indexes intact.
+    estimate["forecast_bytes"] = 1156 * predictions
+    # Five measured revisions allocate5,341,184 bytes; retain a rounded-up rate.
+    estimate["evaluation_bytes"] = int(
+        1_070_000 * 2 * (hours / 24 + 1) * estimate["additional_fault_revisions_multiplier"]
+    )
+    estimate["method"] = "phase06-compact-projection-v5"
+    estimate["twofold_database_bytes"] = 2 * sum(
+        estimate[k]
+        for k in (
+            "source_bytes",
+            "forecast_bytes",
+            "job_bytes",
+            "evaluation_bytes",
+            "monitoring_allowance_bytes",
+            "wal_allowance_bytes",
+        )
+    )
+    return estimate
+
+
+def _capacity_basis(config):
+    """Historical v4 allocation basis for accepted caps, not admission evidence."""
     hours = (config.end - config.start) // HOUR
     source_rows = (672 + hours) * 263
     predictions = hours * 263 * (2 * len(config.horizons) + int(config.uncertainty))
@@ -89,7 +118,7 @@ def revise(store, budgets):
     record = {
         "actual_at_utc": datetime.now(UTC).isoformat(),
         "parent_revision": parent,
-        "reason": "Measured R02 WAL peak; unchanged2x margin and owner conditional ceilings",
+        "reason": "Explicit measured storage readmission; unchanged2x margin and approved ceilings",
         "limits": asdict(policy),
         "projection": estimate,
     }

@@ -228,3 +228,14 @@ owned worker with code73 after durable pre-exit capture; confirm that exit and r
 the SAME run identity. A SQLite one-shot marker survives restore. No arbitrary fault
 script/SQL is accepted over HTTP. The driver defaults to a3600s cooperative segment
 (60..7200s permitted); a paused segment is partial evidence, not a completed experiment.
+
+
+### Current M06.9 continuation admission
+
+R02 remains the same paused run4462215a1cc94d7f810a00546142bb5c at2026-02-06T16Z/phase0,
+131/672 origins, after a real available-memory stop. Do not recreate it or retry the
+same environmental failure. V5 storage projection also exceeds the unchanged7.75GiB
+90% gate; explicit readmission cannot silently raise accepted caps. Preserve DB/WAL and
+alert history. Further affected execution needs suitable memory and owner resource-policy
+review. Backup of paused evidence remains supported. Report028 records exact measurements;
+no source/model/reference/threshold change or M06.10 authorization.
