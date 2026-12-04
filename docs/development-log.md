@@ -1039,3 +1039,14 @@ limited to limits.py and two operational test modules. No full-month, remaining 
 scenario, Checkpoint C or M06.10 completion claim. Owner resource-policy review is
 required before any ceiling increase; none was made. Same R02 resumable checkpoint is
 February6 16Z/phase0,131 origins/524 jobs; no worker/server/browser/observer remains.
+
+
+### Prospective resource-constrained M06.9 protocol
+
+Explicit owner overnight authority permits a bounded methodological amendment and its
+execution. Protocol030/ADR030 select14 scored days plus19 auxiliary R02 origins to meet
+first eligible-window finalization without changing birth config, clock/forecast schedule,
+outcome deadlines or thresholds. Original28-day/full-seven-day requirements are explicitly
+deferred, not silently claimed complete. Shared12h h1/h3+U01 real control/fault matrix and
+minimal conditional2.5GiB fault caps are fixed before execution. Original R02 cap7.75GiB,
+aggregate20GiB and all memory limits stay. No heavy revised execution before local commit.

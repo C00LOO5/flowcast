@@ -304,3 +304,18 @@ mutating policy history or predictions. No storage layout/index/precision/durabi
 model/reference/statistical threshold or memory/concurrency change. Original v4 manifests
 remain historical evidence. See report028/component/projection evidence. Owner approval
 is required for any future ceiling change; none is made. M06.9 remains incomplete.
+
+## Resource-constrained M06.9 amendment — 2026-12-04
+
+The owner explicitly authorizes adopting and executing the prospective
+[protocol030](research/030-phase06-resource-constrained-experiment-protocol.md) and
+[ADR030](decisions/030-resource-constrained-operational-experiments.md) within its bounds.
+Original contracts/history remain preserved. R02 birth config is unchanged; persisted
+bounded continuation stops at February16 00Z/phase3 before forecasting, after due-window
+finalization. Primary14 scored days/336 origins plus19 auxiliary origins, separate
+right-censored windowed publication, never original28-day completion. Seven eligible
+daily windows E9–15 and E9 final C16 retain exact reference/support/persistence/deadlines.
+Shared12h h1/h3+U01 control/fault cases, exact parameters and exclusions are prospective.
+R02 cap7.75GiB/aggregate20GiB unchanged; minimal2.5GiB revised-fault caps are conditional
+owner-authorized within8GiB maximum, no memory/concurrency change. No silent scope
+extension, fabricated terminal state, new scientific definition or M06.10 authority.

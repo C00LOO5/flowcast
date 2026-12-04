@@ -1,5 +1,17 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## Authorized resource-constrained overnight amendment
+
+Owner accepts latest131-origin R02 partial progress and authorizes prospective amendment,
+implementation and execution under [protocol030](../research/030-phase06-resource-constrained-experiment-protocol.md)
+and [ADR030](../decisions/030-resource-constrained-operational-experiments.md). Commit before
+new heavy execution. Preserve original full protocols/results, R02 birth config and all
+scientific identities. Revised exact primary/fault scope, resource gates, deferrals and
+acceptance are normative in protocol030. No M06.10 or formal phase closure. Initial repo
+771362a/main c308 verified clean; B71/latest66 manifests pass. Read-only initial memory
+6188171264 available, no prior assignment process, free67516215296; remeasure for admission.
+Implementation/tests and actual outcomes will be recorded durably, never projected as done.
+
 ## Current continuation outcome — 2026-12-04 evening
 
 M06.1–M06.8 accepted. Same R02 progressed20→131/672 origins, then available-memory
