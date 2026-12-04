@@ -294,3 +294,26 @@ Ledger SHA-256 293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
 Documentation verification and final protected aggregate are recorded in the development
 log after execution. No new test/coverage, runtime/resource or experiment result is claimed.
 M06.1 completion is not owner acceptance or permission to begin M06.2.
+
+
+### R02 renewed admission and bounded continuation — 2026-12-04
+
+Owner said continue. New preflight20:33:34Z min available7,584,174,080 bytes over2s,
+commit11,917,946,880/32,541,888,512; free68,092,588,032. Above desirable6GiB. No
+prior assignment worker; only the owned bounded integrity helper appeared in process
+inspection. Lock available/same R02 reservation, WAL0, accepted identity manifests and
+original prefix/snapshot/80 publications verify. Resume same4462215a1cc94d7f810a00546142bb5c
+from20 origins, February2 01Z/phase0 for initial300s cooperative segment. Configuration,
+7.75GiB/20GiB policy and all guards unchanged. No claim TD23 resolved from preflight.
+Evidence phase06c-continuation-v2; driver retains exact segment manifest.
+
+
+Initial300s segment safely paused February2 12Z/phase7:32/672 origins,128 jobs/75744
+predictions,12 added in305.2316 runner seconds (25.436s/origin). Native631726080,
+minimum available7037992960, spill0/cache7/8; resource alert verified resolved. DB586977280,
+WALpeak8520192; all prior immutable identities preserved by runner. Forecast-only remaining
+640 origins~16279s, excludes full-window monitoring overhead. Conservative measured growth
+plus full805306368 monitoring/469762048 WAL allowance and2x=7455274325 <90% cap7489349222.
+Frozen projection7276722508 retained; no ceiling change. Continue same run for3600s,
+remeasure actual daily/full-window overhead and storage, no concurrent heavy work. TD23
+environmental headroom is currently mitigated, not resolved by a short segment/software fix.

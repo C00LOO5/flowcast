@@ -1,5 +1,45 @@
 # Phase 06 exposed operational experiments
 
+## Renewed continuation — 2026-12-04 evening
+
+Owner said continue. New preflight20:33:34Z min available7,584,174,080 over2s,
+commit11,917,946,880/32,541,888,512; free68,092,588,032. Above desirable6GiB. Only
+the owned prefix-verification helper appeared in the scoped process check; no prior
+experiment/server/browser. Workspace lock available/same R02 reservation, WAL0.
+All332 protected files/55of55 ledger, B71, C230 immutable members plus three previously
+authorized doc updates, and prior continuation14 members verify. Exact original10-origin
+prefix, all80 publications and original snapshot reconstruction pass before resume.
+
+Same R02 resumed; first300s segment safely paused February2 12Z/phase7 with32/672
+origins,128 jobs/75744 predictions. Twelve added origins in305.2316275 runner seconds,
+320.9121429 driver timer seconds after Services setup. Native peak631726080 bytes,
+minimum available7037992960, spill0/cache7of8. DB586977280; sampled WAL8520192.
+The resource episode resolved only through the accepted explicit verified healthy-resume
+path; its original open transition remains. No manual erasure. TD23 is currently
+mitigated environmental headroom, not resolved or a software fix after a short segment.
+
+Forecast-only640 remaining origins at25.435969s/origin implies16279s, not an end-to-end
+promise. Measured DB growth plus full805306368 monitoring/469762048 WAL allowance and
+2x gives7,455,274,325 below90%-of-cap7,489,349,222. Frozen v4 estimate7,276,722,508
+retained unchanged. This short-segment conservative estimate still fits7.75GiB, with
+narrow projection headroom; future component measurements must avoid conflating monitor
+revisions with forecast-ledger growth. No storage/resource-limit change.
+
+Continue same run for3600s with durable segment evidence. At first daily February3 00Z,
+new monitoring becomes warm-up after approved January reference activation; old inactive
+evidence is retained. A10s read-only observer bounds post-inference boundary work at
+251.620–261.632s, including evaluation, activation-driven older-window revisions, health
+and persistence; not pure monitoring compute. This demonstrates forecast-only timing
+omits material monitoring cost. First full seven-day monitoring remains unmeasured.
+No synthetic values replace estimators or exposed historical evidence interpretation.
+
+Evidence is isolated at data/processed/phase06c-continuation-v2; fresh driver attempts
+remain under phase06c-verification-v1/experiments without overwriting old manifests.
+The first20-origin hashes were also captured after this continuation had begun and
+are labelled accordingly; direct before/after comparison uses the original10-origin
+prefix and pre-resume whole-file identity, not an invented pre-resume20-origin digest.
+R03/real faults remain unstarted until this R02 and admission gates complete.
+
 ## M06.9 continuation preflight — 2026-12-04
 
 Owner accepted TD22 and M06.6–M06.8; M06.1–M06.8 are now accepted. The special overnight
