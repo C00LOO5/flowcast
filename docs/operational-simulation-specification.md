@@ -13,6 +13,14 @@ admitted solely by these ceilings. Persist the policy/projection per new run, re
 actual monitoring growth, and stop affected workloads on infeasibility. No future approval
 boundary or AGENTS.md change. Earlier pending-authority statements retain historical context.
 
+Projection revision phase06-compact-projection-v2 budgets128MiB WAL before the unchanged
+twofold factor, replacing the initial64MiB estimate after an observed125907232-byte R04
+live WAL sample. Monthly twofold DB estimate6605633868 bytes still fits7GiB/90% admission.
+Subsequent resource evidence retains100ms sampled DB/WAL/combined peaks. This revises
+an estimate, not the limits, scientific protocol or durability. Initialization failures
+retain their sampler evidence and fail explicitly; incomplete source preparation is not
+a resumable forecast run.
+
 ## Checkpoint B implementation status — 2026-12-04
 
 M06.1 is accepted. M06.2–M06.5 are locally implemented in flowcast_app.operations.

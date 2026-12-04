@@ -56,12 +56,16 @@ real replay329,572,352 bytes reproduces4734 scientific rows exactly. Monitoring 
 adds about8MB including its initial failed partial batch; full-window/fault costs are
 not inferred to equal a two-hour window. Reserve768MiB monitoring for the28-day control,
 scaled by duration with64MiB floor; use4x revision/monitor allowance for faults. Reserve
-64MiB WAL and33MiB exported evidence/log growth, retaining their original hard allowances.
+128MiB WAL and33MiB exported evidence/log growth, retaining their original hard allowances.
+The v2 projection increases WAL from the initial64MiB estimate after a live R04 heartbeat
+sample at07:09:07.245999Z reported125,907,232 WAL bytes. This is an observed point, not
+an independently retained peak trace. Apply2x to128MiB as well; do not spend the safety
+margin to hide an underestimated WAL. Subsequent runs retain sampled DB/WAL peaks.
 
 R02 projected source646,342,090 + forecasts1,637,744,640 + jobs22,020,096 + evaluation
-57,186,011 + monitoring805,306,368 + WAL67,108,864 bytes. Twofold database projection
-6,471,416,140 fits90% of7GiB;6 and6.5GiB fail this gate. Seven-day control twofold
-2,206,231,796 exceeds the original2GiB cap. These are conservative projections, not
+57,186,011 + monitoring805,306,368 + WAL134,217,728 bytes. Twofold database projection
+6,605,633,868 fits90% of7GiB;6 and6.5GiB fail this gate. Seven-day control twofold
+2,340,449,524 exceeds the original2GiB cap. These are conservative projections, not
 measurements of a completed month. Recheck actual monitoring and growth after R04 and
 at every admission/boundary; do not execute an inadmissible workload or tune thresholds.
 Aggregate admission includes existing bytes plus the next run's twofold projection and

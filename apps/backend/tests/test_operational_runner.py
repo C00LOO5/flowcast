@@ -144,8 +144,14 @@ def test_budgets_measure_pause_limits_and_logs(tmp_path, monkeypatch):
     path = tmp_path / "run.sqlite"
     path.write_text("x")
     db = SimpleNamespace(path=path)
+    wal = tmp_path / "run.sqlite-wal"
+    wal.write_bytes(b"wal fixture")
     with pytest.raises(RuntimeError):
         b.check(db, projected=2 * GIB)
+    measured = b.close()
+    assert measured["sampled_peak_database_bytes"] == 1
+    assert measured["sampled_peak_wal_bytes"] == len(b"wal fixture")
+    assert measured["sampled_peak_database_wal_bytes"] == 1 + len(b"wal fixture")
     log_boundary(db, {"phase": 1})
     assert size(tmp_path) > 0 and size(tmp_path / "absent") == 0
     log = tmp_path / "operation-00.jsonl"

@@ -194,3 +194,11 @@ Select7GiB DB+WAL (>48h only),20GiB aggregate,30GiB free admission/20GiB running
 all memory/concurrency and twofold safety. This is conditional remediation for admitted
 workloads, not proof the entire matrix fits or owner acceptance of C. Actual monitoring,
 WAL and experiment growth remain admission gates. Existing debt remains deferred.
+
+R04 observed544043008-byte compact DB including60682240 monitoring/health bytes; original
+DST parity16569 rows exact. A live WAL sample125907232 bytes justifies128MiB projected
+WAL before2x, not the original64MiB estimate. New monthly projection6605633868 still
+fits the selected7GiB ceiling; no limit increase. First monthly initialization stopped
+on the memory/spill guard before forecasts. Exact triggering sample was not retained by
+the old exception path; corrected failure/peak evidence retention is tested. This is an
+honest resource/observability limitation, not permission to increase RAM or drop scope.

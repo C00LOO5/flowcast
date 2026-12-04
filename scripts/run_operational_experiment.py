@@ -128,11 +128,14 @@ def main():
         )
         print(encoded(record), flush=True)
     except Exception as exc:
+        failure = getattr(runner, "failed_creation", None)
         record.update(
             state="failed" if store is None else store.info()["state"],
             error={"type": type(exc).__name__, "message": str(exc)[:1000]},
-            failed_creation=getattr(runner, "failed_creation", None),
+            failed_creation=failure,
         )
+        if failure is not None:
+            record["run"] = failure["run"]
         raise
     finally:
         record.update(ended_actual_utc=now(), total_wall_seconds=perf_counter() - started)

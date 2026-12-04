@@ -1,5 +1,16 @@
 # FlowCast roadmap
 
+## Overnight Checkpoint C implementation and conditional experiments — 2026-12-04
+
+Owner accepted B. TD22 lossless storage refinement, frozen monitoring/references, durable
+alerts/health and additive Operations API/view are locally implemented. R04 original/DST
+compatibility and synthetic monitor/control/budget scenarios completed; first monthly
+initialization was resource-guarded before forecasting. Reports027–029 retain measurements,
+negative results and exact experiment status. Conditional7GiB/20GiB storage retains2x
+safety and unchanged RAM/concurrency. No M06.9/Checkpoint C completion or M06.10 review
+claim; no fits, accepted publication changes, new dependencies, cleanup or external actions.
+Earlier authority/status entries below retain their historical scope.
+
 ## Checkpoint B local completion — 2026-12-04
 
 M06.1 is owner-accepted. Authorized M06.2–M06.5 are locally implemented and verified,

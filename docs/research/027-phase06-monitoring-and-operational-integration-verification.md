@@ -3,7 +3,7 @@
 ## Execution status — 2026-12-04
 
 Owner accepted B and authorized this overnight assignment. M06.6–M06.8 implementation
-is undergoing its exact-code regression gate; this report is a progress record, not
+passes its latest exact-code gate below; this report is a progress record, not
 Checkpoint C acceptance. M06.9 execution status is tracked separately in report028.
 No M06.10 review, hosted CI, push, merge, training or scientific publication change.
 
@@ -116,3 +116,26 @@ remediation. These implementation checks do not complete the experiment matrix.
 
 Final evidence sealing, storage inventory and protected evidence recheck remain, together
 with the frozen experiment matrix. No Checkpoint C completion claim yet.
+
+## Resource-remediation final gate
+
+After the guarded first R02 initialization, failure paths retain run/prepared-row identity
+and sampled/native resource evidence. New100ms sampled DB/WAL/combined high-water bytes
+are reported. An observed R04 live WAL125907232 bytes replaces the initial64MiB allowance
+with128MiB before2x; monthly projection6605633868 bytes still fits7GiB/90%. No ceiling,
+memory, concurrency, threshold or forecasting-method change. Earlier6.471GB estimates are
+historical v1 projections; compact-projections-v2.json records the current estimate.
+
+Latest exact-code combined500 passed226.84s, statements6769/7225=93.69%, branches
+1898/2220=85.50%, combined8667/9445=91.76%; unchanged90% gate. Coverage-resource-final.json
+and raw combined-resource-final.log retain evidence. One existing TD18 warning. Final
+browser all10 passed together13.4s; frontend27/TypeScript/build/format, OpenAPI and
+offline lock consistency pass. Ruff269 Python files format-check and lint pass.
+
+All332 protected files reverified, aggregate d145c100aefafded192ca3e1aa475dd8bb92a536966ed775d415d3ac80c9a9e7,
+zero mismatches; all71 accepted B evidence members verify, including DB/SHM/WAL. Ledger
+remains55/55 with original digest. Scientific source, accepted publications/catalog and
+all three dependency locks remain unchanged. No dependency installation or training.
+Focused implementation review covered snapshot/cursor durability, restore namespace,
+alert persistence, status metadata, worker shutdown, bounded API/cursors and actual
+narrow rendering. Corrections and negative outcomes are recorded above; no M06.10 review.

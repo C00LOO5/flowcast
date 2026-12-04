@@ -40,11 +40,13 @@ def projection(config):
     multiplier = 4 if config.scenario != "none" else 1
     windows = 6901760 * revisions / 7 * multiplier
     monitoring = max(64 * 1024**2, 768 * 1024**2 * hours / 672) * multiplier
-    wal = 64 * 1024**2
+    # R04 heartbeat observed125,907,232 live WAL bytes during bootstrap ingestion.
+    # Budget128MiB before applying the unchanged twofold margin.
+    wal = 128 * 1024**2
     if config.scenario == "duplicates":
         source *= 1.1
     return {
-        "method": "phase06-compact-projection-v1",
+        "method": "phase06-compact-projection-v2",
         "source_bytes": int(source),
         "forecast_bytes": int(forecast),
         "job_bytes": int(jobs),

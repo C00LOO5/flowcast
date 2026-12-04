@@ -46,9 +46,21 @@ class Budgets:
         self.current_spill = 0
         self.thread = None
         self.storage = Storage()
+        self.database_path = None
+        self.peak_database = self.peak_wal = self.peak_database_wal = 0
 
     def sample(self):
         rss, available = process_rss(os.getpid()), system_memory()
+        if self.database_path is not None:
+            sizes = []
+            for path in (self.database_path, Path(str(self.database_path) + "-wal")):
+                try:
+                    sizes.append(path.stat().st_size)
+                except FileNotFoundError:
+                    sizes.append(0)
+            self.peak_database = max(self.peak_database, sizes[0])
+            self.peak_wal = max(self.peak_wal, sizes[1])
+            self.peak_database_wal = max(self.peak_database_wal, sum(sizes))
         self.peak_rss = max(self.peak_rss, rss)
         self.minimum_available = (
             available if self.minimum_available is None else min(self.minimum_available, available)
@@ -74,6 +86,8 @@ class Budgets:
         self.thread.start()
 
     def check(self, store=None, projected=0, resume=False, admission=False):
+        if store is not None:
+            self.database_path = Path(store.path)
         rss, available = self.sample()
         if resume and rss < 4 * GIB and available >= 3 * GIB and self.current_spill <= GIB:
             self.breach = None
@@ -113,6 +127,9 @@ class Budgets:
             "sampled_peak_rss": self.peak_rss,
             "minimum_available": self.minimum_available,
             "sampled_peak_spill": self.peak_spill,
+            "sampled_peak_database_bytes": self.peak_database,
+            "sampled_peak_wal_bytes": self.peak_wal,
+            "sampled_peak_database_wal_bytes": self.peak_database_wal,
             "samples": self.samples,
             "native_memory": memory_snapshot(),
             "breach": self.breach,

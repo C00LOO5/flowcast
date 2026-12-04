@@ -14,6 +14,12 @@ Threshold comparison uses canonical decimal metric values and the frozen decimal
 without epsilon bands. In particular .7-.6 satisfies an inclusive .10 coverage decrease.
 No thresholds, windows, references or scientific forecasting definitions are changed.
 
+Runtime resource records now retain100ms sampled database/WAL/combined high-water bytes
+alongside RSS/available memory/spill. A sampled peak may miss transients. Initialization
+failure records are durable failed evidence, never successful/resumable forecast runs.
+The128MiB pre-margin WAL estimate in simulation/ADR029 supersedes the initial64MiB
+projection after an observed R04 live WAL sample. This does not change statistical monitoring.
+
 ## Overnight implementation authority and storage extension — 2026-12-04
 
 Owner accepted M06.1–M06.5 and authorized bounded TD22 refinement plus M06.6–M06.9,

@@ -1,5 +1,37 @@
 # Phase06 Checkpoint B storage and retention
 
+## Checkpoint C overnight inventory — progress measurement
+
+New progress inventory at data/processed/phase06c-verification-v1/storage-inventory-progress.json
+starts2026-12-04T10:38:03.916782Z; metadata walks occurred while tests ran, so these are
+logical walk totals, not a simultaneous physical allocation or exact growth delta.
+Workspace10829975283 bytes/82767 files/3607 skipped reparse entries; Phase06 roots
+2784262911 bytes; free69279973376 bytes. No files deleted or disk savings claimed.
+Root/index and each exact B/C temporary root/run are enumerated in the JSON. Old B
+inventory and all pre-existing cleanup candidates below remain retained unchanged.
+
+Retain B accepted run26fc18cfa8ec4acbbde567736cdb4b76 and all71 manifest members;
+new two-origin4bd843c8672142c9a3f9befc4b71b5ed; completed R04
+1e96c164d79f44088bf1dbdf63a23f38; failed initialization
+b743ed1806a44ce685e99f29a03dcad8, original attempt log/manifest and supplemental inspection.
+Retain immutable full/original operational references, reports027–029, page/comparison/
+parity/coverage/experiment manifests, synthetic intervention/control databases and actual
+screenshots operations-{1920x1080,1440x900,1366x768,390x844}.png. WAL/SHM are ordinary
+SQLite-managed lifecycle files, never manually deleted. No duplicate full accepted database
+was created; isolated table comparison fixtures remain as successful/failed diagnostics.
+
+New disposable fixture candidates total463826591 logical bytes in this progress walk;
+exact paths/sizes are new_disposable_fixture_candidates in the JSON, not an authorized
+cleanup list. Keep raw check logs/coverage and failure evidence. Regenerate tests with
+existing isolated Python/pytest plus unique basetemp/cache, storage samples with
+scripts/compare_operational_storage.py into fresh destinations, page diagnostics with
+scripts/inspect_operational_storage.py, controls with scripts/verify_operational_controls.py
+and monitor interventions with scripts/verify_operational_interventions.py. Never overwrite
+original timings/evidence. Replaying a real experiment follows report028 admission and
+the frozen driver; no new model fit or publication regeneration. New inventory is
+scripts/inventory_operational_evidence.py --output FRESH_PATH. Final sealing/inventory
+will follow after managed jobs stop; no cleanup campaign or Git maintenance authorized.
+
 Measured2026-12-04 after the final test process completed, before writing the inventory
 JSON and final coverage/source manifests. Logical regular-file sizes, no reparse traversal;
 not allocated disk space, recovered space or an exact Checkpoint-B growth delta. Current
