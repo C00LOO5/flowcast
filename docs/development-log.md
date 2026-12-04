@@ -1,5 +1,22 @@
 # FlowCast development log
 
+## 2026-12-04 — R02 durable checkpoint and measured WAL policy revision
+
+Focused retry passed source initialization,353472 prepared rows,10 completed origins,
+40 jobs/23670 prediction rows. Native peak667672576/min available3659194368/spill0;
+no repeated guard breach. Sampled WAL403121432 bytes exceeded the128MiB estimate, so
+paused safely at February1 14Z, retained all rows, and checkpointed DB510894080/WAL0.
+Projection v3 uses448MiB WAL before2x. Monthly7276722508 bytes needs7.75GiB;7.5 fails
+90% headroom. Quarter-GiB selection chooses the smallest fit within owner8GiB ceiling;
+R03=3.25GiB/R04=2GiB and aggregate20GiB. No RAM/concurrency increase. Explicit policy
+readmission appends parent-linked history, preserves birth records, and guards API/
+headless resume/backup consistently. Expanded512 tests passed before the final old-
+ceiling resume guard; exact-code follow-up gate underway. All10 browser tests12.9s and
+27 frontend units pass. Fixed Operations-only footer semantics and reused accepted model
+labels/colors; existing three views unchanged. Actual R04 and paused R02 screenshots
+captured/inspected with no page overflow/errors. Operator-only frozen F06/F08/F09c hooks
+have10 synthetic contract tests; real fault experiments remain unstarted. No C completion.
+
 ## 2026-12-04 — DST compatibility completed; monthly initialization guarded
 
 R04 all48 origins/192 jobs/113616 rows completed, DB544043008 bytes, native peak888295424,

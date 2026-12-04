@@ -13,7 +13,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | Bounded storage comparison | Two-origin real-artifact verification | Completed; report029 |
 | Bounded monitoring integration | Same new two-origin run, pre-final implementation | Completed; report027, warm-up only |
 | R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Z–07:40:11Z |
-| R02 | February28d full control, seed6003 | First initialization failed memory/spill guard after49970 prepared rows; zero forecasts. One focused retry pending |
+| R02 | February28d full control, seed6003 | Partial, safely paused4462215a1cc94d7f810a00546142bb5c after10/672 origins for measured WAL readmission |
 | R03 | Matching7d full control, seed6004 | Unstarted |
 | F01 | Identical duplicate deliveries | Unstarted |
 | F02 | Delayed/reordered observations | Unstarted |
@@ -21,7 +21,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | F04 | Three-zone24h drop | Unstarted |
 | F05 | Invalid/conflicting envelopes | Unstarted |
 | F06 | Four separate crash/commit boundary recoveries | Unstarted; synthetic recovery tests are separate evidence |
-| F07 | Repeated commands/competing starts/host exclusion | Completed synthetic controls at frozen February10 05Z boundary; no forecasts |
+| F07 | Repeated commands/competing starts/host exclusion | Synthetic contract portion completed at frozen boundary; no real control-only prediction-parity run claimed |
 | F08 | ML03h3 exception at frozen origin | Unstarted |
 | F09a/b | Synthetic61s and resource sampler responses | Completed explicit synthetic duration/sampler fixtures, no real exhaustion |
 | F09c | Three distinct late-truth deadlines | Unstarted |
@@ -118,6 +118,85 @@ not the missing failure sample. After final gate and renewed admission, permit o
 focused R02 retry; a repeated material failure stops R02. Do not repeatedly initialize
 or change model/period/threshold/memory scope to force success. Failed partial inputs
 remain retained; no cleanup.
+
+Renewed admission10:48:24.273961Z: minimum available4909412352 bytes over2s, free disk
+69117247488 bytes, no spill or breach. Source91cac686342212520c740ba8f6b1d37babf4219e;
+projection v2 uses128MiB pre-margin WAL, twofold6605633868 bytes within the same7GiB/20GiB
+ceilings. One3600s full-scope R02 retry is authorized by the existing assignment. Its
+second failure, if any, stops R02 without further retries or a memory-limit increase.
+
+## Prepared frozen failure adapters — not executed real experiments
+
+The operator driver now exposes F06a/b/c/d, F08 and F09c with the same frozen R03
+dates/full model scope/seed6004. F06 exits only the explicitly launched owned Python
+worker with73 at its frozen boundary/stage. A versioned SQLite injection record and
+fsynced pre-exit JSON retain stage/PID/resources; an observed exit73 must be confirmed
+separately. Resume the same run; the durable one-shot marker survives backup/restore.
+F08 throws before ML03h3 output at February10 04Z, publishes its typed failures and
+computes B05 independently through the accepted statistical adapter. Other jobs and U01
+remain normal. F09c delays the three canonical source payloads by exactly25h/7d/7d+1s.
+No source values change and no successful estimator output is fabricated.
+
+Ten lightweight synthetic contract tests pass1.80s: exact delayed payload/availability
+preservation, boundary-specific one-shot crash dispatch and backup marker retention,
+and ML03-only failed output with untouched synthetic B05 fixture/other-job delegation.
+These are not actual worker-crash, real F08 estimator or seven-day F09c evidence. Real
+scenario rows above remain unstarted until controls and resource/time gates pass.
+These optional hooks are not exposed through the HTTP control contracts. The already
+running no-fault R02 process retains its loaded source; new scenario names do not change
+existing no-fault configuration identities or accepted event semantics.
+
+## R02 first operational segment and WAL readmission
+
+Focused retry prepared all353472 source/schedule rows, then completed10/672 origins,
+40 jobs and23670 predictions/triples. Paused cooperatively at February1 14Z/phase7
+for resource remeasurement, not a second memory/spill failure.179103 deliveries applied;
+21303 outcome rows (12887 matched_on_time,8416 pending); last-origin associations will
+be made on the next matching boundary. No evaluation windows or monitoring rows yet;
+no alert episodes. This is partial, not a completed month or detector-effectiveness test.
+
+Attempt10:49:19.255494Z–11:03:09.817528Z, total timer826.6378s includes preparation
+but starts after Services construction; actual timestamps additionally include host setup.
+Runner247.2627s/131.0347 virtual seconds per wall second includes bootstrap receipt work.
+Native peak667672576, sampled667566080, minimum available3659194368, spill0/cache7/8.
+Sampled WAL403121432 and combined DB+WAL914015512 bytes. Paused/checkpointed DB510894080,
+terminal WAL0. Per-attempt JSON, runtime SQLite and read-only pause command log retained.
+
+The actual WAL peak disproves128MiB as a larger-run estimate. Projection v4 budgets
+448MiB before2x, monthly7276722508 bytes.7.5GiB fails90%; the smallest quarter-GiB fit
+is7.75GiB, below the authorized8GiB maximum. R03 selects3.25GiB. Completed R04 retains
+its historical2GiB birth policy; a future full48h run selects2.25GiB under the uniform
+448MiB WAL estimate. Its earlier point sample was not a peak, and the672h bootstrap is
+shared, so the final estimate does not keep a smaller unmeasured small-run assumption;
+aggregate stays20GiB, no memory/cache/concurrency change. An explicit paused-run
+--revise-storage admission appends parent-linked policy history, preserves original birth
+policy and scientific rows, and propagates through API/headless resume and backup.
+Forecast resume refuses an insufficient old ceiling; backup of paused evidence remains
+permitted. New admission measurements must pass before continuing this same run.
+
+Frozen scenario adapters are not claimed as completed real faults. The current final
+gate includes readmission/backup/empty-history behavior and ten intervention contract
+tests. No M06.9/Checkpoint C completion or M06.10 review.
+
+Actual screenshot sets operations-R04-* and operations-R02-paused-* show completed
+compatibility versus the explicitly partial10-origin month at1920x1080,1440x900,1366x768,
+390x844,100% zoom. Both representative desktop/narrow views were inspected with no page
+errors/overflow. The observed empty original-reference MAE plot now has an explicit
+unavailable-reference/support message, verified by the final10 browser tests10.8s. The
+Operations footer follows simulated scenario arrivals and model labels/colors reuse the
+accepted presentation map. No redesign of the existing three views.
+
+Readmission11:36:29Z passed at minimum available3775234048/free68295835648 bytes, no
+spill/breach. Before/after exact hashes preserve23670 predictions,40 jobs,10 snapshots,
+birth policy and config/anchors. Record R02-v4-readmission.json and source commits
+7790b63/b0c41ee/1b8e8ff. No data reinitialization or origin recomputation is authorized.
+Continue the same run in a3600s cooperative segment. A naive10-origin/247.26s forecast-
+only extrapolation is ~4.55h for662 remaining origins, includes bootstrap overhead and
+omits unknown full seven-day monitoring costs; it is not a completion-time guarantee.
+The bounded segment will checkpoint if the full workload outlasts the practical window.
+Current shared-memory headroom is narrow; fixed3GiB available-memory guard remains.
+A repeated material memory/spill failure stops R02. Driver failures retain even preflight
+resource measurements. No full-month, real-fault or Checkpoint C completion claim.
 
 ## Synthetic intervention evidence
 

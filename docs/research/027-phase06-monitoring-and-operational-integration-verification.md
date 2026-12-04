@@ -139,3 +139,32 @@ all three dependency locks remain unchanged. No dependency installation or train
 Focused implementation review covered snapshot/cursor durability, restore namespace,
 alert persistence, status metadata, worker shutdown, bounded API/cursors and actual
 narrow rendering. Corrections and negative outcomes are recorded above; no M06.10 review.
+
+Explicit operational-only final gate113 passed/60 deselected/65.53s. Final protected
+logs are protected-scientific-last.log and protected-B-final.log. No orphan assignment
+server/browser/experiment was observed before the renewed retry admission.
+
+## Final uniform-WAL/readmission gate and actual UI evidence
+
+Latest combined512 passed238.90s, unchanged90% gate achieved at91.90%: statements
+6865/7319=93.80%, branches1927/2248=85.72%, combined8792/9567. Operational-only125
+passed60.06s; source includes operator-only fault hooks, explicit insufficient-ceiling
+resume rejection, append-only policy history, backup and metadata fallback. The uniform
+448MiB bootstrap allowance is tested; v4 estimate identity also has a direct smoke export.
+Final frontend27 unit tests, TypeScript, Prettier/build and all10 browsers10.8s pass.
+Existing TD18/TD21 warnings remain; no dependency changes. Ruff271 files format-check.
+
+Actual completed R04 and partial paused R02 screenshot sets are operations-R04-* and
+operations-R02-paused-* under C verification, with1920x1080/1440x900/1366x768/390x844
+at100% zoom. Representative desktop/narrow inspected, no overflow/page errors. Scoped
+semantic fixes: scenario-arrival footer, accepted model labels/colors, explicit absent
+adjusted-MAE message and sampled-minimum memory label. No broader refinement cycle.
+
+Real R02 readmission11:36:29Z used7.75GiB/20GiB, uniform448MiB WAL before2x, projected
+7276722508 bytes. Free68295835648/minimum available3775234048/no breach/spill. All23670
+existing prediction payloads,40 job publications/computation records,10 snapshots,
+configuration/anchors and original birth policy hash exactly unchanged before/after.
+Only a parent-linked storage policy revision was appended. R02-v4-readmission.json
+retains all hashes; this is real metadata-only parity, not a repeated forecasting run.
+New full48h projections select2.25GiB because the bootstrap is shared and the original
+R04 point sample did not prove a smaller peak. Completed R04's historical policy stays.

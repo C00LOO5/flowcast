@@ -2,6 +2,30 @@
 
 ## Overnight durable progress — TD22 and monitoring foundation
 
+Current checkpoint: R02 safely paused after10/672 origins/40 jobs/23670 predictions,
+full source preparation353472 rows complete. Actual sampled WAL403121432 bytes requires
+448MiB pre-margin projection. V4 twofold7276722508 selects7.75GiB (7.5 fails90%);
+R03=3.25GiB/new48h=2.25GiB (completed R04 retains historical2GiB birth), aggregate20GiB,
+original memory/concurrency unchanged. Append-only
+explicit paused-run readmission preserves birth policy; unsafe old-ceiling resume rejects.
+See ADR029/report028. This manual pause is not a second memory/spill failure. Full
+regression including these policy/hook changes is running; no other heavy job is active.
+
+Latest gate:500 combined passed226.84s/91.76%;113 operational passed65.53s; all10 browser
+passed13.4s;332 protected files and all71 B members unchanged,55/55 ledger. Source
+91cac686342212520c740ba8f6b1d37babf4219e retains failure and sampled DB/WAL peaks.
+Projection v2 budgets128MiB WAL before2x, monthly6605633868 bytes, same7GiB/20GiB ceilings.
+First R02 incomplete initialization is failed/nonresumable,49970 prepared/zero predictions.
+One focused retry admitted10:48:24Z: minimum available4909412352/free69117247488 bytes,
+no breach/spill; complete frozen month,3600s cooperative segment. A repeated material
+failure stops R02. Report028/admission manifest retain measured and missing evidence.
+
+Focused retry run4462215a1cc94d7f810a00546142bb5c started10:49:19Z, full672h warm plus
+28-day source scope. Separately prepared operator-only F06a–d/F08/F09c hooks and nine
+lightweight synthetic contract tests pass; no real fault execution claimed. Full
+regression for those additive hooks follows at a safe simulation checkpoint. F07
+synthetic controls are verified; real control-only forecast parity remains unclaimed.
+
 R04 completed07:40:11Z:48origins/192jobs/113616rows,544043008-byte DB, native888295424,
 spill0/no resource breach. Bounded16569-row DST scientific parity max difference0/B05
 exact. Monitoring states warm-up/reference-unavailable; no effectiveness claim. F07 and

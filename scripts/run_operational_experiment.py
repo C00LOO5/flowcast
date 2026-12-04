@@ -177,7 +177,7 @@ def main():
                 database_bytes=store.path.stat().st_size,
             )
             store.close()
-        runner.budgets.close()
+        record.setdefault("resources", runner.budgets.close())
         services.close()
         save()
 
