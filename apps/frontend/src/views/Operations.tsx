@@ -3,6 +3,7 @@ import * as api from '../api/operations';
 import type { LedgerRow, RunCommand, RunCreate, RunDescriptor, ZoneRow } from '../api/contracts';
 import { ApiError } from '../api/client';
 import { LatestRequest } from '../state/load';
+import { modelColor, modelLabel } from '../state/presentation';
 import { eligibleAction, instant, label, number, polling, record } from '../state/operations';
 import { format, shift } from '../state/time';
 import { Empty, Field, Section } from '../components/Shared';
@@ -286,12 +287,14 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
   const scores = metrics.filter((r) => record(r.payload.query).family === 'error');
   const chart = {
     tooltip: { trigger: 'axis' as const },
-    legend: { data: ['ML03', 'B05'] },
+    legend: { data: ['ML03', 'B05'].map(modelLabel) },
     xAxis: { type: 'time' as const },
     yAxis: { type: 'value' as const, name: 'MAE · pickups/hour' },
     series: ['ML03', 'B05'].map((model) => ({
-      name: model,
+      name: modelLabel(model),
       type: 'line' as const,
+      itemStyle: { color: modelColor(model) },
+      lineStyle: { color: modelColor(model) },
       connectNulls: false,
       data: scores
         .filter((r) => record(r.payload.query).model === model)
@@ -462,7 +465,7 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
               ['Database bytes', summary.database_bytes],
               ['WAL bytes', summary.wal_bytes],
               ['Sampled peak RSS bytes', worker.sampled_peak_rss],
-              ['Available memory bytes', worker.minimum_available],
+              ['Minimum available memory bytes', worker.minimum_available],
               ['Spill bytes', worker.spill],
               ['Cached bundles', worker.cache_resident],
             ].map(([name, value]) => (
@@ -594,12 +597,19 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
             </Empty>
           ) : (
             <>
-              <Suspense fallback={<p>Loading MAE chart…</p>}>
-                <TimeChart
-                  label="Rolling adjusted MAE with B05 on declared support"
-                  option={chart}
-                />
-              </Suspense>
+              {scores.some((r) => number(r.payload.current) !== null) ? (
+                <Suspense fallback={<p>Loading MAE chart…</p>}>
+                  <TimeChart
+                    label="Rolling adjusted MAE with B05 on declared support"
+                    option={chart}
+                  />
+                </Suspense>
+              ) : (
+                <Empty>
+                  No finite adjusted MAE is available for this reference and support. This is not a
+                  healthy monitoring result.
+                </Empty>
+              )}
               <div className="table-wrap">
                 <table>
                   <caption>Window evidence · declared support and provisional/final status</caption>
@@ -622,7 +632,7 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
                       return (
                         <tr key={r.sequence}>
                           <td>
-                            {String(q.family)} · {String(q.model)}
+                            {String(q.family)} · {modelLabel(String(q.model))}
                           </td>
                           <td>
                             {String(

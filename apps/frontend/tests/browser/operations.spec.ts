@@ -129,6 +129,8 @@ test('simulation controls retain retry identity, show support and acknowledge wi
   });
   await page.goto('/operations');
   await expect(page.getByText('SIMULATED HISTORICAL OPERATION', { exact: true })).toBeVisible();
+  await expect(page.locator('footer')).toContainText('simulated arrival times');
+  await expect(page.locator('footer')).not.toContainText('timely completed-hour');
   await expect(
     page.getByText('No simulation starts when this view loads.', { exact: false }),
   ).toBeVisible();
@@ -149,6 +151,7 @@ test('simulation controls retain retry identity, show support and acknowledge wi
   expect(commands).toHaveLength(3);
   await page.getByRole('button', { name: 'Load monitoring and alerts' }).click();
   await expect(page.getByText('insufficient support', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText('No finite adjusted MAE', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Acknowledge', exact: true }).click();
   await expect(page.getByRole('cell', { name: 'Acknowledged', exact: true })).toBeVisible();
   await expect(page.getByRole('cell', { name: 'open', exact: true })).toBeVisible();

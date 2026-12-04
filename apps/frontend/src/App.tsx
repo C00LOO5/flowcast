@@ -149,8 +149,17 @@ export default function App() {
           </p>
         )}
         <footer>
-          Retrospective analysis under a timely completed-hour observation assumption. UTC is
-          authoritative.
+          {page === 3 ? (
+            <>
+              Historical observations follow the scenario’s simulated arrival times. UTC is
+              authoritative.
+            </>
+          ) : (
+            <>
+              Retrospective analysis under a timely completed-hour observation assumption. UTC is
+              authoritative.
+            </>
+          )}
         </footer>
       </main>
       {provenanceID && (
