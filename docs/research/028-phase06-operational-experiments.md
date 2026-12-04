@@ -13,18 +13,18 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | Bounded storage comparison | Two-origin real-artifact verification | Completed; report029 |
 | Bounded monitoring integration | Same new two-origin run, pre-final implementation | Completed; report027, warm-up only |
 | R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Z–07:40:11Z |
-| R02 | February28d full control, seed6003 | Partial, safely paused4462215a1cc94d7f810a00546142bb5c after10/672 origins for measured WAL readmission |
-| R03 | Matching7d full control, seed6004 | Unstarted |
-| F01 | Identical duplicate deliveries | Unstarted |
-| F02 | Delayed/reordered observations | Unstarted |
-| F03 | All-zone2h outage | Unstarted |
-| F04 | Three-zone24h drop | Unstarted |
-| F05 | Invalid/conflicting envelopes | Unstarted |
-| F06 | Four separate crash/commit boundary recoveries | Unstarted; synthetic recovery tests are separate evidence |
+| R02 | February28d full control, seed6003 | Partial20/672 origins; paused after repeated available-memory guard, no further retry in this assignment |
+| R03 | Matching7d full control, seed6004 | Blocked/unstarted: incomplete R02 and current memory headroom |
+| F01 | Identical duplicate deliveries | Blocked/unstarted behind control/resource gates |
+| F02 | Delayed/reordered observations | Blocked/unstarted behind control/resource gates |
+| F03 | All-zone2h outage | Blocked/unstarted behind control/resource gates |
+| F04 | Three-zone24h drop | Blocked/unstarted behind control/resource gates |
+| F05 | Invalid/conflicting envelopes | Blocked/unstarted behind control/resource gates |
+| F06 | Four separate real crash/commit boundary recoveries | Blocked/unstarted; bounded synthetic OS-crash contracts completed separately |
 | F07 | Repeated commands/competing starts/host exclusion | Synthetic contract portion completed at frozen boundary; no real control-only prediction-parity run claimed |
-| F08 | ML03h3 exception at frozen origin | Unstarted |
+| F08 | ML03h3 exception at frozen origin | Blocked/unstarted; adapter contract tested only |
 | F09a/b | Synthetic61s and resource sampler responses | Completed explicit synthetic duration/sampler fixtures, no real exhaustion |
-| F09c | Three distinct late-truth deadlines | Unstarted |
+| F09c | Three distinct late-truth deadlines | Blocked/unstarted; exact offset contract tested only |
 | M01–M04 | Monitor-only synthetic interventions | Completed; two frozen window ends and explicit synthetic support; retained results.json |
 
 Controls/data-fault execution uses scripts/run_operational_experiment.py with durable
@@ -197,6 +197,61 @@ The bounded segment will checkpoint if the full workload outlasts the practical 
 Current shared-memory headroom is narrow; fixed3GiB available-memory guard remains.
 A repeated material memory/spill failure stops R02. Driver failures retain even preflight
 resource measurements. No full-month, real-fault or Checkpoint C completion claim.
+
+## Final partial state and stop decision — TD23
+
+The resumed same run stopped on the available-memory guard again. Source scope/seed/
+models remain frozen. No further R02 retry was made, following the owner's repeated-
+material-failure rule. Last complete issuance boundary February2 00Z:20/672 origins,
+80/2688 jobs,47340/1590624 prediction rows (42080 points,5260 interval triples).
+Persisted clock February2 01Z/phase0 is the next pending boundary, not a21st issuance.
+All353472 source/schedule rows are retained;181733 delivered/applied;47340 outcome
+associations (31297 matched_on_time,16043 pending). One provisional evaluation window,
+9042 provisional monitor rows:4384 warmup/4658 reference_not_active. No eligible full
+seven-day statistical window, no statistical alert effectiveness or false-alert rate.
+
+One genuine operational resource alert is open/severity2/unacknowledged. Spill0,
+native peak675438592 bytes, sampled674058240, minimum available2971795456 bytes below
+3GiB (3221225472), well below the4GiB process target. Thus this is measured shared-
+system headroom pressure, not evidence that the worker exceeded its process limit.
+No unrelated processes were closed and no RAM/concurrency guard was changed. A breach
+was observed by11:43:51Z and cooperative pause recorded11:45:10Z; exact first crossing
+time was not retained, so no exact total detection delay is claimed.
+
+Continuation attempt11:40:30.262900Z–11:45:10.480691Z, total timer276.6444s after host
+construction. DB551944192 bytes, sampled DB+WAL558898784/WAL6954592 in this segment;
+earlier run-wide WAL peak403121432 remains in the previous segment. Resource capture
+now survives failure. R02-e3837f2f086b44e792a1064edf8906dc.json and final-operational-
+state.json retain measurements and accounting. No third retry or other heavy replay.
+
+Partial h1 descriptive common support4997 zone-hours/19 target hours/one New York date:
+ML03 MAE3.8247753755, B05 MAE3.9670537617; U01 empirical coverage0.8575145087,
+width14.2452592451, raw crossings98/4997 in each separately identified population.
+Reference activation February2 05Z has not occurred; support is insufficient and all
+values are exposed partial diagnostics, not a new forecasting test/ranking/healthy verdict.
+R04 final descriptive h1 coverage0.8541081170/width15.4568150,12098 scored of12624
+finite intervals. Its raw crossing populations differ:206/12624 all-finite versus121/12098
+target-available, with distinct support IDs. Original-reference alerts remain unavailable.
+
+After the stop, all80 job publication hashes verify. Original23670 prediction payloads,
+40 job records,10 snapshots, config/anchors and birth policy remain exactly equal to
+pre-readmission hashes. An original snapshot reconstructs after the later ledger arrivals;
+SQLite quick_check=ok. R02-post-resume-integrity.json retains proof. The first helper
+assumed the wrong lookup directory; it was corrected from the authoritative catalog
+and rerun once read-only, with both logs retained. No estimator recomputation.
+
+Independent bounded process contracts then completed: one synthetic control plus four
+explicitly owned workers exiting73 at before/after ingestion/publication, each recovered
+to526 identical synthetic records/263 accepted source keys/one complete h1 job. No
+resource breach; minimum available3468824576 or greater. Fixture scope is one boundary,
+h1, no trained model/U01, explicitly not the real seven-day F06 matrix. Data/logs are
+under data/tmp/phase06c-physical-crashes-*; process-crash-contracts.json records exits,
+resource observations and normalized equality. No duplicate visible publication.
+
+M06.9 remains incomplete. R03 and real faults have not individually failed; they were
+not admitted behind the incomplete primary control/current resource condition and the
+single reserved paused run. TD23 requires owner review/a quieter memory window before
+further real execution. Frozen methodology, thresholds, periods and scope are unchanged.
 
 ## Synthetic intervention evidence
 

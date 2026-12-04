@@ -1,5 +1,23 @@
 # FlowCast development log
 
+## 2026-12-04 — Operational checkpoint retained after repeated memory guard
+
+R02's same-run continuation reached20/672 origins/80 jobs/47340 predictions and one
+provisional daily window. Available memory fell to2971795456 bytes while native process
+peak remained675438592/spill0. Guard paused safely at next February2 01Z/phase0; first
+resource episode open/severity2. No third retry, per owner rule. R03 and real faults
+are blocked/unstarted; M06.9/Checkpoint C incomplete, no M06.10 review. TD23 records the
+resource blocker without changing limits or attributing it to unrelated processes.
+
+All80 publication hashes verify; original23670 predictions/40 jobs/10 snapshots/config/
+birth policy exact after continuation; an original snapshot reconstructs after later
+arrivals. Read-only helper lookup-path error corrected from catalog, both logs retained.
+Four bounded synthetic owned-process exits73/recoveries reproduce526 records exactly
+against control with no resource breach; these supplement contracts, not real F06 runs.
+Reports027–029 preserve exact statuses, partial19h metrics and monitoring limitations.
+No further heavy real experiments; finish protected evidence/inventory/sealing and owner
+report. No training, cleanup, external action or accepted-publication regeneration.
+
 ## 2026-12-04 — R02 durable checkpoint and measured WAL policy revision
 
 Focused retry passed source initialization,353472 prepared rows,10 completed origins,

@@ -2,6 +2,16 @@
 
 ## Overnight durable progress — TD22 and monitoring foundation
 
+Final execution stop: R02 repeated the available-memory guard and remains resumable
+paused at February2 01Z/phase0,20/672 completed origins,80 jobs/47340 predictions. Native
+675438592/min available2971795456/spill0. One true resource alert open;9042 provisional
+monitor rows are warm-up/reference-not-active, no eligible seven-day statistical window.
+No further retry per owner instruction. R03/real fault matrix blocked/unstarted; M06.9
+and Checkpoint C incomplete, M06.10 not ready/unauthorized. Independent bounded physical
+crash contracts passed four actual owned exit73/recoveries with526 equal synthetic rows;
+not real seven-day F06 evidence. All80 publication hashes and original prefix/snapshot
+integrity verify after the stop. Reports027/028, TD23 and final inventory retain status.
+
 Current checkpoint: R02 safely paused after10/672 origins/40 jobs/23670 predictions,
 full source preparation353472 rows complete. Actual sampled WAL403121432 bytes requires
 448MiB pre-margin projection. V4 twofold7276722508 selects7.75GiB (7.5 fails90%);

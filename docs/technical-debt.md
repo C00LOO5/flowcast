@@ -213,3 +213,16 @@ the shared672h bootstrap. Aggregate20GiB and all memory limits
 unchanged. Explicit append-only paused-run policy readmission preserves birth policy,
 backup and resume semantics. TD22 remains conditional on actual full-window monitoring
 growth; the partial month is not a completed feasibility demonstration.
+
+## TD23 — Shared available-memory headroom blocks the remaining real matrix
+
+Material to M06.9 acceptance, not an accepted scientific defect. After a focused retry
+and measured storage readmission, R02 stopped again at20/672 completed origins when
+system available memory reached2971795456 bytes (<3GiB). Worker native peak675438592
+bytes stayed below4GiB; spill0. Resource alert open; partial data/configuration retained.
+The owner requires stopping that experiment after a repeated material failure, so no
+third retry or new heavy control/fault replay is admitted in this assignment. R03/faults
+remain unstarted, not failed. Do not lower guards, change scope or close unrelated apps.
+Owner review should arrange adequate shared memory headroom and authorize a continuation
+from the same paused run. No new dataset, fit, infrastructure or statistical change is
+needed/proposed. All earlier deferred debt remains deferred; M06.10 is not ready.
