@@ -10,6 +10,7 @@ import pandas as pd
 from flowcast.forecasting.data import Panel
 from flowcast_app.contracts import ForecastRequest
 from flowcast_app.forecast import Forecasts, now, point, uncertainty
+from flowcast_app.operations.codec import pack
 from flowcast_app.operations.events import HOUR, calendar, digest, encoded, stamp
 from flowcast_app.operations.state import transaction
 
@@ -26,7 +27,7 @@ def initialize(store):
         CREATE TABLE IF NOT EXISTS predictions(id TEXT PRIMARY KEY,job TEXT NOT NULL
           REFERENCES jobs(id),origin INTEGER NOT NULL,target INTEGER NOT NULL,
           horizon INTEGER NOT NULL,zone INTEGER NOT NULL,model TEXT NOT NULL,kind TEXT NOT NULL,
-          payload TEXT NOT NULL,UNIQUE(origin,horizon,zone,model,kind));
+          payload FCJSON NOT NULL,UNIQUE(origin,horizon,zone,model,kind));
         CREATE INDEX IF NOT EXISTS predictions_target ON predictions(target,zone);
     """)
 
@@ -252,6 +253,7 @@ def execute(store, engine, snapshot, panel, fault=lambda stage: None):
                 "diagnostic_message": str(exc)[:500],
             }
         meta["operational_compute_seconds"] = perf_counter() - started
+        failed = failed or any(r.get("prediction_status") == "failed" for r in data["points"])
         population = []
         for kind, name in [("point", "points"), ("interval", "uncertainty")]:
             for row in data[name]:
@@ -278,7 +280,10 @@ def execute(store, engine, snapshot, panel, fault=lambda stage: None):
             raise ValueError("Incomplete/duplicate job output population")
         fault("before_publish")
         with transaction(store.db):
-            store.db.executemany("INSERT INTO predictions VALUES(?,?,?,?,?,?,?,?,?)", population)
+            store.db.executemany(
+                "INSERT INTO predictions VALUES(?,?,?,?,?,?,?,?,?)",
+                [(*p[:-1], pack(p[-1])) for p in population],
+            )
             fault("inside_publish")
             store.db.execute(
                 "UPDATE jobs SET state=?,result_hash=?,computation=? WHERE id=?",

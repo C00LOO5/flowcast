@@ -1,5 +1,18 @@
 # FlowCast operational simulation specification
 
+## Overnight implementation authority and storage extension — 2026-12-04
+
+Owner accepted M06.1–M06.5 and authorized bounded TD22 refinement plus M06.6–M06.9,
+with conditional experiments. Scientific/event/reference/threshold contracts below are
+unchanged. ADR029 versions new lossless operational schema2; accepted schema1 remains
+read-only. Selected conditional storage:2GiB DB+WAL for <=48h,7GiB for longer runs,
+20GiB aggregate additional Phase06 storage,30GiB free before large admission/20GiB during.
+The twofold projection margin and90% cooperative headroom remain; all memory/concurrency,
+1GiB spill,100MiB logs,1GiB exports and31-day bounds remain unchanged. No experiment is
+admitted solely by these ceilings. Persist the policy/projection per new run, recheck
+actual monitoring growth, and stop affected workloads on infeasibility. No future approval
+boundary or AGENTS.md change. Earlier pending-authority statements retain historical context.
+
 ## Checkpoint B implementation status — 2026-12-04
 
 M06.1 is accepted. M06.2–M06.5 are locally implemented in flowcast_app.operations.

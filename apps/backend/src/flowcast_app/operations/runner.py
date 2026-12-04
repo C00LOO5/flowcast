@@ -1,13 +1,16 @@
-"""Shared headless/application operational runner, stopped at Checkpoint B scope."""
+"""Shared headless/application operational runner with durable monitoring."""
 
 import json
+from dataclasses import asdict
 from time import perf_counter
 from uuid import uuid4
 
 import numpy as np
 
 from flowcast_app.errors import AppError
-from flowcast_app.operations import evaluation, forecasting
+from flowcast_app.forecast import now
+from flowcast_app.operations import alerts, evaluation, forecasting, health
+from flowcast_app.operations.codec import pack
 from flowcast_app.operations.events import (
     DAY,
     HOUR,
@@ -18,6 +21,9 @@ from flowcast_app.operations.events import (
     digest,
     stamp,
 )
+from flowcast_app.operations.limits import projection, selected
+from flowcast_app.operations.monitoring import Monitor
+from flowcast_app.operations.monitoring import initialize as initialize_monitoring
 from flowcast_app.operations.resources import Budgets, log_boundary
 from flowcast_app.operations.state import transaction
 
@@ -28,6 +34,7 @@ class Runner:
         self.host = services.operations_workspace
         self.sources = Sources(services.observations)
         self.engine = forecasting.FrozenForecasts(services)
+        self.monitor = Monitor(services)
         self.budgets = Budgets(
             self.host.root,
             services.settings.workspace / services.settings.temp_relative,
@@ -49,24 +56,67 @@ class Runner:
         for key in required:
             catalog.verify(key)
         self.services.registry.freeze()
+        reference = self.monitor.reference(config.version)
         return {key: catalog.entries[key].sha256 for key in required} | {
-            "catalog": catalog.identity
+            "catalog": catalog.identity,
+            "operational_reference": reference["identity"] if reference else "unavailable",
         }
 
     def create(self, config):
-        self.budgets.check(resume=True)
-        expected = (672 + (config.end - config.start) // HOUR) * 263
-        predictions = (
-            (config.end - config.start)
-            // HOUR
-            * 263
-            * (2 * len(config.horizons) + int(config.uncertainty))
-        )
-        if (expected + predictions) * 2048 >= 0.9 * 2 * 1024**3:
+        if isinstance(self.budgets, Budgets):
+            self.budgets.storage = selected(config)
+        self.budgets.check(resume=True, admission=True)
+        estimated = projection(config)
+        cap = selected(config).database if isinstance(self.budgets, Budgets) else 2 * 1024**3
+        if estimated["twofold_database_bytes"] >= 0.9 * cap:
             raise RuntimeError("Initial conservative database projection exceeds cap")
+        self.budgets.check(
+            projected=estimated["twofold_database_bytes"]
+            + 2 * estimated["export_and_logs_allowance_bytes"]
+        )
         store = self.host.create(config, self.anchors(config))
         forecasting.initialize(store)
         evaluation.initialize(store)
+        initialize_monitoring(store)
+        health.initialize(store)
+        reference = (
+            self.monitor.reference(config.version) if getattr(self, "monitor", None) else None
+        )
+        store.db.execute(
+            "CREATE TABLE monitor_protocol(id INTEGER PRIMARY KEY,payload TEXT NOT NULL)"
+        )
+        store.db.execute(
+            "INSERT INTO monitor_protocol VALUES(1,?)",
+            [
+                json.dumps(
+                    {
+                        "reference": reference["identity"] if reference else None,
+                        "feature_activation": reference["feature_activation"]
+                        if reference
+                        else None,
+                        "prediction_activation": reference["prediction_activation"]
+                        if reference
+                        else None,
+                        "cohorts": {k: len(v) for k, v in reference["cohorts"].items()}
+                        if reference
+                        else {},
+                        "reason": None if reference else "reference_unavailable",
+                    },
+                    sort_keys=True,
+                )
+            ],
+        )
+        store.db.execute(
+            "CREATE TABLE storage_policy(id INTEGER PRIMARY KEY,payload TEXT NOT NULL)"
+        )
+        store.db.execute(
+            "INSERT INTO storage_policy VALUES(1,?)",
+            [
+                json.dumps(
+                    {"limits": asdict(selected(config)), "projection": estimated}, sort_keys=True
+                )
+            ],
+        )
         self.budgets.start()
         try:
             with self.services.resources.admit(heavy=True):
@@ -128,11 +178,41 @@ class Runner:
             raise ValueError("Restored scientific anchors changed")
         return store
 
-    def run(self, store, speed=0, step=False, fault=lambda stage: None):
+    def run(self, store, speed=0, step=False, fault=lambda stage: None, stop=lambda: False):
+        if store.read_only:
+            raise ValueError("Accepted legacy evidence is read-only")
+        initialize_monitoring(store)
+        health.initialize(store)
+        if isinstance(self.budgets, Budgets):
+            policy = store.db.execute(
+                "SELECT 1 FROM sqlite_schema WHERE name='storage_policy'"
+            ).fetchone()
+            if policy:
+                from flowcast_app.operations.limits import Storage
+
+                self.budgets.storage = Storage(
+                    **json.loads(
+                        store.db.execute(
+                            "SELECT payload FROM storage_policy WHERE id=1"
+                        ).fetchone()[0]
+                    )["limits"]
+                )
+        if store.db.execute("SELECT 1 FROM blockers LIMIT 1").fetchone():
+            raise ValueError("Integrity block requires verified restore, not acknowledgement")
         if json.loads(store.info()["anchors"]) != self.anchors(store.config):
             raise ValueError("Run scientific anchors changed")
         self.host.activate(store.info()["run"])
         self.budgets.check(store, resume=True)
+        if store.db.execute("SELECT 1 FROM conditions WHERE key='resource'").fetchone():
+            alerts.observe(
+                store,
+                "resource",
+                "resource",
+                store.info()["clock"],
+                0,
+                "explicit healthy resume",
+                verified_recovery=True,
+            )
         if store.info()["state"] == "paused":
             store.command(uuid4().hex, store.info()["revision"], "step" if step else "resume")
         if store.info()["state"] != "running":
@@ -142,9 +222,24 @@ class Runner:
         started = perf_counter()
         initial_clock = store.info()["clock"]
         self.budgets.start()
+        heartbeat = health.Heartbeat(store, self.budgets, self.services, speed)
         cfg = store.config
+        segment = uuid4().hex
+        store.db.execute(
+            "INSERT INTO segments VALUES(?,?,NULL,?,?,?,NULL)",
+            [segment, now(), initial_clock, speed, "running"],
+        )
+        cache_start = (
+            (self.services.registry.hits, self.services.registry.misses)
+            if hasattr(self.services, "registry")
+            else (0, 0)
+        )
         try:
+            heartbeat.start()
             while store.info()["state"] == "running":
+                if stop():
+                    store.change("paused", "host_shutdown")
+                    break
                 info = store.info()
                 current = info["clock"]
                 if info["phase"] == 7:
@@ -160,7 +255,9 @@ class Runner:
                         future.append(next_arrival)
                     current = min(future)
                     store.checkpoint(current, 0)
-                if not clock.advance(current, lambda: store.info()["state"] != "running"):
+                if not clock.advance(current, lambda: store.info()["state"] != "running" or stop()):
+                    if stop():
+                        store.change("paused", "host_shutdown")
                     break
                 self.budgets.check(store, 2630 * 2048)
                 if store.info()["phase"] < 1:
@@ -179,10 +276,11 @@ class Runner:
                             sid, panel = forecasting.seal(
                                 store, current - HOUR, self.engine.geography
                             )
+                            if getattr(self, "monitor", None):
+                                self.monitor.capture(store, current - HOUR, panel, sid)
                             forecasting.execute(store, self.engine, sid, panel, fault)
                     store.checkpoint(current, 5)
                 if store.info()["phase"] < 6:
-                    # Checkpoint B persists delayed-evaluation windows only. No detector/alerts.
                     if current % DAY == 0 or current == cfg.end or current == cfg.end + 7 * DAY:
                         end = min(current, cfg.end)
                         if end > cfg.start:
@@ -195,6 +293,27 @@ class Runner:
                         ).fetchall():
                             with self.services.resources.admit(heavy=True):
                                 evaluation.window(store, row["start"], row["end"], current, scales)
+                        if getattr(self, "monitor", None):
+                            with self.services.resources.admit(heavy=True):
+                                self.monitor.evaluate(
+                                    store,
+                                    end,
+                                    current,
+                                    primary=current % DAY == 0 and current <= cfg.end,
+                                )
+                                old_ends = [
+                                    r[0]
+                                    for r in store.db.execute(
+                                        (
+                                            "SELECT DISTINCT end FROM monitor_evidence WHERE "
+                                            "final=0 AND end!=?"
+                                        ),
+                                        [end],
+                                    )
+                                ]
+                                for old_end in old_ends:
+                                    self.monitor.evaluate(store, old_end, current, primary=False)
+                    health.boundary(store, current)
                     store.checkpoint(current, 6)
                 log_boundary(store, {"clock": stamp(current), "phase": 7, "state": "running"})
                 store.checkpoint(current, 7)
@@ -219,6 +338,7 @@ class Runner:
             }
         except RuntimeError as exc:
             store.change("paused", str(exc))
+            alerts.observe(store, "resource", "resource", store.info()["clock"], 2, str(exc)[:500])
             raise
         except AppError as exc:
             store.change(
@@ -230,8 +350,26 @@ class Runner:
             raise
         except ValueError:
             store.change("failed", "integrity_or_contract_failure")
+            store.db.execute(
+                "INSERT OR REPLACE INTO blockers VALUES('integrity','verified restore required')"
+            )
+            alerts.observe(
+                store,
+                "integrity",
+                "integrity",
+                store.info()["clock"],
+                2,
+                "integrity_or_contract_failure",
+            )
+            raise
+        except Exception as exc:
+            store.change("failed", "unexpected_worker_error")
+            alerts.observe(
+                store, "worker", "inference", store.info()["clock"], 2, type(exc).__name__
+            )
             raise
         finally:
+            heartbeat.close()
             self.measurements = self.budgets.close()
             registry = getattr(self.services, "registry", None)
             if registry is not None:
@@ -241,4 +379,23 @@ class Runner:
                     "hits": registry.hits,
                     "misses": registry.misses,
                     "limit": self.services.settings.cache_bundles,
+                    "segment_hits": registry.hits - cache_start[0],
+                    "segment_misses": registry.misses - cache_start[1],
                 }
+            record = {
+                "state": store.info()["state"],
+                "end_clock": store.info()["clock"],
+                "wall_seconds": perf_counter() - started,
+                "resources": self.measurements,
+                "memory_scope": "native peak since host start; sampler includes run initialization",
+                "reason": store.info()["reason"],
+            }
+            store.db.execute(
+                "UPDATE segments SET ended=?,state=?,result=? WHERE id=?",
+                [
+                    now(),
+                    record["state"],
+                    pack(json.dumps(record, sort_keys=True, allow_nan=False)),
+                    segment,
+                ],
+            )
