@@ -59,6 +59,25 @@ def test_delayed_scoring_hand_calculated_support_and_revisions(scored):
         evaluation.window(db, start, end, start, np.ones(263))
 
 
+def test_matching_cursor_never_skips_an_interrupted_final_batch(scored, monkeypatch):
+    db, o = scored
+    original = evaluation._save_matches
+
+    def interrupted(*args):
+        raise RuntimeError("interrupted final association batch")
+
+    monkeypatch.setattr(evaluation, "_save_matches", interrupted)
+    with pytest.raises(RuntimeError):
+        evaluation.match(db, o.start + 2 * HOUR)
+    assert db.db.execute("SELECT high FROM matching_cursor").fetchone()[0] == 0
+    monkeypatch.setattr(evaluation, "_save_matches", original)
+    evaluation.match(db, o.start + 2 * HOUR)
+    assert db.db.execute("SELECT count(*) FROM outcomes").fetchone()[0] == 526
+    assert db.db.execute("SELECT high FROM matching_cursor").fetchone()[0] == 526
+    evaluation.match(db, o.start + 2 * HOUR)
+    assert db.db.execute("SELECT count(*) FROM outcomes").fetchone()[0] == 526
+
+
 @pytest.mark.parametrize(
     "delay,expected", [(7 * DAY, "matched_late"), (7 * DAY + 1, "beyond_deadline_unscored")]
 )

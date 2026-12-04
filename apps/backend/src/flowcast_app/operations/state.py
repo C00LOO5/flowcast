@@ -14,13 +14,29 @@ from uuid import uuid4
 
 from flowcast_app.config import safe_path
 from flowcast_app.errors import AppError
+from flowcast_app.operations.codec import pack
 from flowcast_app.operations.events import DAY, HOUR, Configuration, Observation, digest, encoded
 
-SCHEMA = "phase06-state-v1"
+SCHEMA = "phase06-state-v2"
+LEGACY_SCHEMA = "phase06-state-v1"
+
+
+def file_hash(path):
+    value = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(chunk)
+    return value.hexdigest()
 
 
 def connect(path, *, shared=False):
-    db = sqlite3.connect(path, timeout=1, isolation_level=None, check_same_thread=not shared)
+    db = sqlite3.connect(
+        path,
+        timeout=1,
+        isolation_level=None,
+        check_same_thread=not shared,
+        detect_types=sqlite3.PARSE_DECLTYPES,
+    )
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA synchronous=FULL")
@@ -112,7 +128,8 @@ class Workspace:
         with transaction(self.db):
             active = self.db.execute("SELECT run FROM active WHERE id=1").fetchone()[0]
             if active and active != run:
-                other = self.open(active)
+                # Inspect without invoking restart recovery on a live competing worker.
+                other = Store(safe_path(self.root, active + "/run.sqlite"))
                 terminal = other.info()["state"] in ("completed", "stopped", "failed")
                 other.close()
                 if not terminal:
@@ -123,7 +140,9 @@ class Workspace:
     def restore(self, backup):
         backup = Path(backup)
         manifest = json.loads(backup.with_suffix(".json").read_text(encoding="utf-8"))
-        if hashlib.sha256(backup.read_bytes()).hexdigest() != manifest["sha256"]:
+        if manifest["schema"] != SCHEMA:
+            raise ValueError("Legacy evidence is read-only; destructive migration is unsupported")
+        if file_hash(backup) != manifest["sha256"]:
             raise ValueError("Backup identity mismatch")
         cfg = json.loads(manifest["parent"]["config"])
         cfg["horizons"] = tuple(cfg["horizons"])
@@ -145,7 +164,17 @@ class Workspace:
             )
             restored.db.execute("UPDATE state SET run=? WHERE id=1", [new_run])
             restored.change("paused", "restored_generation")
+            restored.refresh_identity()
         self.db.execute("UPDATE runs SET ready=1 WHERE id=?", [new_run])
+        with transaction(self.db):
+            active = self.db.execute("SELECT run FROM active WHERE id=1").fetchone()[0]
+            if active == manifest["parent"]["run"]:
+                parent = Store(safe_path(self.root, active + "/run.sqlite"), verify=False)
+                try:
+                    if parent.info()["state"] == "paused":
+                        self.db.execute("UPDATE active SET run=? WHERE id=1", [new_run])
+                finally:
+                    parent.close()
         return restored
 
     @serialized_index
@@ -161,28 +190,46 @@ class Workspace:
 
 
 class Store:
-    def __init__(self, path, config=None, anchors=None, run=None):
+    def __init__(self, path, config=None, anchors=None, run=None, *, verify=True):
         self.path = Path(path)
         if config is None and not self.path.is_file():
             raise ValueError("Missing operational database")
-        self.db = connect(self.path)
+        self.read_only = False
+        if config is None:
+            probe = sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)
+            try:
+                self.read_only = (
+                    probe.execute("SELECT schema FROM state").fetchone()[0] == LEGACY_SCHEMA
+                )
+            finally:
+                probe.close()
+        if self.read_only:
+            self.db = sqlite3.connect(
+                self.path.resolve().as_uri() + "?mode=ro", uri=True, isolation_level=None
+            )
+            self.db.row_factory = sqlite3.Row
+            self.db.execute("PRAGMA query_only=ON")
+        else:
+            self.db = connect(self.path)
         if config is not None:
             self.db.executescript("""
                 CREATE TABLE state(id INTEGER PRIMARY KEY CHECK(id=1),schema TEXT NOT NULL,
-                  run TEXT NOT NULL,config TEXT NOT NULL,anchors TEXT NOT NULL,state TEXT NOT NULL,
+                  run TEXT NOT NULL,config TEXT NOT NULL,anchors TEXT NOT NULL,state TEXT
+          NOT NULL,
                   reason TEXT,revision INTEGER NOT NULL,
                   clock INTEGER NOT NULL,phase INTEGER NOT NULL);
-                CREATE TABLE commands(id TEXT PRIMARY KEY,hash TEXT NOT NULL,result TEXT NOT NULL);
+                CREATE TABLE commands(id TEXT PRIMARY KEY,hash TEXT NOT NULL,result TEXT
+          NOT NULL);
                 CREATE TABLE expected(source TEXT PRIMARY KEY,start INTEGER NOT NULL,
                   zone INTEGER NOT NULL,
                   checksum TEXT NOT NULL,overdue INTEGER NOT NULL DEFAULT 0,UNIQUE(start,zone));
                 CREATE TABLE schedule(id TEXT PRIMARY KEY,arrival INTEGER NOT NULL,
-                  payload TEXT NOT NULL,checksum TEXT NOT NULL,bootstrap INTEGER NOT NULL,
+                  payload FCJSON NOT NULL,checksum TEXT NOT NULL,bootstrap INTEGER NOT NULL,
                   processed INTEGER NOT NULL DEFAULT 0);
                 CREATE INDEX schedule_arrival ON schedule(processed,arrival,id);
                 CREATE TABLE deliveries(seq INTEGER PRIMARY KEY,id TEXT UNIQUE NOT NULL,
                   source TEXT NOT NULL,start INTEGER NOT NULL,zone INTEGER NOT NULL,
-                  arrival INTEGER NOT NULL,payload TEXT NOT NULL,
+                  arrival INTEGER NOT NULL,payload FCJSON NOT NULL,
                   checksum TEXT NOT NULL,disposition TEXT NOT NULL,bootstrap INTEGER NOT NULL,
                   history INTEGER NOT NULL,attempts INTEGER NOT NULL DEFAULT 1);
                 CREATE TABLE accepted(source TEXT PRIMARY KEY,seq INTEGER UNIQUE NOT NULL
@@ -204,16 +251,35 @@ class Store:
                     0,
                 ],
             )
-        self.validate()
+        self.validate(lightweight=not verify)
         # Supports pending/rejected outcome lookup without scanning the warm ledger per key.
-        self.db.execute(
-            "CREATE INDEX IF NOT EXISTS deliveries_target ON deliveries(start,zone,arrival)"
-        )
+        if not self.read_only and verify:
+            self.db.execute(
+                "CREATE INDEX IF NOT EXISTS deliveries_target ON deliveries(start,zone,arrival)"
+            )
+            self.db.execute(
+                "CREATE TABLE IF NOT EXISTS receipt_counts("
+                "name TEXT PRIMARY KEY,value INTEGER NOT NULL)"
+            )
         cfg = json.loads(self.info()["config"])
         cfg["horizons"] = tuple(cfg["horizons"])
         self.config = Configuration(**cfg)
+        self.refresh_identity()
 
-    def validate(self, full=False):
+    def refresh_identity(self):
+        self.logical_run = self.info()["run"]
+        if self.db.execute("SELECT 1 FROM sqlite_schema WHERE name='recovery'").fetchone():
+            row = self.db.execute(
+                "SELECT parent_run FROM recovery ORDER BY rowid LIMIT 1"
+            ).fetchone()
+            if row:
+                self.logical_run = row[0]
+
+    def validate(self, full=False, lightweight=False):
+        if self.info()["schema"] not in (SCHEMA, LEGACY_SCHEMA):
+            raise ValueError("Unsupported operational schema")
+        if lightweight:
+            return
         if (
             self.db.execute("PRAGMA integrity_check" if full else "PRAGMA quick_check").fetchone()[
                 0
@@ -223,7 +289,7 @@ class Store:
             raise ValueError("Database integrity failure; preserve DB and WAL")
         if self.db.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Foreign-key failure")
-        if self.info()["schema"] != SCHEMA:
+        if self.info()["schema"] not in (SCHEMA, LEGACY_SCHEMA):
             raise ValueError("Unsupported operational schema")
 
     def info(self):
@@ -234,8 +300,11 @@ class Store:
             "UPDATE state SET state=?,reason=?,revision=revision+1 WHERE id=1", [state, reason]
         )
 
-    def command(self, identity, revision, action):
-        body = digest("command-v1", [revision, action])
+    def command(self, identity, revision, action, *, speed=None):
+        body = digest(
+            "command-v1",
+            [revision, action] if speed is None else [revision, action, {"speed": speed}],
+        )
         with transaction(self.db):
             old = self.db.execute("SELECT * FROM commands WHERE id=?", [identity]).fetchone()
             if old:
@@ -258,6 +327,8 @@ class Store:
                 raise AppError(409, "state_conflict", "Invalid state transition.")
             self.change(target, action)
             result = self.info()
+            if speed is not None:
+                result["requested_speed"] = speed
             self.db.execute("INSERT INTO commands VALUES(?,?,?)", [identity, body, encoded(result)])
             return result
 
@@ -274,6 +345,21 @@ class Store:
                     [datetime.now(UTC).isoformat()],
                 )
                 self.db.execute("UPDATE jobs SET state='reserved' WHERE state='computing'")
+            if self.db.execute("SELECT 1 FROM sqlite_schema WHERE name='segments'").fetchone():
+                self.db.execute(
+                    "UPDATE segments SET ended=?,state='interrupted',result=? WHERE ended IS NULL",
+                    [
+                        datetime.now(UTC).isoformat(),
+                        pack(
+                            encoded(
+                                {
+                                    "reason": "recovery_observation",
+                                    "actual_completion_unavailable": True,
+                                }
+                            )
+                        ),
+                    ],
+                )
 
     def checkpoint(self, clock, phase):
         previous = self.info()
@@ -295,7 +381,7 @@ class Store:
                     (
                         d.identity,
                         d.arrival,
-                        encoded(d.observation.payload),
+                        pack(encoded(d.observation.payload)),
                         d.expected_checksum,
                         int(d.bootstrap),
                     )
@@ -337,6 +423,21 @@ class Store:
         else:
             disposition = "valid_beyond_outcome_deadline"
         history = disposition == "applied"
+        category = "bootstrap" if delivery.bootstrap else "operational"
+        counters = [category + ":" + disposition]
+        if not delivery.bootstrap and delivery.arrival > o.start + HOUR:
+            counters.append("operational:delayed")
+        if disposition in ("applied", "valid_outcome_only", "valid_beyond_outcome_deadline"):
+            if not o.available:
+                counters.append(category + ":source_unavailable")
+            if o.ambiguous:
+                counters.append(category + ":dst_ambiguous")
+            if o.available and o.count == 0:
+                counters.append(category + ":recorded_zero")
+        self.db.executemany(
+            "INSERT INTO receipt_counts VALUES(?,1) ON CONFLICT(name) DO UPDATE SET value=value+1",
+            [(key,) for key in counters],
+        )
         cursor = self.db.execute(
             "INSERT INTO deliveries(id,source,start,zone,arrival,payload,checksum,"
             "disposition,bootstrap,history) VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -346,7 +447,7 @@ class Store:
                 o.start,
                 o.zone,
                 delivery.arrival,
-                encoded(o.payload),
+                pack(encoded(o.payload)),
                 o.checksum,
                 disposition,
                 int(delivery.bootstrap),
@@ -408,9 +509,9 @@ class Store:
         finally:
             target.close()
         manifest = {
-            "schema": SCHEMA,
+            "schema": self.info()["schema"],
             "parent": self.info(),
-            "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+            "sha256": file_hash(destination),
         }
         with destination.with_suffix(".json").open("x", encoding="utf-8") as stream:
             stream.write(encoded(manifest))

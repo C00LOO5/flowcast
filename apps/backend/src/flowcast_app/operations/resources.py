@@ -8,6 +8,7 @@ from pathlib import Path
 
 from flowcast.forecasting.ml_resources import process_rss, system_memory
 from flowcast.forecasting.resources import memory_snapshot
+from flowcast_app.operations.limits import Storage
 
 GIB = 1024**3
 
@@ -44,6 +45,7 @@ class Budgets:
         self.breach = None
         self.current_spill = 0
         self.thread = None
+        self.storage = Storage()
 
     def sample(self):
         rss, available = process_rss(os.getpid()), system_memory()
@@ -71,7 +73,7 @@ class Budgets:
         self.thread = threading.Thread(target=watch, daemon=True)
         self.thread.start()
 
-    def check(self, store=None, projected=0, resume=False):
+    def check(self, store=None, projected=0, resume=False, admission=False):
         rss, available = self.sample()
         if resume and rss < 4 * GIB and available >= 3 * GIB and self.current_spill <= GIB:
             self.breach = None
@@ -79,19 +81,28 @@ class Budgets:
             raise RuntimeError("Cooperative memory/spill admission failed")
         generated = size(self.root) + size(self.spill)
         if self.workspace is not None:
-            for pattern in ("data/tmp/phase06b*", "data/processed/phase06b*"):
+            for pattern in (
+                "data/tmp/phase06b*",
+                "data/processed/phase06b*",
+                "data/tmp/phase06c*",
+                "data/processed/phase06c*",
+            ):
                 generated += sum(
                     size(p) if p.is_dir() else p.stat().st_size
                     for p in self.workspace.glob(pattern)
                     if not p.is_symlink() and not p.is_junction()
                 )
-        if shutil.disk_usage(self.root).free < 10 * GIB or generated + projected >= 0.9 * 10 * GIB:
+        minimum_free = self.storage.admission_free if admission else self.storage.running_free
+        if (
+            shutil.disk_usage(self.root).free < minimum_free
+            or generated + projected >= 0.9 * self.storage.aggregate
+        ):
             raise RuntimeError("Disk/storage admission failed")
         if store:
             db = sum(
                 p.stat().st_size for p in [store.path, Path(str(store.path) + "-wal")] if p.exists()
             )
-            if db + projected >= 0.9 * 2 * GIB:
+            if db + projected >= 0.9 * self.storage.database:
                 raise RuntimeError("Projected database ceiling")
 
     def close(self):

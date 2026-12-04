@@ -9,33 +9,72 @@ import pandas as pd
 from flowcast.forecasting.metrics import summarize
 from flowcast.forecasting.ml_uncertainty import uncertainty_metrics
 from flowcast_app.forecast import clean
+from flowcast_app.operations.codec import pack
 from flowcast_app.operations.events import DAY, HOUR, digest, encoded
 from flowcast_app.operations.state import transaction
 
 
 def initialize(store):
     store.db.executescript("""
-        CREATE TABLE IF NOT EXISTS outcomes(prediction TEXT PRIMARY KEY REFERENCES predictions(id),
+        CREATE TABLE IF NOT EXISTS outcomes(prediction TEXT PRIMARY KEY REFERENCES
+          predictions(id),
           delivery INTEGER REFERENCES deliveries(seq),status TEXT NOT NULL,actual INTEGER,
           available INTEGER NOT NULL,release INTEGER,cutoff INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS windows(identity TEXT NOT NULL,revision INTEGER NOT NULL,
           start INTEGER NOT NULL,end INTEGER NOT NULL,cutoff INTEGER NOT NULL,
           final INTEGER NOT NULL,
-          checksum TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(identity,revision));
+          checksum TEXT NOT NULL,payload FCJSON NOT NULL,PRIMARY KEY(identity,revision));
+        CREATE INDEX IF NOT EXISTS outcomes_status ON outcomes(status,prediction);
+        CREATE TABLE IF NOT EXISTS matching_cursor(id INTEGER PRIMARY KEY
+          CHECK(id=1),high INTEGER NOT NULL);
+        INSERT OR IGNORE INTO matching_cursor VALUES(1,0);
+        CREATE TABLE IF NOT EXISTS truth_versions(target INTEGER PRIMARY KEY,
+          revision INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS window_basis(identity TEXT PRIMARY KEY,basis TEXT NOT NULL);
+        CREATE TRIGGER IF NOT EXISTS outcome_insert AFTER INSERT ON outcomes BEGIN
+          INSERT INTO truth_versions VALUES(
+            (SELECT target FROM predictions WHERE id=NEW.prediction),1)
+          ON CONFLICT(target) DO UPDATE SET revision=revision+1;
+        END;
+        CREATE TRIGGER IF NOT EXISTS outcome_change AFTER UPDATE ON outcomes
+        WHEN OLD.status IS NOT NEW.status OR OLD.actual IS NOT NEW.actual OR
+          OLD.available IS NOT NEW.available OR OLD.delivery IS NOT NEW.delivery OR
+          OLD.release IS NOT NEW.release BEGIN
+          INSERT INTO truth_versions VALUES(
+            (SELECT target FROM predictions WHERE id=NEW.prediction),1)
+          ON CONFLICT(target) DO UPDATE SET revision=revision+1;
+        END;
     """)
 
 
 def prediction_pages(store):
     upper = store.db.execute("SELECT coalesce(max(rowid),0) FROM predictions").fetchone()[0]
+    lower = store.db.execute("SELECT high FROM matching_cursor WHERE id=1").fetchone()[0]
     last = ""
     while True:
         started = perf_counter()
         page = store.db.execute(
-            "SELECT p.id,p.target,p.zone,d.seq,d.arrival,d.payload FROM predictions p "
-            "LEFT JOIN accepted a ON a.start=p.target AND a.zone=p.zone "
-            "LEFT JOIN deliveries d ON d.seq=a.seq WHERE p.rowid<=? AND p.id>? "
-            "ORDER BY p.id LIMIT 2630",
-            [upper, last],
+            (
+                "SELECT p.id,p.target,p.zone,d.seq,d.arrival,d.payload "
+                "FROM predictions p LEFT JOIN accepted a ON "
+                "a.start=p.target AND a.zone=p.zone LEFT JOIN "
+                "deliveries d ON d.seq=a.seq WHERE p.id IN (SELECT id "
+                "FROM predictions WHERE rowid>? AND rowid<=? UNION "
+                "SELECT prediction FROM outcomes WHERE status IN "
+                "('pending','rejected_only_pending') UNION SELECT "
+                "o.prediction FROM outcomes o JOIN predictions pp ON "
+                "pp.id=o.prediction JOIN accepted aa ON "
+                "aa.start=pp.target AND aa.zone=pp.zone WHERE "
+                "o.status='missing_final' AND "
+                "aa.seq!=coalesce(o.delivery,-1) UNION SELECT pp.id "
+                "FROM predictions pp JOIN outcomes o ON "
+                "o.prediction=pp.id WHERE pp.target<? AND "
+                "o.status!='outside_period' UNION SELECT pp.id FROM "
+                "predictions pp JOIN outcomes o ON o.prediction=pp.id "
+                "WHERE pp.target>=? AND o.status!='outside_period') AND "
+                "p.id>? ORDER BY p.id LIMIT 2630"
+            ),
+            [lower, upper, store.config.start, store.config.end, last],
         ).fetchall()
         if perf_counter() - started > 1:
             raise RuntimeError("SQLite read soft budget exceeded after completion")
@@ -46,6 +85,7 @@ def prediction_pages(store):
 
 
 def match(store, cutoff):
+    upper = store.db.execute("SELECT coalesce(max(rowid),0) FROM predictions").fetchone()[0]
     rows = prediction_pages(store)
     batch = []
     for r in rows:
@@ -91,6 +131,9 @@ def match(store, cutoff):
             _save_matches(store, batch)
             batch = []
     _save_matches(store, batch)
+    # Advance only after the final buffered association batch is durable. A crash
+    # before this update repeats idempotent matching, never skips unpublished truth.
+    store.db.execute("UPDATE matching_cursor SET high=? WHERE id=1", [upper])
 
 
 def _save_matches(store, batch):
@@ -118,7 +161,7 @@ def metrics(store, start, end, cutoff, scales):
     result = []
     members = []
     prediction_counts = []
-    provenance = [store.info()["run"], json.loads(store.info()["anchors"])]
+    provenance = [store.logical_run, json.loads(store.info()["anchors"])]
     for h in store.config.horizons:
         points = [r for r in rows if r["kind"] == "point" and r["horizon"] == h]
         times = sorted({r["target"] for r in points})
@@ -280,8 +323,15 @@ def window(store, start, end, cutoff, scales):
     ).fetchone()
     if old and old["final"]:
         return dict(old)
-    payload = metrics(store, start, end, cutoff, scales)
     final = cutoff >= end + 7 * DAY
+    basis = digest("evaluation-basis-v1", [truth_basis(store, start, end, cutoff), final])
+    previous = store.db.execute(
+        "SELECT basis FROM window_basis WHERE identity=?", [identity]
+    ).fetchone()
+    if old and previous and previous[0] == basis:
+        return dict(old)
+    payload = metrics(store, start, end, cutoff, scales)
+    basis = digest("evaluation-basis-v1", [truth_basis(store, start, end, cutoff), final])
     # Cutoffs/support IDs are provenance; unchanged membership/scientific results do not
     # create a new revision merely because the same window was queried again.
     comparison = json.loads(encoded(payload))
@@ -292,15 +342,42 @@ def window(store, start, end, cutoff, scales):
         row["query"].pop("cutoff")
     checksum = digest("window-content-v1", [comparison, final])
     if old and old["checksum"] == checksum:
+        store.db.execute("INSERT OR REPLACE INTO window_basis VALUES(?,?)", [identity, basis])
         return dict(old)
     revision = old["revision"] + 1 if old else 0
     with transaction(store.db):
         store.db.execute(
             "INSERT INTO windows VALUES(?,?,?,?,?,?,?,?)",
-            [identity, revision, start, end, cutoff, int(final), checksum, encoded(payload)],
+            [identity, revision, start, end, cutoff, int(final), checksum, pack(encoded(payload))],
         )
+        store.db.execute("INSERT OR REPLACE INTO window_basis VALUES(?,?)", [identity, basis])
     return dict(
         store.db.execute(
             "SELECT * FROM windows WHERE identity=? AND revision=?", [identity, revision]
         ).fetchone()
     )
+
+
+def truth_basis(store, start, end, cutoff):
+    versions = [
+        tuple(r)
+        for r in store.db.execute(
+            "SELECT target,revision FROM truth_versions WHERE target>=? "
+            "AND target<? ORDER BY target",
+            [start, end],
+        )
+    ]
+    delivered = store.db.execute(
+        "SELECT coalesce(max(seq),0) FROM deliveries WHERE start>=? AND start<? AND arrival<=?",
+        [start, end, cutoff],
+    ).fetchone()[0]
+    published = store.db.execute(
+        "SELECT coalesce(max(rowid),0) FROM predictions WHERE target>=? AND target<?", [start, end]
+    ).fetchone()[0]
+    expiring = store.db.execute(
+        "SELECT count(*) FROM outcomes o JOIN predictions p ON p.id=o.prediction "
+        "WHERE o.status IN ('pending','rejected_only_pending') "
+        "AND p.target>=? AND p.target<? AND p.target+?<=?",
+        [start, end, HOUR + 7 * DAY, cutoff],
+    ).fetchone()[0]
+    return [versions, delivered, published, expiring]
