@@ -1,5 +1,14 @@
 # FlowCast roadmap
 
+## Checkpoint B local completion — 2026-12-04
+
+M06.1 is owner-accepted. Authorized M06.2–M06.5 are locally implemented and verified,
+with four local milestone commits and the exact 48-hour R01 replay. See
+[verification026](research/026-phase06-operational-foundation-verification.md) and
+[storage inventory](plans/phase-06-storage-retention.md). Await owner acceptance before
+M06.6. Larger experiments require resolution of the measured storage projection risk.
+Earlier A-only/pending statements below are historical; scientific contracts are unchanged.
+
 ## Phase 06 Checkpoint A authority — 2026-12-04
 
 Phases 00–05 are formally closed; Phase05 immutable completion evidence verifies the

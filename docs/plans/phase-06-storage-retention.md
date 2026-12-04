@@ -1,0 +1,140 @@
+# Phase06 Checkpoint B storage and retention
+
+Measured2026-12-04 after the final test process completed, before writing the inventory
+JSON and final coverage/source manifests. Logical regular-file sizes, no reparse traversal;
+not allocated disk space, recovered space or an exact Checkpoint-B growth delta. Current
+measurements supersede historical onboarding totals only for this explicitly scoped walk.
+No cleanup, Git maintenance or deletion occurred or is authorized.
+
+Workspace: 9,412,311,676 bytes; free disk: 82,835,742,720 bytes; skipped reparse entries: 2,876.
+Phase06 operational/verification/tmp roots: 1,382,603,337 bytes before final manifest additions.
+
+| Retained root | Logical bytes |
+|---|---:|
+| `data/raw` | 1,020,725,312 |
+| `data/reference` | 4,901,331 |
+| `data/processed` | 2,644,974,702 |
+| `data/tmp` | 1,914,776,677 |
+| `data/operations` | 677,424,492 |
+| `.venv` | 683,082,759 |
+| `apps/backend/.venv` | 500,658,142 |
+| `apps/frontend/node_modules` | 220,980,273 |
+| `apps/frontend/dist` | 2,583,438 |
+| `.git` | 1,662,570,856 |
+
+All source/tests, environments, dependency locks, raw/reference data, accepted publications,
+ADRs, logs, ledgers and prior retention candidates remain. No traversal of linked external
+environments. The full exact root inventory is retained at
+`data/processed/phase06b-verification-v1/storage-inventory.json`.
+
+## Required Checkpoint B evidence
+
+Retain the completed run and workspace index/lock files. Exact completed run files:
+
+| Path | Bytes |
+|---|---:|
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76/execution-663177d8e9ce4028b7b57e1e0476f76d.json` | 401 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76/execution-ed05163495d440479873bfcce6bed89a.json` | 783 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76/operation-00.jsonl` | 14,539 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76/run.sqlite` | 677,359,616 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76/run.sqlite-shm` | 32,768 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76/run.sqlite-wal` | 0 |
+
+Retain `data/processed/phase06b-verification-v1/`: per-segment source copies/hashes,
+interruption memory/state, parity/reconstruction/batch verification JSON, projections,
+post-review check/script, coverage JSON, inventory and final evidence manifest. The
+pre-final inventory measured209,693 bytes in this evidence directory; subsequent
+coverage/manifests add bytes. `completion-evidence.json` records exact member sizes and
+hashes after they are written. No duplicate operational DB or per-origin feature files.
+
+Retain `data/tmp/phase06b-checks/` (2,354,230 bytes at inventory): raw execution/test logs,
+coverage data and negative-result evidence. These are not cleanup candidates. Retained
+run journal logs14,539 bytes; SQLite WAL0 bytes at this observation, SHM32,768 bytes.
+Do not infer peak WAL from this terminal observation. Intermediate observed DB421,163,008
+and WAL31,274,952 bytes are point observations, not peak measurements. Sampled spill0.
+
+## Candidates for a separately authorized future cleanup
+
+These exact synthetic pytest/cache roots are reproducible, currently retained, and proposed
+only as future candidates. No approval or deletion is requested during B. Before any
+future deletion, verify idle jobs, exact resolved paths, links, and preserve evidence.
+The Git directory and Git-reported garbage are separate, excluded approval items.
+
+| Exact candidate path | Bytes |
+|---|---:|
+| `data/tmp/phase06b-accepted-final` | 80,787,094 |
+| `data/tmp/phase06b-accepted-final-cache` | 43,421 |
+| `data/tmp/phase06b-cli-final` | 762 |
+| `data/tmp/phase06b-cli-final-cache` | 1,764 |
+| `data/tmp/phase06b-final-combined` | 80,696,980 |
+| `data/tmp/phase06b-final-combined-cache` | 43,617 |
+| `data/tmp/phase06b-final-controls` | 66,008,233 |
+| `data/tmp/phase06b-final-controls-cache` | 8,753 |
+| `data/tmp/phase06b-final-exact-combined` | 80,697,973 |
+| `data/tmp/phase06b-final-exact-combined-cache` | 43,617 |
+| `data/tmp/phase06b-final-scientific` | 12,805,384 |
+| `data/tmp/phase06b-final-scientific-cache` | 29,799 |
+| `data/tmp/phase06b-final-state-targeted` | 1,102,919 |
+| `data/tmp/phase06b-final-state-targeted-cache` | 3,011 |
+| `data/tmp/phase06b-final-targeted-02` | 65,753,703 |
+| `data/tmp/phase06b-final-targeted-cache` | 532 |
+| `data/tmp/phase06b-final-targeted-cache-02` | 8,834 |
+| `data/tmp/phase06b-foundation-targeted` | 23,250,443 |
+| `data/tmp/phase06b-foundation-targeted-cache` | 6,100 |
+| `data/tmp/phase06b-index-thread-after` | 1,267,336 |
+| `data/tmp/phase06b-index-thread-after-cache` | 3,126 |
+| `data/tmp/phase06b-index-thread-before` | 16,385 |
+| `data/tmp/phase06b-index-thread-before-cache` | 772 |
+| `data/tmp/phase06b-instrumentation-cache` | 2,821 |
+| `data/tmp/phase06b-instrumentation-targeted` | 46,148,241 |
+| `data/tmp/phase06b-m062-cache` | 3,365 |
+| `data/tmp/phase06b-m062-combined` | 12,975,799 |
+| `data/tmp/phase06b-m062-combined-native` | 24,923,093 |
+| `data/tmp/phase06b-m062-combined-native-cache` | 40,147 |
+| `data/tmp/phase06b-m062-science` | 12,804,699 |
+| `data/tmp/phase06b-m062-science-cache` | 29,799 |
+| `data/tmp/phase06b-m062-targeted` | 123,976 |
+| `data/tmp/phase06b-m063-cache` | 1,675 |
+| `data/tmp/phase06b-m063-targeted` | 852,419 |
+| `data/tmp/phase06b-m064-cache` | 1,635 |
+| `data/tmp/phase06b-m064-cache-02` | 1,505 |
+| `data/tmp/phase06b-m064-targeted` | 9,199,616 |
+| `data/tmp/phase06b-m064-targeted-02` | 9,199,616 |
+| `data/tmp/phase06b-m065-cache` | 1,449 |
+| `data/tmp/phase06b-m065-cache-02` | 1,154 |
+| `data/tmp/phase06b-m065-targeted` | 13,288,521 |
+| `data/tmp/phase06b-m065-targeted-02` | 13,148,160 |
+| `data/tmp/phase06b-recovery-targeted` | 9,978,307 |
+| `data/tmp/phase06b-recovery-targeted-cache` | 2,770 |
+| `data/tmp/phase06b-resource-restart` | 10,485,775 |
+| `data/tmp/phase06b-resource-restart-cache` | 629 |
+| `data/tmp/phase06b-review-targeted` | 62,441,943 |
+| `data/tmp/phase06b-review-targeted-cache` | 2,933 |
+| `data/tmp/phase06b-runner-cache` | 2,098 |
+| `data/tmp/phase06b-runner-targeted` | 20,983,836 |
+| `data/tmp/phase06b-targeted-coverage` | 43,381,860 |
+| `data/tmp/phase06b-targeted-coverage-cache` | 6,523 |
+
+Estimated logical savings for this entire candidate set: 702,614,922 bytes. Actual recovered space is zero.
+
+Regenerate fixtures with the existing isolated backend Python and pytest against `tests`
+and `apps/backend/tests`, using a fresh `--basetemp=data/tmp/<unique>` and cache directory.
+Operational-only fixtures use `-k operational`. Coverage command and completed R01
+configuration are in report026/backend README. Repeating R01 or larger experiments needs
+authorization; fixture regeneration is not recreation of historical execution timings.
+`r01-verification.json` can be regenerated from the retained run with
+`apps/backend/.venv/Scripts/python.exe -B scripts/verify_operational_foundation.py`
+using that script's `--help` arguments and a fresh output destination; it does not fit
+models or regenerate accepted publications. Retain the original verification evidence.
+
+## Larger-run capacity gate
+
+Measured database677,359,616 bytes. `storage-projections.json` decomposes logical source,
+prediction and metric payloads; installed SQLite lacks dbstat, so per-object physical
+page allocation is unmeasured. Apply source warm-history, prediction/horizon/U01, and
+window/revision ratios separately. Seven-day conservative projection1,686,749,954 bytes;
+2x3,373,499,908 bytes fails2GiB. February projection5,981,923,122 bytes;2x11,963,846,245
+fails both per-run and aggregate gates. Additional C monitoring/fault revisions are
+unmeasured/excluded. No monthly/fault matrix was attempted. TD22 requires an owner-approved
+bounded storage/layout refinement or revised envelope before those experiments. No
+silent threshold changes, dropped horizons/zones/U01, evidence deletion or new dependency.

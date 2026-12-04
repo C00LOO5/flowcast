@@ -167,3 +167,17 @@ removed, protected identities/links unchanged and43 capabilities ready. M05.10 i
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
 Phase06 has not started.
+
+
+## Checkpoint B capacity disposition — 2026-12-04
+
+TD-22 (material before larger Phase06 experiments): measured R01 database677,359,616
+bytes. Workload-aware seven-day projection1,686,749,954 bytes; its required2x margin
+3,373,499,908 exceeds2GiB. February projection5,981,923,122 bytes exceeds the per-run
+ceiling before monitoring costs;2x11,963,846,245 exceeds aggregate10GiB. Estimates,
+not executed monthly/fault runs; additional C monitoring costs are unmeasured/excluded.
+Owner decision required before C experiments: a bounded storage/layout refinement
+proposal preserving science/retention, or an explicitly revised resource envelope.
+No automatic limit increase, scope reduction or deletion. See report026 and inventory.
+Existing TD13–21 remain deferred; no unrelated debt remediation. B foundation acceptance
+can be reviewed separately from this larger-experiment capacity decision.

@@ -156,3 +156,49 @@ are separate states. Import only authorized local artifacts; never disable ident
 Scientific/backend tests are unchanged in purpose. Frontend typecheck, unit/browser and
 build commands are in the [frontend guide](../frontend/README.md). Local screenshots and
 real-artifact verification remain ignored; no external distribution is authorized.
+
+## Headless operational foundation (Checkpoint B)
+
+Use the existing backend Python3.12 environment. Results explicitly identify SIMULATED
+HISTORICAL OPERATION: exposed historical replay, without live TLC ingestion or fitting.
+One Services/headless inference host owns the workspace. Stop the application before
+run/resume/step/backup/restore. Lightweight status/pause/stop clients work while that
+host runs and do not load models or claim inference ownership.
+
+The completed authorized R01 command has explicit bounds. Do not repeat it or expand
+experiments without authorization:
+
+```powershell
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations run --start 2026-02-03T05:00:00Z --end 2026-02-05T05:00:00Z --speed 0
+```
+
+The generic end default is start+7days, not permission for a seven-day experiment.
+Speed0 is unpaced;1/60/3600 pace logical advancement without skipping origins.
+State lives under data/operations/phase06/<run-id>/run.sqlite. Retain DB/WAL together
+after interruption. Never delete WAL or steal a host lock. Restart recovers paused at
+committed boundaries; interrupted native jobs may compute again using original snapshots.
+
+```powershell
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations status --run-id <run-id>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations pause --run-id <run-id> --command-id <stable-command-id> --expected-state-revision <revision>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations resume --run-id <run-id> --speed 0
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations step --run-id <run-id>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations stop --run-id <run-id> --command-id <stable-command-id>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations backup --run-id <paused-run-id> --destination E:/github_projects/flowcast/data/operations/phase06/backup.sqlite
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations restore --destination E:/github_projects/flowcast/data/operations/phase06/backup.sqlite
+```
+
+Pause/stop settle at cooperative safe boundaries, not inside native estimators. If the
+revision is omitted, the client reads it immediately before issuing the command; explicit
+revision provides caller concurrency control. Reusing the same command ID is idempotent;
+stale/conflicting commands fail. Paused stop can settle without an inference host.
+Backup requires a quiescent paused run and fresh destination. Hash/integrity checks
+protect restore, which creates a fresh paused generation and retains the original.
+SQLite supports one writer; busy clients may need a bounded retry. Unique transactional
+publication does not establish end-to-end exactly-once processing.
+
+Admission preserves1GB DuckDB/two threads, eight cached bundles, sequential horizons/
+quantiles,2GiB DB+WAL and10GiB aggregate storage. Larger-run projections fail the required
+storage margin. Do not start monthly/fault experiments before an owner-approved capacity
+resolution. See report026 and the Phase06 inventory. Operations HTTP routes, dashboard,
+detectors and the alert lifecycle remain future work.

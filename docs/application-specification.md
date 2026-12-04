@@ -1,5 +1,11 @@
 # FlowCast application specification
 
+## Checkpoint B implementation status — 2026-12-04
+
+M06.1 is accepted; B implements the shared operational host, headless runner and local
+metadata/control clients. Accepted Explore, Forecast and Replay, and Evidence and
+Provenance views are unchanged. Operations frontend work remains future M06.8 scope.
+
 ## Phase 06 Operations view — M06.1 design
 
 **2026-12-04:** This M06.1 design records the owner's architecture/documentation authority on

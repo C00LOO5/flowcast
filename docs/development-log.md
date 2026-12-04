@@ -1,5 +1,54 @@
 # FlowCast development log
 
+## 2026-12-04 — M06.5 delayed outcomes and Checkpoint B verification
+
+Completed exact eligible prediction/outcome association, append-only provisional/final
+windows, accepted MAE/RMSE/WAPE/MASE/signed-error support, pooled/macro/native/final/
+common/own reporting and independent U01 metrics/crossing populations. Shared headless
+runner supports replay, step, restart, pause/stop, backup/restore and bounded resource
+checks. Metadata/control clients operate without creating a competing inference host.
+Operations HTTP/dashboard/drift/alert features are excluded; accepted frontend unchanged.
+
+Exact R01 [2026-02-03T05Z,2026-02-05T05Z), full-2025 ML03/F04+B05,263zones,h1/3/6/24,
+independent U01h1,672h bootstrap, seed6002/no fault, drain throughFeb12 05Z completed.
+189,360 deliveries accepted;48 snapshots/192 completed jobs/113,616 prediction rows.
+All100,992 points and12,624 triples agree with accepted inference (max difference0;
+B05 exact).97,836 matched-on-time plus15,780 outside-period; no missing/pending errors.
+Seven revisions/three final windows.21,200 batch metric values agree at1e-12; first
+2367-row snapshot reconstruction uses original cutoff despite later ledger arrivals.
+No republication/new attempt. U01440/12,624 crossings, separate all-finite/available IDs.
+
+First smoke segment exposed full-scan outcome lookups; interrupted owned process after
+requesting durable pause, added measured target index and resumed committed state.
+Later successful segments341.1328491s and1379.4692511s; no uninterrupted total invented.
+Final native peak704,610,304 bytes/min available6,148,235,264/spill0/cache7of8/no breach.
+Per-job p95=1.7113024s; not end-to-end issuance latency. DB677,359,616 bytes/WAL0 terminal;
+logs14,539 bytes. Source copies/hash identities preserve each dirty-checkout execution.
+Post-review bounded paged match/metrics7.7224373s verifies identical42,400 point/267
+uncertainty summaries and four original publication hashes without new attempts.
+
+One focused review corrected integer time, off-hour scheduling, SQLite thread-index use,
+result-key/hash validation, bounded reads, sampler lifecycle and headless control
+ownership; targeted real-SQLite regressions pass. Final327 scientific/128.70s/93.08%;
+458 combined/197.13s,94.69% statements/87.40% branches/93.00% combined, unchanged90% gate.
+71 operational tests/38.78s; Ruff lint/242-file format, actual OpenAPI contract and Git
+whitespace checks pass. Existing TD18 warning retained; no frontend behavior change or
+hosted Ubuntu execution claimed. Initial unsupported coverage JSON CLI flag corrected
+using installed coverage API; tests/data unchanged. Protected332 aggregate and55/55
+ledger reverified unchanged. No lock/dependency/scientific source/publication changes.
+
+Measured workload-aware seven-day2x projection3,373,499,908 bytes exceeds2GiB; February
+conservative5,981,923,122 and2x11,963,846,245 exceed per-run/aggregate gates before C costs.
+TD22 records material capacity decision before larger experiments. Limits unchanged;
+no monthly/fault matrix attempted. Existing debt remains deferred. Logical inventory
+9,412,311,676 bytes workspace,82,835,742,720 free,1,382,603,337 Phase06 generated before
+final evidence additions; candidates702,614,922 retained, nothing deleted. These are
+scoped logical observations, not allocated-space recovery or an exact B growth delta.
+See [verification026](research/026-phase06-operational-foundation-verification.md) and
+[retention inventory](plans/phase-06-storage-retention.md). M06.2–M06.5 have local milestone
+commits. Stop for owner acceptance before C; no push/merge, installation, fitting,
+publication regeneration, cleanup, new data, external deployment or Phase07 work.
+
 ## 2026-12-04 — M06.4 scheduled frozen forecasting and immutable predictions
 
 Implemented complete-grid effective Panels, immutable issuance/cutoff snapshots,

@@ -1,5 +1,12 @@
 # FlowCast API specification
 
+## Checkpoint B implementation status — 2026-12-04
+
+M06.1 is accepted. B implements shared host ownership and internal operational state/
+runner contracts, plus trusted local headless status/pause/stop clients. Planned
+Operations HTTP resources below remain design contracts for C. Actual OpenAPI export
+is unchanged and verified; no new HTTP wire schema is exposed by B.
+
 ## Phase 06 Operations contract — M06.1 design
 
 **2026-12-04:** Additive design only, pending Checkpoint A acceptance. The existing

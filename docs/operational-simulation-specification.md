@@ -1,5 +1,15 @@
 # FlowCast operational simulation specification
 
+## Checkpoint B implementation status — 2026-12-04
+
+M06.1 is accepted. M06.2–M06.5 are locally implemented in flowcast_app.operations.
+A forecast job is one origin/horizon batch containing ML03 and B05 zone rows and
+optional U01 h1 triples. Snapshot evidence retains its original cutoff; retries verify
+completed results and never substitute later history. Services and headless hosts share
+ownership/heavy admission; metadata/pause/stop clients do not create an inference host.
+See [verification026](research/026-phase06-operational-foundation-verification.md).
+Future monitoring/dashboard sections remain unimplemented; frozen semantics are unchanged.
+
 **Version:** phase06-simulation-v1. **Date:** 2026-12-04.
 **Status:** M06.1 design complete for owner acceptance; only Checkpoint A authorized.
 Normative future behavior, not implemented or measured runtime behavior.
