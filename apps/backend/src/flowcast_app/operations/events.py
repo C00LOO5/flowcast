@@ -74,7 +74,20 @@ class Configuration:
             raise ValueError("Strict seed and uncertainty types required")
         if self.uncertainty and 1 not in self.horizons:
             raise ValueError("U01 requires h1")
-        if self.scenario not in ("none", "duplicates", "delays", "outage", "drops", "invalid"):
+        if self.scenario not in (
+            "none",
+            "duplicates",
+            "delays",
+            "outage",
+            "drops",
+            "invalid",
+            "crash_before_ingestion",
+            "crash_after_ingestion",
+            "crash_before_publish",
+            "crash_after_publish",
+            "inference",
+            "late_truth",
+        ):
             raise ValueError("Unsupported scenario")
 
     @property
@@ -157,6 +170,9 @@ def deliveries(observation, config):
         return []
     delay = (3600 + config.random(observation.source_id, "delay") % 7201) * 1_000_000
     variants = [(observation, end + (delay if name == "delays" and selected else 0))]
+    if name == "late_truth" and observation.start == instant("2026-02-10T05:00:00Z"):
+        delays = {1: 25 * HOUR, 161: 7 * DAY, 263: 7 * DAY + 1_000_000}
+        variants = [(observation, end + delays.get(observation.zone, 0))]
     if name == "duplicates" and selected:
         variants.append((observation, end + 60_000_000))
     if name == "invalid" and observation.start == instant("2026-02-10T12:00:00Z"):

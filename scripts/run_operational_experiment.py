@@ -10,7 +10,8 @@ from uuid import uuid4
 from flowcast_app.config import Settings
 from flowcast_app.forecast import now
 from flowcast_app.operations.events import Configuration, encoded, instant, stamp
-from flowcast_app.operations.limits import projection, selected
+from flowcast_app.operations.interventions import InferenceFault, crash_hook
+from flowcast_app.operations.limits import projection, revise, selected
 from flowcast_app.operations.resources import size
 from flowcast_app.operations.runner import Runner
 from flowcast_app.service import Services
@@ -21,12 +22,23 @@ CONTROLS = {
     "R04": ("2025-11-01T04:00:00Z", "2025-11-03T04:00:00Z", "original-2025-jan-aug", 6005),
 }
 FAULTS = {"F01": "duplicates", "F02": "delays", "F03": "outage", "F04": "drops", "F05": "invalid"}
+CRASHES = {
+    "F06a": "before_ingestion",
+    "F06b": "after_ingestion",
+    "F06c": "before_publish",
+    "F06d": "after_publish",
+}
+FAULTS.update({k: "crash_" + v for k, v in CRASHES.items()})
+FAULTS.update({"F08": "inference", "F09c": "late_truth"})
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=list(CONTROLS) + list(FAULTS))
     parser.add_argument("--resume", help="Existing physical run identity; never reinitialize")
+    parser.add_argument(
+        "--revise-storage", action="store_true", help="Explicit paused-run conditional readmission"
+    )
     parser.add_argument(
         "--segment-seconds",
         type=int,
@@ -36,6 +48,8 @@ def main():
     args = parser.parse_args()
     if not 60 <= args.segment_seconds <= 7200:
         parser.error("--segment-seconds must be60..7200")
+    if args.revise_storage and not args.resume:
+        parser.error("--revise-storage requires --resume")
     a, b, version, seed = CONTROLS.get(args.experiment, CONTROLS["R03"])
     config = Configuration(
         instant(a),
@@ -72,6 +86,8 @@ def main():
         store = runner.host.open(args.resume) if args.resume else runner.create(config)
         if store.config != config:
             raise ValueError("Frozen experiment configuration does not match resumed run")
+        if args.revise_storage:
+            record["storage_readmission"] = revise(store, runner.budgets)
         record.update(
             run=store.info()["run"], state="running", anchors=json.loads(store.info()["anchors"])
         )
@@ -87,8 +103,22 @@ def main():
             flush=True,
         )
         segment_started = perf_counter()
+        if args.experiment == "F08":
+            runner.engine = InferenceFault(runner.engine, store)
+
+        def capture_crash(evidence):
+            record.update(state="crash_injected", crash=evidence)
+            save()
+
+        fault = (
+            crash_hook(store, runner.budgets, CRASHES[args.experiment], capture_crash)
+            if args.experiment in CRASHES
+            else lambda stage: None
+        )
         result = runner.run(
-            store, stop=lambda: perf_counter() - segment_started >= args.segment_seconds
+            store,
+            fault=fault,
+            stop=lambda: perf_counter() - segment_started >= args.segment_seconds,
         )
         store.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         record.update(

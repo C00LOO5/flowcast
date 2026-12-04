@@ -221,3 +221,10 @@ Pause/stop acts at safe boundaries; close the server gracefully to checkpoint it
 Review reports027–029, ADR029 and the Phase06 plan before a large run. Conditional
 storage limits are ceilings, not targets; memory/concurrency remain unchanged. No
 automatic retraining, external notifications or live TLC ingestion is implemented.
+
+Frozen failure presets use F06a/F06b/F06c/F06d for before/after ingestion/publication,
+F08 for ML03h3 failure and F09c for the three late-truth deadlines. F06 exits only its
+owned worker with code73 after durable pre-exit capture; confirm that exit and resume
+the SAME run identity. A SQLite one-shot marker survives restore. No arbitrary fault
+script/SQL is accepted over HTTP. The driver defaults to a3600s cooperative segment
+(60..7200s permitted); a paused segment is partial evidence, not a completed experiment.
