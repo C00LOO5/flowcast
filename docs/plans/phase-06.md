@@ -4,7 +4,7 @@
 
 The owner formally accepted M06.1 and authorized autonomous M06.2–M06.5 implementation,
 meaningful tests, the exact R01 smoke, bounded causal/recovery checks and four descriptive
-local milestone commits. M06.2–3 are locally implemented; M06.4–5 verification is in progress.
+local milestone commits. M06.2–4 are locally implemented; M06.5 final verification is in progress.
 Earlier A-only/pending statements below retain their historical context. Frozen contracts,
 thresholds, experiments and limits are unchanged. No C/drift/alerts/dashboard, monthly
 control, full fault matrix, dependencies, fits, cleanup, push/merge or Phase07 authority.

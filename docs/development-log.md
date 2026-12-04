@@ -1,5 +1,29 @@
 # FlowCast development log
 
+## 2026-12-04 — M06.4 scheduled frozen forecasting and immutable predictions
+
+Implemented complete-grid effective Panels, immutable issuance/cutoff snapshots,
+payload/digest reconstruction, durable horizon jobs/attempts and atomic unique publication.
+Thin adapters reuse existing Forecasts/features/Registry/B05/U01 unchanged. Computation
+is outside write transactions; retry verifies completed population hashes and never
+overwrites them. Exact expected zone/model/output keys are checked. Operational exceptions
+publish typed failed rows without ML substitution; U01 remains independent/uncalibrated.
+
+R01 published48 origins/192 jobs:100,992 points and12,624 U01 triples. All113,616 rows
+match retained B evidence with maximum difference0; B05 also checked exactly. Original
+first-issuance reconstruction after later observations reproduces2367 rows; four original
+attempts remain, no republishing. Synthetic payload perturbation, late-arrival, crash/
+rollback/uniqueness and corruption controls pass, comparing normalized scientific keys
+across separate run identities. Per-job latency192 samples: median0.7601416s,
+p95 nearest-rank1.7113024s, max2.5652631s; these are job computations, not whole-origin or
+end-to-end production latency guarantees. Raw source/execution/parity evidence retained
+under data/processed/phase06b-verification-v1. No fits/publication regeneration or C work.
+
+Uses the full460-test/93.03% combined gate and327-test standalone gate recorded above,
+plus targeted post-review checks verifying original publication hashes and identical
+42,400 point/267 uncertainty summary rows. Native post-review peak526,524,416 bytes is
+separate from R01 runtime measurement. Deferred debt and55/55 ledger remain unchanged.
+
 ## 2026-12-04 — M06.3 durable ingestion and recovery
 
 Added real SQLite WAL/FULL/foreign-key operational ledgers, bounded index, held Windows/
