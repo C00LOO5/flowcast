@@ -1,5 +1,21 @@
 # FlowCast development log
 
+## 2026-12-04 — DST compatibility completed; monthly initialization guarded
+
+R04 all48 origins/192 jobs/113616 rows completed, DB544043008 bytes, native peak888295424,
+minimum available5319663616, spill0. Seven selected DST-adjacent origins/16569 rows agree
+exactly with accepted frozen inference; B05 exact, original snapshots reconstruct after
+later arrivals. Warm-up/reference-unavailable monitoring and zero episodes do not establish
+detector effectiveness. F07 and F09a/b synthetic controls sealed. Report028 records exact
+resource/time admission for a bounded full-scope monthly segment.
+
+First R02 preparation stopped80.7469s in at49970 source rows with the unchanged memory/
+spill guard, before forecasting. Failed evidence retained; original sampler summary was
+discarded by the initialization exception path and cannot be claimed. Corrected failure
+identity/resource retention and verified with7 runner tests; final full gate in progress.
+Only one focused retry is allowed after renewed admission. No memory/concurrency increase,
+accepted evidence mutation, cleanup, source change, fit or independent review.
+
 ## 2026-12-04 — Authorized overnight TD22 and Checkpoint C progress
 
 Owner accepted B at72423163e0f2ee16cdff73add9cfb79b22030c26 and authorized bounded

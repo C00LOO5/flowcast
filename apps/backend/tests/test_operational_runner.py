@@ -1,3 +1,4 @@
+import json
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -171,3 +172,40 @@ def test_projection_rejection_starts_no_sampler_and_resume_restarts_sampler(tmp_
         r.budgets.start()
         assert r.budgets.thread.is_alive()
         r.budgets.close()
+
+
+def test_incomplete_initialization_retains_failure_identity_and_sampler(tmp_path):
+    with Workspace(tmp_path) as host:
+        r = runner(host)
+        cfg = replace(config(horizons=(1,), uncertainty=False), end=config().start + HOUR)
+        prepare = r._prepare
+
+        def fail_after_commit(store, batch):
+            prepare(store, batch)
+            raise RuntimeError("synthetic sampler breach during preparation")
+
+        r._prepare = fail_after_commit
+        with pytest.raises(RuntimeError, match="sampler breach"):
+            r.create(cfg)
+        evidence = r.failed_creation
+        assert evidence["prepared_rows"] == 673 and not evidence["resumable"]
+        assert evidence["resources"] == {"fixture": True}
+        db = host.open(evidence["run"])
+        assert db.info()["state"] == "failed" and db.info()["reason"] == "initialization_incomplete"
+        assert json.loads((db.path.parent / "initialization-failure.json").read_text()) == evidence
+        assert db.db.execute("SELECT count(*) FROM predictions").fetchone()[0] == 0
+        db.close()
+
+
+def test_cooperative_segment_stop_is_durable_without_issuing_predictions(tmp_path):
+    with Workspace(tmp_path) as host:
+        r = runner(host)
+        cfg = replace(config(horizons=(1,), uncertainty=False), end=config().start + HOUR)
+        db = r.create(cfg)
+        result = r.run(db, stop=lambda: True)
+        assert result["state"] == "paused" and db.info()["reason"] == "host_shutdown"
+        assert db.db.execute("SELECT count(*) FROM predictions").fetchone()[0] == 0
+        segment = db.db.execute("SELECT state,ended,result FROM segments").fetchone()
+        assert segment["state"] == "paused" and segment["ended"]
+        assert json.loads(segment["result"])["state"] == "paused"
+        db.close()

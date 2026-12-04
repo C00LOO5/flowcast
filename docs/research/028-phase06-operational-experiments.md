@@ -13,7 +13,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | Bounded storage comparison | Two-origin real-artifact verification | Completed; report029 |
 | Bounded monitoring integration | Same new two-origin run, pre-final implementation | Completed; report027, warm-up only |
 | R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Z–07:40:11Z |
-| R02 | February28d full control, seed6003 | Unstarted; conditional on R04 measured resources/throughput |
+| R02 | February28d full control, seed6003 | First initialization failed memory/spill guard after49970 prepared rows; zero forecasts. One focused retry pending |
 | R03 | Matching7d full control, seed6004 | Unstarted |
 | F01 | Identical duplicate deliveries | Unstarted |
 | F02 | Delayed/reordered observations | Unstarted |
@@ -92,6 +92,32 @@ cancel. F09b controlled RSS7GiB, available2GiB and free19GiB each reject admissi
 ordinary healthy observation does not resolve resource alert, explicit verified recovery
 does. Unique synthetic-controls-* results/databases retain these fixtures. No actual
 estimator output or machine resource exhaustion is claimed.
+
+## First R02 initialization failure and bounded remediation
+
+Attempt R02-91bf5e60a0fe4b01863e53fa83dc15bc started10:31:59.949594Z and failed
+10:33:24.265169Z,80.7469s inside bounded source preparation. Run
+b743ed1806a44ce685e99f29a03dcad8 retained49970 expected/schedule rows, zero predictions,
+44,998,656-byte DB. Cooperative memory/spill guard raised; the pre-correction creation
+failure path discarded its sampler summary. Exact triggering RSS/available/spill sample
+is unavailable and must not be reconstructed from later readings. No completed replay or
+successful monthly origin is claimed. Explicit recovery marks the incomplete initialization
+failed, not resumable; its original attempt manifest/log and supplemental inspection remain.
+
+Bounded correction retains new initialization failure identity, prepared-row count and
+native/sampled resource measurements, marks the new run failed, and exposes the identity
+in the driver failure manifest. No resource limits, durability or scientific behavior
+changed. Seven focused runner tests pass12.11s, including committed partial preparation
+and no-prediction cooperative stop. A test insertion initially misplaced existing sampler
+restart assertions; restored to their original test, no assertion removed. Final full
+regression is running. Own-process inspection shows only that managed test process,
+with no orphan local server/browser/experiment from this assignment.
+
+Later two-second available-memory sample minimum5,140,430,848 bytes is a new observation,
+not the missing failure sample. After final gate and renewed admission, permit one
+focused R02 retry; a repeated material failure stops R02. Do not repeatedly initialize
+or change model/period/threshold/memory scope to force success. Failed partial inputs
+remain retained; no cleanup.
 
 ## Synthetic intervention evidence
 

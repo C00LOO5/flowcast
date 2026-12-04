@@ -131,6 +131,7 @@ def main():
         record.update(
             state="failed" if store is None else store.info()["state"],
             error={"type": type(exc).__name__, "message": str(exc)[:1000]},
+            failed_creation=getattr(runner, "failed_creation", None),
         )
         raise
     finally:

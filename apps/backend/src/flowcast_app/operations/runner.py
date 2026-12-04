@@ -143,9 +143,26 @@ class Runner:
                 self._prepare(store, batch)
             store.change("paused", "initialized")
             return store
-        except BaseException:
-            store.close()
-            self.budgets.close()
+        except BaseException as exc:
+            self.measurements = self.budgets.close()
+            self.failed_creation = {
+                "run": store.info()["run"],
+                "actual_at_utc": now(),
+                "state": "failed",
+                "reason": "initialization_incomplete",
+                "error_type": type(exc).__name__,
+                "resources": self.measurements,
+                "prepared_rows": store.db.execute("SELECT count(*) FROM expected").fetchone()[0],
+                "resumable": False,
+            }
+            try:
+                store.change("failed", "initialization_incomplete")
+                (store.path.parent / "initialization-failure.json").write_text(
+                    json.dumps(self.failed_creation, sort_keys=True, allow_nan=False),
+                    encoding="utf-8",
+                )
+            finally:
+                store.close()
             raise
 
     def _prepare(self, store, batch):
