@@ -1,5 +1,32 @@
 # FlowCast operational monitoring specification
 
+## Implementation precision and weighted histogram representation
+
+Frozen weighting is implemented as a joint histogram over (zone, target calendar cell,
+reference bin), with equal supported-cell mass renormalized over common cells. Per-zone
+bin definitions remain distinct; do not average ordinal bin indices across unlike bins
+and allow geographical changes to cancel. This is equivalent to the weighted mean of
+cell JS divergences followed by a square root. Macro zone distance is separately labelled.
+Counts remain correlated support, never independent statistical samples. At least two
+reference rows/current one row per cell still applies; resulting sampling variability
+can produce control alerts and must be reported without threshold tuning.
+Threshold comparison uses canonical decimal metric values and the frozen decimal literals,
+without epsilon bands. In particular .7-.6 satisfies an inclusive .10 coverage decrease.
+No thresholds, windows, references or scientific forecasting definitions are changed.
+
+## Overnight implementation authority and storage extension — 2026-12-04
+
+Owner accepted M06.1–M06.5 and authorized bounded TD22 refinement plus M06.6–M06.9,
+with conditional experiments. Scientific/event/reference/threshold contracts below are
+unchanged. ADR029 versions new lossless operational schema2; accepted schema1 remains
+read-only. Selected conditional storage:2GiB DB+WAL for <=48h,7GiB for longer runs,
+20GiB aggregate additional Phase06 storage,30GiB free before large admission/20GiB during.
+The twofold projection margin and90% cooperative headroom remain; all memory/concurrency,
+1GiB spill,100MiB logs,1GiB exports and31-day bounds remain unchanged. No experiment is
+admitted solely by these ceilings. Persist the policy/projection per new run, recheck
+actual monitoring growth, and stop affected workloads on infeasibility. No future approval
+boundary or AGENTS.md change. Earlier pending-authority statements retain historical context.
+
 **Version:** phase06-monitoring-v1. **Date:** 2026-12-04.
 **Status:** M06.1 frozen proposed protocol for Checkpoint A acceptance. No runtime
 monitor, reference summary or operational experiment has been executed in this milestone.
