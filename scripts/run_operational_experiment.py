@@ -27,7 +27,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=list(CONTROLS) + list(FAULTS))
     parser.add_argument("--resume", help="Existing physical run identity; never reinitialize")
+    parser.add_argument(
+        "--segment-seconds",
+        type=int,
+        default=3600,
+        help="Cooperative wall-time segment, 60..7200 seconds; resume full scope",
+    )
     args = parser.parse_args()
+    if not 60 <= args.segment_seconds <= 7200:
+        parser.error("--segment-seconds must be60..7200")
     a, b, version, seed = CONTROLS.get(args.experiment, CONTROLS["R03"])
     config = Configuration(
         instant(a),
@@ -78,7 +86,10 @@ def main():
             ),
             flush=True,
         )
-        result = runner.run(store)
+        segment_started = perf_counter()
+        result = runner.run(
+            store, stop=lambda: perf_counter() - segment_started >= args.segment_seconds
+        )
         store.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         record.update(
             state=result["state"],

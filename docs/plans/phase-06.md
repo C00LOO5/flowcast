@@ -2,6 +2,12 @@
 
 ## Overnight durable progress — TD22 and monitoring foundation
 
+R04 completed07:40:11Z:48origins/192jobs/113616rows,544043008-byte DB, native888295424,
+spill0/no resource breach. Bounded16569-row DST scientific parity max difference0/B05
+exact. Monitoring states warm-up/reference-unavailable; no effectiveness claim. F07 and
+F09a/b synthetic controls sealed. R02 admitted for a3600s durable segment after measured
+2.694GB aggregate/69.389GB free and conservative6.471GB twofold DB projection pass. Report028.
+
 Update: implementation commits31e0f92/4c9eb56/e537e61/b07f3a9 retained locally. Exact
 combined498 passed/219.76s,91.72%; scientific327; frontend27; browser regression9 pass
 plus narrow chart containment remediation with affected2 pass. Four actual desktop/narrow

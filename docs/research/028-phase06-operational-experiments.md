@@ -12,7 +12,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | R01 | Accepted B real-artifact control | Completed and reused unchanged; no repeat |
 | Bounded storage comparison | Two-origin real-artifact verification | Completed; report029 |
 | Bounded monitoring integration | Same new two-origin run, pre-final implementation | Completed; report027, warm-up only |
-| R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Running1e96c164d79f44088bf1dbdf63a23f38; started07:04:31Z, warm history prepared |
+| R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Z–07:40:11Z |
 | R02 | February28d full control, seed6003 | Unstarted; conditional on R04 measured resources/throughput |
 | R03 | Matching7d full control, seed6004 | Unstarted |
 | F01 | Identical duplicate deliveries | Unstarted |
@@ -21,9 +21,9 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | F04 | Three-zone24h drop | Unstarted |
 | F05 | Invalid/conflicting envelopes | Unstarted |
 | F06 | Four separate crash/commit boundary recoveries | Unstarted; synthetic recovery tests are separate evidence |
-| F07 | Repeated commands/competing starts/host exclusion | Synthetic contract tests passed; frozen experiment evidence not yet sealed |
+| F07 | Repeated commands/competing starts/host exclusion | Completed synthetic controls at frozen February10 05Z boundary; no forecasts |
 | F08 | ML03h3 exception at frozen origin | Unstarted |
-| F09a/b | Synthetic61s and resource sampler responses | Contract tests exist; scenario evidence unsealed |
+| F09a/b | Synthetic61s and resource sampler responses | Completed explicit synthetic duration/sampler fixtures, no real exhaustion |
 | F09c | Three distinct late-truth deadlines | Unstarted |
 | M01–M04 | Monitor-only synthetic interventions | Completed; two frozen window ends and explicit synthetic support; retained results.json |
 
@@ -47,6 +47,51 @@ detections/insufficient duration rather than extending periods or tuning thresho
 M01–M04 values are synthetic monitor fixtures, never fabricated estimator outputs.
 
 No M06.9 completion claim until every mandatory matrix result and verification is recorded.
+
+## R04 completed compatibility and R02 admission
+
+R04 frozen48h/original/all263zones/four horizons/U01/seed6005 completed all48 origins,
+192 jobs,100992 point rows and12624 interval triples.189360 source/schedule/accepted
+deliveries. Outcome associations93102 matched_on_time,4734 source_unavailable and15780
+outside_period. The two repeated New York source hours contribute526 unavailable
+zone-hours, not observed zeros. Six evaluation revisions and54252 monitoring evidence
+rows retain warm-up26304/reference-unavailable27948 states. Zero alert episodes is not
+evidence of statistical detector sensitivity: this run has no full seven-day window or
+January reference. No resource breach or failed job. End clock November10 04Z.
+
+Total2133.779s including preparation; runner1916.256s,405.791 virtual seconds/wall second
+including drain. Native peak888295424 bytes, sampled876986368, minimum available5319663616,
+spill0, cache8/8. DB544043008 bytes; terminal WAL0; retained run544319691 bytes. Page
+ownership132823 pages/freelist0 reconciles. Monitoring tables/indexes/health60682240 bytes,
+below the64MiB floor allowance. Largest tables: deliveries110956544, schedule86396928,
+predictions79499264, monitor_evidence54824960. Twofold observed DB1088086016 remains
+below the frozen conservative projection1209885675. No in-place R01 mutation.
+
+Seven bounded pre/DST/post origins reconstruct original snapshots after all later arrivals.
+16569 prediction/triple rows match accepted inference scientific fields with maximum
+difference0; B05 exact.80.3392s, native peak396308480, spill0. This verifies compatibility,
+not an independent forecasting benchmark. Evidence R04-parity.json/R04-pages.json and
+the per-attempt experiment manifest retain identities and measurements.
+
+R02 admission measured aggregate Phase06 roots2694483670 bytes, free69388640256 bytes.
+Its conservative full-scope twofold6471416140 bytes plus twice34603008-byte logs/export
+allowance fits the selected7GiB/20GiB policy and30GiB-free admission requirement. The
+768MiB monitoring allowance exceeds R04's measured per-revision extrapolation (~607MB
+for60 comparable revisions); longer supported windows/alerts remain uncertain and are
+checked during execution. No RAM/concurrency increase. R04 throughput is not a full-month
+runtime guarantee. Execute a bounded3600-second cooperative segment, then remeasure
+remaining time/storage. Pause preserves the complete frozen month configuration; do not
+call a partial segment a completed experiment. Safe stop is the existing Runner boundary
+callback, with durable state/segments and explicit --resume; no unmanaged process.
+
+F07 duplicate command results equal; reused-ID/different-body and stale revisions return
+command_conflict/state_conflict. Barrier race has exactly one running reservation and
+one active_run_conflict; competing host returns workspace_owned. F09a injected61s metadata
+reports an open latency alert after a completed synthetic job, with0 actual sleep/no
+cancel. F09b controlled RSS7GiB, available2GiB and free19GiB each reject admission; an
+ordinary healthy observation does not resolve resource alert, explicit verified recovery
+does. Unique synthetic-controls-* results/databases retain these fixtures. No actual
+estimator output or machine resource exhaustion is claimed.
 
 ## Synthetic intervention evidence
 
