@@ -202,3 +202,22 @@ quantiles,2GiB DB+WAL and10GiB aggregate storage. Larger-run projections fail th
 storage margin. Do not start monthly/fault experiments before an owner-approved capacity
 resolution. See report026 and the Phase06 inventory. Operations HTTP routes, dashboard,
 detectors and the alert lifecycle remain future work.
+# Checkpoint C operational controls
+
+The native loopback server adds Operations — Simulation at `/operations`. It does not
+start a run on navigation. Writes require the per-host control token plus the exact
+configured local Host/Origin. Default native URL is `http://127.0.0.1:8000`; when using
+a separately served development frontend, explicitly configure its exact loopback origin.
+Keep one host only. Status readers remain separate from the single heavy worker.
+
+The frozen experiment driver is `scripts/run_operational_experiment.py R04` (then R02,
+R03 and authorized data faults only after admission). Use the existing backend Python
+from the repository root. Resume a partial run with `--resume RUN_ID`, preserving its
+configuration. Never start a second copy or overwrite accepted evidence. SQLite schema1
+Checkpoint B evidence is read-only; schema2 new runs retain WAL/FULL durability. Backups
+and restores preserve original logical identities in a fresh physical generation.
+Pause/stop acts at safe boundaries; close the server gracefully to checkpoint its worker.
+
+Review reports027–029, ADR029 and the Phase06 plan before a large run. Conditional
+storage limits are ceilings, not targets; memory/concurrency remain unchanged. No
+automatic retraining, external notifications or live TLC ingestion is implemented.

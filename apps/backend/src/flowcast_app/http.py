@@ -51,6 +51,9 @@ def create_app(settings=None, services=None):
         try:
             yield
         finally:
+            operations = getattr(app.state, "operations", None)
+            if operations is not None:
+                await run_in_threadpool(operations.close)
             if app.state.services is not None:
                 await run_in_threadpool(app.state.services.close)
 
@@ -87,7 +90,9 @@ def create_app(settings=None, services=None):
             headers["Retry-After"] = "1"
         return JSONResponse(
             {
-                "schema_version": "phase05-api-v1",
+                "schema_version": "phase06-operations-api-v1"
+                if request.url.path.startswith("/api/v1/operations")
+                else "phase05-api-v1",
                 "request_id": request.state.request_id,
                 "error": {
                     "code": error.code,
@@ -424,6 +429,8 @@ def create_app(settings=None, services=None):
         return await work(request, "provenance", query, dict)
 
     from flowcast_app.frontend import frontend_routes
+    from flowcast_app.operations.http import routes as operations_routes
 
+    operations_routes(app, settings, svc)
     frontend_routes(app, settings)
     return app

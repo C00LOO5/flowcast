@@ -1202,3 +1202,97 @@ dd {
   border: 0;
   margin: 0 7px;
 }
+
+/* Additive simulation view; accepted analytical views retain their layout. */
+.operations-view .time-chart {
+  max-width: 100%;
+  overflow: hidden;
+}
+.operations-view .metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.operations-view .metric-grid > div {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  min-width: 0;
+}
+.operations-view .metric-grid small {
+  display: block;
+  color: var(--muted);
+}
+.operations-view .metric-grid strong {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+.operations-view .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 18px 0;
+}
+.operations-view table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.operations-view th,
+.operations-view td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.operations-view caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 10px 0;
+}
+.operations-view button {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #415462;
+  border-radius: 6px;
+  background: #23323d;
+  color: #dce7ec;
+}
+.operations-view details {
+  padding: 18px 0;
+}
+.operations-view summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.operations-view dd {
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+.operations-view .hash {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.simulation-banner {
+  border-color: #9c835c;
+  color: #f0d7b1;
+  background: #282318;
+  margin-bottom: 24px;
+}
+.simulation-banner strong {
+  letter-spacing: 0.06em;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .operations-view .controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .operations-view .controls .field {
+    min-width: 0;
+  }
+}

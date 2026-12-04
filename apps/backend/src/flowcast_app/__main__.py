@@ -26,6 +26,8 @@ def main():
             if v is not None
         }
     )
+    if args.command == "serve" and "operations_origins" not in values:
+        values["operations_origins"] = [f"http://127.0.0.1:{args.port}"]
     settings = Settings.model_validate(values)
     if args.command == "serve":
         import uvicorn

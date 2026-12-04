@@ -8,9 +8,15 @@ import type { Selection } from './state/explore';
 const Explore = lazy(() => import('./views/Explore'));
 const Forecast = lazy(() => import('./views/Forecast'));
 const Evidence = lazy(() => import('./views/Evidence'));
+const Operations = lazy(() => import('./views/Operations'));
 
-const pages = ['Explore', 'Forecast and Replay', 'Evidence and Provenance'] as const;
-const routes = ['/explore', '/forecast', '/evidence'];
+const pages = [
+  'Explore',
+  'Forecast and Replay',
+  'Evidence and Provenance',
+  'Operations — Simulation',
+] as const;
+const routes = ['/explore', '/forecast', '/evidence', '/operations'];
 const routePage = () => Math.max(0, routes.indexOf(window.location.pathname));
 export default function App() {
   const [page, setPage] = useState(routePage);
@@ -84,6 +90,15 @@ export default function App() {
         <p className="intro">
           Understand recorded mobility. Inspect forecasts with their evidence.
         </p>
+        {page === 3 && (
+          <div className="notice simulation-banner" role="note">
+            <strong>SIMULATED HISTORICAL OPERATION</strong>
+            <p>
+              Controlled arrival of historical observations. Virtual time and actual execution are
+              separate. No live TLC feed or automatic model changes.
+            </p>
+          </div>
+        )}
         <Status state={data}>
           {data.data && (
             <Suspense
@@ -114,7 +129,7 @@ export default function App() {
                   select={select}
                   showProvenance={showProvenance}
                 />
-              ) : (
+              ) : page === 2 ? (
                 <Evidence
                   catalog={data.data}
                   zones={zoneData.data?.data ?? []}
@@ -122,6 +137,8 @@ export default function App() {
                   select={select}
                   showProvenance={showProvenance}
                 />
+              ) : (
+                <Operations zones={zoneData.data?.data ?? []} />
               )}
             </Suspense>
           )}

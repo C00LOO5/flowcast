@@ -1,5 +1,15 @@
 # FlowCast application specification
 
+## Checkpoint C implementation — 2026-12-04
+
+The authorized fourth `/operations` view is implemented additively. Run creation is paused;
+loading the view never starts a replay. Persistent simulation identification, source/model/
+scenario identities, actual/virtual time, controls, resources, jobs, delivery diagnostics,
+explicit monitoring drill-down, prediction ledger and alert acknowledgement use actual
+operational evidence. Warm-up/unknown/pending are distinct from healthy/zero/finalized.
+Existing three views and visual identity are preserved. Report027 records verification;
+report028 records conditional experiments. Earlier design/B status below is historical.
+
 ## Checkpoint B implementation status — 2026-12-04
 
 M06.1 is accepted; B implements the shared operational host, headless runner and local

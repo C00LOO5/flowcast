@@ -1,5 +1,28 @@
 # FlowCast API specification
 
+## Checkpoint C additive operational implementation — 2026-12-04
+
+Implemented namespace `/api/v1/operations`, schema `phase06-operations-api-v1`, mode
+`operational_simulation`, simulation=true. GET control-context supplies an in-memory local
+token. GET/POST runs list/create paused simulations; GET runs/{run} reads bounded summary;
+POST runs/{run}/commands accepts idempotent command_id, expected_state_revision, action
+and bounded speed. Reads remain available while the managed worker performs inference.
+Predictions, metrics and alerts are bounded GET subresources; alerts support acknowledge
+and suppress actions. OpenAPI is authoritative for strict fields/enums and maxima.
+
+Prediction reads require bounded exact-hour origin span and bounded model/horizon/zone
+population. Metric reads support family/sentinel/model/horizon/cohort/window and explicit
+revision/scoring/aggregation selectors. Alert reads distinguish episode snapshots and
+transition history. Pagination tokens authenticate query/run/high-water/revision, expire
+after10 minutes, hold no read transaction, and have32 active snapshot capacity per host.
+Restart invalidates tokens. Metadata readers are independently bounded by existing read
+concurrency. Command conflicts return409; capacity429; resource admission503.
+
+Control writes require exact configured loopback Host/Origin, JSON and X-FlowCast-Control;
+16KiB body ceiling, forwarded-host rejection and no-store responses apply. Local token is
+not authentication for remote deployment. No arbitrary paths/SQL/model upload or unbounded
+inference. See generated frontend contracts and ADR028; earlier proposed text is historical.
+
 ## Checkpoint B implementation status — 2026-12-04
 
 M06.1 is accepted. B implements shared host ownership and internal operational state/
