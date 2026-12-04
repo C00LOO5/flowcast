@@ -1,5 +1,17 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## Current continuation outcome — 2026-12-04 evening
+
+M06.1–M06.8 accepted. Same R02 progressed20→131/672 origins, then available-memory
+minimum2767056896 triggered a safe pause February6 16Z/phase0. No retry;541 origins
+remain. Native peak1417560064/spill0. Original prefix/524 publications/snapshot and
+113616-row R01 overlap parity verify exactly. TD23 unresolved. Read-only component
+measurement also fails unchanged storage admission; bounded v5 estimate correction
+rejects R02 at7688503892>7489349222, preserving7.75GiB/20GiB and all other caps.
+No layout/scientific/reference/threshold change. Full correction regression513 passed/91.93%; scientific327 passed; OpenAPI/Ruff checks pass.
+See [register](../research/028-phase06-operational-experiments.md). Remaining real runs
+unstarted; M06.9/Checkpoint C incomplete, M06.10 unauthorized. Earlier entries historical.
+
 ## M06.9 continuation authority and preflight — 2026-12-04
 
 Owner accepts TD22/M06.6–M06.8; M06.1–M06.8 accepted. Overnight authority ended;

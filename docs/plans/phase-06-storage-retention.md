@@ -1,5 +1,25 @@
 # Phase06 storage and retention — B accepted / C partial
 
+## Current continuation retention — 2026-12-04 evening
+
+Keep data/processed/phase06c-continuation-v2 and data/tmp/phase06c-continuation-v2-checks:
+preflight/prefix/overlap/monitor/alert/resource/page/projection evidence, raw logs,
+coverage, bounded phase observer and its reproducible helper scripts. Old manifests,
+failed test fixture/log and all previous candidates remain; no cleanup or duplicate DB.
+Same R02 settled DB942772224 bytes/230169 pages/freelist0, terminal WAL0; no new run.
+One resource recurrence is open; old resolution/history retained. New measured v5
+projection rejects unchanged7.75GiB/90% gate; no layout, cap or precision change.
+
+Scoped walk2026-12-04T21:56:31.899068Z–21:56:41.020283Z: logical Phase06 aggregate
+4,309,565,085 bytes, free67,516,715,008. No reparse traversal, output/subsequent small
+manifest/doc/Git additions excluded. Exact each root/run/fixture byte count is in
+phase06c-continuation-v2/storage-inventory-final.json. Intentional cleanup/deleted bytes0.
+All prior retained candidates/Git temporary objects remain protected. completion-evidence.json
+seals new evidence and the current paused run; accepted-evidence-preservation.json
+separates authorized R02 state/log append and versioned doc updates from immutable evidence.
+B71 unchanged; original log prefix and logical forecast prefix remain exact. No active
+assignment process at final check. R02 remains paused131/672, not a running process.
+
 ## M06.9 continuation retention — 2026-12-04
 
 New preflight evidence is isolated under data/processed/phase06-m069-continuation-v1;

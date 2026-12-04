@@ -1,5 +1,65 @@
 # Phase 06 exposed operational experiments
 
+## Continuation resource stop and admission correction — 2026-12-04
+
+Same R02 continued from20 to131/672 completed origins (111 added;541 remain), no
+replacement or restart from February1. Initial300s segment added12 origins/305.2316s;
+the next segment added99/3349.8881 runner seconds before a real available-memory stop.
+Second attempt actual20:41:23.921822Z–21:37:34.891446Z, driver timer3363.1768s after
+Services construction; segment actual20:41:45.005138Z–21:37:34.891446Z. The planned
+3600s segment did not finish: no retry after this environmental failure. Native peak
+1,417,560,064 bytes, sampled1,411,969,024, available minimum2,767,056,896 (<3GiB),
+spill0/cache7of8. No memory/concurrency/storage-limit change or unrelated process action.
+
+Final pause February6 16Z/phase0; last completed issuance February6 15Z.524 jobs,
+310077 predictions (275624 points/34453 triples),210926 deliveries/applied.307710 outcome
+associations:291930 matched_on_time/15780 pending. Latest origin's2367 rows await the next
+normal matching phase; no rows were discarded. Five provisional evaluation revisions,
+49868 provisional monitor rows:4658 preserved reference-not-active/45210 warm-up.
+No eligible full seven-day window, finalized monitoring or statistical alert effectiveness.
+January reference activation is respected: new comparisons after February2 05Z move to
+warm-up, old inactive evidence remains, and revisions do not invent earlier persistence.
+
+Original resource episode1 resolved via verified healthy resume; recurrence episode2
+opened at the new stop with parent1, severity2/unacknowledged. Three transitions retained.
+No acknowledgement/suppression/manual erasure. Delivery overdue0, invalid/duplicate0,
+524 jobs completed/no published inference failure. No statistical alert episodes;
+false-alert rate and detection effectiveness remain unmeasurable before eligible windows.
+Latest February6 00Z h1 descriptive common support30245 zone-hours/115 hours/5 NY dates:
+ML03 MAE3.1628786343 versus B053.8710969059; U01 coverage0.8612993883/width12.1989406982.
+These are unsupported warm-up/exposed diagnostics, never a new model ranking or holdout.
+
+All524 publication hashes and original10-origin prefix/config/birth policy remain exact;
+original snapshot reconstructs after later arrivals, quick_check/FKs pass. First20-origin
+hashes also equal the explicitly labelled during-continuation capture. The R01 overlap
+compares all48 origins:100992 point rows/12624 interval triples, maximum difference0,
+B05 exact,9.1280s; no estimator execution or old evidence mutation. Distinct scored-period
+outcome populations are not falsely equated. First daily post-inference overhead251.620–
+261.632s includes monitoring/evaluation/health and activation revisions; observer records
+subsequent boundaries. Short forecast-only runtime estimates omit this cost.
+
+One quiescent read-only page inspection reconciles230169 pages/942772224 settled bytes,
+freelist0. Outcome tables/indexes96,665,600 bytes at307710 rows; the old4734-row page
+sample had892928 bytes and no outcomes_status index. That index now occupies31612928
+bytes and is retained for accepted matching. The small sample also had3156 outside-period
+versus1578 matched rows; current populations are predominantly matched. This is measured
+projection drift, not evidence for another layout optimization or dropping an index.
+
+Component-normalized twofold projection7,666,774,906 exceeds the unchanged7.75GiB cap's
+90% admission threshold7,489,349,222. A bounded admission-only correction v5 rounds the
+measured prediction/outcome rate1153.80 up to1156 bytes/row and window revision rate
+1068236.8 up to1070000, retaining full805306368 monitoring/469762048 WAL allowances and2x.
+R02 v5=7,688,503,892: rejected. Caps remain the approved v4-derived allocations, not
+silently enlarged to fit v5; exact R02=7.75GiB/aggregate20GiB and all other limits remain.
+R03 v5=3,114,735,612 fits3.25GiB/90%; most4.5GiB fault caps fail v5 (e.g.F02=4,425,415,164).
+No actual run is admitted merely because another scenario fits. No further experiment.
+
+TD23 remains unresolved shared-memory pressure after sustained progress, not a software
+fix. TD22 now also has a measured admission blocker requiring owner resource-policy
+review; no limit increase proposed as an implemented action. R03/F01–F06/F08/F09c stay
+unstarted; accepted R01/R04/synthetic contracts/M01–M04 reused unchanged. M06.9/Checkpoint C
+incomplete; no M06.10. Full applicable regression follows the small admission correction.
+
 ## Renewed continuation — 2026-12-04 evening
 
 Owner said continue. New preflight20:33:34Z min available7,584,174,080 over2s,
@@ -103,7 +163,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | Bounded storage comparison | Two-origin real-artifact verification | Completed; report029 |
 | Bounded monitoring integration | Same new two-origin run, pre-final implementation | Completed; report027, warm-up only |
 | R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Z–07:40:11Z |
-| R02 | February28d full control, seed6003 | Partial20/672 origins; paused after repeated available-memory guard, no further retry in this assignment |
+| R02 | February28d full control, seed6003 | Partial131/672 origins; paused February6 16Z after renewed memory guard; v5 storage admission also blocked |
 | R03 | Matching7d full control, seed6004 | Blocked/unstarted: incomplete R02 and current memory headroom |
 | F01 | Identical duplicate deliveries | Blocked/unstarted behind control/resource gates |
 | F02 | Delayed/reordered observations | Blocked/unstarted behind control/resource gates |
@@ -355,3 +415,29 @@ database retained in the unique synthetic-monitors-* directory under C verificat
 An initial results export failed on a NumPy boolean; its database/log remain, and the
 corrected fresh execution uses the existing JSON normalization. No estimator was called
 or successful model output fabricated. These are deterministic protocol tests only.
+
+### Final bounded-correction verification
+
+Standalone scientific327 passed150.70s/93.08% combined statement+branch coverage.
+Full combined513 passed237.42s, one existing TD18 warning. Statement6875/7328=93.82%,
+branch1928/2248=85.77%, combined8803/9576=91.93%; unchanged90% combined gate. All126
+operational cases are included (collection confirms126/186 backend cases; no needless
+second full operational execution). Focused12 tests pass13.12s. Ruff lint/format272
+files, OpenAPI generated-bindings check, documentation/whitespace checks pass. No API,
+frontend, scientific source or dependency/lock change; reuse accepted unaffected27
+frontend units/10 browsers/TypeScript/build/lock evidence rather than claim fresh runs.
+
+No experiment retry followed the new resource failure. Both TD23 memory and v5 storage
+admission block continuation. Forecast-only/sustained warm-up estimate for541 remaining
+origins is18305.95s (~5.09h) at33.8373s/completed origin; excludes unmeasured supported
+full-window/finalization/drain cost and is not current execution admission. Crossing
+populations in the latest h1 warm-up each have926/30245, with separate support identities;
+raw/final pinball, macro/cohort/zone diagnostics remain in descriptive-monitoring.json/DB.
+No observed statistical false-alert rate or missed-detection effectiveness can be inferred.
+
+The scoped final inventory measures4,309,565,085 Phase06 bytes/free67,516,715,008;
+subsequent small sealing additions excluded, no cleanup. Source/code/test correction is
+limited to limits.py and two operational test modules. No full-month, remaining real
+scenario, Checkpoint C or M06.10 completion claim. Owner resource-policy review is
+required before any ceiling increase; none was made. Same R02 resumable checkpoint is
+February6 16Z/phase0,131 origins/524 jobs; no worker/server/browser/observer remains.

@@ -1,5 +1,18 @@
 # FlowCast technical debt
 
+## TD22/TD23 renewed measured blockers — 2026-12-04 evening
+
+TD23 unresolved: suitable initial7.58GB headroom allowed111 new R02 origins, but later
+available memory2767056896<3GiB paused at131/672. Native peak1417560064/spill0; this is
+not a proven software leak or resolution. No repeated retry, settings/process action.
+TD22's layout refinement stays accepted; its old short-sample projection understated
+retained outcome-index/matured-association cost. Reconciled current pages give2x7666774906;
+v5 admission estimate7688503892 exceeds unchanged7.75GiB90%=7489349222. The bounded
+projection correction preserves caps and rejects unsafe resume/readmission; no new
+optimization or index deletion. Owner review of resource policy is required before
+further affected execution; no automatic limit increase. [Register](research/028-phase06-operational-experiments.md)
+retains measurements, parity and exact remaining matrix. Other debt stays deferred.
+
 ## Current formal acceptance status — 2026-12-03
 
 The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.

@@ -1,5 +1,17 @@
 # FlowCast development log
 
+### R02 sustained continuation and guarded stop — 2026-12-04 evening
+
+Same run advanced20→131 origins; then available minimum2767056896 caused safe pause
+February6 16Z/phase0. Native1417560064/spill0. No experiment retry. Original prefix,
+524 publications/snapshot, and R01 overlap113616 scientific rows all verify; max difference0.
+Read-only page allocation exposes missing outcomes_status cost in old projection sample.
+Bounded v5 estimate correction retains approved caps and2x margin, rejecting R02 rather
+than raising7.75GiB. No schema/index/scientific/threshold change. Targeted12 pass13.12s;
+first new test fixture lacked its predictions table, corrected by realistic initialization,
+with failed log retained. Standalone/combined full regression underway. TD22/TD23 remain
+blocking; no M06.9 completion or M06.10. See report028 and phase06c-continuation-v2 evidence.
+
 ## 2026-12-04 — Operational checkpoint retained after repeated memory guard
 
 R02's same-run continuation reached20/672 origins/80 jobs/47340 predictions and one
@@ -1001,3 +1013,29 @@ plus full805306368 monitoring/469762048 WAL allowance and2x=7455274325 <90% cap7
 Frozen projection7276722508 retained; no ceiling change. Continue same run for3600s,
 remeasure actual daily/full-window overhead and storage, no concurrent heavy work. TD23
 environmental headroom is currently mitigated, not resolved by a short segment/software fix.
+
+### Final bounded-correction verification
+
+Standalone scientific327 passed150.70s/93.08% combined statement+branch coverage.
+Full combined513 passed237.42s, one existing TD18 warning. Statement6875/7328=93.82%,
+branch1928/2248=85.77%, combined8803/9576=91.93%; unchanged90% combined gate. All126
+operational cases are included (collection confirms126/186 backend cases; no needless
+second full operational execution). Focused12 tests pass13.12s. Ruff lint/format272
+files, OpenAPI generated-bindings check, documentation/whitespace checks pass. No API,
+frontend, scientific source or dependency/lock change; reuse accepted unaffected27
+frontend units/10 browsers/TypeScript/build/lock evidence rather than claim fresh runs.
+
+No experiment retry followed the new resource failure. Both TD23 memory and v5 storage
+admission block continuation. Forecast-only/sustained warm-up estimate for541 remaining
+origins is18305.95s (~5.09h) at33.8373s/completed origin; excludes unmeasured supported
+full-window/finalization/drain cost and is not current execution admission. Crossing
+populations in the latest h1 warm-up each have926/30245, with separate support identities;
+raw/final pinball, macro/cohort/zone diagnostics remain in descriptive-monitoring.json/DB.
+No observed statistical false-alert rate or missed-detection effectiveness can be inferred.
+
+The scoped final inventory measures4,309,565,085 Phase06 bytes/free67,516,715,008;
+subsequent small sealing additions excluded, no cleanup. Source/code/test correction is
+limited to limits.py and two operational test modules. No full-month, remaining real
+scenario, Checkpoint C or M06.10 completion claim. Owner resource-policy review is
+required before any ceiling increase; none was made. Same R02 resumable checkpoint is
+February6 16Z/phase0,131 origins/524 jobs; no worker/server/browser/observer remains.
