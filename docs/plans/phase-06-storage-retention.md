@@ -1,5 +1,21 @@
 # Phase06 storage and retention — B accepted / C partial
 
+## M06.9 continuation retention — 2026-12-04
+
+New preflight evidence is isolated under data/processed/phase06-m069-continuation-v1;
+raw checks under data/tmp/phase06-m069-checks. Keep both; no accepted manifest overwritten,
+no cleanup/deletion or duplicate database. resource-preflight.json records free disk
+68,205,072,384; R02-preflight-state.json proves exact accepted C DB551,997,440 bytes/WAL0.
+Earlier attempt551,944,192 predates the sealed file; no new operational growth.
+No replay admitted below3GiB available memory. Storage caps/projections unchanged.
+continuation-storage-inventory.json enumerates current Phase06 roots and new additions;
+continuation-evidence.json seals new evidence. Manifest additions are separately measured.
+Scoped walk12:42:17Z–12:42:31Z: Phase06 logical aggregate3,802,408,928 bytes,
+free68,198,039,552 bytes; output and subsequent small sealing additions excluded.
+Deleted bytes0. Original final/progress inventories below remain historical. B71/C233 initially verified;
+subsequent three C-listed documentation updates are authorized, immutable members retained.
+No new full feature matrix, complete DB copy, test fixture, browser screenshot or backup.
+
 ## Final overnight inventory — authoritative current measurement
 
 The read-only walk began2026-12-04T12:17:27.739762Z with experiment/test/server jobs

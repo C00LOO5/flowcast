@@ -1,8 +1,58 @@
 # Phase 06 exposed operational experiments
 
+## M06.9 continuation preflight — 2026-12-04
+
+Owner accepted TD22 and M06.6–M06.8; M06.1–M06.8 are now accepted. The special overnight
+permission has ended. This continuation authorizes the frozen remaining experiment
+matrix and ordinary bounded corrections under normal approval boundaries; no M06.10.
+The selected storage envelope is accepted, unchanged and subject to individual admission.
+
+At12:39:20.975020Z, Windows GlobalMemoryStatusEx/GetPerformanceInfo measured total
+physical16,435,761,152 bytes, available2,485,174,272 bytes (2.31GiB), load84%; system
+commit17,513,775,104 of32,541,888,512 bytes, peak20,936,986,624. Free disk68,205,072,384.
+Available memory is below the unchanged3GiB guard (3,221,225,472), not merely below the
+desirable6GiB headroom. No prior assignment worker/server/browser was found. Other
+process-memory observations were read-only and do not establish FlowCast causation;
+no unrelated process was terminated or Windows setting changed. Stop heavy execution
+at preflight; no Runner/Services/inference or resource-alert recovery was invoked.
+
+Read-only checks confirm run4462215a1cc94d7f810a00546142bb5c paused at February2 01Z,
+phase0,20/672 origins (652 remaining),80 completed publication hashes,47340 predictions,
+181733 deliveries/applied,31297 matched and16043 pending outcomes. One resource alert
+remains open/unacknowledged, with its one original transition. Original prediction/job/
+snapshot/config/birth-policy prefix is exact; quick_check=ok and no foreign-key violations.
+The settled database is551,997,440 bytes, SHA256
+0370b2f40951af717a5c609307a36e36d27ed8b32f3db2ca8d650e0302fd46b8, exactly matching
+accepted C's sealed file. The earlier551,944,192-byte in-run attempt value predates the sealed file;
+the53,248-byte difference already exists in accepted evidence, not this assignment.
+Present WAL is0 bytes. The OS read-lock probe succeeds without writing; the durable
+active reservation belongs to this same R02, ready=1, with no competing run/host.
+
+No continuation segment was admitted: new completed origins0, sustained throughput,
+new worker RSS/WAL/spill/cache/monitoring overhead and alert transitions are unmeasured,
+not zero-valued successful results. No new runtime extrapolation is justified. Retain the
+accepted v4 twofold storage projection7,276,722,508 bytes/cap7.75GiB/aggregate20GiB;
+30GiB-free admission and20GiB during, original RAM/concurrency/spill/log/export limits.
+Disk/identity/ownership checks pass but do not override the memory admission failure.
+R03 and remaining real faults stay blocked/unstarted; completed R01/R04/synthetic
+contracts/M01–M04 are reused, not repeated. The existing matrix above/below is unchanged.
+No new historical monitoring effectiveness, control false-alert or detection-delay evidence.
+January reference activation at February2 05Z has not yet been reached by this run.
+
+Initial verification passed all332 protected identities (original aggregate), ledger55/55,
+all71 B and all233 C sealed members. New read-only evidence is retained separately at
+`data/processed/phase06-m069-continuation-v1/`: resource-preflight.json,
+process-preflight.json, accepted-evidence-preflight.json and R02-preflight-state.json.
+Only authorized documentation/evidence changes follow; immutable accepted evidence
+remains intact. Existing full regression evidence is reused: no tracked runtime code,
+scientific source, model, transformation, dependency or lock change. TD23 remains an
+unresolved environmental admission blocker, not a software correction or mitigated state.
+No repeated memory sampling/retry to seek admission, heavy experiment, cleanup, push,
+merge, hosted CI, training or M06.10. Await owner review/a suitable memory window.
+
 ## Status — 2026-12-04
 
-This is the durable overnight execution register. Historical2025/Q12026 data were already
+This is the durable Phase06 execution register; earlier overnight entries are historical. Historical2025/Q12026 data were already
 examined: these are exposed operational evaluations, never fresh forecasting tests.
 Frozen plan dates, model scope, seeds, source/availability/scoring/drain contracts and
 monitor thresholds remain unchanged. No independent M06.10 review or acceptance.

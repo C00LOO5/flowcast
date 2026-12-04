@@ -964,3 +964,17 @@ M06.9/Checkpoint C incomplete, TD23 blocks further real execution. No M06.10 rev
 Final documentation check corrected a local prose encoding mismatch before sealing;
 scientific source/locks/catalog/publications unchanged. Local documentation/evidence
 commit only, no push/merge/hosted CI, no further experimental retry.
+
+
+### M06.9 continuation preflight stopped before heavy execution — 2026-12-04
+
+Owner accepts TD22/M06.6–M06.8 and authorizes remaining frozen experiments under normal
+boundaries. Clean starting ce5120c verified. Windows preflight available2,485,174,272
+bytes (<3GiB), total16,435,761,152, commit17,513,775,104/32,541,888,512; free68,205,072,384.
+No prior assignment process; OS read-lock probe succeeds, same R02 reservation intact.
+No resume admitted. R02 exact accepted sealed DB551,997,440/WAL0,20 origins/80 jobs/
+47340 predictions; all80 publications/original prefix/quick_check/FKs verify. Earlier
+attempt551,944,192 predates the sealed file; no new operational growth. Protected332,
+B71/C233 pass before authorized doc updates; ledger55/55. No code change/full-suite
+repeat, no model fit, cleanup or external action. See [register](research/028-phase06-operational-experiments.md)
+and new phase06-m069-continuation-v1 evidence/inventory. TD23/M06.9 remain blocked/partial.

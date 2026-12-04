@@ -226,3 +226,15 @@ remain unstarted, not failed. Do not lower guards, change scope or close unrelat
 Owner review should arrange adequate shared memory headroom and authorize a continuation
 from the same paused run. No new dataset, fit, infrastructure or statistical change is
 needed/proposed. All earlier deferred debt remains deferred; M06.10 is not ready.
+
+
+## TD23 continuation disposition — 2026-12-04
+
+Owner authorized resource preflight and same-run continuation with unchanged limits.
+Preflight failed before heavy work: physical available2,485,174,272 of16,435,761,152
+bytes, below3GiB; system commit17,513,775,104 of32,541,888,512. No FlowCast worker was
+active and no causation is assigned to FlowCast. No unrelated process was closed.
+TD23 remains unresolved environmental pressure, neither a demonstrated software defect
+nor mitigation. R02 unchanged paused20/672 origins; no new guard-trigger/retry claimed.
+Owner review/a suitable memory window is required. [Register](research/028-phase06-operational-experiments.md)
+retains exact preflight/checkpoint evidence. All other debt remains deferred.

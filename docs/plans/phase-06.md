@@ -1,5 +1,17 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## M06.9 continuation authority and preflight — 2026-12-04
+
+Owner accepts TD22/M06.6–M06.8; M06.1–M06.8 accepted. Overnight authority ended;
+normal approval boundaries and the accepted scenario-specific storage envelope apply.
+Read-only preflight12:39:20Z found2,485,174,272 bytes available physical memory below
+3GiB. No heavy continuation admitted or retry attempted. Same R02 remains paused
+February2 01Z/phase0,20/672 origins,652 remaining; prefix/80 publications verified.
+TD23 remains unresolved. R03/real faults blocked/unstarted, completed evidence reused.
+See [current experiment register](../research/028-phase06-operational-experiments.md)
+and separate phase06-m069-continuation-v1 evidence. M06.9/Checkpoint C incomplete;
+no M06.10, scope/resource change, code change, cleanup or external action.
+
 ## Overnight durable progress — TD22 and monitoring foundation
 
 Final execution stop: R02 repeated the available-memory guard and remains resumable
