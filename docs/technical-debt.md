@@ -202,3 +202,14 @@ fits the selected7GiB ceiling; no limit increase. First monthly initialization s
 on the memory/spill guard before forecasts. Exact triggering sample was not retained by
 the old exception path; corrected failure/peak evidence retention is tested. This is an
 honest resource/observability limitation, not permission to increase RAM or drop scope.
+
+R02's focused retry safely paused after10 origins/40 jobs/23670 predictions at February1
+14Z. Native667672576/minimum available3659194368/spill0; sampled DB+WAL914015512 and
+WAL403121432 bytes. No repeated memory failure. This disproves the128MiB larger-run WAL
+estimate. V4 uses448MiB before2x; monthly7276722508 bytes needs7.75GiB (7.5 fails90%).
+Quarter-GiB selection chooses2.25GiB for a new48h full-scope run/3.25GiB R03; completed
+R04 retains its historical2GiB birth. A point sample cannot prove a smaller peak for
+the shared672h bootstrap. Aggregate20GiB and all memory limits
+unchanged. Explicit append-only paused-run policy readmission preserves birth policy,
+backup and resume semantics. TD22 remains conditional on actual full-window monitoring
+growth; the partial month is not a completed feasibility demonstration.

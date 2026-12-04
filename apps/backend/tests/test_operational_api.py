@@ -25,6 +25,9 @@ def service(tmp_path):
     monitoring.initialize(store)
     store.db.execute("CREATE TABLE storage_policy(id INTEGER PRIMARY KEY,payload TEXT)")
     store.db.execute('INSERT INTO storage_policy VALUES(1,\'{"identity":"fixture"}\')')
+    store.db.execute(
+        "CREATE TABLE storage_policy_revisions(id INTEGER PRIMARY KEY,payload TEXT NOT NULL)"
+    )
     store.db.execute("CREATE TABLE monitor_protocol(id INTEGER PRIMARY KEY,payload TEXT)")
     store.db.execute('INSERT INTO monitor_protocol VALUES(1,\'{"reference":"fixture"}\')')
     o = observation()
@@ -38,6 +41,24 @@ def service(tmp_path):
     services = SimpleNamespace(settings=settings, operations_workspace=host, close=lambda: None)
     yield services, run
     host.close()
+
+
+def test_latest_resource_policy_is_metadata_and_preserves_run_state(service):
+    import json
+
+    from flowcast_app.operations.state import Store
+
+    services, run = service
+    controller = Controller(services)
+    assert controller.descriptor(run)["summary"]["storage_policy"] == {"identity": "fixture"}
+    db = Store(controller.path(run))
+    revised = {"limits": {"identity": "synthetic_revised"}, "parent_revision": 0}
+    db.db.execute("INSERT INTO storage_policy_revisions(payload) VALUES(?)", [json.dumps(revised)])
+    db.close()
+    descriptor = controller.descriptor(run)
+    assert descriptor["state"] == "paused" and descriptor["run_id"] == run
+    assert descriptor["summary"]["storage_policy"] == revised
+    controller.close()
 
 
 def test_operations_security_body_contracts_and_read_only_status(service):
@@ -215,6 +236,9 @@ def test_creation_idempotency_managed_worker_conflicts_and_responsive_status(ser
         def __init__(self, svc):
             self.host = svc.operations_workspace
             self.budgets = SimpleNamespace(check=lambda *a, **k: None, close=lambda: None)
+
+        def configure_storage(self, store):
+            pass
 
         def create(self, cfg):
             db = self.host.create(cfg, {"source": "synthetic"})

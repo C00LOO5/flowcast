@@ -215,3 +215,57 @@ def test_cooperative_segment_stop_is_durable_without_issuing_predictions(tmp_pat
         assert segment["state"] == "paused" and segment["ended"]
         assert json.loads(segment["result"])["state"] == "paused"
         db.close()
+
+
+def test_storage_readmission_is_append_only_and_resume_uses_latest_policy(tmp_path, monkeypatch):
+    from dataclasses import asdict
+
+    from flowcast_app.operations import resources
+    from flowcast_app.operations.events import encoded, instant
+    from flowcast_app.operations.limits import Storage, revise
+
+    monkeypatch.setattr(resources, "process_rss", lambda pid: GIB)
+    monkeypatch.setattr(resources, "system_memory", lambda: 4 * GIB)
+    monkeypatch.setattr(resources.shutil, "disk_usage", lambda p: SimpleNamespace(free=40 * GIB))
+    cfg = replace(
+        config(), start=instant("2026-02-01T05Z"), end=instant("2026-03-01T05Z"), seed=6003
+    )
+    with Workspace(tmp_path) as host:
+        r = runner(host)
+        db = host.create(cfg, r.anchors(cfg))
+        r.budgets = Budgets(host.root, tmp_path / "spill", tmp_path)
+        prior = encoded(
+            {"limits": asdict(Storage("synthetic_previous", 7 * GIB, 20 * GIB, 30 * GIB, 20 * GIB))}
+        )
+        db.db.execute("CREATE TABLE storage_policy(id INTEGER PRIMARY KEY,payload TEXT NOT NULL)")
+        db.db.execute("INSERT INTO storage_policy VALUES(1,?)", [prior])
+        with pytest.raises(ValueError):
+            revise(db, r.budgets)
+        db.change("paused")
+        with pytest.raises(RuntimeError, match="explicit storage readmission"):
+            r.run(db, stop=lambda: True)
+        assert db.info()["state"] == "paused"
+        first = revise(db, r.budgets)
+        second = revise(db, r.budgets)
+        assert first["parent_revision"] == 0 and second["parent_revision"] == 1
+        assert db.db.execute("SELECT payload FROM storage_policy").fetchone()[0] == prior
+        assert db.db.execute("SELECT count(*) FROM storage_policy_revisions").fetchone()[0] == 2
+        assert r.run(db, stop=lambda: True)["state"] == "paused"
+        assert r.budgets.storage.database == 31 * GIB // 4
+        backup = (host.root / "readmission.sqlite").resolve()
+        r.budgets.storage = Storage()
+        r.backup(db, backup)
+        assert r.budgets.storage.database == 31 * GIB // 4
+        from flowcast_app.operations.state import Store
+
+        saved = Store(backup)
+        assert (
+            json.loads(
+                saved.db.execute(
+                    "SELECT payload FROM storage_policy_revisions ORDER BY id DESC LIMIT 1"
+                ).fetchone()[0]
+            )
+            == second
+        )
+        saved.close()
+        db.close()

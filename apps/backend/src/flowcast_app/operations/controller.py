@@ -157,7 +157,16 @@ class Controller:
                     summary[name] = json.loads(data[0]) if data else None
             for name in ("storage_policy", "monitor_protocol"):
                 if name in tables:
-                    metadata = db.execute("SELECT payload FROM " + name + " WHERE id=1").fetchone()
+                    query = "SELECT payload FROM " + name + " WHERE id=1"
+                    if name == "storage_policy" and "storage_policy_revisions" in tables:
+                        query = (
+                            "SELECT payload FROM storage_policy_revisions ORDER BY id DESC LIMIT 1"
+                        )
+                    metadata = db.execute(query).fetchone()
+                    if metadata is None and name == "storage_policy":
+                        metadata = db.execute(
+                            "SELECT payload FROM storage_policy WHERE id=1"
+                        ).fetchone()
                     summary[name] = json.loads(metadata[0]) if metadata else None
             summary["counts"] = {
                 name: db.execute(f'SELECT count(*) FROM "{name}"').fetchone()[0]
@@ -318,6 +327,7 @@ class Controller:
                 if self.worker and self.worker.is_alive():
                     raise AppError(409, "active_run_conflict", "A simulation worker is active.")
                 runner = Runner(self.services)
+                runner.configure_storage(store)
                 runner.budgets.check(store, resume=True)
                 if (
                     store.db.execute("SELECT 1 FROM sqlite_schema WHERE name='blockers'").fetchone()

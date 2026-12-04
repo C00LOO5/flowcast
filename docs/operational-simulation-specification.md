@@ -5,7 +5,8 @@
 Owner accepted M06.1–M06.5 and authorized bounded TD22 refinement plus M06.6–M06.9,
 with conditional experiments. Scientific/event/reference/threshold contracts below are
 unchanged. ADR029 versions new lossless operational schema2; accepted schema1 remains
-read-only. Selected conditional storage:2GiB DB+WAL for <=48h,7GiB for longer runs,
+read-only. Selected conditional storage: smallest quarter-GiB DB+WAL ceiling satisfying
+twofold projection/90% headroom, floor2GiB/max8GiB; new48h=2.25,R03=3.25,R02=7.75GiB,
 20GiB aggregate additional Phase06 storage,30GiB free before large admission/20GiB during.
 The twofold projection margin and90% cooperative headroom remain; all memory/concurrency,
 1GiB spill,100MiB logs,1GiB exports and31-day bounds remain unchanged. No experiment is
@@ -13,9 +14,13 @@ admitted solely by these ceilings. Persist the policy/projection per new run, re
 actual monitoring growth, and stop affected workloads on infeasibility. No future approval
 boundary or AGENTS.md change. Earlier pending-authority statements retain historical context.
 
-Projection revision phase06-compact-projection-v2 budgets128MiB WAL before the unchanged
-twofold factor, replacing the initial64MiB estimate after an observed125907232-byte R04
-live WAL sample. Monthly twofold DB estimate6605633868 bytes still fits7GiB/90% admission.
+Projection revision phase06-compact-projection-v4 budgets448MiB WAL before2x for all
+workloads sharing the672h bootstrap. R02 sampled403121432 WAL bytes, superseding historical v2's
+128MiB estimate based on an R04 point sample. Monthly twofold7276722508 bytes selects
+7.75GiB;7.5GiB fails90% admission. Existing mutable paused runs require explicit
+operator readmission with append-only parent-linked policy history; birth policy stays.
+Completed R04 retains its original2GiB birth policy and unmeasured WAL peak limitation;
+its point sample does not justify a128MiB future peak. A new full48h workload selects2.25GiB.
 Subsequent resource evidence retains100ms sampled DB/WAL/combined peaks. This revises
 an estimate, not the limits, scientific protocol or durability. Initialization failures
 retain their sampler evidence and fail explicitly; incomplete source preparation is not

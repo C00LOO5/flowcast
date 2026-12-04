@@ -17,15 +17,18 @@ No thresholds, windows, references or scientific forecasting definitions are cha
 Runtime resource records now retain100ms sampled database/WAL/combined high-water bytes
 alongside RSS/available memory/spill. A sampled peak may miss transients. Initialization
 failure records are durable failed evidence, never successful/resumable forecast runs.
-The128MiB pre-margin WAL estimate in simulation/ADR029 supersedes the initial64MiB
-projection after an observed R04 live WAL sample. This does not change statistical monitoring.
+The current pre-margin WAL estimate is448MiB for all runs sharing672h bootstrap after an actual
+403121432-byte R02 sampled peak. Earlier64/128MiB larger-run estimates were insufficient.
+Conditional limits now fit the unchanged2x/90% gate individually (R02=7.75GiB). Explicit
+paused-run readmission appends policy history. This does not change statistical monitoring.
 
 ## Overnight implementation authority and storage extension — 2026-12-04
 
 Owner accepted M06.1–M06.5 and authorized bounded TD22 refinement plus M06.6–M06.9,
 with conditional experiments. Scientific/event/reference/threshold contracts below are
 unchanged. ADR029 versions new lossless operational schema2; accepted schema1 remains
-read-only. Selected conditional storage:2GiB DB+WAL for <=48h,7GiB for longer runs,
+read-only. Selected conditional storage: smallest quarter-GiB ceiling fitting2x/90%,
+floor2GiB/max8GiB (new48h=2.25,R03=3.25,R02=7.75GiB),
 20GiB aggregate additional Phase06 storage,30GiB free before large admission/20GiB during.
 The twofold projection margin and90% cooperative headroom remain; all memory/concurrency,
 1GiB spill,100MiB logs,1GiB exports and31-day bounds remain unchanged. No experiment is

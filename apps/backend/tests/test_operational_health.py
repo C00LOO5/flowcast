@@ -61,7 +61,7 @@ def test_invalid_delivery_alert_is_immediate_at_nonhour_boundary(tmp_path):
     db.close()
 
 
-def test_storage_policy_retains_twofold_margin_and_original_small_run_cap():
+def test_storage_policy_retains_twofold_margin_and_selects_smallest_supported_cap():
     monthly = replace(
         config(), start=instant("2026-02-01T05Z"), end=instant("2026-03-01T05Z"), seed=6003
     )
@@ -70,8 +70,13 @@ def test_storage_policy_retains_twofold_margin_and_original_small_run_cap():
     assert p["twofold_database_bytes"] > 2 * 1024**3
     assert p["twofold_database_bytes"] < 0.9 * policy.database <= 8 * 1024**3
     assert policy.aggregate < 24 * 1024**3 and policy.admission_free == 30 * 1024**3
+    assert policy.database == 31 * 1024**3 // 4
+    assert p["wal_allowance_bytes"] == 448 * 1024**2
+    assert p["twofold_database_bytes"] >= 0.9 * (policy.database - 1024**3 // 4)
+    assert selected(config()).database == 13 * 1024**3 // 4
     small = replace(monthly, end=monthly.start + 2 * DAY)
-    assert selected(small).database == 2 * 1024**3
+    assert selected(small).database == 9 * 1024**3 // 4
+    assert selected(replace(small, end=small.start + HOUR)).database == 2 * 1024**3
     assert (
         projection(replace(config(), scenario="duplicates"))["twofold_database_bytes"]
         > projection(config())["twofold_database_bytes"]

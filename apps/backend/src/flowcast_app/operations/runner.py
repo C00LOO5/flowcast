@@ -21,7 +21,7 @@ from flowcast_app.operations.events import (
     digest,
     stamp,
 )
-from flowcast_app.operations.limits import projection, selected
+from flowcast_app.operations.limits import persisted, projection, selected
 from flowcast_app.operations.monitoring import Monitor
 from flowcast_app.operations.monitoring import initialize as initialize_monitoring
 from flowcast_app.operations.resources import Budgets, log_boundary
@@ -180,6 +180,7 @@ class Runner:
         destination = destination.resolve()
         if not destination.is_relative_to(self.host.root.resolve()):
             raise ValueError("Backup destination must stay in operational workspace")
+        self.configure_storage(store, forecasting=False)
         self.budgets.check(store, store.path.stat().st_size)
         return store.backup(destination)
 
@@ -187,7 +188,14 @@ class Runner:
         backup = backup.resolve()
         if not backup.is_relative_to(self.host.root.resolve()):
             raise ValueError("Restore source must stay in operational workspace")
-        self.budgets.check(projected=backup.stat().st_size)
+        if isinstance(self.budgets, Budgets):
+            from flowcast_app.operations.events import Configuration
+
+            manifest = json.loads(backup.with_suffix(".json").read_text(encoding="utf-8"))
+            cfg = json.loads(manifest["parent"]["config"])
+            cfg["horizons"] = tuple(cfg["horizons"])
+            self.budgets.storage = selected(Configuration(**cfg))
+        self.budgets.check(projected=backup.stat().st_size, resume=True, admission=True)
         store = self.host.restore(backup)
         if json.loads(store.info()["anchors"]) != self.anchors(store.config):
             store.change("failed", "restore_anchor_mismatch")
@@ -195,25 +203,22 @@ class Runner:
             raise ValueError("Restored scientific anchors changed")
         return store
 
+    def configure_storage(self, store, forecasting=True):
+        if isinstance(self.budgets, Budgets):
+            self.budgets.storage = persisted(store.db)
+            if (
+                forecasting
+                and projection(store.config)["twofold_database_bytes"]
+                >= 0.9 * self.budgets.storage.database
+            ):
+                raise RuntimeError("Stored ceiling requires explicit storage readmission")
+
     def run(self, store, speed=0, step=False, fault=lambda stage: None, stop=lambda: False):
         if store.read_only:
             raise ValueError("Accepted legacy evidence is read-only")
         initialize_monitoring(store)
         health.initialize(store)
-        if isinstance(self.budgets, Budgets):
-            policy = store.db.execute(
-                "SELECT 1 FROM sqlite_schema WHERE name='storage_policy'"
-            ).fetchone()
-            if policy:
-                from flowcast_app.operations.limits import Storage
-
-                self.budgets.storage = Storage(
-                    **json.loads(
-                        store.db.execute(
-                            "SELECT payload FROM storage_policy WHERE id=1"
-                        ).fetchone()[0]
-                    )["limits"]
-                )
+        self.configure_storage(store)
         if store.db.execute("SELECT 1 FROM blockers LIMIT 1").fetchone():
             raise ValueError("Integrity block requires verified restore, not acknowledgement")
         if json.loads(store.info()["anchors"]) != self.anchors(store.config):
