@@ -1,5 +1,27 @@
 # FlowCast development log
 
+## 2026-12-04 — M06.3 durable ingestion and recovery
+
+Added real SQLite WAL/FULL/foreign-key operational ledgers, bounded index, held Windows/
+POSIX workspace ownership, deterministic receipt decisions, inclusive deadlines, commands,
+checkpoints and integrity-checked backup/restore. Effective-history payload evidence is
+retained for later original-boundary reconstruction. Added ignored data/operations root;
+existing application hosts and headless hosts share ownership. No source/artifact changes.
+
+Focused review reproduced cross-thread index use failing with sqlite3.ProgrammingError.
+Serialized shared-index connection access fixes application worker-thread ownership;
+per-run connections remain worker-owned. A real SQLite two-thread competing-start test
+now passes. Index/source/backup/control tests and existing application lifecycle tests
+pass. UTC parsing now uses exact integer timedelta arithmetic for microsecond boundaries.
+No new dependency, scientific source or frozen methodology change.
+
+Full standalone327 passed128.70s/93.08%; combined working checkout460 passed189.54s/
+93.03% combined statement+branch coverage, unchanged90% gate. These full-checkout gates
+also cover M06.4/5 work being verified; later milestone acceptance is not implied by
+this commit. Ruff and unchanged actual OpenAPI contract export pass. Bounded R01 finished
+without source/model changes; parity/recovery/evaluation results belong to the subsequent
+verification milestone. Earlier failed thread test and interrupted smoke evidence retained.
+
 ## 2026-12-04 — M06.2 deterministic replay foundation
 
 Owner accepted M06.1 at77c5cd1 and authorized autonomous B through M06.5, exact R01 smoke

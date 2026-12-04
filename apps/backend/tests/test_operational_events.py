@@ -96,6 +96,18 @@ def test_sources_read_real_duckdb_grid_and_verified_partitions(historical):
     assert rows[0].count == 0
 
 
+def test_microsecond_time_and_original_selected_model_gate():
+    base = instant("2026-02-10T12:00:00Z")
+    for us in (1, 2, 3, 7, 999999):
+        value = f"2026-02-10T12:00:00.{us:06}Z"
+        assert instant(value) == base + us
+        assert stamp(instant(value)) == value
+    gate = instant("2025-11-01T04:00:00Z")
+    assert Configuration(gate, gate + HOUR, version="original-2025-jan-aug").start == gate
+    with pytest.raises(ValueError):
+        Configuration(gate - HOUR, gate + HOUR, version="original-2025-jan-aug")
+
+
 @pytest.mark.parametrize(
     "changes",
     [

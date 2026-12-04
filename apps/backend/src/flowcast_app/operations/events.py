@@ -26,7 +26,8 @@ def instant(value):
     time = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if time.tzinfo is None or time.utcoffset() != timedelta(0):
         raise ValueError("Explicit UTC required")
-    return int((time - datetime(1970, 1, 1, tzinfo=UTC)).total_seconds() * 1_000_000)
+    delta = time - datetime(1970, 1, 1, tzinfo=UTC)
+    return delta.days * DAY + delta.seconds * 1_000_000 + delta.microseconds
 
 
 def stamp(value):
