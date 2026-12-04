@@ -1,5 +1,44 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## Overnight durable progress — TD22 and monitoring foundation
+
+Update: implementation commits31e0f92/4c9eb56/e537e61/b07f3a9 retained locally. Exact
+combined498 passed/219.76s,91.72%; scientific327; frontend27; browser regression9 pass
+plus narrow chart containment remediation with affected2 pass. Four actual desktop/narrow
+screenshots inspected. Locks/contracts/lint/format pass. R04 run1e96c164d79f44088bf1dbdf63a23f38
+started2026-12-04T07:04:31Z with frozen48h/original/seed6005/full scope, projection
+1,209,885,675 twofold bytes below2GiB admission; preparation189360rows completed.
+R02 is still unstarted and requires the measured R04 resource/throughput gate.
+Synthetic M01–M04 sealed: three two-window alert interventions open, zero-change controls
+have zero episodes; unsupported evaluation breaks persistence and stays pending. Report028.
+
+Measured compression/page diagnosis,4734-row exact real parity and small monitoring
+integration are retained under phase06c-verification-v1. Full/original immutable feature
+references built; full January P/E/U cutoff includes February-maturing outcomes and is
+inactive beforeFeb2 05Z. Selected conditional policy in ADR029:2GiB small/7GiB longer
+DB+WAL,20GiB aggregate,30/20GiB free. Monthly twofold DB projection6,471,416,140 bytes
+passes90% of7GiB; smaller whole-GiB envelopes fail. This is a conservative projection
+with768MiB monitoring allowance, not a completed month. R04 must provide the next measured
+integration gate. No large experiment admitted yet. M06.6–8 implementation/tests are
+in progress; no M06.9 completion claim, M06.10, external action or cleanup authority.
+
+## Overnight Checkpoint C authority and progress — 2026-12-04
+
+Owner accepted B at72423163e0f2ee16cdff73add9cfb79b22030c26 and authorized bounded TD22
+refinement, M06.6–8, feasibility-gated frozen M06.9, tests and local commits. No M06.10,
+external actions, new dependencies, scientific changes or cleanup campaign. Conditional
+storage ceilings8GiB/run,24GiB aggregate,30GiB free before large admission/20GiB during
+are maximums, not selected values. Original memory/concurrency remain mandatory.
+Starting branch/HEAD/main and clean tree match;332 protected files/55of55 ledger and all
+71 B manifest members verify. Read-only page accounting reconciles all165,371 pages:
+snapshots102,400 bytes; main allocations predictions155,512,832, deliveries129,597,440,
+schedule111,083,520 and windows92,987,392. dbstat unavailable; supported file-format
+btree/overflow diagnostic used with exact full-page reconciliation, no evidence mutation.
+Testing schema-v2 lossless compressed JSON columns, preserving original logical digests,
+numbers, ledgers and complete revisions. V1 is explicit read-only compatibility; no migration.
+Representative comparison and small real workload are in progress. No envelope change
+or larger experiment admitted yet. Monitoring/API/dashboard work follows independently.
+
 ## Checkpoint B implementation authority — 2026-12-04
 
 The owner formally accepted M06.1 and authorized autonomous M06.2–M06.5 implementation,

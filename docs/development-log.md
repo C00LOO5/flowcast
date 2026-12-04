@@ -1,5 +1,21 @@
 # FlowCast development log
 
+## 2026-12-04 — Authorized overnight TD22 and Checkpoint C progress
+
+Owner accepted B at72423163e0f2ee16cdff73add9cfb79b22030c26 and authorized bounded
+storage refinement, M06.6–M06.8, conditional M06.9 and local commits. Starting332
+protected files/all71 B manifest members verify; ledger55/55. No dependencies installed.
+Read-only R01 page accounting disproves snapshot-duplication speculation: snapshots
+102,400 bytes versus677,359,616 total; predictions/deliveries/schedule/window revisions
+dominate. Lossless schema2 and incremental affected-window evaluation preserve identities,
+precision and append-only history; legacy schema1 read-only. Report029/ADR029 contain
+measured samples and conditional2/7GiB DB,20GiB aggregate policy with unchanged2x margin.
+Small real replay4734 predictions/triples exactly matches R01 subset; monitoring integration
+10600 point/267 uncertainty metric rows exact, warm-up only. References built without fit.
+Monitoring, durable alerts/health, loopback API and additive Operations view implemented.
+Full gate underway; report027 records genuine corrections and preliminary tests. Report028
+lists all experiment statuses; no Checkpoint C/M06.9 completion or M06.10 claim.
+
 ## 2026-12-04 — M06.5 delayed outcomes and Checkpoint B verification
 
 Completed exact eligible prediction/outcome association, append-only provisional/final

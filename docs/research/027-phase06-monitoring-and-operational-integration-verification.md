@@ -1,0 +1,118 @@
+# Phase 06 monitoring and operational integration verification
+
+## Execution status — 2026-12-04
+
+Owner accepted B and authorized this overnight assignment. M06.6–M06.8 implementation
+is undergoing its exact-code regression gate; this report is a progress record, not
+Checkpoint C acceptance. M06.9 execution status is tracked separately in report028.
+No M06.10 review, hosted CI, push, merge, training or scientific publication change.
+
+Starting branch development/phase-06, clean at72423163e0f2ee16cdff73add9cfb79b22030c26.
+Main/local origin-main remain c308c9ae96b6d624566b572e012d2fb8aaa4bc21. All332 protected
+files and all71 B evidence-manifest members verified before implementation. Ledger55/55.
+
+## Storage, references and scientific reuse
+
+ADR029 and report029 record the measured TD22 diagnosis, lossless schema2, exact sample
+readback, small real-artifact prediction parity, immutable schema1 access and selected
+conditional envelope. Accepted R01 was inspected read-only, not migrated or repeated.
+Store snapshots retain original issuance boundaries/ledger cutoffs; later arrivals do
+not alter a published information set. Evaluation association/basis cursors advance
+only after their durable rows. All revisions remain append-only, finalized rows frozen.
+Restore creates a new physical generation while retaining the original logical namespace.
+
+Full reference identity ff5fc5d416dd381bb0b79bd3138a6900124ce7e78c17e27fb6de6f1d0103309d;
+original identity76eb6bbe53c7fcf1d95e296fb4df5954e2d2538374c8905b067001d6208ed522.
+Their compressed payloads are4,891,618 and1,796,794 bytes. Full construction native peak
+844,320,768 bytes/minimum available5,940,400,128; original537,202,688/5,966,237,696;
+spill0. No fits. January h24 includes7,364 February-maturing rows among195,672 eligible
+rows, all outcomes released before February2 05Z activation. Original references have
+no January prediction/error/coverage baseline. Run anchors pin reference identities.
+
+Feature bins and four sentinels use the accepted F04 builder; no scientific source edits.
+Joint zone/calendar/bin fixed histograms preserve geographical identity under weighting.
+Base2 JS distance, explicit missing/zero/clipping/failure support, per-zone/cohort views,
+paired ML03/B05 errors, U01 coverage/width/pinball and distinct crossing populations are
+implemented. Unknown denominators and inactive/insufficient/warm-up states stay unknown.
+Thresholds are frozen and compared to decimal literals without epsilon bands. No tuning.
+
+The new two-origin integration retains7,398 final warm-up rows;10,600 point and267
+uncertainty metric rows agree exactly with the existing operational evaluation at the
+same cutoff and frozen scales. Native peak531,628,032 bytes,45.6164s, spill0. This was
+pre-final implementation: later empty-horizon states and runtime changes are verified
+by tests and the subsequent R04 execution, not retroactively attributed to this run.
+
+## Alerts, operational health and application integration
+
+Durable pending/open/acknowledged/resolved episodes, persistence, unknown breaks,
+suppression with expiry, recurrence and transition evidence survive restart/restore.
+Acknowledgement is independent of resolution. Resource/integrity recovery requires
+verified action. Actual-time heartbeat supervision is distinct from simulated statistical
+evaluations. Delivery deadlines, receipt diagnostics, job failures, latency, replay speed,
+wall backlog, resources, recovery segments and bounded logs are recorded.
+
+Additive loopback/same-origin token-protected operations endpoints use a managed worker,
+bounded metadata reads, immutable pagination high-water marks and authenticated expiring
+cursors. Commands retain IDs/body hashes/revisions; concurrent runs conflict. No arbitrary
+paths, SQL, uploads, external notification or automatic model actions. Run creation is
+paused. Status reads do not share the inference admission lock.
+
+The fourth Operations view preserves the accepted three views and visual identity.
+It labels simulated historical operation persistently, separates actual/virtual time,
+support and provisional/final evidence, and exposes controls, quality, job/resource,
+MAE/drift/U01 details, predictions and alert acknowledgements. Polling is bounded and
+hidden/stale requests are cancelled. No WebSocket/SSE or automatic experiment start.
+
+## Verification record
+
+Raw logs: data/tmp/phase06c-checks. Scientific standalone327 passed,148.13s,93.00%.
+Preliminary combined check492 passed/one shutdown-race failure; corrected via cooperative
+worker shutdown and focused native API checks5 passed. Preliminary combined91.68% is
+diagnostic, not the final exact-code result. Early sandbox TestClient stalled before app
+startup in Windows socketpair setup; native scoped execution succeeded. No dependency
+change. Numerical JS equality assertion corrected to a floating tolerance, not a threshold
+change. A real-run status metadata overwrite was corrected and added to the API fixture.
+
+Frontend27 unit tests, strict TypeScript and production build passed using retained
+Node24. Targeted browser10 passed15.1s, including8 accepted regressions and2 operations
+tests. Runtime schema identity, stale responses, command retries/revision conflicts,
+acknowledgement, explicit simulation, unavailable support and offline external-request
+exclusion are covered. Final gate and actual desktop/narrow screenshots follow below
+when executed. Detector fixture success is not a claim of historical effectiveness.
+
+## Exact implementation gate
+
+Final combined498 passed/219.76s, including scientific and operational regressions.
+Statements6749/7207=93.65%; branches1892/2214=85.46%; combined8641/9421=91.72%.
+The unchanged90% gate applies to the combined statement/branch total. One existing
+Starlette/httpx deprecation warning remains TD18; no installation to silence it.
+Coverage JSON: data/processed/phase06c-verification-v1/coverage-final.json. Ruff lint
+and format265 Python files pass. Actual OpenAPI export matches generated contracts.
+Offline root/backend uv lock checks resolve124/51 packages without installation;
+frontend installed direct dependencies match its unchanged lock. Initial sandbox uv
+cache persistence failed; a workspace-local cache/native check succeeded. Root/backend/
+frontend lock identities remain protected.
+
+Final frontend27 tests, TypeScript, Prettier and production build pass with retained
+Node24. Existing large bundle warning remains deferred TD21. Final browser regression
+9 passed/one transient chart-width overflow failed; scoped Operations canvas containment
+fix followed by both affected tests passing5.5s, with earlier8 view regressions unaffected.
+A first targeted retry omitted the retained browser environment variable and failed to
+launch; corrected invocation used the existing browser, no download. Model-version and
+sentinel labels were corrected during actual screenshot inspection. No visual redesign.
+
+Actual screenshots at100% zoom/device scale1: data/processed/phase06c-verification-v1/
+operations-1920x1080.png, operations-1440x900.png, operations-1366x768.png and
+operations-390x844.png. Desktop and narrow inspected; no page errors, page scroll width
+equals viewport width at all four sizes. Tables scroll within bounded containers. They
+show the genuine retained two-origin pre-final integration, hence missing runtime fields
+remain unavailable instead of fabricated. Local server stopped after capture.
+
+Local implementation commits:31e0f92 TD22;4c9eb56 M06.6;e537e61 M06.7;b07f3a9 M06.8.
+Report028 records R04 execution started only after the backend gate and targeted browser
+remediation. These implementation checks do not complete the experiment matrix.
+
+## Remaining verification
+
+Final evidence sealing, storage inventory and protected evidence recheck remain, together
+with the frozen experiment matrix. No Checkpoint C completion claim yet.

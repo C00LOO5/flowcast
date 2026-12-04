@@ -181,3 +181,16 @@ proposal preserving science/retention, or an explicitly revised resource envelop
 No automatic limit increase, scope reduction or deletion. See report026 and inventory.
 Existing TD13–21 remain deferred; no unrelated debt remediation. B foundation acceptance
 can be reviewed separately from this larger-experiment capacity decision.
+
+
+## Overnight TD22 conditional remediation — 2026-12-04
+
+Owner explicitly authorized bounded diagnosis/refinement and a conditional envelope.
+Read-only page accounting and bounded lossless comparisons identify JSON payloads/window
+revisions, not snapshot duplication. New schema2 preserves exact logical payloads and
+all revisions; accepted v1 evidence is read-only. See ADR029/report029 and retained
+compact projections. Original2GiB still fails the required margin for larger runs.
+Select7GiB DB+WAL (>48h only),20GiB aggregate,30GiB free admission/20GiB running; preserve
+all memory/concurrency and twofold safety. This is conditional remediation for admitted
+workloads, not proof the entire matrix fits or owner acceptance of C. Actual monitoring,
+WAL and experiment growth remain admission gates. Existing debt remains deferred.
