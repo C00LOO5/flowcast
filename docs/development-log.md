@@ -1066,3 +1066,24 @@ PID18372 stopped, fixture retained; native identical test passed1.59s. No produc
 inferred or sandbox/global setting changed. First synthetic fixture tried to move a clock
 backwards; corrected by creating a fresh fixture, preserving the invariant. Source
 scientific code/locks/publications unchanged; no revised real execution yet.
+
+### Resource-constrained execution: initial durable segment
+
+After amendment commit bd8b443 and runtime commit 8b5b3b4, same R02 resumed from131
+origins. Profiled attempt b7e70f078234485caf9ff6f460adfb46 ran23:08:07–23:13:33Z
+on2026-12-04, adding7 origins to138; runner252.4458s, total326.0092s including setup,
+profiling and settlement. Paused normally February6 22Z/phase7, not a resource stop.
+Native peak895778816/minimum available5420806144 bytes, spill0/cache7of8;
+settled DB963985408/WAL0, sampled WAL9307112. Original131 prediction/job/snapshot,
+configuration and policy digests remain exact. Explicit healthy resume resolved resource
+recurrence2 through the normal lifecycle; history retained, no manual alert erasure.
+
+Three traced quiescent origins show about235.6→241MB Python traced allocations, with
+~305.6MB traced peak. Disabling tracing is followed by lower working set; limited sample
+does not establish unbounded retention or assign external memory pressure to FlowCast.
+No speculative memory correction was made. Conservative bounded component projection
+5953720124, observed-allocation projection6369510592 bytes, each includes2x and retains
+all original monthly source/jobs/monitoring/evaluation/WAL allowances. Original7.75GiB
+cap and20GiB aggregate unchanged. Following untraced3600s segment remains in progress;
+these measurements do not establish primary/M06.9 completion or TD23 resolution.
+Evidence: data/processed/phase06c-resource-constrained-v1/attempts and prefix proofs.
