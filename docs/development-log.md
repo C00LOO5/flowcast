@@ -951,3 +951,16 @@ See [actual root inventory](plans/phase-05-storage-retention.md) and
 [acceptance025](research/025-phase05-formal-acceptance.md). A small follow-up documentation
 PR uses unchanged CI gates; final-main CI and immutable completion record finish closure.
 No new scientific fits/benchmarks/review, dependency upgrade, deployment or Phase06 work.
+
+
+### Final overnight evidence sealing — 2026-12-04
+
+Final logical Phase06 inventory3,802,320,061 bytes/free68,226,301,952; no deletion.
+Protected332 aggregate and all71 B evidence members verify, ledger55/55 unchanged.
+No assignment process remains after the scoped Windows metadata check. C reports027–029,
+final inventory and completion-evidence.json preserve exact partial/completed status,
+negative results, resources and hashes. R02 remains paused after the second memory guard;
+M06.9/Checkpoint C incomplete, TD23 blocks further real execution. No M06.10 review.
+Final documentation check corrected a local prose encoding mismatch before sealing;
+scientific source/locks/catalog/publications unchanged. Local documentation/evidence
+commit only, no push/merge/hosted CI, no further experimental retry.

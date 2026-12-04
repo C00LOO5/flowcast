@@ -168,3 +168,38 @@ Only a parent-linked storage policy revision was appended. R02-v4-readmission.js
 retains all hashes; this is real metadata-only parity, not a repeated forecasting run.
 New full48h projections select2.25GiB because the bootstrap is shared and the original
 R04 point sample did not prove a smaller peak. Completed R04's historical policy stays.
+
+
+## Sealed overnight outcome
+
+M06.6–M06.8 implementation and local verification are complete for owner review.
+M06.9 and Checkpoint C are incomplete; M06.10 has not begun. R04 completed;
+R02 stopped after the repeated real available-memory guard, preserving run
+4462215a1cc94d7f810a00546142bb5c paused at February2 01Z/phase0, with20/672
+origins,80/2688 jobs and47340 predictions. Its minimum available2971795456 bytes
+breached3GiB while native process peak675438592 bytes remained below4GiB; spill0.
+No further retry, heavy experiment or unrelated process termination followed.
+TD23 records this shared-headroom blocker; report028 distinguishes all experiment states.
+
+All80 publication hashes and the pre-readmission prediction/job/snapshot/config/birth
+policy prefix remain exact after later arrivals. Snapshot reconstruction and quick_check
+pass (R02-post-resume-integrity.json). Four additional owned synthetic workers actually
+exited73 at ingestion/publication boundaries and recovered to526 identical synthetic
+records each; these bounded fixtures do not complete the real seven-day F06 scenarios.
+
+Final gates remain512 combined/327 standalone scientific/125 operational tests,
+91.90% combined coverage (statement93.80%, branch85.72%),27 frontend units,10 browsers,
+TypeScript, build, OpenAPI/runtime contracts, offline locks and formatting/lint.
+Ruff now checks272 Python files after the executed process-crash evidence script.
+No broad independent review or hosted checks were initiated. Final-source screenshots
+operations-final-R04-* and operations-final-R02-paused-* retain all four viewports;
+the latter shows the genuine earlier10-origin paused checkpoint, not a fabricated
+post-failure UI. Desktop/narrow were inspected at100% zoom.
+
+Final sealed protection:332 files aggregate
+`d145c100aefafded192ca3e1aa475dd8bb92a536966ed775d415d3ac80c9a9e7`,
+all71 B manifest members unchanged, original Phase05 closure digest unchanged,
+training ledger55/55. Root scientific source/catalog/publications/three locks unchanged.
+Final raw logs are protected-scientific-sealed.log and protected-B-sealed.log.
+Storage inventory and completion-evidence.json under C verification enumerate retained
+files and hashes; no cleanup or deletion occurred. No M06.9 completion commit is made.

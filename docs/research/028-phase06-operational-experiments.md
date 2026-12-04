@@ -34,7 +34,8 @@ Run SQLite ledgers retain original identities, prediction/outcome support, monit
 alert revisions; segments retain native/sampled memory and clock ranges. Failed attempts
 remain evidence. No detached unmanaged processes or concurrent heavy experiments.
 
-Selected envelope: ADR029,2GiB DB+WAL for <=48h and7GiB longer,20GiB aggregate,
+Initial historical envelope (superseded by the v4/readmission decision below):
+ADR029,2GiB DB+WAL for <=48h and7GiB longer,20GiB aggregate,
 30GiB free before large admission/20GiB during. Twofold full projection and90% headroom
 remain. Monthly twofold estimate6,471,416,140 bytes is a projection, not measured output.
 Monitoring allowance768MiB/month, WAL64MiB, logs/export33MiB plus aggregate margin.

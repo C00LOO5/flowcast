@@ -1,6 +1,49 @@
-# Phase06 Checkpoint B storage and retention
+# Phase06 storage and retention — B accepted / C partial
 
-## Checkpoint C overnight inventory — progress measurement
+## Final overnight inventory — authoritative current measurement
+
+The read-only walk began2026-12-04T12:17:27.739762Z with experiment/test/server jobs
+idle. Logical regular-file sizes, no reparse traversal, not physical allocation or
+recovered space. Output and subsequent small sealing/doc/Git additions are excluded.
+Workspace11,845,652,205 bytes/89,195 files/4,591 skipped reparse entries;
+Phase06 roots3,802,320,061 bytes, free68,226,301,952 bytes. No files deleted.
+Exact paths, each root/run/fixture size and exclusions are in
+`data/processed/phase06c-verification-v1/storage-inventory-final.json`.
+
+| Retained operational root | Logical bytes |
+|---|---:|
+| `data/operations/phase06/1e96c164d79f44088bf1dbdf63a23f38` | 544,090,315 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76` | 677,408,107 |
+| `data/operations/phase06/4462215a1cc94d7f810a00546142bb5c` | 552,031,548 |
+| `data/operations/phase06/4bd843c8672142c9a3f9befc4b71b5ed` | 337,525,953 |
+| `data/operations/phase06/b743ed1806a44ce685e99f29a03dcad8` | 45,031,424 |
+| `data/operations/phase06/references` | 6,688,924 |
+
+Accepted R01 and all71 B manifest members are unchanged. Retain the completed R04,
+new bounded comparison/integration run, failed R02 initialization and paused R02,
+all reference payloads, crash contracts, screenshots, logs and negative results.
+New disposable fixture candidates total921,922,841 logical bytes, enumerated exactly
+in the inventory; they remain retained and are not an approved deletion list.
+Previously retained B candidates702,614,922 bytes and Git temporary objects remain.
+No duplicate full accepted DB, feature archive, cleanup or destructive migration.
+
+Current policy is ADR029/v4, superseding historical capacity paragraphs below:
+smallest quarter-GiB cap meeting2x projection below90% headroom, bounded2–8GiB;
+R02 selects7.75GiB, R03 projection selects3.25GiB, future full48h selects2.25GiB.
+Completed R04's historical2GiB birth policy is preserved. Aggregate20GiB, large-run
+admission free30GiB/during20GiB; uniform448MiB WAL allowance before2x. These are
+estimates/ceilings, not measured completed month consumption. Memory/concurrency
+limits unchanged. TD23, not current disk pressure, blocks further heavy replay.
+
+Final `completion-evidence.json` seals selected durable evidence with sizes/hashes;
+the inventory covers all retained test/cache/candidate paths. Raw logs remain under
+`data/tmp/phase06c-checks`. Regeneration commands below and report028 apply with fresh
+outputs; historical timings are not reproducible guarantees. Final-source screenshots
+are operations-final-R04-* and operations-final-R02-paused-*; earlier genuine captures
+remain retained. No assignment worker/server/browser remains; R02 is durably paused,
+not a live process. No new experiments until owner reviews the repeated guard stop.
+
+## Checkpoint C overnight inventory — historical progress measurement
 
 New progress inventory at data/processed/phase06c-verification-v1/storage-inventory-progress.json
 starts2026-12-04T10:38:03.916782Z; metadata walks occurred while tests ran, so these are

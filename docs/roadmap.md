@@ -58,7 +58,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
-| 06 | Streaming simulation, monitoring, drift detection, and MLOps | M06.1 architecture/documentation complete for owner acceptance; runtime M06.2 onward not authorized. See [plan](plans/phase-06.md). |
+| 06 | Streaming simulation, monitoring, drift detection, and MLOps | M06.1–M06.5 accepted; M06.6–M06.8 implemented and locally verified under overnight authority. M06.9 partial: R04 complete, R02 safely paused after repeated available-memory guard (TD23); remaining real scenarios unstarted. Checkpoint C incomplete; M06.10 not begun. See [plan](plans/phase-06.md) and [experiments](research/028-phase06-operational-experiments.md). |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
@@ -100,4 +100,4 @@ Phase05 is formally accepted and administratively verified closed: PR5 two-paren
 removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
-Phase06 has not started.
+That closure-time statement is historical; current Phase06 status is recorded in the roadmap table above.
