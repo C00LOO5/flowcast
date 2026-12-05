@@ -1,5 +1,23 @@
 # FlowCast technical debt
 
+## Latest TD23 disposition - bounded matrix completed, residual constraint retained
+
+The prepared memory window and managed fresh workers completed the approved bounded
+primary and all13 revised cases without an observed unexpected resource guard. This
+demonstrates mitigation for the executed scope, not permanent TD23 resolution or a
+software memory correction. System-wide pressure remains environmental/shared-resource
+debt for future heavy runs; preserve all admission/pause guards and remeasure each time.
+The desktop update interrupted F08; same-run normal recovery completed with immutable
+prefix parity. Its censored final telemetry is disclosed, not manufactured or erased.
+Confirmed fresh inventory traversal cost was corrected equivalently (9.055377s to1.117979s,
+exact5938089745 bytes); this is execution-cost remediation, not a memory-leak fix.
+TD22 accepted lossless refinement remains unchanged. Original month/storage/duration
+claims remain deferred; no additional optimization or resource increase. Other debt stays
+deferred. Revised M06.9 engineering criteria satisfied; Checkpoint C ready for owner review,
+M06.10 not started. [Report033](research/033-phase06-revised-operational-protocol-results.md).
+The following dated partial/resource-stop entries preserve historical states.
+
+
 ## TD23 latest resource pause — 2026-12-05
 
 Unresolved. Same R02 progressed236→308, then available-memory minimum2119958528<3GiB

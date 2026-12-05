@@ -1,5 +1,27 @@
 # Phase 06 exposed operational experiments
 
+## Latest status - revised protocol complete, owner review pending
+
+The revised protocol030 engineering criteria are satisfied: same R02 reached355/355
+bounded origins and proper C16/E9 finalization; all13 separate control/fault cases completed
+and verified. Original R02 stays parked Paused355/672;317 original origins/full-prefix
+drain and original seven-day matrix remain deferred under the accepted amendment.
+Seven selected windows: E9 final, E10-15 provisional/right-censored, not whole-prefix
+final forecasting evidence. All1420 primary and24 hashes/case verify, original332/C12/F08
+prefixes exact. No observed unexpected resource guard this assignment; desktop-update
+interruption recovered same F08 without rerunning its forecasts. Limits unchanged.
+Fresh current-source327 scientific/547 combined/160 operational gates pass; combined
+91.95402299% (93.83734860% statements,85.84987058% branches), unchanged90% gate.
+All332 protected identities/accepted seals and55/55 training ledger verify. No training,
+dependencies, scientific methodology/reference/threshold/model, cleanup, push/merge or
+hosted CI change. TD23 mitigated for this bounded workload through prepared headroom and
+fresh workers; residual environmental constraint remains, no permanent memory-fix claim.
+Checkpoint C ready for owner review; M06.10 not started and requires owner authorization.
+
+[Final report033](033-phase06-revised-operational-protocol-results.md). Earlier dated
+partial and original-matrix records below remain historical, not current blockers.
+
+
 Latest actual status: same R02 paused332/355 bounded origins after recurrent memory
 guard; seven provisional windows/zero final full windows; all13 revised real cases
 unstarted. M06.9/Checkpoint C incomplete. [Retry report032](032-phase06-memory-retry-results.md)
@@ -667,3 +689,27 @@ Quality alert13Z to resolved15Z; invalid values never replaced truth. Peak nativ
 693370880; no observed resource guard. F07 admitted at5334306816 available/free62043922432;
 initializing, F09c unstarted. Eleven-case summary retained. Closing integrity checks and
 these two cases remain necessary; M06.9/Checkpoint C still incomplete, no M06.10.
+
+
+## Final revised case register - 2026-12-05
+
+| Case | Physical run | Actual status |
+|---|---|---|
+| C12 | `4480e1eaa8924dde8c98d2f719ee3bd5` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F01 | `94752d86dcc349c0999ea2c8d6d03913` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F02 | `6e0fe7bba1bc4231b7edccf06e808294` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F03 | `17ba5b2309744737860f5427f0fe7e20` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F04 | `0e1f2171454141f6960f17a0e94fa9b8` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06a | `c32479ac554b458b9b2f2dfebdcc00c2` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06b | `5045b032d8f64efeb8b19e69e3072376` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06c | `2fe672ac7193489e89b2e0ac4c8ebd3b` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06d | `4538cb79e269428d8d3aa549aec50e0c` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F08 | `ae46ca34fc0c4c09831cc97c46667d51` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F05 | `080b1fc61c65489b8d3fa733ae4c003b` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F07 | `0692b770f9de49b99cd642264e6c6276` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F09c | `da2508e16dcc4d15a5cb9f01a74bc1a7` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+
+R01/R04 and synthetic process/M01-M04 reused. No revised partial/blocked/unstarted case.
+Original full-month/seven-day scopes deferred under030, not declared completed. Exact
+configuration, delivery/support/alert/control and resource results in matrix-final-summary
+and per-case verified proofs. Historical evaluation remains exposed, not independent.

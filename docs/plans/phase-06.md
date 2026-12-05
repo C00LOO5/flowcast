@@ -1,16 +1,25 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
-## Latest actual checkpoint - primary and eleven separate cases verified
+## Latest actual checkpoint - revised M06.9 engineering complete
 
-R02-P14-windowed-v1 complete:355 origins,1420 hashes,seven selected windows with E9
-properly final at C16. Original R02 stays Paused355/672;317 original origins deferred.
-C12,F01/F02/F03/F04/F05/F06a/F06b/F06c/F06d/F08 verified; F07 running, F09c unstarted.
-All four real exit73 boundaries recovered their original runs and matched C12 exactly.
-Fresh current-source327 scientific/547 combined/160 operational tests pass (combined
-91.9540%, unchanged90% gate), Ruff/OpenAPI pass. No unexpected resource guard this
-assignment. M06.9/Checkpoint C remain incomplete until the last two cases and closing
-integrity/retention gates pass. No M06.10. [Report033](../research/033-phase06-revised-operational-protocol-results.md)
-retains progress; following preflights/prior checkpoints are historical.
+The revised protocol030 engineering criteria are satisfied: same R02 reached355/355
+bounded origins and proper C16/E9 finalization; all13 separate control/fault cases completed
+and verified. Original R02 stays parked Paused355/672;317 original origins/full-prefix
+drain and original seven-day matrix remain deferred under the accepted amendment.
+Seven selected windows: E9 final, E10-15 provisional/right-censored, not whole-prefix
+final forecasting evidence. All1420 primary and24 hashes/case verify, original332/C12/F08
+prefixes exact. No observed unexpected resource guard this assignment; desktop-update
+interruption recovered same F08 without rerunning its forecasts. Limits unchanged.
+Fresh current-source327 scientific/547 combined/160 operational gates pass; combined
+91.95402299% (93.83734860% statements,85.84987058% branches), unchanged90% gate.
+All332 protected identities/accepted seals and55/55 training ledger verify. No training,
+dependencies, scientific methodology/reference/threshold/model, cleanup, push/merge or
+hosted CI change. TD23 mitigated for this bounded workload through prepared headroom and
+fresh workers; residual environmental constraint remains, no permanent memory-fix claim.
+Checkpoint C ready for owner review; M06.10 not started and requires owner authorization.
+
+[Report033](../research/033-phase06-revised-operational-protocol-results.md) and closing
+completion-v1 manifest retain exact evidence; following dated checkpoints are historical.
 
 ## Revised protocol completion assignment - 2026-12-05
 
@@ -341,7 +350,7 @@ against these scenarios. Failed attempts are retained within budget or stop for 
 | M06.6 | M06.5; frozen references/binning/monitor statistics | Reference cutoff/activation and February-maturing January targets; exact JS/constants/missing/strata/minimum/equality fixtures; negative detector results allowed | Adaptive tuning/causal claims |
 | M06.7 | M06.3–6; health/log/resource/alerts | Restart preserves alerts/revisions; pending/escalation/unknown/resolution/ack/suppression/recurrence tests; bounded logs/status responsiveness | External notifications/automatic model actions |
 | M06.8 | Stable M06.4–7 contracts; Operations API/view | Contract export/types/runtime validation, controls/origin/host/cursor bounds, stale polling, keyboard/narrow/browser checks; accepted views preserved | Frontend redesign/extra dashboard stack |
-| M06.9 | M06.2–8; execute R01 then feasibility-gated R02/R03/faults/R04 | Exact frozen matrix and all outcomes reported; restart equivalence/identity checks; resource estimates replaced by measurements; no silent reductions | New sources/31-day extension/threshold search |
+| M06.9 | M06.2–8; accepted R01/R04 reused, revised protocol030 primary plus13 cases | Revised criteria verified in report033; original durations deferred explicitly; same-run recovery, exact controls, resource/integrity/regression evidence | New sources/31-day extension/threshold search |
 | M06.10 | M06.9 plus D approval; one independent review and targeted remediation, acceptance/retention report | No critical/high or supported-use blocking medium defects; meaningful checks and >=90% combined coverage; Windows/Ubuntu hosted evidence; owner acceptance | Repeated unrestricted audits/cleanup/release/Phase07 |
 
 Implementation milestones require meaningful network-free synthetic tests and real

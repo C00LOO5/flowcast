@@ -1527,3 +1527,54 @@ Quality alert13Z to resolved15Z; invalid values never replaced truth. Peak nativ
 693370880; no observed resource guard. F07 admitted at5334306816 available/free62043922432;
 initializing, F09c unstarted. Eleven-case summary retained. Closing integrity checks and
 these two cases remain necessary; M06.9/Checkpoint C still incomplete, no M06.10.
+
+
+## All13 revised executions verified; closing evidence corrections - 2026-12-05
+
+F07 completed1194.515s including control verification; incumbent won, initialized loser
+Stopped0 origins, native host lock refused the competing process; all15780 normalized
+scientific/outcome/pooled-macro metric comparisons exact to C12. F09c completed1088.922s:
+all3 late source events excluded from history;6 matched-late/3 beyond-deadline-unscored,
+14719 on-time/1052 outside-period associations.7101 required rows exact,4737 legitimate
+post-fault changes. Both sequential supervisors exited; no remaining revised experiment.
+Closing helper first over-assumed24 successful F08 jobs (actual intended23+1 failed),
+then required NULL index pointer although accepted activation permits replacing a
+terminal completed pointer. All scientific/integrity/prefix assertions passed before
+that final index assertion. Both helper source/failure records retained; no runtime or
+index modification and no experimental rerun. Corrected coherent read-only closing
+proof rerunning. Final seal/docs pending; no M06.9/Checkpoint C completion claimed yet.
+
+
+## Revised M06.9 engineering completion - 2026-12-05
+
+The revised protocol030 engineering criteria are satisfied: same R02 reached355/355
+bounded origins and proper C16/E9 finalization; all13 separate control/fault cases completed
+and verified. Original R02 stays parked Paused355/672;317 original origins/full-prefix
+drain and original seven-day matrix remain deferred under the accepted amendment.
+Seven selected windows: E9 final, E10-15 provisional/right-censored, not whole-prefix
+final forecasting evidence. All1420 primary and24 hashes/case verify, original332/C12/F08
+prefixes exact. No observed unexpected resource guard this assignment; desktop-update
+interruption recovered same F08 without rerunning its forecasts. Limits unchanged.
+Fresh current-source327 scientific/547 combined/160 operational gates pass; combined
+91.95402299% (93.83734860% statements,85.84987058% branches), unchanged90% gate.
+All332 protected identities/accepted seals and55/55 training ledger verify. No training,
+dependencies, scientific methodology/reference/threshold/model, cleanup, push/merge or
+hosted CI change. TD23 mitigated for this bounded workload through prepared headroom and
+fresh workers; residual environmental constraint remains, no permanent memory-fix claim.
+Checkpoint C ready for owner review; M06.10 not started and requires owner authorization.
+
+| C12 | `4480e1eaa8924dde8c98d2f719ee3bd5` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F01 | `94752d86dcc349c0999ea2c8d6d03913` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F02 | `6e0fe7bba1bc4231b7edccf06e808294` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F03 | `17ba5b2309744737860f5427f0fe7e20` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F04 | `0e1f2171454141f6960f17a0e94fa9b8` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06a | `c32479ac554b458b9b2f2dfebdcc00c2` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06b | `5045b032d8f64efeb8b19e69e3072376` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06c | `2fe672ac7193489e89b2e0ac4c8ebd3b` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06d | `4538cb79e269428d8d3aa549aec50e0c` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F08 | `ae46ca34fc0c4c09831cc97c46667d51` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F05 | `080b1fc61c65489b8d3fa733ae4c003b` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F07 | `0692b770f9de49b99cd642264e6c6276` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F09c | `da2508e16dcc4d15a5cb9f01a74bc1a7` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+
+Full resource/negative/support results and local commit sequence: report033. No independent review or formal phase closure.

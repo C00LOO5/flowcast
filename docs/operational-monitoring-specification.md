@@ -343,3 +343,25 @@ no error/coverage episodes. Resource recurrence148 open after147 healthy-resume 
 This control behavior does not establish model failure or detector effectiveness.
 [Report032](research/032-phase06-memory-retry-results.md) records values and limitations.
 No retrospective threshold tuning, premature finalization or automatic model action.
+
+
+## Protocol030 execution evidence - 2026-12-05
+
+The revised protocol030 engineering criteria are satisfied: same R02 reached355/355
+bounded origins and proper C16/E9 finalization; all13 separate control/fault cases completed
+and verified. Original R02 stays parked Paused355/672;317 original origins/full-prefix
+drain and original seven-day matrix remain deferred under the accepted amendment.
+Seven selected windows: E9 final, E10-15 provisional/right-censored, not whole-prefix
+final forecasting evidence. All1420 primary and24 hashes/case verify, original332/C12/F08
+prefixes exact. No observed unexpected resource guard this assignment; desktop-update
+interruption recovered same F08 without rerunning its forecasts. Limits unchanged.
+Fresh current-source327 scientific/547 combined/160 operational gates pass; combined
+91.95402299% (93.83734860% statements,85.84987058% branches), unchanged90% gate.
+All332 protected identities/accepted seals and55/55 training ledger verify. No training,
+dependencies, scientific methodology/reference/threshold/model, cleanup, push/merge or
+hosted CI change. TD23 mitigated for this bounded workload through prepared headroom and
+fresh workers; residual environmental constraint remains, no permanent memory-fix claim.
+Checkpoint C ready for owner review; M06.10 not started and requires owner authorization.
+
+This execution record changes no frozen contract, method, eligibility, threshold or
+resource policy. Exact actual results and limitations: [report033](research/033-phase06-revised-operational-protocol-results.md).

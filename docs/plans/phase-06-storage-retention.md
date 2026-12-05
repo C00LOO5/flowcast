@@ -346,3 +346,249 @@ exclusive outputs must not be overwritten. Targeted5-test command/log is retaine
 Do not rerun historical experiments merely to regenerate wall-clock evidence. Existing
 disposable candidates and Git temporary objects remain untouched; no new removal request.
 See [report032](../research/032-phase06-memory-retry-results.md).
+
+
+## Revised M06.9 closing retention - 2026-12-05
+
+Measured quiescent logical Phase06 snapshot at2026-12-05T21:01:26.669703+00:00:
+10568326096 bytes including its inventory
+JSON; free disk61157924864. Logical bytes, not allocation/recovered
+space. No reparse traversal. Later final gate-evidence delta and completion seal own
+size are measured exactly in completion-v1/completion-evidence.json; final aggregate
+remains below20GiB. No cleanup/deletion; recovered0. Original accepted evidence and all
+existing cleanup candidates/Git temporary objects remain untouched.
+
+All13 completed case DBs, same R02, stopped F07 initialized loser, WAL checkpoints,
+operation logs, monitoring references, primary publication, per-case proofs, resource
+series, initial/owner-memory/update preflights, old failed launch, crash boundaries,
+desktop-interrupted attempt, closing helpers, regression logs/coverage and fixtures
+are retained. Terminal required run WALs0; earlier sampled peaks are preserved, not
+replaced by zero. No copied complete database or full feature matrix. New browser
+screenshots0; accepted C screenshots retained in original evidence. No deletion list
+executed or requested. Ignored test fixtures remain disposable regeneration candidates
+only under future owner-approved cleanup. Regeneration is not recreation of old timings.
+
+### Every Phase06 root at this snapshot
+
+| Root | Logical bytes | Files |
+|---|---:|---:|
+| `data/operations/phase06` | 8273146650 | 62 |
+| `data/processed/phase06-m069-continuation-v1` | 26936 | 7 |
+| `data/processed/phase06b-verification-v1` | 1043878 | 43 |
+| `data/processed/phase06c-completion-v1` | 4540903 | 46 |
+| `data/processed/phase06c-continuation-v2` | 781461 | 28 |
+| `data/processed/phase06c-resource-constrained-retry-v1` | 3140346 | 18 |
+| `data/processed/phase06c-resource-constrained-v1` | 33138347 | 115 |
+| `data/processed/phase06c-verification-v1` | 7429042 | 62 |
+| `data/tmp/phase06` | 0 | 0 |
+| `data/tmp/phase06-m069-checks` | 1200 | 3 |
+| `data/tmp/phase06b-accepted-final` | 80787094 | 1271 |
+| `data/tmp/phase06b-accepted-final-cache` | 43421 | 4 |
+| `data/tmp/phase06b-checks` | 2354230 | 23 |
+| `data/tmp/phase06b-cli-final` | 762 | 3 |
+| `data/tmp/phase06b-cli-final-cache` | 1764 | 4 |
+| `data/tmp/phase06b-final-combined` | 80696980 | 1268 |
+| `data/tmp/phase06b-final-combined-cache` | 43617 | 4 |
+| `data/tmp/phase06b-final-controls` | 66008233 | 76 |
+| `data/tmp/phase06b-final-controls-cache` | 8753 | 4 |
+| `data/tmp/phase06b-final-exact-combined` | 80697973 | 1268 |
+| `data/tmp/phase06b-final-exact-combined-cache` | 43617 | 4 |
+| `data/tmp/phase06b-final-scientific` | 12805384 | 1066 |
+| `data/tmp/phase06b-final-scientific-cache` | 29799 | 4 |
+| `data/tmp/phase06b-final-state-targeted` | 1102919 | 26 |
+| `data/tmp/phase06b-final-state-targeted-cache` | 3011 | 4 |
+| `data/tmp/phase06b-final-targeted-02` | 65753703 | 69 |
+| `data/tmp/phase06b-final-targeted-cache` | 532 | 4 |
+| `data/tmp/phase06b-final-targeted-cache-02` | 8834 | 4 |
+| `data/tmp/phase06b-foundation-targeted` | 23250443 | 35 |
+| `data/tmp/phase06b-foundation-targeted-cache` | 6100 | 4 |
+| `data/tmp/phase06b-index-thread-after` | 1267336 | 30 |
+| `data/tmp/phase06b-index-thread-after-cache` | 3126 | 4 |
+| `data/tmp/phase06b-index-thread-before` | 16385 | 2 |
+| `data/tmp/phase06b-index-thread-before-cache` | 772 | 5 |
+| `data/tmp/phase06b-instrumentation-cache` | 2821 | 4 |
+| `data/tmp/phase06b-instrumentation-targeted` | 46148241 | 22 |
+| `data/tmp/phase06b-m062-cache` | 3365 | 4 |
+| `data/tmp/phase06b-m062-combined` | 12975799 | 1086 |
+| `data/tmp/phase06b-m062-combined-native` | 24923093 | 1221 |
+| `data/tmp/phase06b-m062-combined-native-cache` | 40147 | 4 |
+| `data/tmp/phase06b-m062-science` | 12804699 | 1066 |
+| `data/tmp/phase06b-m062-science-cache` | 29799 | 4 |
+| `data/tmp/phase06b-m062-targeted` | 123976 | 7 |
+| `data/tmp/phase06b-m063-cache` | 1675 | 4 |
+| `data/tmp/phase06b-m063-targeted` | 852419 | 15 |
+| `data/tmp/phase06b-m064-cache` | 1635 | 5 |
+| `data/tmp/phase06b-m064-cache-02` | 1505 | 4 |
+| `data/tmp/phase06b-m064-targeted` | 9199616 | 8 |
+| `data/tmp/phase06b-m064-targeted-02` | 9199616 | 8 |
+| `data/tmp/phase06b-m065-cache` | 1449 | 5 |
+| `data/tmp/phase06b-m065-cache-02` | 1154 | 4 |
+| `data/tmp/phase06b-m065-targeted` | 13288521 | 14 |
+| `data/tmp/phase06b-m065-targeted-02` | 13148160 | 5 |
+| `data/tmp/phase06b-recovery-targeted` | 9978307 | 23 |
+| `data/tmp/phase06b-recovery-targeted-cache` | 2770 | 5 |
+| `data/tmp/phase06b-resource-restart` | 10485775 | 3 |
+| `data/tmp/phase06b-resource-restart-cache` | 629 | 4 |
+| `data/tmp/phase06b-review-targeted` | 62441943 | 31 |
+| `data/tmp/phase06b-review-targeted-cache` | 2933 | 4 |
+| `data/tmp/phase06b-runner-cache` | 2098 | 4 |
+| `data/tmp/phase06b-runner-targeted` | 20983836 | 33 |
+| `data/tmp/phase06b-targeted-coverage` | 43381860 | 53 |
+| `data/tmp/phase06b-targeted-coverage-cache` | 6523 | 4 |
+| `data/tmp/phase06c-api-01` | 520441 | 5 |
+| `data/tmp/phase06c-api-02` | 520441 | 5 |
+| `data/tmp/phase06c-api-native` | 1478659 | 13 |
+| `data/tmp/phase06c-api-native-02` | 1478659 | 13 |
+| `data/tmp/phase06c-api-native-cache` | 1200 | 5 |
+| `data/tmp/phase06c-api-native-cache-02` | 963 | 4 |
+| `data/tmp/phase06c-api-shutdown` | 2289668 | 17 |
+| `data/tmp/phase06c-api-shutdown-cache` | 1086 | 4 |
+| `data/tmp/phase06c-browser-all-last` | 45 | 1 |
+| `data/tmp/phase06c-browser-empty-final` | 45 | 1 |
+| `data/tmp/phase06c-browser-final` | 19914 | 2 |
+| `data/tmp/phase06c-browser-labels` | 45 | 1 |
+| `data/tmp/phase06c-browser-policy-final` | 45 | 1 |
+| `data/tmp/phase06c-browser-remediation` | 2818 | 3 |
+| `data/tmp/phase06c-browser-remediation-02` | 45 | 1 |
+| `data/tmp/phase06c-capture.cjs` | 1490 | 1 |
+| `data/tmp/phase06c-checks` | 4241135 | 102 |
+| `data/tmp/phase06c-codec` | 33965225 | 76 |
+| `data/tmp/phase06c-codec-cache` | 8753 | 4 |
+| `data/tmp/phase06c-combined-01` | 60836143 | 1321 |
+| `data/tmp/phase06c-combined-cache-01` | 47514 | 5 |
+| `data/tmp/phase06c-combined-envelope-final` | 64605024 | 1354 |
+| `data/tmp/phase06c-combined-envelope-final-cache` | 49746 | 4 |
+| `data/tmp/phase06c-combined-final` | 61229867 | 1323 |
+| `data/tmp/phase06c-combined-final-cache` | 47954 | 4 |
+| `data/tmp/phase06c-combined-policy-final` | 64604689 | 1354 |
+| `data/tmp/phase06c-combined-policy-final-cache` | 49738 | 4 |
+| `data/tmp/phase06c-combined-readmission-final` | 64605508 | 1354 |
+| `data/tmp/phase06c-combined-readmission-final-cache` | 49738 | 4 |
+| `data/tmp/phase06c-combined-remediation` | 62877696 | 1330 |
+| `data/tmp/phase06c-combined-remediation-cache` | 48197 | 4 |
+| `data/tmp/phase06c-combined-resource-final` | 62878223 | 1331 |
+| `data/tmp/phase06c-combined-resource-final-cache` | 48197 | 4 |
+| `data/tmp/phase06c-completion-checks` | 1898374 | 52 |
+| `data/tmp/phase06c-completion-combined` | 67025149 | 1374 |
+| `data/tmp/phase06c-completion-combined-after-inventory` | 67027813 | 1382 |
+| `data/tmp/phase06c-completion-combined-after-inventory-cache` | 54058 | 4 |
+| `data/tmp/phase06c-completion-combined-cache` | 52827 | 4 |
+| `data/tmp/phase06c-completion-inventory-supervisor` | 18103622 | 40 |
+| `data/tmp/phase06c-completion-inventory-supervisor-cache` | 3406 | 4 |
+| `data/tmp/phase06c-completion-inventory-targeted` | 18103622 | 40 |
+| `data/tmp/phase06c-completion-inventory-targeted-cache` | 2051 | 4 |
+| `data/tmp/phase06c-completion-operational` | 52245411 | 179 |
+| `data/tmp/phase06c-completion-operational-after-inventory` | 52245472 | 187 |
+| `data/tmp/phase06c-completion-operational-after-inventory-cache` | 19390 | 4 |
+| `data/tmp/phase06c-completion-operational-cache` | 18159 | 4 |
+| `data/tmp/phase06c-completion-scientific` | 12806204 | 1066 |
+| `data/tmp/phase06c-completion-scientific-after-inventory` | 12808852 | 1066 |
+| `data/tmp/phase06c-completion-scientific-after-inventory-cache` | 29799 | 4 |
+| `data/tmp/phase06c-completion-scientific-cache` | 29799 | 4 |
+| `data/tmp/phase06c-continuation-v2-checks` | 1044387 | 20 |
+| `data/tmp/phase06c-continuation-v2-combined` | 64838668 | 1357 |
+| `data/tmp/phase06c-continuation-v2-combined-cache` | 49859 | 4 |
+| `data/tmp/phase06c-continuation-v2-correction-cache` | 2066 | 5 |
+| `data/tmp/phase06c-continuation-v2-correction-cache-02` | 1933 | 4 |
+| `data/tmp/phase06c-continuation-v2-correction-targeted` | 18390281 | 34 |
+| `data/tmp/phase06c-continuation-v2-correction-targeted-02` | 18439433 | 34 |
+| `data/tmp/phase06c-continuation-v2-scientific` | 12807023 | 1066 |
+| `data/tmp/phase06c-continuation-v2-scientific-cache` | 29799 | 4 |
+| `data/tmp/phase06c-deep-monitors` | 5878037 | 19 |
+| `data/tmp/phase06c-deep-monitors-02` | 11639106 | 13 |
+| `data/tmp/phase06c-deep-monitors-cache` | 4467 | 5 |
+| `data/tmp/phase06c-deep-monitors-cache-02` | 4076 | 4 |
+| `data/tmp/phase06c-final-integrity.py` | 3162 | 1 |
+| `data/tmp/phase06c-focused-final` | 28714646 | 52 |
+| `data/tmp/phase06c-focused-final-cache` | 5772 | 5 |
+| `data/tmp/phase06c-integrated-01` | 35284137 | 85 |
+| `data/tmp/phase06c-integrated-cache` | 11429 | 4 |
+| `data/tmp/phase06c-interventions-target` | 410866 | 9 |
+| `data/tmp/phase06c-interventions-target-02` | 804654 | 13 |
+| `data/tmp/phase06c-interventions-target-02-cache` | 1728 | 4 |
+| `data/tmp/phase06c-interventions-target-03` | 804654 | 13 |
+| `data/tmp/phase06c-interventions-target-03-cache` | 1837 | 4 |
+| `data/tmp/phase06c-interventions-target-cache` | 1728 | 4 |
+| `data/tmp/phase06c-monitors-01` | 4423680 | 16 |
+| `data/tmp/phase06c-monitors-02` | 4423680 | 16 |
+| `data/tmp/phase06c-monitors-cache` | 4296 | 5 |
+| `data/tmp/phase06c-monitors-cache-02` | 4044 | 4 |
+| `data/tmp/phase06c-operational-envelope-final` | 49824669 | 159 |
+| `data/tmp/phase06c-operational-envelope-final-cache` | 15078 | 4 |
+| `data/tmp/phase06c-operational-last` | 48097864 | 136 |
+| `data/tmp/phase06c-operational-last-cache` | 13529 | 4 |
+| `data/tmp/phase06c-physical-crashes-4e0a799464cf47f08329fd841ab14009` | 4315416 | 19 |
+| `data/tmp/phase06c-rcp-combined-cache` | 52236 | 4 |
+| `data/tmp/phase06c-rcp-combined-tests` | 67024929 | 1374 |
+| `data/tmp/phase06c-rcp-scientific-cache` | 29799 | 4 |
+| `data/tmp/phase06c-rcp-scientific-tests` | 12806030 | 1066 |
+| `data/tmp/phase06c-readmission-target` | 21894203 | 66 |
+| `data/tmp/phase06c-readmission-target-02` | 21894203 | 66 |
+| `data/tmp/phase06c-readmission-target-02-cache` | 3783 | 4 |
+| `data/tmp/phase06c-readmission-target-cache` | 3783 | 4 |
+| `data/tmp/phase06c-recovery-cache` | 5880 | 4 |
+| `data/tmp/phase06c-recovery-tests` | 13914188 | 61 |
+| `data/tmp/phase06c-reference-cache` | 4545 | 5 |
+| `data/tmp/phase06c-reference-tests` | 5101523 | 23 |
+| `data/tmp/phase06c-resource-constrained-checks` | 930166 | 50 |
+| `data/tmp/phase06c-resource-constrained-native-security` | 544769 | 5 |
+| `data/tmp/phase06c-resource-constrained-native-security-cache` | 644 | 4 |
+| `data/tmp/phase06c-resource-constrained-operational-01` | 1106170 | 10 |
+| `data/tmp/phase06c-resource-constrained-operational-native` | 52237219 | 179 |
+| `data/tmp/phase06c-resource-constrained-operational-native-cache` | 17568 | 4 |
+| `data/tmp/phase06c-resource-constrained-retry-checks` | 20047 | 7 |
+| `data/tmp/phase06c-resource-constrained-scope-cache` | 2191 | 5 |
+| `data/tmp/phase06c-resource-constrained-scope-cache-02` | 3961 | 4 |
+| `data/tmp/phase06c-resource-constrained-scope-final` | 20282638 | 49 |
+| `data/tmp/phase06c-resource-constrained-scope-final-cache` | 3961 | 4 |
+| `data/tmp/phase06c-resource-constrained-scope-parking` | 1355780 | 14 |
+| `data/tmp/phase06c-resource-constrained-scope-parking-cache` | 1010 | 4 |
+| `data/tmp/phase06c-resource-constrained-scope-tests` | 19131661 | 44 |
+| `data/tmp/phase06c-resource-constrained-scope-tests-02` | 20282638 | 49 |
+| `data/tmp/phase06c-resource-constrained-spill` | 0 | 0 |
+| `data/tmp/phase06c-resource-remediation` | 17509079 | 23 |
+| `data/tmp/phase06c-resource-remediation-02` | 17509079 | 23 |
+| `data/tmp/phase06c-resource-remediation-02-cache` | 1337 | 4 |
+| `data/tmp/phase06c-resource-remediation-cache` | 1468 | 5 |
+| `data/tmp/phase06c-retry-supervisor-cache` | 1124 | 4 |
+| `data/tmp/phase06c-retry-supervisor-final-cache` | 1124 | 4 |
+| `data/tmp/phase06c-scientific` | 12804389 | 1066 |
+| `data/tmp/phase06c-scientific-cache` | 29799 | 4 |
+| `data/tmp/phase06c-seal-evidence.py` | 2954 | 1 |
+| `data/tmp/phase06c-spill` | 0 | 0 |
+| `data/tmp/phase06c-storage-cache` | 854 | 5 |
+| `data/tmp/phase06c-storage-comparison` | 9072640 | 7 |
+| `data/tmp/phase06c-storage-comparison-02` | 125059183 | 19 |
+| `data/tmp/phase06c-storage-tests` | 147456 | 6 |
+| `data/tmp/phase06c-uv-cache` | 5118 | 7 |
+
+### Run-root detail (included in the operations total above)
+
+| Root | Logical bytes | Files |
+|---|---:|---:|
+| `data/operations/phase06/0692b770f9de49b99cd642264e6c6276` | 359497567 | 2 |
+| `data/operations/phase06/080b1fc61c65489b8d3fa733ae4c003b` | 359440357 | 2 |
+| `data/operations/phase06/0e1f2171454141f6960f17a0e94fa9b8` | 359403359 | 2 |
+| `data/operations/phase06/17ba5b2309744737860f5427f0fe7e20` | 358641503 | 2 |
+| `data/operations/phase06/1e96c164d79f44088bf1dbdf63a23f38` | 544090315 | 4 |
+| `data/operations/phase06/26fc18cfa8ec4acbbde567736cdb4b76` | 677408107 | 6 |
+| `data/operations/phase06/2fe672ac7193489e89b2e0ac4c8ebd3b` | 359400064 | 3 |
+| `data/operations/phase06/4462215a1cc94d7f810a00546142bb5c` | 1819253993 | 4 |
+| `data/operations/phase06/4480e1eaa8924dde8c98d2f719ee3bd5` | 359481183 | 2 |
+| `data/operations/phase06/4538cb79e269428d8d3aa549aec50e0c` | 359477888 | 3 |
+| `data/operations/phase06/4bd843c8672142c9a3f9befc4b71b5ed` | 337525953 | 4 |
+| `data/operations/phase06/5045b032d8f64efeb8b19e69e3072376` | 359309955 | 3 |
+| `data/operations/phase06/6e0fe7bba1bc4231b7edccf06e808294` | 362301875 | 2 |
+| `data/operations/phase06/94752d86dcc349c0999ea2c8d6d03913` | 362246787 | 2 |
+| `data/operations/phase06/ae46ca34fc0c4c09831cc97c46667d51` | 360247135 | 2 |
+| `data/operations/phase06/aff57f4fe5fa4be7814c31c3fb2db0f3` | 161898496 | 1 |
+| `data/operations/phase06/b743ed1806a44ce685e99f29a03dcad8` | 45031424 | 3 |
+| `data/operations/phase06/c32479ac554b458b9b2f2dfebdcc00c2` | 359547522 | 3 |
+| `data/operations/phase06/da2508e16dcc4d15a5cb9f01a74bc1a7` | 362192802 | 4 |
+| `data/operations/phase06/references` | 6688924 | 4 |
+
+Exact file SHA/size/role inventory and final source commit: completion-v1 closing seal.
+Read-only checks can be reproduced from retained completion-checks helpers with fresh
+output destinations; do not overwrite original exclusive proofs. Current-source pytest
+commands and fresh basetemps remain in retained logs. Do not rerun accepted controls
+merely to regenerate timing evidence. [Report033](../research/033-phase06-revised-operational-protocol-results.md).
