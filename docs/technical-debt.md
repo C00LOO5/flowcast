@@ -304,3 +304,16 @@ terminal status looks successful (5 targeted tests pass); this is not a memory r
 Fresh full537 gate pending before completion; existing unaffected532 gate retained.
 All13 new real cases unstarted. TD22 accepted refinement stays; no further storage
 optimization, ceiling increase or unrelated debt work. See [report032](research/032-phase06-memory-retry-results.md).
+
+
+## TD23 revised-protocol completion assignment - 2026-12-05, interim
+
+Two fresh300s managed workers advanced same R02 from332 to351/355 without any guard
+trigger. Native peaks628891648/629940224, minimum available5307822080/4065087488.
+Post-shutdown minimum5998628864 then4149784576: bounded execution mitigated this part
+of replay, but system headroom was not durably restored. After fresh scientific327
+passed, minimum available3340120064 left only118894592 bytes over3GiB; defer final4
+origins/finalization and remaining heavy gates pending owner-prepared headroom. No new
+runtime guard failure or resource episode is claimed. Owner is freeing memory;
+remeasure before admission. TD23 remains environmental/shared-resource pressure, not
+a demonstrated software correction or permanent resolution. All guards/caps unchanged.

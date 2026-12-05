@@ -1277,3 +1277,67 @@ All1368 publications and original332-prefix fields/FKs verify. Updated twofold a
 300s managed segment after fresh admission. Latest outcome association count807147 has
 2367 newest predictions not yet associated until the next normal match phase; no discard.
 Seven full windows still provisional; no derived-primary or M06.9 completion claim.
+
+
+### Second planned segment and resource-aware verification interval - 2026-12-05
+
+Attempta50904b14d9443bfa08c29c1fe159e4c advanced342 to351/355, paused February15 19Z/phase7
+by planned host_shutdown, no guard.286.124325 runner seconds/327.582965 driver seconds;
+native629940224/minimum available4065087488, spill0/cache7/8, DB1795235840, WAL10613152/
+terminal0. All1404 publications and accepted332-prefix fields/FKs verify. Post-shutdown
+4s minimum4149784576 (3.86GiB), much less than preferred6GiB; current2x projection
+6633492384 still fits.4 auxiliary origins remain, then C16 proper finalization.
+Use this interval for required fresh scientific regression before rechecking heavy
+finalization admission; no idle retries or memory/cap changes. Observed shutdown
+headroom improved strongly after first segment but only slightly after second; this
+does not demonstrate permanent TD23 resolution or sole process causation.
+
+
+### Fresh scientific gate and reduced system headroom - 2026-12-05
+
+Fresh standalone scientific327 passed130.11s, coverage93.08189655% combined statement+
+branch (3369/3550 statements,950/1090 branches), unchanged90% gate. Existing direct
+scientific environment, unique ignored fixture/cache/coverage destinations; no fitting
+experiment or accepted-publication regeneration. Ruff288/OpenAPI and40 shared lock
+versions/12 direct requirements/frontend lock-manifest checks pass; accepted unchanged
+frontend27 unit/10 browser/TypeScript/build evidence remains applicable.
+
+After suite exit,3s native minimum available3340120064 (3.11GiB), maximum commit
+15737892864/free66360180736. This is only118894592 bytes above3GiB, insufficient
+headroom for the remaining worker/finalization's previously measured peak. No new
+experiment admitted, no actual runtime guard event invented. Same R02 remains351/355
+February15 19Z/phase7 with4 origins/finalization remaining. Combined537 and operational
+150 gates are pending where resource conditions permit. Owner asked asynchronously
+to prepare a memory window while lightweight integrity/documentation continues.
+Neither planned segment failed, no unexpected-guard extra recovery allowance consumed.
+TD23 remains unresolved shared pressure, not a software fix; no resource-limit change.
+
+
+Owner-prepared resource window verified at completion-v1/owner-memory-window-check-01.json:
+4s minimum available7163006976 (6.67GiB), maximum commit11478351872, free66359689216.
+This materially restores comfortable headroom. Resume same351-origin R02 for final4
+auxiliary origins and exact C16 finalization with existing300s cooperative operator;
+no guard/cap/protocol change and no unexpected-guard retry allowance consumed.
+
+
+### Bounded primary reached and verified - 2026-12-05
+
+Third planned worker3b244fd80aea49c2be1d6c0ee99becb7 completed final4 origins and exact
+C16 finalization:355/355 bounded, original355/672 (317 deferred), Paused February16
+00Z/phase3/reason bounded_scope_complete. No original-month completion or new E16
+statistical opportunity.233.030001 runner seconds/266.022529 driver seconds, native
+1622085632/minimum available5665968128, spill0/cache7/8; DB1819197440, WAL13764952/
+terminal0.1420 jobs/840285 predictions;270101 applied deliveries,824505 matched and
+15780 pending outcomes.203582 monitoring rows/22 evaluation revisions/148 episodes/
+2168 transitions. No guard event or extra recovery.
+
+Windowed publication verifies all1420 hashes, representative original snapshots and
+seven eligible daily windows E9-15; E9 final at C16, E10-15 provisional. Accepted332
+raw-field prefix remains exact. Supplemental exact primary336 accounting:793208
+matched/2104 pending out of795312; auxiliary19:31297 matched/13676 pending out of44973.
+No matched outcome violates release availability or seven-day deadline. Current2x
+projection6654139328 fits unchanged admission; post-worker4s min7172612096 available.
+Publication retained at resource-constrained-v1/R02-P14-windowed-publication.json,
+18,787,401 bytes; supplemental/prefix/resource proofs at completion-v1. This completes
+the revised primary windowed evaluation, not M06.9: all13 real cases and remaining
+current-source regression gates still pending. No M06.10 or resource-limit change.

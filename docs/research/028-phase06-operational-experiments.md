@@ -543,3 +543,29 @@ The linked report032 contains numerical E15 monitoring, throughput/projections, 
 matrix, verification limits and immutable retention proofs. Evidence is retained in
 data/processed/phase06c-resource-constrained-retry-v1; prior031/96-member seal remain
 historical. No forecast-methodology/reference/threshold/resource-limit change.
+
+
+## Revised-protocol completion assignment interim checkpoint - 2026-12-05
+
+Owner-authorized bounded segments332 to342 and342 to351 completed normally on the
+same R02, February15 19Z/phase7.1404 publications/original332 prefix verify,830817
+predictions, DB1795235840/WAL0/spill0.4 auxiliary origins plus C16 finalization remain;
+seven selected full windows still provisional, all13 new C12/fault cases unstarted.
+Fresh scientific327 passed130.11s/93.08189655% combined statement+branch coverage.
+Remaining regression gates await safe headroom; memory after suite3340120064, owner
+preparing more. No guard event in these planned segments; no extra recovery consumed.
+Existing protocol030 remains exact; no new amendment, cleanup or M06.10.
+New evidence: data/processed/phase06c-completion-v1, immutable prior manifests retained.
+
+
+## Revised primary windowed evaluation completed - 2026-12-05
+
+Same R02 reached355/355 bounded origins/1420 jobs/840285 predictions at February16
+00Z/phase3 with bounded_scope_complete. Seven selected windows, E9 final only at proper
+C16 deadline, E10-15 provisional. Full332 immutable starting prefix preserved,1420
+publication hashes and representative original snapshots verify.793208/2104 matched/
+pending primary336 outcomes;31297/13676 auxiliary19. No eligibility/deadline violation.
+Original R02 remains Paused355/672,317 deferred; not a completed month or whole-prefix
+drain. All13 real cases remain unstarted pending exact control dependency and current
+regression. See [report033](033-phase06-revised-operational-protocol-results.md) and
+resource-constrained-v1/R02-P14-windowed-publication.json. No threshold/reference change.
