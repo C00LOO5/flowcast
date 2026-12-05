@@ -165,7 +165,7 @@ def scientific(left, right, case):
                 continue
             fields = FIELDS[key[4]]
             sx, sy = {k: x.get(k) for k in fields}, {k: y.get(k) for k in fields}
-            if case in prefixes and origin >= prefixes[case]:
+            if case in prefixes and origin >= prefixes[case] and key[3] != "B05":
                 affected_changed += sx != sy
                 availability = "prediction_available" if key[4] == "point" else "interval_available"
                 affected_support_changed += x.get(availability) != y.get(availability)
@@ -187,7 +187,7 @@ def scientific(left, right, case):
         "maximum_difference": maximum,
         "typed_failed_rows": failed,
         "B05_exact_where_comparable": True,
-        "scope": "All invariance rows; pre-fault data rows; F08 unaffected rows",
+        "scope": "All invariance/B05 rows; pre-fault other-model rows; F08 unaffected rows",
         "post_fault_changed_rows": affected_changed,
         "post_fault_prediction_availability_changes": affected_support_changed,
         "post_fault_maximum_point_difference": affected_maximum,
@@ -245,6 +245,33 @@ def summary(db):
     return out
 
 
+def final_metrics(db):
+    cfg = json.loads(db.execute("SELECT config FROM state").fetchone()[0])
+    row = db.execute(
+        "SELECT * FROM windows WHERE end=? AND final=1 ORDER BY revision DESC LIMIT 1",
+        [cfg["end"]],
+    ).fetchone()
+    assert row is not None
+    body = json.loads(row["payload"])
+    return {
+        "identity": row["identity"],
+        "revision": row["revision"],
+        "cutoff": row["cutoff"],
+        "window_status": body["window_status"],
+        "counts": body["counts"],
+        "scheduled": body["scheduled"],
+        "prediction_counts": body["prediction_counts"],
+        "point_metrics": [x for x in body["point_metrics"] if x["aggregation"] != "per_zone"],
+        "uncertainty_metrics": [
+            x for x in body["uncertainty_metrics"] if x["aggregation"] != "per_zone"
+        ],
+    }
+
+
+def normalized_metrics(rows):
+    return [{k: v for k, v in row.items() if k != "support_id"} for row in rows]
+
+
 def final_fault(db, control, case):
     out = summary(db)
     assert out["state"] == "completed" and out["populations"]["snapshots"] == 12
@@ -257,6 +284,7 @@ def final_fault(db, control, case):
         assert out["outcome_status"].get("missing_final", 0) == expected_missing[case]
     out["publication_hashes_verified"] = publications(db)
     out["reconstructed_original_information_sets"] = reconstructed_snapshots(db, case)
+    out["final_evaluation"] = final_metrics(db)
     if control:
         out["control_comparison"] = scientific(db, control, case)
     if control and (case in ("F01", "F07", "F08") or case.startswith("F06")):
@@ -274,6 +302,28 @@ def final_fault(db, control, case):
 
         assert outcomes(db) == outcomes(control)
         out["normalized_outcomes_exact"] = True
+        current, baseline = out["final_evaluation"], final_metrics(control)
+        if case != "F08":
+            a, b = (
+                normalized_metrics(current["point_metrics"]),
+                normalized_metrics(baseline["point_metrics"]),
+            )
+            out["pooled_macro_point_metric_maximum_difference"] = compare(a, b)
+            out["normalized_pooled_macro_point_metrics_exact"] = a == b
+
+        def b05_own(rows):
+            return normalized_metrics(
+                [x for x in rows if x["model_id"] == "B05" and x["support"] == "own"]
+            )
+
+        assert b05_own(current["point_metrics"]) == b05_own(baseline["point_metrics"])
+        out["B05_own_metrics_exact"] = True
+        a, b = (
+            normalized_metrics(current["uncertainty_metrics"]),
+            normalized_metrics(baseline["uncertainty_metrics"]),
+        )
+        out["pooled_macro_uncertainty_metric_maximum_difference"] = compare(a, b)
+        out["normalized_pooled_macro_uncertainty_metrics_exact"] = a == b
     assert not db.execute(
         "SELECT 1 FROM accepted a JOIN deliveries d ON d.seq=a.seq "
         "JOIN expected e ON e.source=a.source "

@@ -1135,3 +1135,13 @@ activation as equal. Corrected against the frozen specification: F-full activate
 correct; pre-activation P/E/U records are reference_not_active, all first supported
 families occur at E9. No methodology/runtime-reference change or accepted artifact failure.
 Exact evidence is in reference-activation-verification.json. No M06.10 work.
+
+Compact final metric export now retains pooled/macro summaries and both distinct U01
+crossing populations, while full per-zone evidence stays in SQLite. Read-only accepted
+small-run check exports80 point summaries/four uncertainty summaries, no estimator call.
+Invariant cases compare numeric metrics within accepted1e-6 tolerances, disclose exact
+equality and require exact B05 own metrics. B05's frozen calendar_mean is history-independent,
+so all B05 scientific rows are checked exactly even after data faults; changed ML/U01
+rows remain descriptive rather than wrongly forced equal. No metric/reference/threshold
+calculation changed. Protocol030 wording clarifies the already distinct F-full and
+January P/E/U activation dates. Actual fault comparisons remain pending.

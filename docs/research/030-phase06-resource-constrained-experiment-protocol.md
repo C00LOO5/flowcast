@@ -46,7 +46,9 @@ start. February8 00Z starts February1 00Z, too early; February9 00Z is the first
 E, with window [February2 00Z,February9 00Z). January reference activation is February2
 05Z, retained in earlier inactive/warm-up evidence. Second eligible E=February10 00Z
 provides the earliest two-consecutive-evaluation persistence opportunity. E=February9–15
-00Z gives seven eligible daily opportunities, not seven independent trials. All primary
+00Z gives seven eligible daily opportunities, not seven independent trials. January
+activation here means P/E/U; the F-full training feature reference is already active
+from January1 05Z, as specified in the unchanged monitoring specification. All primary
 windows end before the scored prefix end. Each complete window has168 potential hours;
 h24 first-window target support has164 potential hours because the run starts at05Z,
 still above144. Group>=1000 and per-zone>=144hours/>=6 NY dates remain enforced; small
