@@ -569,3 +569,16 @@ Original R02 remains Paused355/672,317 deferred; not a completed month or whole-
 drain. All13 real cases remain unstarted pending exact control dependency and current
 regression. See [report033](033-phase06-revised-operational-protocol-results.md) and
 resource-constrained-v1/R02-P14-windowed-publication.json. No threshold/reference change.
+
+
+### F01 duplicate invariance verified - 2026-12-05
+
+F01 run94752d86dcc349c0999ea2c8d6d03913 completed all12 origins/24 jobs and exact
+February17 17Z drain.179892 applied sources and325 identical duplicates (deterministic
+10% selection probability; observed325/3156 ordinary sources),14728 matched/1052
+outside-period outcomes. All15780 normalized scientific rows agree with C12 exactly
+(max0); normalized outcomes and pooled/macro point/U01 metrics exact, B05 own metrics
+exact.24 publications and original snapshot/causal cutoff checks pass. DB362233856.
+Full corrected-case supervisor wall596.781s including verification, not an extrapolation.
+F02 starts only after this gate; remaining11 faults incomplete. No forecast/metric
+rounding, threshold tuning, changed period or new dataset. M06.9/Checkpoint C partial.

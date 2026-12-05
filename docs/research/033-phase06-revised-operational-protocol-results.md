@@ -116,3 +116,16 @@ combined547/177.01s/91.95402299% (93.83734860% statements,85.84987058% branches)
 operational160/46.68s, existing TD18 warning only. Ruff290/actual OpenAPI pass. No
 coverage threshold or methodology change. C12 recovery and later cases remain pending
 until actual verification, using the same physical control and frozen protocol.
+
+
+## Verified separate-case progress
+
+| Case | Run | Verified result |
+|---|---|---|
+| C12 |4480e1eaa8924dde8c98d2f719ee3bd5|Complete12 origins/24 jobs/15780 rows, exact primary overlap max0, required final drain|
+| F01 |94752d86dcc349c0999ea2c8d6d03913|Complete;325 duplicates, accepted count unchanged;15780 predictions/outcomes/point-U01 metrics exact vs C12|
+
+F01 full corrected-case wall596.781s including verification; DB362233856. F02 is
+running, other ten faults unstarted at this checkpoint. No acceptance/completion claim
+for these pending cases. C12 control has zero alerts but statistical monitoring remains
+explicit warm-up; this does not establish a calibrated false-positive rate.

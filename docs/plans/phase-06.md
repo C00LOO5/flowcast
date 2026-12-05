@@ -1,14 +1,15 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
-## Latest actual checkpoint - bounded primary verified
+## Latest actual checkpoint - C12 and F01 verified
 
-R02-P14-windowed-v1 is complete:355 origins,1420 verified publications,seven selected
-windows including properly finalized E9 at C16. Original R02 remains Paused355/672 at
-February16 00Z/phase3;317 beyond-bound origins deferred. No resource guard during
-three planned workers. Fresh scientific327 passes; combined537 running, operational
-150 pending. All13 separate real cases remain unstarted; M06.9/Checkpoint C incomplete.
-[Report033](../research/033-phase06-revised-operational-protocol-results.md) records
-actual results; following preflight and prior checkpoints are historical.
+R02-P14-windowed-v1 complete:355 origins,1420 hashes,seven selected windows with E9
+properly final at C16. Original R02 stays Paused355/672;317 original origins deferred.
+C12 matching control and F01 duplicate invariance complete and exact; F02 running.
+Remaining11 faults incomplete. Fresh current-source327 scientific/547 combined/160
+operational tests pass (combined91.9540%, unchanged90% gate), Ruff/OpenAPI pass.
+Bounded live-inventory correction preserves exact byte counts/caps, no memory fix.
+M06.9/Checkpoint C incomplete, no M06.10. [Report033](../research/033-phase06-revised-operational-protocol-results.md)
+retains actual progress; following preflights/prior checkpoints are historical.
 
 ## Revised protocol completion assignment - 2026-12-05
 
@@ -576,3 +577,39 @@ unchanged February17 17Z drain/finalization, verify its560153-row preserved pref
 exact control comparisons, then frozen remaining12 faults. No replacement control, new
 period, resource increase, unexpected-guard retry or M06.10. Initial old supervisor
 remains honestly stopped at planned partial state; new identity/attempts retained.
+
+
+### Matching C12 completed and exact primary comparison - 2026-12-05
+
+Native supervisor55ed5e3904fe46658806602da9f3cfda resumed same4480e1eaa8924dde8c98d2f719ee3bd5
+without reinitialization. C12 recovery completed February17 17Z/phase7 at the exact
+seven-day drain deadline:12 origins/24 jobs/15780 prediction and outcome records;
+14728 matched_on_time/1052 outside_period, pending0. All24 publications, original
+snapshot reconstructions/causal cutoffs and15780 normalized scientific rows compare
+exactly to R02 overlap (max difference0, B05 exact). Final window is explicitly
+warmup_partial_window, zero alert episodes; no calibrated false-alert claim.
+
+Recovery attempt2688957a4de44f4e90dc500396b22830 used193.865651 driver/185.739704 runner
+seconds, native531853312/minimum available6651473920, spill0/cache1of8, DB359469056/
+WALpeak4161232/terminal0. Earlier full forecast attempt remains retained; verification
+14.13s and supervisor recovery+comparison215.156s. Planned offline verification pause
+is not computation. Old560153-row prefix verification remains an explicit closing gate.
+
+One prior corrected supervisor child exited before Python startup with Windows status
+3221225480 (0xC0000008 invalid handle), empty log/no new attempt or run mutation. Normal
+per-command native execution through tool approval succeeded; no global sandbox/settings
+change, guard relaxation or blind repeat. Failure context and both supervisor logs kept.
+Frozen F01 started only after C12 passed. Remaining12 faults are not yet completed.
+
+
+### F01 duplicate invariance verified - 2026-12-05
+
+F01 run94752d86dcc349c0999ea2c8d6d03913 completed all12 origins/24 jobs and exact
+February17 17Z drain.179892 applied sources and325 identical duplicates (deterministic
+10% selection probability; observed325/3156 ordinary sources),14728 matched/1052
+outside-period outcomes. All15780 normalized scientific rows agree with C12 exactly
+(max0); normalized outcomes and pooled/macro point/U01 metrics exact, B05 own metrics
+exact.24 publications and original snapshot/causal cutoff checks pass. DB362233856.
+Full corrected-case supervisor wall596.781s including verification, not an extrapolation.
+F02 starts only after this gate; remaining11 faults incomplete. No forecast/metric
+rounding, threshold tuning, changed period or new dataset. M06.9/Checkpoint C partial.
