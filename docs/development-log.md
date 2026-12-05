@@ -1442,3 +1442,34 @@ exact.24 publications and original snapshot/causal cutoff checks pass. DB3622338
 Full corrected-case supervisor wall596.781s including verification, not an extrapolation.
 F02 starts only after this gate; remaining11 faults incomplete. No forecast/metric
 rounding, threshold tuning, changed period or new dataset. M06.9/Checkpoint C partial.
+
+
+### Arrival-aware and outage cases verified - 2026-12-05
+
+F02 run6e0fe7bba1bc4231b7edccf06e808294:78 source-order inversions,1294 matched_late/
+13434 on-time/1052 outside-period outcomes, pending0.7101 required pre-fault/B05 rows
+exact (max0);8480 post-fault other-model rows changed, availability changes0, largest
+point change306.225951859.24 publications/original snapshots/causal cutoffs verify,
+DB362270720; supervisor wall984.484s. Delivery alert opens at February10 08Z and stays
+open: the bounded run supplies no later pair of eligible healthy deadline cohorts.
+Late truth does not erase the old condition. No statistical effectiveness claim.
+
+F03 run17ba5b2309744737860f5427f0fe7e20:12098 matched/2630 missing_final/1052 outside,
+179366 applied sources.9468 required rows exact/B05 exact,6192 post-fault changes;
+largest point change82.281618287, availability changes0. All-zone dropped observations
+remain NaN/unavailable in reconstructed snapshots. U01 all-finite crossing210/3156
+versus available-target133/2630, distinct support identities. Delivery alert first11Z,
+resolved14Z after two healthy new cohorts; lost observations were not restored.
+DB358629376, wall565.781s including verification.
+
+F04 run0e1f2171454141f6960f17a0e94fa9b8:14683 matched/45 missing_final/1052 outside;
+11046 required pre-fault/B05 rows exact,3633 post-fault changes, largest point change
+68.329255207, availability changes0. Selected-zone missingness remains explicit.
+Delivery warning at13Z escalates by frozen persistence, resolved17Z; DB359391232.
+All cases preserve12 origins/24 publications/15780 rows, exact prescribed drain and
+short-window warm-up status. Data faults can change ML predictions without changing
+finite-publication availability; missing truth is never scored as zero.
+
+C12,F01-F04 now verified; eight cases remain (four F06 crashes,F08,F05,F07,F09c).
+Snapshot/publication/comparison JSONs and five-case progress summary retained. No
+threshold/reference change, M06.9 completion or M06.10 review.
