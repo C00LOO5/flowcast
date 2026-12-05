@@ -1,5 +1,24 @@
 # FlowCast technical debt
 
+## TD22/TD23 resource-constrained protocol disposition — partial
+
+Owner authorized prospective amendment030; committed before further execution. TD22
+lossless layout refinement remains accepted. Versioned continuation bound retains original
+R02 config/policy and all monthly fixed/source/monitoring/evaluation/WAL allowances;
+current2x6504189704<7489349222 admission. No new layout optimization. Original7.75GiB/
+20GiB envelope retained; only prospectively documented bounded fault cases use minimal
+conditional2.5GiB caps. Original full-month storage feasibility remains unverified.
+
+TD23 remains unresolved environmental pressure, currently mitigated during two stable
+segments131→236. Native peak1861275648/minimum available4488372224, no guard crossing,
+spill0. No demonstrated leak or memory correction: three traced early origins cannot
+establish unbounded retention; native/private/system/cache counters are separately retained.
+One profiled sample includes two small transient descendants; no model-parallelism claim.
+Observer SQLite cache setting is not worker cache residency. Original alert recurrence2
+resolved only after explicit healthy resume. Current preflight available4786593792, below
+desirable6GiB but above unchanged3GiB guard; recheck after regression before bounded resume.
+Short success does not resolve TD23. Other deferred debt remains deferred; M06.9 partial.
+
 ## TD22/TD23 renewed measured blockers — 2026-12-04 evening
 
 TD23 unresolved: suitable initial7.58GB headroom allowed111 new R02 origins, but later

@@ -6,9 +6,10 @@ import math
 import sqlite3
 from pathlib import Path
 from time import perf_counter
+from types import SimpleNamespace
 
 from flowcast_app.operations.codec import unpack  # noqa: F401 - registers FCJSON decoding
-from flowcast_app.operations.events import HOUR, digest, instant
+from flowcast_app.operations.events import HOUR, Configuration, digest, instant
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "data/processed/phase06c-resource-constrained-v1"
@@ -95,9 +96,51 @@ def rows_at(db, origin, horizons=(1, 3)):
     }
 
 
+def reconstructed_snapshots(db, case):
+    import numpy as np
+    import pandas as pd
+    from flowcast_app.operations.forecasting import project
+
+    cfg = json.loads(db.execute("SELECT config FROM state").fetchone()[0])
+    cfg["horizons"] = tuple(cfg["horizons"])
+    store = SimpleNamespace(config=Configuration(**cfg), db=db)
+    geography = pd.read_csv(ROOT / "data/raw/taxi_zone_lookup.csv", keep_default_na=False)
+    geography = geography[geography.LocationID.between(1, 263)].set_index("LocationID").sort_index()
+    first, last = db.execute("SELECT min(origin),max(origin) FROM snapshots").fetchone()
+    special = {
+        "F02": instant("2026-02-10T05Z"),
+        "F03": instant("2026-02-10T09Z"),
+        "F04": instant("2026-02-10T12Z"),
+        "F05": instant("2026-02-10T12Z"),
+        "F09c": instant("2026-02-10T06Z"),
+    }.get(case, first)
+    evidence = []
+    for origin in sorted({first, last, special}):
+        snap = db.execute("SELECT * FROM snapshots WHERE origin=?", [origin]).fetchone()
+        panel, checksum = project(store, origin, snap["cutoff"], geography)
+        assert checksum == snap["digest"]
+        assert (
+            digest(
+                "snapshot-v1", [origin, snap["cutoff"], checksum, json.loads(snap["provenance"])]
+            )
+            == snap["id"]
+        )
+        if case == "F03" and origin == special:
+            assert not np.isfinite(panel.values[-1]).any() and not panel.available[-1].any()
+        if case == "F04" and origin == special:
+            assert not np.isfinite(panel.values[-1, [0, 160, 262]]).any()
+            assert not panel.available[-1, [0, 160, 262]].any()
+        evidence.append(
+            {"origin": origin, "snapshot": snap["id"], "cutoff": snap["cutoff"], "digest": checksum}
+        )
+    return {"read_only": True, "later_arrivals_present": True, "snapshots": evidence}
+
+
 def scientific(left, right, case):
     checked = failed = 0
     maximum = 0
+    affected_changed = affected_support_changed = 0
+    affected_maximum = 0
     prefixes = {
         "F02": instant("2026-02-10T05Z"),
         "F03": instant("2026-02-10T08Z"),
@@ -120,10 +163,19 @@ def scientific(left, right, case):
                 assert x["prediction"] is None and x["native_prediction"] is None
                 failed += 1
                 continue
-            if case in prefixes and origin >= prefixes[case]:
-                continue
             fields = FIELDS[key[4]]
             sx, sy = {k: x.get(k) for k in fields}, {k: y.get(k) for k in fields}
+            if case in prefixes and origin >= prefixes[case]:
+                affected_changed += sx != sy
+                availability = "prediction_available" if key[4] == "point" else "interval_available"
+                affected_support_changed += x.get(availability) != y.get(availability)
+                if (
+                    key[4] == "point"
+                    and x.get("prediction") is not None
+                    and y.get("prediction") is not None
+                ):
+                    affected_maximum = max(affected_maximum, abs(x["prediction"] - y["prediction"]))
+                continue
             maximum = max(maximum, compare(sx, sy))
             if key[3] == "B05":
                 assert sx == sy
@@ -136,6 +188,9 @@ def scientific(left, right, case):
         "typed_failed_rows": failed,
         "B05_exact_where_comparable": True,
         "scope": "All invariance rows; pre-fault data rows; F08 unaffected rows",
+        "post_fault_changed_rows": affected_changed,
+        "post_fault_prediction_availability_changes": affected_support_changed,
+        "post_fault_maximum_point_difference": affected_maximum,
     }
 
 
@@ -196,7 +251,12 @@ def final_fault(db, control, case):
     assert out["populations"]["predictions"] == out["populations"]["outcomes"] == 15780
     assert out["populations"]["jobs"] == 24
     assert out["outcome_status"].get("pending", 0) == 0
+    assert out["outcome_status"].get("outside_period", 0) == 1052
+    expected_missing = {"F03": 2630, "F04": 45, "F05": 10}
+    if case in expected_missing:
+        assert out["outcome_status"].get("missing_final", 0) == expected_missing[case]
     out["publication_hashes_verified"] = publications(db)
+    out["reconstructed_original_information_sets"] = reconstructed_snapshots(db, case)
     if control:
         out["control_comparison"] = scientific(db, control, case)
     if control and (case in ("F01", "F07", "F08") or case.startswith("F06")):
@@ -229,11 +289,18 @@ def final_fault(db, control, case):
         checked += 1
     out["issuance_cutoffs_checked"] = checked
     if case == "F01":
-        assert out["delivery_dispositions"].get("duplicate", 0) > 0
+        assert out["delivery_dispositions"].get("identical_duplicate", 0) > 0
         assert (
             out["populations"]["accepted"]
             == control.execute("SELECT count(*) FROM accepted").fetchone()[0]
         )
+    if case == "F02":
+        inversions = db.execute(
+            "SELECT count(*) FROM (SELECT start,lag(start) OVER(ORDER BY seq) AS previous "
+            "FROM deliveries WHERE bootstrap=0) WHERE start<previous"
+        ).fetchone()[0]
+        assert inversions > 0 and out["outcome_status"].get("matched_late", 0) > 0
+        out["source_order_inversions"] = inversions
     if case in ("F03", "F04"):
         assert out["outcome_status"].get("missing_final", 0) > 0
     if case == "F05":

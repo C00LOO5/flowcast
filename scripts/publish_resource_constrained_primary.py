@@ -5,7 +5,13 @@ import json
 
 from flowcast_app.operations import scopes
 from flowcast_app.operations.events import DAY, HOUR, instant, stamp
-from verify_resource_constrained_experiment import ROOT, open_run, publications, summary
+from verify_resource_constrained_experiment import (
+    ROOT,
+    open_run,
+    publications,
+    reconstructed_snapshots,
+    summary,
+)
 
 RUN = "4462215a1cc94d7f810a00546142bb5c"
 EVIDENCE = ROOT / "data/processed/phase06c-resource-constrained-v1"
@@ -146,6 +152,7 @@ def main():
             "eligible_daily_windows": windows,
             "operational_summary": state,
             "publication_hashes_verified": proof,
+            "reconstructed_original_information_sets": reconstructed_snapshots(db, "primary"),
             "reference_protocol": json.loads(
                 db.execute("SELECT payload FROM monitor_protocol").fetchone()[0]
             ),

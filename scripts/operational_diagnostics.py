@@ -131,9 +131,11 @@ def native():
             entry = Entry()
             entry.size = ctypes.sizeof(entry)
             parents = {}
+            images = {}
             ok = kernel.Process32FirstW(handle, ctypes.byref(entry))
             while ok:
                 parents[entry.pid] = entry.parent
+                images[entry.pid] = entry.exe
                 ok = kernel.Process32NextW(handle, ctypes.byref(entry))
             tree = {os.getpid()}
             while True:
@@ -144,7 +146,13 @@ def native():
             for pid in sorted(tree - {os.getpid()}):
                 child = kernel.OpenProcess(0x410, False, pid)
                 try:
-                    children.append({"pid": pid, "memory": process(child) if child else None})
+                    children.append(
+                        {
+                            "pid": pid,
+                            "image": images[pid],
+                            "memory": process(child) if child else None,
+                        }
+                    )
                 finally:
                     if child:
                         kernel.CloseHandle(child)
@@ -192,7 +200,12 @@ class Diagnostics:
                     row["state_clock_phase"] = list(
                         db.execute("SELECT state,clock,phase FROM state").fetchone()
                     )
-                    row["sqlite_cache_size_setting"] = db.execute("PRAGMA cache_size").fetchone()[0]
+                    row["observer_sqlite_cache_size_setting"] = db.execute(
+                        "PRAGMA cache_size"
+                    ).fetchone()[0]
+                    row["sqlite_caveat"] = (
+                        "Observer connection setting, not a worker-cache measurement"
+                    )
                 finally:
                     db.close()
             self.stream.write(json.dumps(row, separators=(",", ":")) + "\n")

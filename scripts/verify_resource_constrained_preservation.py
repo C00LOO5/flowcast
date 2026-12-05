@@ -12,6 +12,20 @@ EVIDENCE = ROOT / "data/processed/phase06c-resource-constrained-v1"
 START = "771362a5448a70cef128873ff131ebbb437d0b64"
 CATALOG_SHA = "b3e68de594df97e0f11117e4546de4ac79910bb4279b654abd9ee2f760228608"
 CLOSURE_SHA = "b8c8b578ca8bac18f174f200a0bec5e2265811b20a460eb23f25f4416979d2bd"
+MANIFESTS = {
+    "phase06b-verification-v1/completion-evidence.json": (
+        "2459c1319ac9ca409f8d69446c478b653a36b286ad3a77c90cd954c92d8d0806"
+    ),
+    "phase06c-verification-v1/completion-evidence.json": (
+        "e9f4d8ace0db332412659051a38ea103c5abc816f61bc46c489bc9e9a2ac6786"
+    ),
+    "phase06-m069-continuation-v1/continuation-evidence.json": (
+        "01a5acfb2a0eb087e76c9e1d73095b597bdc9a50e63ad5c21c86b4c27418b867"
+    ),
+    "phase06c-continuation-v2/completion-evidence.json": (
+        "dc2feb2f6f470c408c8af1989dbd56ccf1ffd84b8a7852062cb603e87b99b598"
+    ),
+}
 
 
 def sha(path):
@@ -99,11 +113,65 @@ def prefix():
         db.close()
 
 
+def accepted():
+    permitted_docs = {
+        "apps/backend/README.md",
+        "docs/development-log.md",
+        "docs/technical-debt.md",
+        "docs/plans/phase-06.md",
+        "docs/plans/phase-06-storage-retention.md",
+        "docs/research/028-phase06-operational-experiments.md",
+        "docs/operational-simulation-specification.md",
+        "docs/operational-monitoring-specification.md",
+        "docs/decisions/029-lossless-operational-storage-and-conditional-envelope.md",
+    }
+    r02 = "data/operations/phase06/4462215a1cc94d7f810a00546142bb5c/"
+    checks = []
+    for relative, expected in MANIFESTS.items():
+        path = ROOT / "data/processed" / relative
+        assert sha(path) == expected, str(path)
+        manifest = json.loads(path.read_text())
+        count, changes = 0, []
+        for item in manifest["files"]:
+            name, expected = item["path"], item["sha256"]
+            source = ROOT / name
+            if source.is_file() and sha(source) == expected:
+                count += 1
+                continue
+            if name in permitted_docs:
+                reason = "authorized versioned documentation; historical manifest preserved"
+            elif name == r02 + "run.sqlite":
+                reason = "authorized same-run progression; original131-prefix verified separately"
+            elif name == r02 + "operation-00.jsonl":
+                with source.open("rb") as stream:
+                    assert hashlib.sha256(stream.read(item["bytes"])).hexdigest() == expected
+                reason = "append-only log; original byte prefix exact"
+            elif name in (r02 + "run.sqlite-shm", r02 + "run.sqlite-wal"):
+                assert name.endswith("-shm") or not source.exists() or source.stat().st_size == 0
+                reason = (
+                    "volatile SQLite sidecar; checkpointed durable database verified separately"
+                )
+            else:
+                raise AssertionError(f"Unexpected accepted evidence change: {name}")
+            changes.append({"path": name, "reason": reason})
+        checks.append(
+            {
+                "manifest": str(path.relative_to(ROOT)),
+                "manifest_sha256": sha(path),
+                "members": len(manifest["files"]),
+                "immutable_members_verified": count,
+                "authorized_changes": changes,
+                "unexpected_mismatches": [],
+            }
+        )
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = {"protected": protected(), "prefix": prefix()}
+    result = {"protected": protected(), "prefix": prefix(), "accepted": accepted()}
     with args.output.open("x", encoding="utf-8") as target:
         json.dump(result, target, indent=2)
     print(

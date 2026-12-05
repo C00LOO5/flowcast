@@ -12,7 +12,23 @@ acceptance are normative in protocol030. No M06.10 or formal phase closure. Init
 6188171264 available, no prior assignment process, free67516215296; remeasure for admission.
 Implementation/tests and actual outcomes will be recorded durably, never projected as done.
 
-## Current continuation outcome — 2026-12-04 evening
+### Revised execution checkpoint — 2026-12-04 UTC
+
+Amendment committed as bd8b443 before execution; runtime enforcement8b5b3b4 and evidence
+operators f22c8d6 retained locally. Same R02 progressed131→138 in the profiled segment,
+then138→236 in3678.3264 runner seconds including monitoring. Paused normally February11
+00Z/phase7,558612 predictions/944 jobs;119 origins remain to the bound355. Native peak
+1861275648/minimum available4488372224, DB1353973760/WAL0 bytes, spill0/cache7of8. All
+original131-prefix fields/332 protected identities/55of55 ledger and immutable accepted
+evidence verify. Three eligible windows E9/E10/E11 are provisional; first full finalization
+and all revised fault cases remain pending. Scientific327/93.08% and combined532/92.06%
+pass, with statement7048/7505=93.91% and branch1991/2314=86.04%. All145 operational
+cases pass. OpenAPI, Ruff284 files, lock consistency,70 Markdown links and whitespace
+verify before another resource preflight and same-run continuation.
+No M06.9/Checkpoint C completion or TD23 software-correction claim. Measurements in the
+new resource-constrained evidence root; old manifests and protocols remain untouched.
+
+## Prior continuation outcome — 2026-12-04 evening
 
 M06.1–M06.8 accepted. Same R02 progressed20→131/672 origins, then available-memory
 minimum2767056896 triggered a safe pause February6 16Z/phase0. No retry;541 origins

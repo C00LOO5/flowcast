@@ -441,3 +441,46 @@ limited to limits.py and two operational test modules. No full-month, remaining 
 scenario, Checkpoint C or M06.10 completion claim. Owner resource-policy review is
 required before any ceiling increase; none was made. Same R02 resumable checkpoint is
 February6 16Z/phase0,131 origins/524 jobs; no worker/server/browser/observer remains.
+
+## Prospectively amended resource-constrained execution — partial
+
+Explicit owner overnight authority permits the bounded amendment in
+[protocol030](030-phase06-resource-constrained-experiment-protocol.md)/ADR030. Amendment
+bd8b443 preceded revised execution; runtime enforcement8b5b3b4 and evidence operators
+f22c8d6 are local only. Earlier original protocols and results above remain historical.
+Original R02 config/identity are unchanged. Revised primary is336 scored+19 auxiliary
+origins with a hard February16 00Z/phase3 boundary, seven selected E9–15 monitoring
+opportunities, and natural E9 finalization at C16. Original672/month and original seven-day
+fault matrix are explicitly deferred, not relabelled completed. C12 and twelve separate
+bounded real fault executions remain required under030; R01/R04/synthetic evidence reused.
+
+Profiled segment131→138 and untraced segment138→236 completed without a resource breach.
+The latter ran23:15:08Z December4–00:17:01Z December5, runner3678.3264s/total3712.6779s;
+98 origins,37.53394s per origin including daily monitoring. Same run paused normally
+February11 00Z/phase7. Retained558612 predictions/944 jobs/238541 applied deliveries,
+558612 outcome associations and122204 monitoring revisions. DB1353973760/WAL0 bytes;
+sampled WAL13678432, native peak1861275648, available minimum4488372224, spill0/cache7of8.
+Remaining bounded119 origins project4466.54s at this measured rate, with uncertain later
+evaluation/finalization cost. This is not a completion claim. Current bounded2x projection
+6504189704 passes unchanged7489349222 threshold;7.75GiB/20GiB caps remain.
+
+E9/E10/E11 are eligible but provisional. E9 all-zone ML03 h1 MAE3.2196173/reference3.1802918,
+B05 MAE4.2568023/reference5.3756120; U01 coverage0.8639553/reference0.8556344. Error/coverage
+levels0; feature distances include lag0~0.6501/rollingmean24~0.8190 and ML03 h1 prediction
+distance~0.7357, above frozen distribution thresholds. Support44184 rows/168hours;
+h24 error43132/164hours. Current episodes:108 feature+36 prediction open; two historical
+resource episodes resolved normally. No error/coverage episode. Correlated daily/cohort
+signals cannot estimate a calibrated false-positive rate or establish model failure,
+causation or empirical fault-detection effectiveness. No threshold/reference tuning.
+
+All original131 prediction/job/snapshot/config/birth-policy fields hash exact; all332
+protected files,55of55 ledger, B71 and applicable later immutable evidence verify, with
+authorized R02/log/document progression classified separately. Scientific327/93.08% pass;
+combined532 passed238.81s, statement7048/7505=93.91%, branch1991/2314=86.04%, combined
+92.06% (unchanged90% gate), one existing TD18 warning. Targeted operational145 passed
+61.44s; all are included in the combined run. OpenAPI/Ruff284/70 local Markdown links/
+whitespace/parsed lock consistency pass. Frontend/shared contracts unchanged; accepted
+frontend verification reused. Evidence root data/processed/phase06c-resource-constrained-v1
+contains attempts, prefix proofs, accepted preservation, resource diagnosis, bounded
+projection and monitoring-at-236-origins.json. Revised primary, C12 and real faults remain
+partial/unstarted respectively; M06.9/Checkpoint C incomplete, M06.10 not started.

@@ -1087,3 +1087,30 @@ all original monthly source/jobs/monitoring/evaluation/WAL allowances. Original7
 cap and20GiB aggregate unchanged. Following untraced3600s segment remains in progress;
 these measurements do not establish primary/M06.9 completion or TD23 resolution.
 Evidence: data/processed/phase06c-resource-constrained-v1/attempts and prefix proofs.
+
+### Sustained bounded R02 checkpoint and regression
+
+Untraced attempt adbe9bbb58954ec5a4904a85018666bc completed December5 00:17:01Z,
+138→236 origins in3678.3264 runner seconds/3712.6779 total,37.53394s per origin including
+daily monitoring. Paused normally February11 00Z/phase7. Retained558612 predictions,
+944 jobs,238541 applied deliveries,122204 monitoring revisions; DB1353973760/WAL0 bytes.
+Native peak1861275648/minimum available4488372224, spill0/cache7of8. No memory correction
+or guard relaxation. TD23 mitigated in these segments, not resolved. All original131
+fields/332 protected files/55of55 ledger and B71/other immutable evidence verify, with
+authorized R02/log/docs progression separately listed. All944 job hashes and representative
+original snapshots reconstruct exactly read-only after later arrivals.
+
+E9/E10/E11 eligible windows remain provisional; first full finalization awaits C16.
+108 feature/36 prediction episodes open under frozen persistence, no error/coverage
+episode; both historical resource episodes resolved normally. Signals do not establish
+model failure or a calibrated false-positive rate. Full numerical records retained.
+Current bounded2x projection6504189704 passes7489349222 threshold;119 remaining origins
+project4466.54s at measured throughput, not a completion estimate for unmeasured faults.
+
+Scientific327 passed162.90s/93.08%. Combined532 passed238.81s, existing TD18 warning;
+statement7048/7505=93.91%, branch1991/2314=86.04%, combined92.06%, unchanged90% gate.
+Operational145 passed61.44s and are included in the combined suite. OpenAPI/Ruff284/
+70 Markdown links/whitespace/parsed accepted-lock consistency pass. No frontend or
+shared wire change; accepted frontend evidence reused. One focused implementation review,
+not M06.10, corrected verifier/diagnostic labels before affected use. No accepted
+scientific algorithm changed. R02 bounded primary and revised faults still incomplete.
