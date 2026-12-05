@@ -9,9 +9,12 @@ import subprocess
 import sys
 import time
 from datetime import UTC, datetime
+from types import SimpleNamespace
 from uuid import uuid4
 
 from flowcast_app.operations import scopes
+from flowcast_app.operations.events import Configuration
+from flowcast_app.operations.experiment_policy import Case, load
 from flowcast_app.operations.state import Workspace
 from operational_diagnostics import native
 from verify_resource_constrained_experiment import EVIDENCE, ROOT, open_run
@@ -54,9 +57,22 @@ def check_resource_history(attempt):
         )
 
 
+def validate_control_recovery(info, policy):
+    config = json.loads(info["config"])
+    config["horizons"] = tuple(config["horizons"])
+    if (
+        info["state"] != "paused"
+        or info["reason"] not in ("control", "host_shutdown")
+        or Configuration(**config) != Case("C12").config
+        or policy != Case("C12")
+    ):
+        raise ValueError("Only the exact planned-paused C12 control may be resumed")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wait-primary-attempt")
+    parser.add_argument("--resume-control", help="Continue the same planned-paused C12 run")
     parser.add_argument("--maximum-wall-seconds", type=int, default=14400)
     args = parser.parse_args()
     if os.name != "nt":
@@ -70,10 +86,25 @@ def main():
         or any(c not in "0123456789abcdef" for c in args.wait_primary_attempt)
     ):
         parser.error("Opaque primary attempt identity required")
-    if any((EVIDENCE / "attempts").glob("C12-*.json")):
+    if args.resume_control and (
+        len(args.resume_control) != 32
+        or any(c not in "0123456789abcdef" for c in args.resume_control)
+    ):
+        parser.error("Opaque C12 recovery run identity required")
+    if any((EVIDENCE / "attempts").glob("C12-*.json")) and not args.resume_control:
         parser.error(
             "Retained C12 exists; continue/verify its physical run explicitly, do not repeat it"
         )
+    if args.resume_control:
+        db, _ = open_run(args.resume_control)
+        try:
+            info = dict(db.execute("SELECT * FROM state").fetchone())
+            config = json.loads(info["config"])
+            config["horizons"] = tuple(config["horizons"])
+            policy = load(SimpleNamespace(db=db, config=Configuration(**config)))
+            validate_control_recovery(info, policy)
+        finally:
+            db.close()
     identity = uuid4().hex
     progress = EVIDENCE / f"matrix-{identity}.jsonl"
     deadline = time.monotonic() + args.maximum_wall_seconds
@@ -219,7 +250,13 @@ def main():
         )
         assert proof["original_run"] == R02
         with Workspace(ROOT) as host:
-            parked = host.park(R02, "protocol030 verified bounded primary publication")
+            active = host.db.execute("SELECT run FROM active WHERE id=1").fetchone()[0]
+            already_parked = bool(args.resume_control and active == args.resume_control)
+            parked = (
+                False
+                if already_parked
+                else host.park(R02, "protocol030 verified bounded primary publication")
+            )
         assert (
             sha(ROOT / "data/operations/phase06" / R02 / "run.sqlite")
             == proof["source_database_sha256"]
@@ -230,11 +267,16 @@ def main():
             parked=parked,
             publication_sha256=sha(publication),
             original_state="paused",
+            already_parked_for_control_recovery=already_parked,
         )
         for case in CASES:
             admission(case, max(1800, 2 * control_wall) if control_wall else 1800)
             began = time.monotonic()
-            code, attempt = execute(case, controls=case == "F07")
+            code, attempt = execute(
+                case,
+                resume=args.resume_control if case == "C12" else None,
+                controls=case == "F07",
+            )
             if case.startswith("F06") and code == 73:
                 assert attempt["crash"]["planned_exit_code"] == 73
                 assert attempt["crash"]["resources_before_exit"]["breach"] is None

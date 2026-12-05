@@ -1360,3 +1360,49 @@ storage admissions remain mandatory. Supervisor verifies primary publication and
 only its quiescent completed bound, preserving original paused R02 state/config/database.
 No synthetic reruns, scope reduction or automatic fault retries. All case outcomes are
 pending until actually executed/verified. No M06.9 completion or M06.10 yet.
+
+
+### Bounded resource inventory correction and explicit C12 recovery - 2026-12-05
+
+C12 actual initialization706.386883s; repeated resource inventories dominate drain
+boundary overhead. Read-only quiescent comparison across all existing budget roots
+returned identical5,938,089,745 bytes: prior9.055377s versus1.117979s with cached DirEntry
+metadata. No stale aggregate cache, skipped root, changed threshold/cap, sampling change
+or WAL/FULL weakening. Replace only resource size() enumeration internals; every check
+still walks the live tree, excludes symlinks/junctions and counts logical bytes afresh.
+This is a concrete bounded execution-cost correction, not a storage redesign or memory
+algorithm fix. Existing prototyped real fixture also agreed exactly (0.529346s vs0.064313s).
+
+Requested normal C12 pause with durable command phase06c-completion-planned-C12-inventory-
+verification-pause. Worker exited0, supervisor stopped before F01 after observing
+partial control; no resource breach or unexpected-guard recovery consumed. Same control
+4480e1eaa8924dde8c98d2f719ee3bd5 paused February13 02Z/phase7 with12 origins/24 jobs/
+15780 predictions/14728 matched/1052 outside-period outcomes, pending0, final window
+still due February17 17Z. DB353464320/WAL0, native718958592/minimum available6338068480,
+spill0/cache5/8; first attempt1583.807039 driver seconds/868.077386 runner seconds.
+No shortening or omitted drain. Seal560153 raw rows across10 tables before correction,
+including all observations, predictions, snapshots and existing window/monitor revisions.
+
+Existing supervisor gains explicit --resume-control for the same planned-paused exact
+C12 config/policy only, retaining the already parked R02 reservation history. Reject
+completed, resource-paused, mismatched config/policy controls; no replacement or hidden
+retry. Existing safeguards still gate every attempt and all later cases keep frozen order.
+Targeted24 tests pass9.98s, including real file/directory links, fresh growth/missing
+root handling and recovery rejections. An initial import-order lint issue corrected;
+Ruff4-file lint/format pass. Full required gates rerun sequentially before real recovery.
+
+
+Full post-correction gates pass: standalone327/103.69s,3367/3550 statements94.8451%,
+948/1090 branches86.9725%, combined92.99568966%; combined547/177.01s,7050/7513
+statements93.8373%,1990/2318 branches85.8499%, combined91.95402299%, unchanged90% gate.
+Operational160/46.68s (60 deselected); existing TD18 warning only. Ruff290-file format
+and lint/actual OpenAPI pass. Earlier547-minus10 and327 gates remain retained historical
+measurements; no coverage tuning or test weakening. Native file/directory link tests pass
+without skips. Current-source read-only inventories match every retained budget root
+exactly. Resource preflight C12-corrected-recovery-preflight.json confirms admission.
+
+Resume same paused4480e1eaa8924dde8c98d2f719ee3bd5 via explicit supervisor flag, complete
+unchanged February17 17Z drain/finalization, verify its560153-row preserved prefix and
+exact control comparisons, then frozen remaining12 faults. No replacement control, new
+period, resource increase, unexpected-guard retry or M06.10. Initial old supervisor
+remains honestly stopped at planned partial state; new identity/attempts retained.

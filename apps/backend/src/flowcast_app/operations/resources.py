@@ -14,20 +14,27 @@ GIB = 1024**3
 
 
 def size(root):
+    """Fresh logical bytes without repeated path-stat calls for cached directory entries."""
     total = 0
     if not Path(root).exists():
         return total
-    for folder, dirs, files in os.walk(root, followlinks=False):
-        dirs[:] = [
-            d
-            for d in dirs
-            if not Path(folder, d).is_symlink() and not Path(folder, d).is_junction()
-        ]
-        for name in files:
-            path = Path(folder, name)
-            if not path.is_symlink():
+    pending = [root]
+    while pending:
+        try:
+            entries = os.scandir(pending.pop())
+        except OSError:
+            # Match os.walk's default behavior for a missing/inaccessible directory.
+            continue
+        with entries:
+            for entry in entries:
                 try:
-                    total += path.stat().st_size
+                    if entry.is_symlink():
+                        continue
+                    if entry.is_dir(follow_symlinks=False):
+                        if not getattr(entry, "is_junction", lambda: False)():
+                            pending.append(entry.path)
+                    else:
+                        total += entry.stat().st_size
                 except FileNotFoundError:
                     pass
     return total

@@ -61,3 +61,58 @@ Current-source remaining regression, exact scenario verification, final protecte
 checks, retention and reporting are required before M06.9 completion. No independent review
 or formal phase closure has begun. Training ledger remains55of55; all332 protected starting
 identities and the prior45-member seal verified before recovery.
+
+
+## Numerical primary monitoring observations
+
+All-zone seven-day windows; final/provisional flags are part of every value.
+
+| Window end UTC | Status | ML03 h1 MAE | B05 h1 MAE | U01 coverage | U01 width | ML03 h1 prediction JS |
+|---|---|---:|---:|---:|---:|---:|
+| 2026-02-09 00:00Z | Final | 3.219617 | 4.256802 | 0.863955 | 12.398095 | 0.735663 |
+| 2026-02-10 00:00Z | Provisional | 3.359378 | 4.416134 | 0.858682 | 12.426757 | 0.739604 |
+| 2026-02-11 00:00Z | Provisional | 3.346225 | 4.423859 | 0.858569 | 12.356536 | 0.736892 |
+| 2026-02-12 00:00Z | Provisional | 3.326183 | 4.429712 | 0.859610 | 12.318054 | 0.734319 |
+| 2026-02-13 00:00Z | Provisional | 3.345855 | 4.422748 | 0.859587 | 12.336627 | 0.733836 |
+| 2026-02-14 00:00Z | Provisional | 3.367386 | 4.365953 | 0.858093 | 12.393137 | 0.733888 |
+| 2026-02-15 00:00Z | Provisional | 3.369235 | 4.275966 | 0.857550 | 12.276723 | 0.736663 |
+
+The108 feature/36 prediction episodes remain open; all4 resource episodes are resolved
+through verified healthy-resume history. No error-degradation or coverage episode opened.
+Control distribution alarms are potential attention burden without observed error failure;
+they do not establish causal change, model failure or a calibrated false-positive rate.
+The seven overlapping windows are correlated. Short faults cannot provide two full
+seven-day windows; synthetic persistence correctness remains separate from empirical
+detector effectiveness. No threshold/reference tuning or automatic model action.
+
+All-zone support, per-cohort insufficient-support reasons, raw/final U01 crossing populations,
+pinball and paired ML03/B05 metrics remain at full precision in retained evidence.
+A lightweight448-check numerator/denominator arithmetic consistency pass agrees within
+1e-12; this is not a new inference/batch forecasting experiment or independent holdout.
+
+
+## Bounded execution-cost correction
+
+The first C12 attempt measured706.386883s of initialization and868.077386s runner
+execution before a deliberate normal pause at February13 02Z/phase7. All12 origins/
+24 jobs/15780 predictions remain;14728 matched/1052 outside-period outcomes, pending0.
+The required February17 17Z finalization was not skipped. No resource breach occurred.
+The old supervisor stopped on the partial control before any fault. This was planned
+engineering verification, not an unexpected resource failure or failed scientific run.
+
+A quiescent comparison found repeated inventory path-stat calls cost9.055377s; a fresh
+walk using cached directory-entry metadata cost1.117979s, with identical5938089745 bytes
+across all retained budget roots. The correction retains every required live walk,
+root, link exclusion, cap, margin and sampler. No storage redesign, persistent size
+cache, concurrency increase or memory optimization. A same-C12 recovery option rejects
+completed/resource-paused/mismatched controls and respects the already parked R02.
+24 focused tests passed9.98s. All560153 existing control rows across10 tables are
+sealed before correction; original payloads and append-only revisions will be verified
+after recovery. Full regression gates are rerun before further real execution.
+
+
+Post-correction full gates pass: scientific327/103.69s/92.99568966% combined coverage;
+combined547/177.01s/91.95402299% (93.83734860% statements,85.84987058% branches);
+operational160/46.68s, existing TD18 warning only. Ruff290/actual OpenAPI pass. No
+coverage threshold or methodology change. C12 recovery and later cases remain pending
+until actual verification, using the same physical control and frozen protocol.

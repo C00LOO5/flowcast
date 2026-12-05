@@ -317,3 +317,13 @@ origins/finalization and remaining heavy gates pending owner-prepared headroom. 
 runtime guard failure or resource episode is claimed. Owner is freeing memory;
 remeasure before admission. TD23 remains environmental/shared-resource pressure, not
 a demonstrated software correction or permanent resolution. All guards/caps unchanged.
+
+
+Bounded execution-cost correction: repeated resource inventory metadata operations took
+9.055377s per full retained-root walk; cached DirEntry metadata produces exact same
+5938089745-byte total in1.117979s, with fresh walks at each check and unchanged link
+exclusions/caps/margins. This corrects demonstrated practical overhead, not memory
+pressure; no stale size cache or resource safeguard relaxation. C12 deliberately paused
+with all12 origins intact for targeted/full verification, not a resource failure.
+TD23 remains a shared-headroom constraint; no software memory-fix claim. No other
+deferred debt was reopened. Exact control recovery uses the same physical run.

@@ -275,3 +275,19 @@ It refuses an existing C12 attempt: continue/verify retained physical runs expli
 never restart the matrix to repeat controls. Completion of its execution list alone is
 not M06.9 acceptance, Phase06 closure or authorization for M06.10. Other supported hosts
 retain the individual operator drivers; private/tree telemetry is Windows-specific.
+
+
+For an explicitly planned pause of the first matching control, use
+`run_resource_constrained_matrix.py --resume-control <same-C12-run-id>` after resource
+admission and verification. It accepts only the exact frozen C12 config/event policy
+in planned paused state, refuses completed/resource-paused/mismatched runs, and resumes
+that physical database without reinitializing source history. An already parked R02
+is verified against its publication instead of stealing the control reservation.
+This does not turn an unexpected resource stop into an automatic retry. Old supervisor
+progress/attempts remain retained; the new supervisor records its separate identity.
+
+Resource inventories still enumerate all configured roots afresh at every accepted
+check. Cached DirEntry metadata within each walk avoids redundant Windows path-stat
+calls; no persistent byte-count cache, skipped root, changed cap/margin, memory sampler
+change or WAL/FULL relaxation. Logical bytes ignore symlinks/junctions as before; live
+walks remain cooperative observations rather than atomic filesystem snapshots.

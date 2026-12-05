@@ -457,3 +457,16 @@ remain. No contract or resource limit changed. No C12/fault was created; no furt
 heavy retry in this assignment. TD23/M06.9 remain unresolved/partial; see
 [report032](research/032-phase06-memory-retry-results.md). This status is not a new
 methodological amendment or original-month completion.
+
+
+### Bounded inventory implementation correction - 2026-12-05
+
+Resource byte totals still enumerate the same live roots at every required check.
+Use cached os.scandir directory-entry metadata within each walk to avoid repeated
+Windows Path stat calls; no persistent size cache or policy change. Quiescent retained
+roots agree exactly (5938089745 bytes); measured walk9.055377s to1.117979s. File growth
+is recounted, symlinks/junctions excluded, and all caps/margins/samplers/WAL/FULL stay
+unchanged. This is an execution-cost correction, not a new storage or memory design.
+The fixed supervisor can explicitly resume only the same planned-paused C12 control;
+completed or mismatched controls and resource-paused runs remain rejected. Scientific
+periods, drain, identities and publication/recovery contracts above are unchanged.
