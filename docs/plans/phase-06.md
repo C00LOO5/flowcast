@@ -12,7 +12,23 @@ acceptance are normative in protocol030. No M06.10 or formal phase closure. Init
 6188171264 available, no prior assignment process, free67516215296; remeasure for admission.
 Implementation/tests and actual outcomes will be recorded durably, never projected as done.
 
-### Revised execution checkpoint — 2026-12-04 UTC
+### Current resource-paused checkpoint — 2026-12-05 UTC
+
+Same R02 now308/672 original origins,308/355 bounded scope, paused February14 01Z/phase0.
+Last completed issuance00Z;47 bounded origins remain (28 primary+19 auxiliary). Resource
+guard minimum2119958528 bytes with native peak1802506240/spill0 safely paused after the
+in-flight evaluation. DB1642622976/WAL0. Six E9–14 windows remain provisional; first full
+E9 finalization at C16 has not occurred. All1232 publications, original131 prefix/full308
+seal, representative snapshots,332 protected identities and55of55 ledger verify.
+
+Supervisor stopped without admitting C12 or any fault. Current post-exit headroom4.57GB/
+commit14.22GB is worse than pre-segment5.78GB/12.98GB; no conditional extra retry was
+attempted. No guard, threshold, scope or accepted artifact change. M06.9/Checkpoint C
+remain incomplete; M06.10 not ready/unauthorized. [Full report031](../research/031-phase06-resource-constrained-continuation-results.md)
+and [register028](../research/028-phase06-operational-experiments.md) retain actual versus
+deferred results. Independent evidence/documentation/retention work continues to sealing.
+
+### Earlier stable execution checkpoint — 2026-12-04 UTC
 
 Amendment committed as bd8b443 before execution; runtime enforcement8b5b3b4 and evidence
 operators f22c8d6 retained locally. Same R02 progressed131→138 in the profiled segment,

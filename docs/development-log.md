@@ -1145,3 +1145,38 @@ so all B05 scientific rows are checked exactly even after data faults; changed M
 rows remain descriptive rather than wrongly forced equal. No metric/reference/threshold
 calculation changed. Protocol030 wording clarifies the already distinct F-full and
 January P/E/U activation dates. Actual fault comparisons remain pending.
+
+### Resource pause at308 and protected partial evidence
+
+Same R02 attempted normal segment1160ffde307a4e9183e939530c6a952f at08:50:00Z December5,
+adding72 origins in2975.001916 runner seconds/3017.620288 driver seconds. Available-memory
+minimum2119958528 triggered the unchanged guard; native peak1802506240/spill0. Completed
+current evaluation and paused February14 01Z/phase0 at308 origins/1232 jobs/729036 predictions.
+DB1642622976/WAL0, sampled WAL15664272. Scope355 still requires47 origins; first full E9
+window is not finalized. Six eligible windows E9–14 are provisional. All revised faults
+remain unstarted; the awaited supervisor stopped on the resource gate without retry or
+downstream admission. Open resource recurrence147 retains parent2/history; no manual reset.
+
+Actual system-commit increase3057197056 versus worker-private470138880 at retained
+snapshots does not establish sole FlowCast causation or a leak. Process enumeration in
+the tool is restricted. First observed2s crossing to cooperative safe pause332.33s is a
+limitation, not a hard latency promise. Post-exit available4.57GB/commit14.22GB did not
+improve pre-segment5.78GB/12.98GB; no conditional additional resume was attempted.
+
+Lightweight read-only follow-up: all1232 publication hashes, foreign keys, original131
+fields, complete308-prefix seal and first/latest snapshot reconstruction pass. The latter
+uses no estimator, native peak199168000 bytes.332 protected identities/55of55 ledger and
+accepted immutable B/C/continuation members remain valid. Full regression already passed;
+later changes are operator verification/supervision, not the tested package/test trees.
+Current bounded2x6609905992 remains below7489349222; storage is not the stop cause.
+[Report031](research/031-phase06-resource-constrained-continuation-results.md) records all
+25 requested outcomes. TD23 remains unresolved; M06.9/Checkpoint C partial, no M06.10.
+
+Final lightweight checks: Ruff lint/format286 Python files, actual OpenAPI contract drift,
+86 local Markdown links and whitespace pass. Production scientific/backend and test Git
+trees remain identical to8b5b3b4, the implementation exercised by full327/532 regressions;
+later operator-only paths and their unexecuted real fault sequence are disclosed. Quiescent
+all-root Phase06 inventory5212417435 bytes/free66604744704 at09:56:52Z excludes its own
+output/later seal additions explicitly. No file deletion. Final evidence/source commit
+identities and post-report preservation are sealed separately without rewriting older
+manifests. No heavy retry, competing run or M06.10 was started after the guard crossing.

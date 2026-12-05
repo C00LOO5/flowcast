@@ -1,5 +1,30 @@
 # Phase06 storage and retention — B accepted / C partial
 
+## Latest quiescent retention at308 origins — 2026-12-05
+
+`data/processed/phase06c-resource-constrained-v1/storage-inventory-at-308.json` measures
+all immediate Phase06 roots, including legacy names, at09:56:52Z. Exact logical total
+5212417435 bytes; free66604744704. Its own output and later sealing additions are excluded
+and explicitly recorded separately; no links traversed or files removed. Operational
+root3253412912 bytes includes unchanged accepted runs/references and current R02 database
+1642622976/WAL0 bytes. New processed evidence7229506 bytes/43 files and raw checks869765/
+21 files at measurement. These are timestamped measurements, not future growth claims.
+
+Retain all three primary attempt manifests/resource series, resource recurrence evidence,
+scope/policy/config identities, original131/full308 prefix seals,1232 publication hashes,
+snapshot reconstruction, protected/accepted-manifest checks, six provisional monitoring
+windows, coverage and supervisor stop logs. No C12/new fault database exists. Accepted
+R01/R04/synthetic evidence remains reused and unchanged. No new browser screenshots.
+Full-prefix seal generation source is retained under the checks root; verification
+helpers operate read-only to fresh destinations. Resume only the same R02 after owner
+review/fresh resource admission; do not regenerate or replace it.
+
+All prior/new fixture candidates below remain retained. No cleanup campaign, accepted
+evidence deletion or Git maintenance occurred. The20GiB aggregate/7.75GiB R02 ceilings
+and twofold margin remain; memory, not storage, stopped the run. [Report031](../research/031-phase06-resource-constrained-continuation-results.md)
+and the final completion manifest retain current-versus-historical measurements and
+exact sealed member identities. Earlier inventories retain their original scope/times.
+
 ## Resource-constrained execution inventory at236 origins
 
 Read-only logical inventory is retained under

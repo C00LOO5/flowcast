@@ -1,5 +1,18 @@
 # FlowCast operational monitoring specification
 
+## Current operational evidence and limitations
+
+Protocol030's partial R02 now supplies six eligible E9–14 provisional seven-day windows;
+required complete E9 finalization at C16 has not occurred. Observed108 feature/36 prediction
+episodes are open, with no error/coverage episode; these correlated control signals do
+not calibrate false-positive probability or establish model failure. Activity-zero/EWR
+cohort conditions remain explicitly insufficient_support. All references, activation
+times, bins, weighting, support rules, thresholds and lifecycle definitions below remain
+unchanged. F-full activates January1 05Z and January P/E/U February2 05Z. Resource
+recurrence147 remains open after safe pause; no manual resolution. [Report031](research/031-phase06-resource-constrained-continuation-results.md)
+retains actual support, crossing populations, negative results and resource limitations.
+No new real fault-detector effectiveness claim; synthetic evidence stays separate.
+
 ## Implementation precision and weighted histogram representation
 
 Frozen weighting is implemented as a joint histogram over (zone, target calendar cell,

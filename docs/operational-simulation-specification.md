@@ -1,5 +1,18 @@
 # FlowCast operational simulation specification
 
+## Resource-constrained execution status — partial
+
+Prospective protocol030/ADR030 is implemented; it does not change the frozen event,
+forecast, availability or deadline definitions below. Same R02 is paused February14 01Z/
+phase0 at308 origins after the3GiB available-memory guard,47 short of its355 bound.
+The original monthly birth configuration remains unchanged. No derived completion,
+reservation parking, new C12/fault admission, guard relaxation or extra retry occurred.
+All1232 publications and original information-set checks pass. The observed cooperative
+pause completed the in-flight evaluation; no hard wall-time cancellation is guaranteed.
+[Report031](research/031-phase06-resource-constrained-continuation-results.md) separates
+actual evidence from unexecuted requirements. Earlier implementation authority is scoped
+to its assignment, not a permanent approval-boundary change. M06.9/C remain incomplete.
+
 ## Overnight implementation authority and storage extension — 2026-12-04
 
 Owner accepted M06.1–M06.5 and authorized bounded TD22 refinement plus M06.6–M06.9,

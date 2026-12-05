@@ -1,5 +1,24 @@
 # FlowCast technical debt
 
+## TD23 latest resource pause — 2026-12-05
+
+Unresolved. Same R02 progressed236→308, then available-memory minimum2119958528<3GiB
+triggered a durable pause February14 01Z/phase0. Native peak1802506240 stayed below4GiB,
+lower than earlier successful1861275648. Spill0; DB1642622976/WAL0; no storage blocker.
+At retained comparison snapshots, global commit rose3057197056 versus worker private
+commit470138880. Do not assign all pressure to FlowCast; tool process visibility is limited.
+No avoidable unbounded retention or software memory correction was demonstrated.
+
+Cooperative pause followed the first observed2s crossing by332.33s while current evaluation
+completed; no hard pause-latency guarantee. Original checkpoint semantics and resource alert
+history remain. Resource recurrence147 open/parent2, earlier1/2 resolved; no manual erasure.
+Post-exit4.57GB available/14.22GB commit does not improve pre-segment5.78GB/12.98GB demand.
+No further heavy retry or competing experiment was admitted; source/caps remain unchanged.
+TD22 lossless refinement remains accepted, current bounded2x6609905992 fits7.75GiB/90%;
+original month remains unverified. Other debt deferred. [Report031](research/031-phase06-resource-constrained-continuation-results.md)
+records six provisional windows,47 bounded origins outstanding and all revised faults
+unstarted. M06.9/Checkpoint C incomplete; M06.10 is not ready.
+
 ## TD22/TD23 resource-constrained protocol disposition — partial
 
 Owner authorized prospective amendment030; committed before further execution. TD22

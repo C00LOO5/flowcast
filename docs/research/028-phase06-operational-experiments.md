@@ -484,3 +484,37 @@ frontend verification reused. Evidence root data/processed/phase06c-resource-con
 contains attempts, prefix proofs, accepted preservation, resource diagnosis, bounded
 projection and monitoring-at-236-origins.json. Revised primary, C12 and real faults remain
 partial/unstarted respectively; M06.9/Checkpoint C incomplete, M06.10 not started.
+
+## Latest resource-constrained outcome — December5, partial
+
+Same R02 progressed236→308/672 original origins, then paused safely February14 01Z/phase0
+on available-memory guard (minimum2119958528; native peak1802506240/spill0). Derived
+P14 remains308/355, including308/336 primary and0/19 auxiliary;47 bounded origins remain.
+729036 predictions/1232 jobs/257477 applied deliveries/176456 monitoring records;
+710889 matched/18147 pending outcomes. DB1642622976/WAL0, sampled WAL15664272.
+Original config/birth policy and131-origin fields remain exact; all1232 publication hashes,
+foreign keys, quick_check, representative reconstructed snapshots,332 protected files and
+55of55 ledger verify. Complete308-origin field seal retained for future continuation.
+
+Six eligible E9–14 windows are provisional; no complete seven-day window finalized.
+Latest all-zone h1 MAE ML03=3.367386/B05=4.365953 on44184 common targets; U01 coverage
+0.858093/reference0.855634, width12.393137;1335/44184 raw crossings in each of two
+separately identified populations.108 feature/36 prediction episodes open, no error/coverage
+episode; one resource recurrence open and two older resolved. These are exposed historical
+signals, not a calibrated false-positive rate or model-failure/causal conclusion.
+
+System commit increased3057197056 bytes versus worker private470138880 at retained
+comparison snapshots; limited process namespace prevents attributing other contributors.
+Cooperative pause latency332.33s from first observed2s crossing is disclosed, not a
+real-time guarantee. Post-exit available4571959296/commit14219104256 is worse than
+pre-segment5779492864/12978331648; no extra resume condition was demonstrated or attempted.
+Supervisor stopped before any downstream run. C12/F01/F02/F03/F04/F05/F06a/F06b/F06c/F06d/
+F07/F08/F09c are all unstarted, not failed. R01/R04 and prior accepted synthetic evidence
+are reused. No replacement R02, threshold change, cleanup or dependency change.
+
+[Report031](031-phase06-resource-constrained-continuation-results.md) contains the complete
+original/revised matrix, numerical windows, measurements, negative results, regression,
+protection and resumption status. Current2x6609905992 fits unchanged7489349222 threshold;
+remaining47 origins project~32.4min at last measured rate, with uncertain finalization,
+not execution admission. Scientific327/93.08%, combined532/92.06% and operational145 pass;
+other applicable checks retained. M06.9/Checkpoint C remain incomplete; M06.10 not started.
