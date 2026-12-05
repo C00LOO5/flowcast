@@ -511,3 +511,22 @@ Publication retained at resource-constrained-v1/R02-P14-windowed-publication.jso
 18,787,401 bytes; supplemental/prefix/resource proofs at completion-v1. This completes
 the revised primary windowed evaluation, not M06.9: all13 real cases and remaining
 current-source regression gates still pending. No M06.10 or resource-limit change.
+
+
+### Fresh full regression gates complete; admit exact revised matrix - 2026-12-05
+
+Current-source standalone scientific327 passed130.11s,3369/3550 statements94.9014%,
+950/1090 branches87.1560%, combined93.08189655%. Combined537 passed179.03s:7046/7505
+statements93.8841%,1989/2314 branches85.9551%, combined92.01548019%, above unchanged90%.
+Dedicated operational150 passed46.61s (60 deselected); existing TD18 TestClient/httpx
+deprecation warning retained, no dependency change. Full coverage JSONs/logs retained.
+Ruff288/OpenAPI and40 shared lock versions/12 direct requirements pass; unchanged
+frontend/shared HTTP contracts justify accepted27-unit/10-browser/TypeScript/build reuse.
+
+Use existing managed matrix supervisor (maximum21600 wall seconds), exact frozen C12
+then F01/F02/F03/F04/F06a/F06b/F06c/F06d/F08/F05/F07/F09c dependency order. Native
+resource preflight is retained in matrix-resource-preflight.json; all case-specific
+storage admissions remain mandatory. Supervisor verifies primary publication and parks
+only its quiescent completed bound, preserving original paused R02 state/config/database.
+No synthetic reruns, scope reduction or automatic fault retries. All case outcomes are
+pending until actually executed/verified. No M06.9 completion or M06.10 yet.

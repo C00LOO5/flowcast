@@ -47,8 +47,8 @@ environmental preparation mitigated this execution; no permanent TD23/software f
 Memory/concurrency,7.75GiB R02/20GiB aggregate storage and twofold margins remain unchanged.
 
 Fresh scientific327 passed130.11s,93.08189655% combined statement+branch coverage;
-94.90140845% statements and87.15596330% branches. Unchanged90% gate. Fresh combined537
-and operational150 gates are in progress/pending. Ruff288/OpenAPI and40 shared lock
+94.90140845% statements and87.15596330% branches. Unchanged90% gate. Fresh combined537 passed179.03s (92.01548019% combined,93.88407728% statements,
+85.95505618% branches); operational150 passed46.61s. The unchanged90% gate passes. Ruff288/OpenAPI and40 shared lock
 versions/12 direct requirements pass. Accepted unchanged frontend27 unit/10 targeted
 browser/TypeScript/build evidence is reused; frontend/shared HTTP wire sources are unchanged.
 
