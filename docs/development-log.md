@@ -1114,3 +1114,24 @@ Operational145 passed61.44s and are included in the combined suite. OpenAPI/Ruff
 shared wire change; accepted frontend evidence reused. One focused implementation review,
 not M06.10, corrected verifier/diagnostic labels before affected use. No accepted
 scientific algorithm changed. R02 bounded primary and revised faults still incomplete.
+
+### Managed sequential experiment supervisor
+
+Added a fixed Windows operator supervisor around the approved individual runners, with
+append-only fsynced progress, awaited child PIDs/exit codes/logs, no automatic resource
+retry, and refusal to repeat an existing C12. It can wait for the already managed primary
+segment, continue the same R02, verify its publication before parking, then execute C12
+and each separate protocol030 fault with required comparisons. F06 exit73 resumes only
+its original physical run. Failed/partial gates stop downstream admission. Planning uses
+remaining supervisor wall time and measured C12 cost; original scientific periods/caps
+are unchanged. Invalid wall-window/opaque-identity CLI checks reject before execution;
+Ruff passes. Actual matrix execution/acceptance is still pending, not inferred from CLI
+tests. The late-outcome verifier explicitly checks that all three >24h releases remain
+history-ineligible while preserving their distinct outcome deadlines.
+
+An initial read-only activation assertion incorrectly treated feature and P/E/U reference
+activation as equal. Corrected against the frozen specification: F-full activates January1
+05Z, January P/E/U February2 05Z. Runtime protocol/reference identities were already
+correct; pre-activation P/E/U records are reference_not_active, all first supported
+families occur at E9. No methodology/runtime-reference change or accepted artifact failure.
+Exact evidence is in reference-activation-verification.json. No M06.10 work.

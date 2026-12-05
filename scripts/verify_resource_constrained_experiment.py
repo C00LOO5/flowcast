@@ -306,6 +306,16 @@ def final_fault(db, control, case):
     if case == "F05":
         assert any("quarantined" in k for k in out["delivery_dispositions"])
     if case == "F09c":
+        late = db.execute(
+            "SELECT zone,history,disposition FROM deliveries WHERE start=? "
+            "AND zone IN (1,161,263) ORDER BY zone",
+            [instant("2026-02-10T05Z")],
+        ).fetchall()
+        assert [tuple(x) for x in late] == [
+            (1, 0, "valid_outcome_only"),
+            (161, 0, "valid_outcome_only"),
+            (263, 0, "valid_beyond_outcome_deadline"),
+        ]
         statuses = []
         for z in (1, 161, 263):
             rows = db.execute(

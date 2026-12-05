@@ -261,3 +261,17 @@ smallest justified quarter-GiB caps under explicit owner conditional authority; 
 and all memory/concurrency safeguards remain. Diagnostics use stdlib Windows counters;
 summed RSS may share pages, system cache is not process-specific, tracemalloc is bounded
 and adds overhead. No leak inference from available memory alone, no new dependency.
+
+`scripts/run_resource_constrained_matrix.py` is the fixed Windows assignment supervisor,
+not an application service. `--wait-primary-attempt <opaque-attempt-id>` waits for the
+already managed primary segment, then continues the same R02 only if its normal pause
+and resource checks permit. It verifies the derived publication before reservation
+parking, runs C12 then the separate frozen cases sequentially, and performs comparisons
+before proceeding. Deliberate F06 exit73 resumes the same physical run once; environmental
+failures and failed gates stop the sequence without retry. Children are awaited, commands,
+PIDs, exit codes and append-only fsynced progress retained; no detached worker is created.
+The bounded supervisor wall window is a planning limit, not a forecast-period change.
+It refuses an existing C12 attempt: continue/verify retained physical runs explicitly,
+never restart the matrix to repeat controls. Completion of its execution list alone is
+not M06.9 acceptance, Phase06 closure or authorization for M06.10. Other supported hosts
+retain the individual operator drivers; private/tree telemetry is Windows-specific.

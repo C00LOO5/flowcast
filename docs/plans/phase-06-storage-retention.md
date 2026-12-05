@@ -1,5 +1,39 @@
 # Phase06 storage and retention — B accepted / C partial
 
+## Resource-constrained execution inventory at236 origins
+
+Read-only logical inventory is retained under
+`data/processed/phase06c-resource-constrained-v1/storage-inventory-at-236.json` and the
+more inclusive `readmission-after-regression-at-236.json`. The latter explicitly includes
+legacy `data/processed/phase06-m069-continuation-v1` (26936 bytes),
+`data/tmp/phase06-m069-checks` (1200 bytes), and `data/tmp/phase06` beyond the earlier
+B/C prefix scan. Exact aggregate4920609439 bytes, excluding that output itself; free
+66894176256 bytes. These are timestamped checkpoint measurements, not static final sizes.
+Whole workspace12964807236 logical bytes/94750 files,5317 reparse entries skipped;
+not filesystem allocation, physical recovery or an additional accepted-phase audit.
+
+Retain same R02 database1353973760/WAL0 bytes and all accepted B/C/prior continuation
+evidence. The new evidence root4090140 bytes/27 files at this checkpoint contains
+attempt/config/source identities, original131-prefix proofs, publication/snapshot checks,
+resource time series, activation/monitoring summaries, coverage and preservation reports.
+It grows as explicitly managed new attempts are recorded. No duplicate whole database,
+full feature matrix or per-origin output archive is retained. No new browser screenshots;
+accepted unchanged Operations-view evidence remains in the previous C root.
+
+New disposable regeneration candidates remain retained: scientific fixtures12806030 bytes,
+combined fixtures67024929, operational native fixtures52237219, scope final20282638,
+scope tests19131661 and corrected scope tests20282638. Exact paths/counts/other caches
+are enumerated in the JSON root records; no deletion approval or cleanup is implied.
+Raw verification logs/coverage files under the resource-constrained checks root855175
+bytes at checkpoint are evidence, not proposed cleanup. Regenerate tests with the
+existing isolated scientific/backend Python and the recorded pytest commands, fresh
+ignored basetemp/cache names; historical runtime/resource samples cannot be regenerated
+as identical measurements. Re-run read-only preservation/publication helpers to a fresh
+output path without rerunning inference. Protocol030 defines authorized experiment
+regeneration, with fresh physical identities only for genuinely new fault runs; never
+replace/restart the existing R02. Original caps and scientific precision remain intact.
+No accepted evidence, old cleanup candidates or Git objects were removed.
+
 ## Current continuation retention — 2026-12-04 evening
 
 Keep data/processed/phase06c-continuation-v2 and data/tmp/phase06c-continuation-v2-checks:
