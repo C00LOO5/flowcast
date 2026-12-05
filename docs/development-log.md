@@ -1249,3 +1249,31 @@ Final post-commit diff exposed a Windows default-codepage conversion in three re
 documents. Restored their original UTF-8 content from bc2c333 and reapplied only intended
 status additions using explicit UTF-8. A separate corrective local commit preserves
 history. No accepted scientific/operational artifact or protected identity was affected.
+
+
+### Revised protocol completion assignment preflight - 2026-12-05
+
+Owner authorized same-run332-origin recovery, bounded segments, exact13-case matrix and
+fresh full regression. Clean08bc3fe/main c308 verified. Initial4s native minimum available
+5659029504, maximum commit13283069952 of32541888512, physical total16435761152, free
+66434625536. Lock free/R02 reserved;332 snapshots/1328 jobs/785844 predictions, DB1738878976,
+WAL0. All45 sealed members/current332 raw-field prefix and332 protected artifacts/original
+131 prefix/quick_check verify; ledger55 remains intact. Read-only storage helper initially
+used incorrect RunConfig import, corrected to actual Configuration without database writes;
+projection6645223944 below7489349222. Use300s bounded workers with shutdown measurements;
+no guard/concurrency/cap or protocol amendment. New ignored evidence completion-v1.
+
+
+### First bounded continuation checkpoint - 2026-12-05
+
+Same R02 advanced332 to342/355, paused February15 10Z/phase7 by planned host_shutdown.
+Attempt0bf72b2a70dd4e70ae8a2ee7c8207d0d added10 origins in287.742695 runner seconds/
+344.418088 driver seconds. Native628891648/minimum available5307822080, spill0/cache7/8;
+DB1768087552/WALpeak15779632/terminal0. No guard event; resource148 resolved by verified
+healthy resume, full history retained. Post-worker4s minimum available5998628864; shutdown
+coincided with restored headroom, not proof of sole causation/permanent TD23 resolution.
+All1368 publications and original332-prefix fields/FKs verify. Updated twofold admission
+6638143576 fits unchanged7489349222 threshold.13 bounded origins remain; start another
+300s managed segment after fresh admission. Latest outcome association count807147 has
+2367 newest predictions not yet associated until the next normal match phase; no discard.
+Seven full windows still provisional; no derived-primary or M06.9 completion claim.

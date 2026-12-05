@@ -1,5 +1,20 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## Revised protocol completion assignment - 2026-12-05
+
+Owner accepts332-origin partial progress and authorizes same-R02 recovery, bounded
+managed segments, exact protocol030/C12 plus twelve faults, fresh regression and local
+commits; no new amendment or resource-limit change. Starting clean08bc3fe, main/origin
+c308 unchanged.4s preflight available minimum5659029504/commit maximum13283069952,
+free66434625536, lock free/same reservation, DB1738878976/WAL0. Above3GiB guard, below
+preferred6GiB. All45 latest-seal members/full332 prefix and332 protected identities
+verify. Bounded storage projection6645223944 fits7489349222 admission. Start with300s
+managed segment (~8 origins at measured rate), recheck after clean worker exit; no
+new orchestration architecture. At most one extra recovery after an unexpected guard
+requires demonstrated improvement/correction; recurrence stops heavy experiments.
+Evidence: data/processed/phase06c-completion-v1; prior manifests remain unchanged.
+Execution outcomes pending, no revised-primary/M06.9/Checkpoint C completion assumed.
+
 ## Latest actual checkpoint - 2026-12-05
 
 Same R02 is paused February15 01Z/phase0 at332/355 bounded origins (332/672 original).
@@ -407,3 +422,18 @@ recurrence148 open, parent147; no further heavy retry. All1328 publications, acc
 prefix/332 protected identities/55 ledger verify. Five new supervisor tests pass; fresh
 full537 gate pending, unaffected prior532/327/frontend evidence reused. First E9 final
 at C16 and all13 new real cases remain outstanding. No M06.9/Checkpoint C completion.
+
+
+### First bounded continuation checkpoint - 2026-12-05
+
+Same R02 advanced332 to342/355, paused February15 10Z/phase7 by planned host_shutdown.
+Attempt0bf72b2a70dd4e70ae8a2ee7c8207d0d added10 origins in287.742695 runner seconds/
+344.418088 driver seconds. Native628891648/minimum available5307822080, spill0/cache7/8;
+DB1768087552/WALpeak15779632/terminal0. No guard event; resource148 resolved by verified
+healthy resume, full history retained. Post-worker4s minimum available5998628864; shutdown
+coincided with restored headroom, not proof of sole causation/permanent TD23 resolution.
+All1368 publications and original332-prefix fields/FKs verify. Updated twofold admission
+6638143576 fits unchanged7489349222 threshold.13 bounded origins remain; start another
+300s managed segment after fresh admission. Latest outcome association count807147 has
+2367 newest predictions not yet associated until the next normal match phase; no discard.
+Seven full windows still provisional; no derived-primary or M06.9 completion claim.
