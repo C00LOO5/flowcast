@@ -129,3 +129,21 @@ F01 full corrected-case wall596.781s including verification; DB362233856. F02 is
 running, other ten faults unstarted at this checkpoint. No acceptance/completion claim
 for these pending cases. C12 control has zero alerts but statistical monitoring remains
 explicit warm-up; this does not establish a calibrated false-positive rate.
+
+
+## Four owned crash boundaries verified - 2026-12-05
+
+F06a/b/c/d each exited73 at its exact first-boundary injection, then recovered the same
+physical run once. Every completed run has12 snapshots,24 completed jobs,15780 unique
+prediction records,24 verified publication hashes and14728 on-time/1052 outside-period
+outcomes. All normalized scientific values, outcome associations and pooled/macro
+point/U01 metrics equal C12 with maximum difference0. No visible duplicate publication.
+F06c retains one interrupted real computing attempt plus24 completed attempts; the lost
+calculation was recomputed from its original snapshot, not fabricated. F06d preserves
+the publication committed before exit. Parent case wall seconds including verification:
+563.860/600.015/578.797/574.640. F06b pre-exit WAL359132192 plus DB326230016 remains
+within its accepted envelope. These are deliberate contract failures, not unexpected
+resource breaches. No extra memory-guard recovery consumed. All resource series and
+same-ID proofs retained in the existing v1 root; nine-case summary in completion-v1.
+F08 running, F05/F07/F09c unstarted. Final closing integrity checks still pending;
+M06.9/Checkpoint C incomplete, no M06.10. No dependency/scientific methodology changes.

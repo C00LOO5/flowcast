@@ -1473,3 +1473,21 @@ finite-publication availability; missing truth is never scored as zero.
 C12,F01-F04 now verified; eight cases remain (four F06 crashes,F08,F05,F07,F09c).
 Snapshot/publication/comparison JSONs and five-case progress summary retained. No
 threshold/reference change, M06.9 completion or M06.10 review.
+
+
+## Four owned crash boundaries verified - 2026-12-05
+
+F06a/b/c/d each exited73 at its exact first-boundary injection, then recovered the same
+physical run once. Every completed run has12 snapshots,24 completed jobs,15780 unique
+prediction records,24 verified publication hashes and14728 on-time/1052 outside-period
+outcomes. All normalized scientific values, outcome associations and pooled/macro
+point/U01 metrics equal C12 with maximum difference0. No visible duplicate publication.
+F06c retains one interrupted real computing attempt plus24 completed attempts; the lost
+calculation was recomputed from its original snapshot, not fabricated. F06d preserves
+the publication committed before exit. Parent case wall seconds including verification:
+563.860/600.015/578.797/574.640. F06b pre-exit WAL359132192 plus DB326230016 remains
+within its accepted envelope. These are deliberate contract failures, not unexpected
+resource breaches. No extra memory-guard recovery consumed. All resource series and
+same-ID proofs retained in the existing v1 root; nine-case summary in completion-v1.
+F08 running, F05/F07/F09c unstarted. Final closing integrity checks still pending;
+M06.9/Checkpoint C incomplete, no M06.10. No dependency/scientific methodology changes.

@@ -1,15 +1,16 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
-## Latest actual checkpoint - C12 and F01 verified
+## Latest actual checkpoint - primary and nine separate cases verified
 
 R02-P14-windowed-v1 complete:355 origins,1420 hashes,seven selected windows with E9
 properly final at C16. Original R02 stays Paused355/672;317 original origins deferred.
-C12 matching control and F01 duplicate invariance complete and exact; F02 running.
-Remaining11 faults incomplete. Fresh current-source327 scientific/547 combined/160
-operational tests pass (combined91.9540%, unchanged90% gate), Ruff/OpenAPI pass.
-Bounded live-inventory correction preserves exact byte counts/caps, no memory fix.
-M06.9/Checkpoint C incomplete, no M06.10. [Report033](../research/033-phase06-revised-operational-protocol-results.md)
-retains actual progress; following preflights/prior checkpoints are historical.
+C12,F01,F02,F03,F04,F06a/F06b/F06c/F06d verified; F08 running, F05/F07/F09c unstarted.
+All four real exit73 boundaries recovered their original runs and matched C12 exactly.
+Fresh current-source327 scientific/547 combined/160 operational tests pass (combined
+91.9540%, unchanged90% gate), Ruff/OpenAPI pass. No unexpected resource guard this
+assignment. M06.9/Checkpoint C remain incomplete until the last four cases and closing
+integrity/retention gates pass. No M06.10. [Report033](../research/033-phase06-revised-operational-protocol-results.md)
+retains progress; following preflights/prior checkpoints are historical.
 
 ## Revised protocol completion assignment - 2026-12-05
 
