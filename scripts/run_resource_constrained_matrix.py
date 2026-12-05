@@ -41,6 +41,19 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def check_resource_history(attempt):
+    """A normal terminal state cannot excuse an observed resource guard crossing."""
+    resources = attempt.get("resources") or attempt.get("crash", {}).get("resources_before_exit")
+    if (
+        not resources
+        or resources.get("breach") is not None
+        or resources.get("minimum_available", 0) < 3 * 1024**3
+    ):
+        raise RuntimeError(
+            "Observed resource guard or missing measurements; downstream admission stopped"
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wait-primary-attempt")
@@ -145,6 +158,7 @@ def main():
             state=attempt.get("state"),
             reason=attempt.get("reason"),
         )
+        check_resource_history(attempt)
         return code, attempt
 
     try:
@@ -175,6 +189,7 @@ def main():
                         "host_shutdown",
                         "bounded_scope_complete",
                     ), previous
+                    check_resource_history(previous)
                     break
                 if time.monotonic() >= deadline:
                     raise RuntimeError(

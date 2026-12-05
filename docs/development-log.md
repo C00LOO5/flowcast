@@ -1180,3 +1180,22 @@ all-root Phase06 inventory5212417435 bytes/free66604744704 at09:56:52Z excludes 
 output/later seal additions explicitly. No file deletion. Final evidence/source commit
 identities and post-report preservation are sealed separately without rewriting older
 manifests. No heavy retry, competing run or M06.10 was started after the guard crossing.
+
+### Owner-freed memory and bounded retry authorization
+
+Owner explicitly requests another attempt after freeing memory. Starting685ed779 clean,
+main/origin c308 unchanged. Read-only4s preflight minimum6541692928 available/maximum
+12907515904 committed, total16435761152/commit limit32541888512, free66603995136;
+ownership available, same R02 paused308/WAL0. All96 sealed members and complete308
+field seal verify before any advancement;332 protected/original131 checks also pass.
+This is the permitted measured improvement, not a guard relaxation or software-fix claim.
+Launch a managed300s same-run continuation; any repeated memory guard failure stops
+heavy execution. No new source/code/dependency, fit, threshold/reference/period change.
+Earlier308 report/seal remain historical; new proofs are in the retry-v1 evidence root.
+
+Before supervised handoff, added a narrow resource-history gate: normal completion or
+host_shutdown cannot override a recorded breach/minimum below3GiB; planned crashes use
+their durable pre-exit measurements. Missing measurements fail closed. Five synthetic
+tests pass0.09s, including exact threshold, completed-with-breach and healthy crash cases.
+This changes orchestration admission only, not a memory algorithm, forecasting method,
+resource ceiling or source data. Full final applicable regression follows execution.

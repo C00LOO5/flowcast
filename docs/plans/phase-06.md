@@ -1,5 +1,18 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
+## Owner-requested measured retry — 2026-12-05
+
+Owner reports memory freed and asks to retry. New4s preflight available minimum6541692928,
+commit maximum12907515904, free66603995136; ownership available, same R02 paused308 at
+February14 01Z/phase0/WAL0. This materially improves the failed window and satisfies
+desirable6GiB headroom without changing the authoritative3GiB guard. Before execution,
+all96 prior sealed members, complete308 prefix,332 protected identities/original131
+checks verify. Initial300s managed continuation uses the same physical run/config/scope.
+No replacement, new threshold/reference or memory/concurrency/storage change. A repeated
+memory failure stops heavy execution; no automatic retry. New preflight/proofs retained
+in data/processed/phase06c-resource-constrained-retry-v1; older sealed evidence untouched.
+Actual continuation and downstream statuses remain pending below, not assumed complete.
+
 ## Authorized resource-constrained overnight amendment
 
 Owner accepts latest131-origin R02 partial progress and authorizes prospective amendment,
