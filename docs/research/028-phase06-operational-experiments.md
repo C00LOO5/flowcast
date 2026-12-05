@@ -631,3 +631,39 @@ resource breaches. No extra memory-guard recovery consumed. All resource series 
 same-ID proofs retained in the existing v1 root; nine-case summary in completion-v1.
 F08 running, F05/F07/F09c unstarted. Final closing integrity checks still pending;
 M06.9/Checkpoint C incomplete, no M06.10. No dependency/scientific methodology changes.
+
+
+## Desktop-update interruption and same-F08 recovery - 2026-12-05
+
+The desktop update interrupted native supervisor55ed5e3904fe46658806602da9f3cfda
+and initial F08 worker after the last retained16:27:24Z sample. Nine cases were already
+verified. No surviving FlowCast process was observed with native process diagnostics;
+OS lock free and index still reserved the same F08. Exact old exit time/final100ms
+extrema are unavailable; original running-attempt metadata and censored2s telemetry
+remain untouched, not relabelled completed or resource-failed. No observed resource
+crossing is asserted beyond the recorded samples.
+
+At19:44:42Z five-sample preflight minimum5385744384 bytes available, free62312304640,
+DB353861632/WAL98146672; read-only quick_check passes. Same F08 has12 snapshots,
+24 jobs/15780 rows, source clock1771124400000000/phase0. Sealed all existing rows across
+10 tables before normal recovery. The existing accepted driver resumed the same run
+without regenerating forecasts. Required drain completed; F08 verification passed19:49:53Z:
+263 typed ML03h3 failed rows and15517 unaffected scientific rows exact to C12, maximum0.
+The real inference alert resolved after healthy jobs. Tail supervisor is managed/awaited,
+uses only existing drivers and fixed cases F08 recovery,F05,F07,F09c. No new protocol,
+orchestration architecture, cap increase or completed-case rerun. Raw progress in existing
+v1/matrix-tail-desktop-update-v1.jsonl, helper/logs in completion-checks. F05 now running;
+F07/F09c unstarted, M06.9/Checkpoint C still incomplete pending these and closing gates.
+
+
+## Eleven revised cases verified - 2026-12-05
+
+F08 same-ID desktop-update recovery completed and verified, retaining263 typed ML03h3
+failure rows and15517 unaffected rows exact to C12. F05 completed17min17s wall time
+including comparison:179890 applied/1 quarantined_conflict/3 rejected_invalid deliveries;
+14718 matched/10 missing_final/1052 outside_period outcomes.12624 required scientific
+rows exact,1116 post-fault rows legitimately changed, maximum point change61.6141157497.
+Quality alert13Z to resolved15Z; invalid values never replaced truth. Peak native RSS
+693370880; no observed resource guard. F07 admitted at5334306816 available/free62043922432;
+initializing, F09c unstarted. Eleven-case summary retained. Closing integrity checks and
+these two cases remain necessary; M06.9/Checkpoint C still incomplete, no M06.10.

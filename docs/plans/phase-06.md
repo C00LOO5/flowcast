@@ -1,14 +1,14 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
-## Latest actual checkpoint - primary and nine separate cases verified
+## Latest actual checkpoint - primary and eleven separate cases verified
 
 R02-P14-windowed-v1 complete:355 origins,1420 hashes,seven selected windows with E9
 properly final at C16. Original R02 stays Paused355/672;317 original origins deferred.
-C12,F01,F02,F03,F04,F06a/F06b/F06c/F06d verified; F08 running, F05/F07/F09c unstarted.
+C12,F01/F02/F03/F04/F05/F06a/F06b/F06c/F06d/F08 verified; F07 running, F09c unstarted.
 All four real exit73 boundaries recovered their original runs and matched C12 exactly.
 Fresh current-source327 scientific/547 combined/160 operational tests pass (combined
 91.9540%, unchanged90% gate), Ruff/OpenAPI pass. No unexpected resource guard this
-assignment. M06.9/Checkpoint C remain incomplete until the last four cases and closing
+assignment. M06.9/Checkpoint C remain incomplete until the last two cases and closing
 integrity/retention gates pass. No M06.10. [Report033](../research/033-phase06-revised-operational-protocol-results.md)
 retains progress; following preflights/prior checkpoints are historical.
 
@@ -645,3 +645,39 @@ finite-publication availability; missing truth is never scored as zero.
 C12,F01-F04 now verified; eight cases remain (four F06 crashes,F08,F05,F07,F09c).
 Snapshot/publication/comparison JSONs and five-case progress summary retained. No
 threshold/reference change, M06.9 completion or M06.10 review.
+
+
+## Desktop-update interruption and same-F08 recovery - 2026-12-05
+
+The desktop update interrupted native supervisor55ed5e3904fe46658806602da9f3cfda
+and initial F08 worker after the last retained16:27:24Z sample. Nine cases were already
+verified. No surviving FlowCast process was observed with native process diagnostics;
+OS lock free and index still reserved the same F08. Exact old exit time/final100ms
+extrema are unavailable; original running-attempt metadata and censored2s telemetry
+remain untouched, not relabelled completed or resource-failed. No observed resource
+crossing is asserted beyond the recorded samples.
+
+At19:44:42Z five-sample preflight minimum5385744384 bytes available, free62312304640,
+DB353861632/WAL98146672; read-only quick_check passes. Same F08 has12 snapshots,
+24 jobs/15780 rows, source clock1771124400000000/phase0. Sealed all existing rows across
+10 tables before normal recovery. The existing accepted driver resumed the same run
+without regenerating forecasts. Required drain completed; F08 verification passed19:49:53Z:
+263 typed ML03h3 failed rows and15517 unaffected scientific rows exact to C12, maximum0.
+The real inference alert resolved after healthy jobs. Tail supervisor is managed/awaited,
+uses only existing drivers and fixed cases F08 recovery,F05,F07,F09c. No new protocol,
+orchestration architecture, cap increase or completed-case rerun. Raw progress in existing
+v1/matrix-tail-desktop-update-v1.jsonl, helper/logs in completion-checks. F05 now running;
+F07/F09c unstarted, M06.9/Checkpoint C still incomplete pending these and closing gates.
+
+
+## Eleven revised cases verified - 2026-12-05
+
+F08 same-ID desktop-update recovery completed and verified, retaining263 typed ML03h3
+failure rows and15517 unaffected rows exact to C12. F05 completed17min17s wall time
+including comparison:179890 applied/1 quarantined_conflict/3 rejected_invalid deliveries;
+14718 matched/10 missing_final/1052 outside_period outcomes.12624 required scientific
+rows exact,1116 post-fault rows legitimately changed, maximum point change61.6141157497.
+Quality alert13Z to resolved15Z; invalid values never replaced truth. Peak native RSS
+693370880; no observed resource guard. F07 admitted at5334306816 available/free62043922432;
+initializing, F09c unstarted. Eleven-case summary retained. Closing integrity checks and
+these two cases remain necessary; M06.9/Checkpoint C still incomplete, no M06.10.
