@@ -233,6 +233,11 @@ No training, recalibration, model reselection, accepted publication regeneration
 
 ## Evidence, processes and next boundary
 
+A final documentation diff exposed a Windows default-codepage conversion in three
+reporting files. Their original UTF-8 content was restored from the pre-report commit,
+then only intended status additions reapplied with explicit UTF-8. A separate corrective
+commit retains history; scientific and operational artifacts were unaffected.
+
 New evidence root: `data/processed/phase06c-resource-constrained-retry-v1/`, including
 preflight, old-seal preflight, protected checks, complete332/accepted308 prefix proof,
 prior-seal classification, outcome/publication verification, compact monitoring,
