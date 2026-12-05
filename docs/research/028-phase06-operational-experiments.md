@@ -1,12 +1,17 @@
 # Phase 06 exposed operational experiments
 
-## Continuation resource stop and admission correction — 2026-12-04
+Latest actual status: same R02 paused332/355 bounded origins after recurrent memory
+guard; seven provisional windows/zero final full windows; all13 revised real cases
+unstarted. M06.9/Checkpoint C incomplete. [Retry report032](032-phase06-memory-retry-results.md)
+and the final chronology section below supersede earlier checkpoint status.
+
+## Continuation resource stop and admission correction â€” 2026-12-04
 
 Same R02 continued from20 to131/672 completed origins (111 added;541 remain), no
 replacement or restart from February1. Initial300s segment added12 origins/305.2316s;
 the next segment added99/3349.8881 runner seconds before a real available-memory stop.
-Second attempt actual20:41:23.921822Z–21:37:34.891446Z, driver timer3363.1768s after
-Services construction; segment actual20:41:45.005138Z–21:37:34.891446Z. The planned
+Second attempt actual20:41:23.921822Zâ€“21:37:34.891446Z, driver timer3363.1768s after
+Services construction; segment actual20:41:45.005138Zâ€“21:37:34.891446Z. The planned
 3600s segment did not finish: no retry after this environmental failure. Native peak
 1,417,560,064 bytes, sampled1,411,969,024, available minimum2,767,056,896 (<3GiB),
 spill0/cache7of8. No memory/concurrency/storage-limit change or unrelated process action.
@@ -34,7 +39,7 @@ original snapshot reconstructs after later arrivals, quick_check/FKs pass. First
 hashes also equal the explicitly labelled during-continuation capture. The R01 overlap
 compares all48 origins:100992 point rows/12624 interval triples, maximum difference0,
 B05 exact,9.1280s; no estimator execution or old evidence mutation. Distinct scored-period
-outcome populations are not falsely equated. First daily post-inference overhead251.620–
+outcome populations are not falsely equated. First daily post-inference overhead251.620â€“
 261.632s includes monitoring/evaluation/health and activation revisions; observer records
 subsequent boundaries. Short forecast-only runtime estimates omit this cost.
 
@@ -56,11 +61,11 @@ No actual run is admitted merely because another scenario fits. No further exper
 
 TD23 remains unresolved shared-memory pressure after sustained progress, not a software
 fix. TD22 now also has a measured admission blocker requiring owner resource-policy
-review; no limit increase proposed as an implemented action. R03/F01–F06/F08/F09c stay
-unstarted; accepted R01/R04/synthetic contracts/M01–M04 reused unchanged. M06.9/Checkpoint C
+review; no limit increase proposed as an implemented action. R03/F01â€“F06/F08/F09c stay
+unstarted; accepted R01/R04/synthetic contracts/M01â€“M04 reused unchanged. M06.9/Checkpoint C
 incomplete; no M06.10. Full applicable regression follows the small admission correction.
 
-## Renewed continuation — 2026-12-04 evening
+## Renewed continuation â€” 2026-12-04 evening
 
 Owner said continue. New preflight20:33:34Z min available7,584,174,080 over2s,
 commit11,917,946,880/32,541,888,512; free68,092,588,032. Above desirable6GiB. Only
@@ -88,7 +93,7 @@ revisions with forecast-ledger growth. No storage/resource-limit change.
 Continue same run for3600s with durable segment evidence. At first daily February3 00Z,
 new monitoring becomes warm-up after approved January reference activation; old inactive
 evidence is retained. A10s read-only observer bounds post-inference boundary work at
-251.620–261.632s, including evaluation, activation-driven older-window revisions, health
+251.620â€“261.632s, including evaluation, activation-driven older-window revisions, health
 and persistence; not pure monitoring compute. This demonstrates forecast-only timing
 omits material monitoring cost. First full seven-day monitoring remains unmeasured.
 No synthetic values replace estimators or exposed historical evidence interpretation.
@@ -100,9 +105,9 @@ are labelled accordingly; direct before/after comparison uses the original10-ori
 prefix and pre-resume whole-file identity, not an invented pre-resume20-origin digest.
 R03/real faults remain unstarted until this R02 and admission gates complete.
 
-## M06.9 continuation preflight — 2026-12-04
+## M06.9 continuation preflight â€” 2026-12-04
 
-Owner accepted TD22 and M06.6–M06.8; M06.1–M06.8 are now accepted. The special overnight
+Owner accepted TD22 and M06.6â€“M06.8; M06.1â€“M06.8 are now accepted. The special overnight
 permission has ended. This continuation authorizes the frozen remaining experiment
 matrix and ordinary bounded corrections under normal approval boundaries; no M06.10.
 The selected storage envelope is accepted, unchanged and subject to individual admission.
@@ -135,7 +140,7 @@ accepted v4 twofold storage projection7,276,722,508 bytes/cap7.75GiB/aggregate20
 30GiB-free admission and20GiB during, original RAM/concurrency/spill/log/export limits.
 Disk/identity/ownership checks pass but do not override the memory admission failure.
 R03 and remaining real faults stay blocked/unstarted; completed R01/R04/synthetic
-contracts/M01–M04 are reused, not repeated. The existing matrix above/below is unchanged.
+contracts/M01â€“M04 are reused, not repeated. The existing matrix above/below is unchanged.
 No new historical monitoring effectiveness, control false-alert or detection-delay evidence.
 January reference activation at February2 05Z has not yet been reached by this run.
 
@@ -150,7 +155,7 @@ unresolved environmental admission blocker, not a software correction or mitigat
 No repeated memory sampling/retry to seek admission, heavy experiment, cleanup, push,
 merge, hosted CI, training or M06.10. Await owner review/a suitable memory window.
 
-## Status — 2026-12-04
+## Status â€” 2026-12-04
 
 This is the durable Phase06 execution register; earlier overnight entries are historical. Historical2025/Q12026 data were already
 examined: these are exposed operational evaluations, never fresh forecasting tests.
@@ -162,7 +167,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | R01 | Accepted B real-artifact control | Completed and reused unchanged; no repeat |
 | Bounded storage comparison | Two-origin real-artifact verification | Completed; report029 |
 | Bounded monitoring integration | Same new two-origin run, pre-final implementation | Completed; report027, warm-up only |
-| R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Z–07:40:11Z |
+| R04 | Original-model/DST48h real-artifact compatibility, seed6005 | Completed1e96c164d79f44088bf1dbdf63a23f38;07:04:31Zâ€“07:40:11Z |
 | R02 | February28d full control, seed6003 | Partial131/672 origins; paused February6 16Z after renewed memory guard; v5 storage admission also blocked |
 | R03 | Matching7d full control, seed6004 | Blocked/unstarted: incomplete R02 and current memory headroom |
 | F01 | Identical duplicate deliveries | Blocked/unstarted behind control/resource gates |
@@ -175,7 +180,7 @@ monitor thresholds remain unchanged. No independent M06.10 review or acceptance.
 | F08 | ML03h3 exception at frozen origin | Blocked/unstarted; adapter contract tested only |
 | F09a/b | Synthetic61s and resource sampler responses | Completed explicit synthetic duration/sampler fixtures, no real exhaustion |
 | F09c | Three distinct late-truth deadlines | Blocked/unstarted; exact offset contract tested only |
-| M01–M04 | Monitor-only synthetic interventions | Completed; two frozen window ends and explicit synthetic support; retained results.json |
+| M01â€“M04 | Monitor-only synthetic interventions | Completed; two frozen window ends and explicit synthetic support; retained results.json |
 
 Controls/data-fault execution uses scripts/run_operational_experiment.py with durable
 per-attempt JSON manifests under data/processed/phase06c-verification-v1/experiments.
@@ -195,7 +200,7 @@ infeasible workloads. Preserve memory/concurrency budgets and stop admission und
 Seven-day faults cannot generally supply two consecutive eligible seven-day daily
 statistical windows. Synthetic fixtures verify persistence; report observed missed
 detections/insufficient duration rather than extending periods or tuning thresholds.
-M01–M04 values are synthetic monitor fixtures, never fabricated estimator outputs.
+M01â€“M04 values are synthetic monitor fixtures, never fabricated estimator outputs.
 
 No M06.9 completion claim until every mandatory matrix result and verification is recorded.
 
@@ -276,7 +281,7 @@ projection v2 uses128MiB pre-margin WAL, twofold6605633868 bytes within the same
 ceilings. One3600s full-scope R02 retry is authorized by the existing assignment. Its
 second failure, if any, stops R02 without further retries or a memory-limit increase.
 
-## Prepared frozen failure adapters — not executed real experiments
+## Prepared frozen failure adapters â€” not executed real experiments
 
 The operator driver now exposes F06a/b/c/d, F08 and F09c with the same frozen R03
 dates/full model scope/seed6004. F06 exits only the explicitly launched owned Python
@@ -306,7 +311,7 @@ for resource remeasurement, not a second memory/spill failure.179103 deliveries 
 be made on the next matching boundary. No evaluation windows or monitoring rows yet;
 no alert episodes. This is partial, not a completed month or detector-effectiveness test.
 
-Attempt10:49:19.255494Z–11:03:09.817528Z, total timer826.6378s includes preparation
+Attempt10:49:19.255494Zâ€“11:03:09.817528Z, total timer826.6378s includes preparation
 but starts after Services construction; actual timestamps additionally include host setup.
 Runner247.2627s/131.0347 virtual seconds per wall second includes bootstrap receipt work.
 Native peak667672576, sampled667566080, minimum available3659194368, spill0/cache7/8.
@@ -349,7 +354,7 @@ Current shared-memory headroom is narrow; fixed3GiB available-memory guard remai
 A repeated material memory/spill failure stops R02. Driver failures retain even preflight
 resource measurements. No full-month, real-fault or Checkpoint C completion claim.
 
-## Final partial state and stop decision — TD23
+## Final partial state and stop decision â€” TD23
 
 The resumed same run stopped on the available-memory guard again. Source scope/seed/
 models remain frozen. No further R02 retry was made, following the owner's repeated-
@@ -369,7 +374,7 @@ No unrelated processes were closed and no RAM/concurrency guard was changed. A b
 was observed by11:43:51Z and cooperative pause recorded11:45:10Z; exact first crossing
 time was not retained, so no exact total detection delay is claimed.
 
-Continuation attempt11:40:30.262900Z–11:45:10.480691Z, total timer276.6444s after host
+Continuation attempt11:40:30.262900Zâ€“11:45:10.480691Z, total timer276.6444s after host
 construction. DB551944192 bytes, sampled DB+WAL558898784/WAL6954592 in this segment;
 earlier run-wide WAL peak403121432 remains in the previous segment. Resource capture
 now survives failure. R02-e3837f2f086b44e792a1064edf8906dc.json and final-operational-
@@ -442,20 +447,20 @@ scenario, Checkpoint C or M06.10 completion claim. Owner resource-policy review 
 required before any ceiling increase; none was made. Same R02 resumable checkpoint is
 February6 16Z/phase0,131 origins/524 jobs; no worker/server/browser/observer remains.
 
-## Prospectively amended resource-constrained execution — partial
+## Prospectively amended resource-constrained execution â€” partial
 
 Explicit owner overnight authority permits the bounded amendment in
 [protocol030](030-phase06-resource-constrained-experiment-protocol.md)/ADR030. Amendment
 bd8b443 preceded revised execution; runtime enforcement8b5b3b4 and evidence operators
 f22c8d6 are local only. Earlier original protocols and results above remain historical.
 Original R02 config/identity are unchanged. Revised primary is336 scored+19 auxiliary
-origins with a hard February16 00Z/phase3 boundary, seven selected E9–15 monitoring
+origins with a hard February16 00Z/phase3 boundary, seven selected E9â€“15 monitoring
 opportunities, and natural E9 finalization at C16. Original672/month and original seven-day
 fault matrix are explicitly deferred, not relabelled completed. C12 and twelve separate
 bounded real fault executions remain required under030; R01/R04/synthetic evidence reused.
 
-Profiled segment131→138 and untraced segment138→236 completed without a resource breach.
-The latter ran23:15:08Z December4–00:17:01Z December5, runner3678.3264s/total3712.6779s;
+Profiled segment131â†’138 and untraced segment138â†’236 completed without a resource breach.
+The latter ran23:15:08Z December4â€“00:17:01Z December5, runner3678.3264s/total3712.6779s;
 98 origins,37.53394s per origin including daily monitoring. Same run paused normally
 February11 00Z/phase7. Retained558612 predictions/944 jobs/238541 applied deliveries,
 558612 outcome associations and122204 monitoring revisions. DB1353973760/WAL0 bytes;
@@ -485,9 +490,9 @@ contains attempts, prefix proofs, accepted preservation, resource diagnosis, bou
 projection and monitoring-at-236-origins.json. Revised primary, C12 and real faults remain
 partial/unstarted respectively; M06.9/Checkpoint C incomplete, M06.10 not started.
 
-## Latest resource-constrained outcome — December5, partial
+## Latest resource-constrained outcome â€” December5, partial
 
-Same R02 progressed236→308/672 original origins, then paused safely February14 01Z/phase0
+Same R02 progressed236â†’308/672 original origins, then paused safely February14 01Z/phase0
 on available-memory guard (minimum2119958528; native peak1802506240/spill0). Derived
 P14 remains308/355, including308/336 primary and0/19 auxiliary;47 bounded origins remain.
 729036 predictions/1232 jobs/257477 applied deliveries/176456 monitoring records;
@@ -496,7 +501,7 @@ Original config/birth policy and131-origin fields remain exact; all1232 publicat
 foreign keys, quick_check, representative reconstructed snapshots,332 protected files and
 55of55 ledger verify. Complete308-origin field seal retained for future continuation.
 
-Six eligible E9–14 windows are provisional; no complete seven-day window finalized.
+Six eligible E9â€“14 windows are provisional; no complete seven-day window finalized.
 Latest all-zone h1 MAE ML03=3.367386/B05=4.365953 on44184 common targets; U01 coverage
 0.858093/reference0.855634, width12.393137;1335/44184 raw crossings in each of two
 separately identified populations.108 feature/36 prediction episodes open, no error/coverage
@@ -518,3 +523,23 @@ protection and resumption status. Current2x6609905992 fits unchanged7489349222 t
 remaining47 origins project~32.4min at last measured rate, with uncertain finalization,
 not execution admission. Scientific327/93.08%, combined532/92.06% and operational145 pass;
 other applicable checks retained. M06.9/Checkpoint C remain incomplete; M06.10 not started.
+
+
+## Owner-freed-memory retry â€” 2026-12-05, partial at332
+
+Preflight and one conditional retry were justified by measured improved headroom. R02
+advanced308â†’316 normally, then332 before the available-memory guard recurred. Same
+run/configuration/prefix preserved; current785844 predictions/1328 completed publication
+hashes,767697 matched/18147 pending outcomes. Clock February15 01Z/phase0, Paused;
+23 bounded origins remain (4 primary+19 auxiliary). Seven E9â€“15 monitoring windows exist,
+all provisional; E9 final C16 still outstanding. No C12 or revised fault was created,
+all13 unstarted. Original R03/seven-day faults remain deferred under protocol030, not
+completed. Accepted R01/R04 and synthetic evidence reused without another execution.
+
+Native peak1655197696/minimum available3031994368, DB1738878976/WALpeak10580192/terminal0,
+spill0/cache7/8. Resource episode148 open, parent147; no further heavy execution under
+recurrence rule. TD23 unresolved, M06.9/Checkpoint C incomplete, not ready for M06.10.
+[Report032](032-phase06-memory-retry-results.md) contains numerical E15 monitoring,
+throughput/projections, full matrix, verification limits and immutable retention proofs.
+Evidence: data/processed/phase06c-resource-constrained-retry-v1; prior031/96-member seal
+remain historical. No forecast-methodology/reference/threshold/resource-limit change.

@@ -447,3 +447,13 @@ Shared12h h1/h3+U01 control/fault cases, exact parameters and exclusions are pro
 R02 cap7.75GiB/aggregate20GiB unchanged; minimal2.5GiB revised-fault caps are conditional
 owner-authorized within8GiB maximum, no memory/concurrency change. No silent scope
 extension, fabricated terminal state, new scientific definition or M06.10 authority.
+
+
+### Execution status note — 2026-12-05
+
+Owner-freed-memory retry reached332/355 bounded origins, paused February15 01Z/phase0
+on recurrent available-memory guard. Same original R02/configuration;23 bounded origins
+remain. No contract or resource limit changed. No C12/fault was created; no further
+heavy retry in this assignment. TD23/M06.9 remain unresolved/partial; see
+[report032](research/032-phase06-memory-retry-results.md). This status is not a new
+methodological amendment or original-month completion.

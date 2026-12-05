@@ -308,3 +308,41 @@ fails both per-run and aggregate gates. Additional C monitoring/fault revisions 
 unmeasured/excluded. No monthly/fault matrix was attempted. TD22 requires an owner-approved
 bounded storage/layout refinement or revised envelope before those experiments. No
 silent threshold changes, dropped horizons/zones/U01, evidence deletion or new dependency.
+
+
+## Owner-freed-memory retry retention — 2026-12-05
+
+Read-only metadata inventory at12:53:02Z covers all immediate data/tmp/phase06*,
+data/processed/phase06* and data/operations/phase06 roots, including legacy roots and
+without following links/junctions. Logical total5,312,387,968 bytes, free66,468,880,384.
+This snapshot excludes its own output/final seal and later tiny checks; exact closing
+metadata delta and root inventory are retained in the new completion manifest. Not
+physical allocation or recovered space. No cleanup/deletion; recovered0. Aggregate
+20GiB and30GiB admission/20GiB running free-space safeguards remain unchanged.
+
+| Retained path/group | Measured bytes at snapshot | Purpose |
+|---|---:|---|
+| data/operations/phase06 (all runs/index/logs) | 3349670520 | Durable accepted and progressing run state |
+| Existing R02 run.sqlite | 1738878976 | Same paused332-origin evidence; terminal WAL0 |
+| data/processed/phase06c-resource-constrained-retry-v1 | 2601478 | Nine retry proof/report JSONs before inventory/seal |
+| data/tmp/phase06c-resource-constrained-retry-checks | 4264 | Read-only prefix helper and five-test log at snapshot |
+| data/tmp/phase06c-retry-supervisor-cache | 1124 | New five-test cache |
+| data/tmp/phase06c-retry-supervisor-final-cache | 1124 | Final five-test cache |
+
+Exact per-root records: retry-v1/storage-inventory-at-332.json. Empty unique test
+basetemp roots are included where present. Existing v1 root received fresh UUID attempts
+0c23e8b10d5445bfa859800b15719144 and ec451c19b3bf4544992aa344693ffb06 plus resource series
+and matrix2abd5b06e9a840ea9f48d9b25a71edf8 progress. Fresh raw primary/supervisor logs
+are in the earlier checks root. Old96-member completion manifest and all immutable
+members remain untouched; final role-aware preservation classifies source updates,
+accepted-prefix DB progression, exact old log byte prefix and volatile sidecars. No
+duplicate full database/features or unnecessary per-origin files were retained.
+
+New retained retry evidence must remain for owner review: preflight, protected artifacts,
+accepted308/full332 field seals,1328 publication hashes/FK result, provisional monitoring,
+resource recurrence and final exact manifest. Reproduce read-only integrity checks with
+the retained ignored helper preserve_retry.py using fresh output names; its original
+exclusive outputs must not be overwritten. Targeted5-test command/log is retained.
+Do not rerun historical experiments merely to regenerate wall-clock evidence. Existing
+disposable candidates and Git temporary objects remain untouched; no new removal request.
+See [report032](../research/032-phase06-memory-retry-results.md).

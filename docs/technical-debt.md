@@ -289,3 +289,18 @@ TD23 remains unresolved environmental pressure, neither a demonstrated software 
 nor mitigation. R02 unchanged paused20/672 origins; no new guard-trigger/retry claimed.
 Owner review/a suitable memory window is required. [Register](research/028-phase06-operational-experiments.md)
 retains exact preflight/checkpoint evidence. All other debt remains deferred.
+
+
+## TD23 owner-freed-memory retry disposition — 2026-12-05
+
+Owner-reported improvement was measured: minimum available6541692928 over4s. Initial
+8-origin segment remained healthy, but next16-origin segment again crossed3GiB: minimum
+3031994368, native peak1655197696, spill0. Same R02 safely paused332/355 bounded origins,
+February15 01Z/phase0, with23 left; resource recurrence148 open. No further heavy retry
+in this assignment, no guard relaxation. Environmental mitigation was temporary; **TD23
+remains unresolved**, no demonstrated software leak/fix or sole-causation attribution.
+Durable supervisor now rejects any retained resource breach/missing evidence even if
+terminal status looks successful (5 targeted tests pass); this is not a memory remedy.
+Fresh full537 gate pending before completion; existing unaffected532 gate retained.
+All13 new real cases unstarted. TD22 accepted refinement stays; no further storage
+optimization, ceiling increase or unrelated debt work. See [report032](research/032-phase06-memory-retry-results.md).

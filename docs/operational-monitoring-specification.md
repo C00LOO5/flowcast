@@ -332,3 +332,14 @@ Shared12h h1/h3+U01 control/fault cases, exact parameters and exclusions are pro
 R02 cap7.75GiB/aggregate20GiB unchanged; minimal2.5GiB revised-fault caps are conditional
 owner-authorized within8GiB maximum, no memory/concurrency change. No silent scope
 extension, fabricated terminal state, new scientific definition or M06.10 authority.
+
+
+### Execution status note — 2026-12-05
+
+R02 now retains all seven eligible E9–15 windows, each provisional; zero complete
+seven-day windows finalized because C16 has not been reached. Frozen reference/threshold/
+activation/support definitions remain unchanged.108 feature/36 prediction episodes open;
+no error/coverage episodes. Resource recurrence148 open after147 healthy-resume resolution.
+This control behavior does not establish model failure or detector effectiveness.
+[Report032](research/032-phase06-memory-retry-results.md) records values and limitations.
+No retrospective threshold tuning, premature finalization or automatic model action.

@@ -1,6 +1,6 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
-## Owner-requested measured retry — 2026-12-05
+## Owner-requested measured retry â€” 2026-12-05
 
 Owner reports memory freed and asks to retry. New4s preflight available minimum6541692928,
 commit maximum12907515904, free66603995136; ownership available, same R02 paused308 at
@@ -12,6 +12,13 @@ No replacement, new threshold/reference or memory/concurrency/storage change. A 
 memory failure stops heavy execution; no automatic retry. New preflight/proofs retained
 in data/processed/phase06c-resource-constrained-retry-v1; older sealed evidence untouched.
 Actual continuation and downstream statuses remain pending below, not assumed complete.
+
+Bounded retry0c23e8b1 completed308â†’316 normally at February14 08Z/phase7:290.8213 runner
+seconds, minimum available4714647552, native peak630554624, DB1666310144/WAL0, spill0.
+No breach. Normal verified healthy resume resolved resource recurrence147 without erasing
+history. Supervisor2abd5b06 then attempted the remaining39 origins toward the same bound;
+the later guard stop at332 is recorded above and in the outcome section below. No derived completion or
+fault execution is yet claimed. TD23 remains an observed shared-memory risk.
 
 ## Authorized resource-constrained overnight amendment
 
@@ -25,12 +32,12 @@ acceptance are normative in protocol030. No M06.10 or formal phase closure. Init
 6188171264 available, no prior assignment process, free67516215296; remeasure for admission.
 Implementation/tests and actual outcomes will be recorded durably, never projected as done.
 
-### Current resource-paused checkpoint — 2026-12-05 UTC
+### Current resource-paused checkpoint â€” 2026-12-05 UTC
 
 Same R02 now308/672 original origins,308/355 bounded scope, paused February14 01Z/phase0.
 Last completed issuance00Z;47 bounded origins remain (28 primary+19 auxiliary). Resource
 guard minimum2119958528 bytes with native peak1802506240/spill0 safely paused after the
-in-flight evaluation. DB1642622976/WAL0. Six E9–14 windows remain provisional; first full
+in-flight evaluation. DB1642622976/WAL0. Six E9â€“14 windows remain provisional; first full
 E9 finalization at C16 has not occurred. All1232 publications, original131 prefix/full308
 seal, representative snapshots,332 protected identities and55of55 ledger verify.
 
@@ -41,11 +48,11 @@ remain incomplete; M06.10 not ready/unauthorized. [Full report031](../research/0
 and [register028](../research/028-phase06-operational-experiments.md) retain actual versus
 deferred results. Independent evidence/documentation/retention work continues to sealing.
 
-### Earlier stable execution checkpoint — 2026-12-04 UTC
+### Earlier stable execution checkpoint â€” 2026-12-04 UTC
 
 Amendment committed as bd8b443 before execution; runtime enforcement8b5b3b4 and evidence
-operators f22c8d6 retained locally. Same R02 progressed131→138 in the profiled segment,
-then138→236 in3678.3264 runner seconds including monitoring. Paused normally February11
+operators f22c8d6 retained locally. Same R02 progressed131â†’138 in the profiled segment,
+then138â†’236 in3678.3264 runner seconds including monitoring. Paused normally February11
 00Z/phase7,558612 predictions/944 jobs;119 origins remain to the bound355. Native peak
 1861275648/minimum available4488372224, DB1353973760/WAL0 bytes, spill0/cache7of8. All
 original131-prefix fields/332 protected identities/55of55 ledger and immutable accepted
@@ -57,9 +64,9 @@ verify before another resource preflight and same-run continuation.
 No M06.9/Checkpoint C completion or TD23 software-correction claim. Measurements in the
 new resource-constrained evidence root; old manifests and protocols remain untouched.
 
-## Prior continuation outcome — 2026-12-04 evening
+## Prior continuation outcome â€” 2026-12-04 evening
 
-M06.1–M06.8 accepted. Same R02 progressed20→131/672 origins, then available-memory
+M06.1â€“M06.8 accepted. Same R02 progressed20â†’131/672 origins, then available-memory
 minimum2767056896 triggered a safe pause February6 16Z/phase0. No retry;541 origins
 remain. Native peak1417560064/spill0. Original prefix/524 publications/snapshot and
 113616-row R01 overlap parity verify exactly. TD23 unresolved. Read-only component
@@ -69,9 +76,9 @@ No layout/scientific/reference/threshold change. Full correction regression513 p
 See [register](../research/028-phase06-operational-experiments.md). Remaining real runs
 unstarted; M06.9/Checkpoint C incomplete, M06.10 unauthorized. Earlier entries historical.
 
-## M06.9 continuation authority and preflight — 2026-12-04
+## M06.9 continuation authority and preflight â€” 2026-12-04
 
-Owner accepts TD22/M06.6–M06.8; M06.1–M06.8 accepted. Overnight authority ended;
+Owner accepts TD22/M06.6â€“M06.8; M06.1â€“M06.8 accepted. Overnight authority ended;
 normal approval boundaries and the accepted scenario-specific storage envelope apply.
 Read-only preflight12:39:20Z found2,485,174,272 bytes available physical memory below
 3GiB. No heavy continuation admitted or retry attempted. Same R02 remains paused
@@ -81,7 +88,7 @@ See [current experiment register](../research/028-phase06-operational-experiment
 and separate phase06-m069-continuation-v1 evidence. M06.9/Checkpoint C incomplete;
 no M06.10, scope/resource change, code change, cleanup or external action.
 
-## Overnight durable progress — TD22 and monitoring foundation
+## Overnight durable progress â€” TD22 and monitoring foundation
 
 Final execution stop: R02 repeated the available-memory guard and remains resumable
 paused at February2 01Z/phase0,20/672 completed origins,80 jobs/47340 predictions. Native
@@ -112,7 +119,7 @@ no breach/spill; complete frozen month,3600s cooperative segment. A repeated mat
 failure stops R02. Report028/admission manifest retain measured and missing evidence.
 
 Focused retry run4462215a1cc94d7f810a00546142bb5c started10:49:19Z, full672h warm plus
-28-day source scope. Separately prepared operator-only F06a–d/F08/F09c hooks and nine
+28-day source scope. Separately prepared operator-only F06aâ€“d/F08/F09c hooks and nine
 lightweight synthetic contract tests pass; no real fault execution claimed. Full
 regression for those additive hooks follows at a safe simulation checkpoint. F07
 synthetic controls are verified; real control-only forecast parity remains unclaimed.
@@ -130,7 +137,7 @@ screenshots inspected. Locks/contracts/lint/format pass. R04 run1e96c164d79f4408
 started2026-12-04T07:04:31Z with frozen48h/original/seed6005/full scope, projection
 1,209,885,675 twofold bytes below2GiB admission; preparation189360rows completed.
 R02 is still unstarted and requires the measured R04 resource/throughput gate.
-Synthetic M01–M04 sealed: three two-window alert interventions open, zero-change controls
+Synthetic M01â€“M04 sealed: three two-window alert interventions open, zero-change controls
 have zero episodes; unsupported evaluation breaks persistence and stays pending. Report028.
 
 Measured compression/page diagnosis,4734-row exact real parity and small monitoring
@@ -140,13 +147,13 @@ inactive beforeFeb2 05Z. Selected conditional policy in ADR029:2GiB small/7GiB l
 DB+WAL,20GiB aggregate,30/20GiB free. Monthly twofold DB projection6,471,416,140 bytes
 passes90% of7GiB; smaller whole-GiB envelopes fail. This is a conservative projection
 with768MiB monitoring allowance, not a completed month. R04 must provide the next measured
-integration gate. No large experiment admitted yet. M06.6–8 implementation/tests are
+integration gate. No large experiment admitted yet. M06.6â€“8 implementation/tests are
 in progress; no M06.9 completion claim, M06.10, external action or cleanup authority.
 
-## Overnight Checkpoint C authority and progress — 2026-12-04
+## Overnight Checkpoint C authority and progress â€” 2026-12-04
 
 Owner accepted B at72423163e0f2ee16cdff73add9cfb79b22030c26 and authorized bounded TD22
-refinement, M06.6–8, feasibility-gated frozen M06.9, tests and local commits. No M06.10,
+refinement, M06.6â€“8, feasibility-gated frozen M06.9, tests and local commits. No M06.10,
 external actions, new dependencies, scientific changes or cleanup campaign. Conditional
 storage ceilings8GiB/run,24GiB aggregate,30GiB free before large admission/20GiB during
 are maximums, not selected values. Original memory/concurrency remain mandatory.
@@ -160,11 +167,11 @@ numbers, ledgers and complete revisions. V1 is explicit read-only compatibility;
 Representative comparison and small real workload are in progress. No envelope change
 or larger experiment admitted yet. Monitoring/API/dashboard work follows independently.
 
-## Checkpoint B implementation authority — 2026-12-04
+## Checkpoint B implementation authority â€” 2026-12-04
 
-The owner formally accepted M06.1 and authorized autonomous M06.2–M06.5 implementation,
+The owner formally accepted M06.1 and authorized autonomous M06.2â€“M06.5 implementation,
 meaningful tests, the exact R01 smoke, bounded causal/recovery checks and four descriptive
-local milestone commits. M06.2–M06.5 are locally implemented and verified for owner acceptance.
+local milestone commits. M06.2â€“M06.5 are locally implemented and verified for owner acceptance.
 See report026 and the Phase06 storage-retention inventory. Checkpoint C is not authorized.
 Earlier A-only/pending statements below retain their historical context. Frozen contracts,
 thresholds, experiments and limits are unchanged. No C/drift/alerts/dashboard, monthly
@@ -173,7 +180,7 @@ control, full fault matrix, dependencies, fits, cleanup, push/merge or Phase07 a
 **Date:** 2026-12-04. **Status:** M06.1 documentation complete for owner acceptance.
 Only Checkpoint A is authorized; M06.2 and runtime work await explicit owner acceptance.
 Branch: development/phase-06, created from main c308c9ae96b6d624566b572e012d2fb8aaa4bc21.
-Phases 00–05 remain formally closed. Experimental training calls remain 55/55.
+Phases 00â€“05 remain formally closed. Experimental training calls remain 55/55.
 
 ## 1. Authority, contracts and exclusions
 
@@ -228,8 +235,8 @@ before that, not_active. Actual execution times are always separately reported.
 | S00 | Synthetic fixtures, explicit UTC keys around 2025-03-09 and 2025-11-02, cross-month/year and a second year's calendar | Small independent contract fixtures: zeros, nulls, invalids, boundaries, masks, support and identity | 6001 |
 | R01 | 2026-02-03T05:00:00Z / 2026-02-05T05:00:00Z (48h) | Full-2025 ML03/B05 all four horizons + U01 h1, all zones, no faults; measure before monthly run | 6002 |
 | R02 | 2026-02-01T05:00:00Z / 2026-03-01T05:00:00Z (28d) | Primary full-2025 ML03/B05 four horizons + U01 h1, all zones, no faults; daily/weekly monitoring and resource evidence | 6003 |
-| R03 | 2026-02-09T05:00:00Z / 2026-02-16T05:00:00Z (7d) | Identical-window no-fault control shared by F01–F09; same complete model scope as R02 | 6004 |
-| F01–F09 | Same A/B as R03 | One intervention family at a time; model scope identical to R03 | 6004, purpose-domain per family |
+| R03 | 2026-02-09T05:00:00Z / 2026-02-16T05:00:00Z (7d) | Identical-window no-fault control shared by F01â€“F09; same complete model scope as R02 | 6004 |
+| F01â€“F09 | Same A/B as R03 | One intervention family at a time; model scope identical to R03 | 6004, purpose-domain per family |
 | R04 | 2025-11-01T04:00:00Z / 2025-11-03T04:00:00Z (48h) | Original ML03/B05 four horizons + U01 h1, all zones; autumn ambiguity and availability gates; no January B reference | 6005 |
 
 No optional 31-day experiment is authorized. It needs a demonstrated additional purpose
@@ -241,7 +248,7 @@ No source acquisition, preprocessing, experimental fit or scientific benchmark r
 | Scenario | Frozen intervention and expected result |
 |---|---|
 | F01 duplicates | Select 10% by seed-v1; add one identical delivery at original arrival+60s. More deliveries, same applied source keys; predictions/scoring match R03 after normalized identities. |
-| F02 delays/reordering | Select 10%; delay by seed-v1 integer 3600…10800s. Deliver in arrival order, making source order differ. No early features; changed future snapshots allowed; overdue/late counters and matching remain correct. |
+| F02 delays/reordering | Select 10%; delay by seed-v1 integer 3600â€¦10800s. Deliver in arrival order, making source order differ. No early features; changed future snapshots allowed; overdue/late counters and matching remain correct. |
 | F03 outage | Drop all zones whose source_start is in [2026-02-11T05Z,2026-02-11T07Z). Complete transport gap, effective nulls, no invented zeros; missing outcomes finalize explicitly. |
 | F04 selected drops | Drop source rows for zones {1,161,263} in [2026-02-12T05Z,2026-02-13T05Z). Preserve geographical aggregate missingness; quantify sparse/geographical support. |
 | F05 invalid/conflict | At source_start=2026-02-10T12Z: zone161 original then count+1 conflicting delivery at end+60s; zone1 replace original by negative count; zone263 replace original by wrong availability/null mask; add envelope claiming zone264 at end+120s. No corrupted values enter history/outcomes; invalid-only originals remain missing unless separately valid. |
@@ -256,9 +263,9 @@ delay remains bounded in the durable schedule rather than requiring a large memo
 Faults never modify canonical files; variants are labelled scenario payloads. Invalid
 source IDs are controlled synthetic envelopes, not expansion of supported geography.
 
-Synthetic monitor perturbations M01–M04 use separate fixtures, not modified estimator
+Synthetic monitor perturbations M01â€“M04 use separate fixtures, not modified estimator
 outputs: two complete seven-day daily windows ending 2026-02-15T00Z and 2026-02-16T00Z
-(fixture key coverage February 8–16), each with >=1000 rows and >=144 relevant hours.
+(fixture key coverage February 8â€“16), each with >=1000 rows and >=144 relevant hours.
 M01 disjoint constant histograms produces JS=1; M02 errors move from constant 1 to 4
 pickups/hour (both MAE alert conditions); M03 empirical coverage moves 0.8 to 0.6 with
 complete triples; M04 removes support below 1000/144 and must report unknown, not healthy.
@@ -296,15 +303,15 @@ against these scenarios. Failed attempts are retained within budget or stop for 
 
 | Milestone | Scope, dependencies and deliverables | Acceptance and verification | Exclusions |
 |---|---|---|---|
-| M06.1 | Owner request; ADR024–028, simulation/monitoring specs, plan, API/app extensions, roadmap/log | Complete time/state/recovery/support/scenario/resource contracts; local links, consistency and whitespace pass; owner accepts A | Runtime, installations, experiments |
+| M06.1 | Owner request; ADR024â€“028, simulation/monitoring specs, plan, API/app extensions, roadmap/log | Complete time/state/recovery/support/scenario/resource contracts; local links, consistency and whitespace pass; owner accepts A | Runtime, installations, experiments |
 | M06.2 | After A acceptance; replay/configuration/clock | Same logical schedule across speeds/seeds/platforms; complete deterministic tie ordering; boundary/DST/drop/reordering fixtures; step/pause semantics | Brokers/live ingestion |
 | M06.3 | M06.2; SQLite/index/lock/history/dispositions/recovery | Real SQLite WAL/FULL/foreign-key/uniqueness tests; dispositions conserve counts; inclusive 2h/24h/7d boundaries; shared host exclusion and crash reconciliation | Multi-host/multi-writer/source revisions |
 | M06.4 | M06.3; scheduled frozen jobs/snapshots/predictions | Original-boundary reconstruction after later arrivals; no-fault retained parity, future perturbation/all-zone tests; atomic complete population and retries; no ML fallback | Fits/calibration/model changes |
 | M06.5 | M06.4; outcomes, rolling stats/support/finalization | Exact delayed matching, no early scoring, manual/batch agreement, seven-day deadline/revision/zero/undefined tests; full required gates | New ranking/independent generalization |
 | M06.6 | M06.5; frozen references/binning/monitor statistics | Reference cutoff/activation and February-maturing January targets; exact JS/constants/missing/strata/minimum/equality fixtures; negative detector results allowed | Adaptive tuning/causal claims |
-| M06.7 | M06.3–6; health/log/resource/alerts | Restart preserves alerts/revisions; pending/escalation/unknown/resolution/ack/suppression/recurrence tests; bounded logs/status responsiveness | External notifications/automatic model actions |
-| M06.8 | Stable M06.4–7 contracts; Operations API/view | Contract export/types/runtime validation, controls/origin/host/cursor bounds, stale polling, keyboard/narrow/browser checks; accepted views preserved | Frontend redesign/extra dashboard stack |
-| M06.9 | M06.2–8; execute R01 then feasibility-gated R02/R03/faults/R04 | Exact frozen matrix and all outcomes reported; restart equivalence/identity checks; resource estimates replaced by measurements; no silent reductions | New sources/31-day extension/threshold search |
+| M06.7 | M06.3â€“6; health/log/resource/alerts | Restart preserves alerts/revisions; pending/escalation/unknown/resolution/ack/suppression/recurrence tests; bounded logs/status responsiveness | External notifications/automatic model actions |
+| M06.8 | Stable M06.4â€“7 contracts; Operations API/view | Contract export/types/runtime validation, controls/origin/host/cursor bounds, stale polling, keyboard/narrow/browser checks; accepted views preserved | Frontend redesign/extra dashboard stack |
+| M06.9 | M06.2â€“8; execute R01 then feasibility-gated R02/R03/faults/R04 | Exact frozen matrix and all outcomes reported; restart equivalence/identity checks; resource estimates replaced by measurements; no silent reductions | New sources/31-day extension/threshold search |
 | M06.10 | M06.9 plus D approval; one independent review and targeted remediation, acceptance/retention report | No critical/high or supported-use blocking medium defects; meaningful checks and >=90% combined coverage; Windows/Ubuntu hosted evidence; owner acceptance | Repeated unrestricted audits/cleanup/release/Phase07 |
 
 Implementation milestones require meaningful network-free synthetic tests and real
@@ -330,7 +337,7 @@ Onboarding measured 8,028,864,184 logical workspace bytes, 87,203,397,632 free d
 M06.1 physical allocation or runtime measurements. Retained source environment/workspace
 roots remain protected. Historical Phase05 backend peak RSS901,111,808 bytes and four-
 horizon ML03/B05 warm p95=2.3311s are context only, not Phase06 throughput guarantees.
-Earlier estimated monthly DB0.6–1.8GiB and tens-of-minutes runtime remain unverified.
+Earlier estimated monthly DB0.6â€“1.8GiB and tens-of-minutes runtime remain unverified.
 
 At implementation checkpoints/phase closure inventory generated paths/sizes, retained
 hashes/manifests, regeneration commands and any exact cleanup candidates/net savings.
@@ -340,9 +347,9 @@ publications or logs to pass a budget. A documentation checkpoint needs no clean
 ## 7. Autonomous checkpoints and owner gates
 
 - A: M06.1 documentation and local commit only. Stop for owner acceptance.
-- B: M06.2–M06.5 after explicit A acceptance/authorization. Routine implementation,
+- B: M06.2â€“M06.5 after explicit A acceptance/authorization. Routine implementation,
   fixes and required checks proceed autonomously within frozen contracts.
-- C: M06.6–M06.9 after B acceptance/authorization. Implement monitoring/dashboard and
+- C: M06.6â€“M06.9 after B acceptance/authorization. Implement monitoring/dashboard and
   run only the frozen, feasibility-gated matrix; no additional sensitivity search.
 - D: M06.10 after C acceptance/authorization. One comprehensive independent review,
   targeted remediation/verification and formal acceptance; no repeated unrestricted audit.
@@ -365,7 +372,7 @@ log after execution. No new test/coverage, runtime/resource or experiment result
 M06.1 completion is not owner acceptance or permission to begin M06.2.
 
 
-### R02 renewed admission and bounded continuation — 2026-12-04
+### R02 renewed admission and bounded continuation â€” 2026-12-04
 
 Owner said continue. New preflight20:33:34Z min available7,584,174,080 bytes over2s,
 commit11,917,946,880/32,541,888,512; free68,092,588,032. Above desirable6GiB. No
@@ -386,3 +393,17 @@ plus full805306368 monitoring/469762048 WAL allowance and2x=7455274325 <90% cap7
 Frozen projection7276722508 retained; no ceiling change. Continue same run for3600s,
 remeasure actual daily/full-window overhead and storage, no concurrent heavy work. TD23
 environmental headroom is currently mitigated, not resolved by a short segment/software fix.
+
+
+### Owner-freed-memory retry outcome â€” 2026-12-05
+
+Same R02 advanced308â†’332/355 bounded origins (332/672 original), now paused February15
+01Z/phase0 after repeated available-memory guard. Remaining4 primary+19 auxiliary=23.
+Seven E9â€“15 windows are provisional; zero full-window finalizations. Initial300s segment
+added8 with minimum available4714647552; supervised continuation added16 before minimum
+3031994368 (<3GiB), native peak1655197696, spill0/cache7/8. No further heavy retry in
+this assignment under the recurrence rule; all13 revised control/fault cases unstarted.
+Resource recurrence148 open, parent147; TD23 unresolved. Full308 prefix/1328 publication
+hashes/332 protected files/55 ledger verify. Five new supervisor tests pass; fresh full537
+gate pending, unaffected prior532/327 and frontend evidence reused. M06.9/Checkpoint C
+remain partial, no M06.10. See [retry report032](../research/032-phase06-memory-retry-results.md).
