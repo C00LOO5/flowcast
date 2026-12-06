@@ -1,5 +1,23 @@
 # Phase 06 exposed operational experiments
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](036-phase06-independent-remediation-verification.md); [formal acceptance037](037-phase06-formal-acceptance.md).
+
+Earlier dated checkpoints below retain their historical scope.
+
 ## Latest status - revised protocol complete, owner review pending
 
 The revised protocol030 engineering criteria are satisfied: same R02 reached355/355

@@ -1,5 +1,32 @@
 # FlowCast development log
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+
+2026-12-06 preparation: clean97ad28e and remote mainc308c9a verified; remote phase06
+branch absent. New closure evidence root is exclusive. GitHub REST uses Git's existing
+credential broker in memory, without exposing/storing credentials or adding dependencies;
+the GitHub CLI is not installed. No local heavy verification is admitted with current
+available2733867008 bytes below3GiB. Hosted CI will cover the applicable withheld gates.
+Pre-integration protected332/B71/C318/review133/remediation154/focused44 and prefixes
+131/308/332 verify. Complete101-file integration inventory has no scientific-source/lock,
+large local evidence or credential-pattern inclusion. No experiment or cleanup is run.
+
+Earlier dated checkpoints below retain their historical scope.
+
 ## 2026-12-06 — Mandatory targeted remediation after independent verdict C
 
 Started clean at10a05e4 on development/phase-06, with main/origin c308c9a unchanged.

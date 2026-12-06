@@ -1,5 +1,27 @@
 # Phase 06 storage and retention — targeted remediation pending independent verification
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](../research/036-phase06-independent-remediation-verification.md); [formal acceptance037](../research/037-phase06-formal-acceptance.md).
+
+Cleanup has not begun. Inventory/deletion admission occurs only after successful technical
+integration. The exact disposable list, protected references, link/lock/ownership checks
+and actual removal/net-change results will be retained in phase06-closure-v1.
+
+Earlier dated checkpoints below retain their historical scope.
+
 ## Latest targeted-remediation inventory — 2026-12-06
 
 Revised M06.9 is complete under protocol030; original R02 remains parked355/672,
