@@ -4,7 +4,15 @@ import type { LedgerRow, RunCommand, RunCreate, RunDescriptor, ZoneRow } from '.
 import { ApiError } from '../api/client';
 import { LatestRequest } from '../state/load';
 import { modelColor, modelLabel } from '../state/presentation';
-import { eligibleAction, instant, label, number, polling, record } from '../state/operations';
+import {
+  chronologicalMae,
+  eligibleAction,
+  instant,
+  label,
+  number,
+  record,
+  StatusPoller,
+} from '../state/operations';
 import { format, shift } from '../state/time';
 import { Empty, Field, Section } from '../components/Shared';
 const TimeChart = lazy(() => import('../components/TimeChart'));
@@ -25,6 +33,7 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
     [run, setRun] = useState(''),
     [descriptor, setDescriptor] = useState<RunDescriptor>();
   const [error, setError] = useState(''),
+    [statusError, setStatusError] = useState(''),
     [busy, setBusy] = useState(false),
     [updated, setUpdated] = useState(''),
     [form, setForm] = useState(initial);
@@ -45,6 +54,9 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
   const commandRetry = useRef<{ key: string; id: string; revision: number } | undefined>(undefined),
     creationRetry = useRef<{ key: string; id: string } | undefined>(undefined);
   const mounted = useRef(true);
+  const statusPoller = useRef<StatusPoller<Awaited<ReturnType<typeof api.status>>> | undefined>(
+    undefined,
+  );
   const reloadList = async (signal?: AbortSignal) => {
     const response = await api.runs(signal);
     if (mounted.current) setList(response.data);
@@ -77,58 +89,34 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
     setEvents([]);
     setPoints([]);
     setNext(null);
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const poll = async () => {
-      if (!run || document.hidden) return;
-      const task = latest.current.start();
-      try {
-        const response = await api.status(run, task.signal);
-        if (
-          !task.current() ||
-          selected.current !== run ||
-          response.data.state_revision < revision.current
-        )
-          return;
+    setStatusError('');
+    if (!run) return;
+    const loop = new StatusPoller(
+      (signal) => api.status(run, signal),
+      (response) => {
+        if (selected.current !== run || response.data.state_revision < revision.current)
+          return false;
         revision.current = response.data.state_revision;
         setDescriptor(response.data);
         setUpdated(response.generated_at_utc);
-        setError('');
-        const delay = polling(response.data.state);
-        if (delay !== null) timer = setTimeout(() => void poll(), delay);
-      } catch (e) {
-        if (task.current()) {
-          setError((e as Error).message);
-        }
-      }
-    };
-    const visible = () => {
-      clearTimeout(timer);
-      latest.current.cancel();
-      if (!document.hidden) void poll();
-    };
+        setStatusError('');
+        return true;
+      },
+      (e) => setStatusError((e as Error).message),
+      () => !document.hidden,
+    );
+    statusPoller.current = loop;
+    const visible = () => loop.visibilityChanged();
     document.addEventListener('visibilitychange', visible);
-    void poll();
+    void loop.refresh();
     return () => {
-      clearTimeout(timer);
-      latest.current.cancel();
+      loop.dispose();
+      if (statusPoller.current === loop) statusPoller.current = undefined;
       details.current.cancel();
       document.removeEventListener('visibilitychange', visible);
     };
   }, [run]);
-  const refresh = async () => {
-    if (!run) return;
-    const task = latest.current.start();
-    const response = await api.status(run, task.signal);
-    if (
-      task.current() &&
-      selected.current === run &&
-      response.data.state_revision >= revision.current
-    ) {
-      revision.current = response.data.state_revision;
-      setDescriptor(response.data);
-      setUpdated(response.generated_at_utc);
-    }
-  };
+  const refresh = () => statusPoller.current?.refresh() ?? Promise.resolve();
   const perform = async (action: () => Promise<unknown>) => {
     setBusy(true);
     setError('');
@@ -296,16 +284,17 @@ export default function Operations({ zones }: { zones: ZoneRow[] }) {
       itemStyle: { color: modelColor(model) },
       lineStyle: { color: modelColor(model) },
       connectNulls: false,
-      data: scores
-        .filter((r) => record(r.payload.query).model === model)
-        .map((r) => [number(record(r.payload.query).end)! / 1000, number(r.payload.current)]),
+      data: chronologicalMae(scores, model).map((r) => [
+        number(record(r.payload.query).end)! / 1000,
+        number(r.payload.current),
+      ]),
     })),
   };
   return (
     <div className="operations-view">
-      {error && (
+      {(error || statusError) && (
         <div className="notice error" role="alert">
-          {error}
+          {error || statusError}
         </div>
       )}
       <Section eyebrow="OPERATIONS / SIMULATION" title="Durable local runs" />
