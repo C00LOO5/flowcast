@@ -1,4 +1,134 @@
-# Phase 06 storage and retention — targeted remediation pending independent verification
+# Phase 06 storage and retention — formal acceptance and controlled closure
+
+## Verified cleanup outcome — 2026-12-06
+
+Primary PR7/run47645254213 and merge b2ba1c4/run47645934624 passed all required hosted
+checks. Cleanup removed83 exact approved roots /326 pytest-cache files /1,171,132 logical
+bytes. All106 retained roots remain unchanged, all7443 retained link texts match and all
+post-cleanup scientific/operational/manifests/prefix/ledger checks pass. No Git, scientific,
+operational, sealed-evidence, dependency-environment or required-asset deletion; no reparse
+traversal. The exact pre-deletion inventory below remains an historical approval record.
+
+Fresh cleanup-window workspace19,135,985,607→19,135,323,805 bytes, Phase06
+10,945,947,202→10,945,285,400. Net decrease661,802 bytes differs from gross1,171,132 by
+509,330 bytes of added retained bookkeeping. Free disk60,597,518,336→60,598,280,192 bytes
+is observational; no physical-reclamation attribution. Later closing records/seal add
+further bytes. Exact retained/skipped reasons and removal evidence are in phase06-closure-v1.
+Final closure attestation follows the required record PR/main CI, then the write-once seal.
+
+
+## Controlled closure cleanup inventory — 2026-12-06, before deletion
+
+Primary PR7 merged regularly atb2ba1c484ab2eaa0f9111a5623efcb14cf14ba09. Exact PR run
+47645254213 and merged-main run47645934624 passed Windows/Ubuntu and required frontend,
+OpenAPI/runtime/lock/browser gates. Cleanup is admitted only after those actual results.
+Read-only inventory measured workspace19,132,045,150 logical bytes /110159 files and
+Phase06 aggregate10,942,034,986 bytes; free60,601,466,880. Inventory output itself and later
+proofs are excluded from that snapshot. Full metadata inventory took193.734s; not a model
+workload or memory profile. Native preflight remains below3GiB for heavy work; no local
+scientific/frontend/Chromium workload is started.
+
+The explicit owner disposal authority covers the following83 exact paths only:78 verified
+pytest metadata caches and5 empty spill/check namespaces, total1,171,132 logical bytes.
+Every cache contains only pytest README/tag/ignore/node-id/failure/step cache files.
+All are reproducible; none is a sealed member, a retained link target, operational database,
+scientific publication, environment, required application asset or Git internal. This is
+not a naming-pattern deletion rule. Exact file hashes/sizes and role checks are in
+`data/processed/phase06-closure-v1/cleanup-approved-paths.json`.
+
+106 other inventoried roots are retained: Git internals, reparse points, sealed references
+or uncertain browser/diagnostic evidence. The221 accepted manifest files were inspected
+for member references. Latest independent/remediation fixtures with links stay. No Git
+maintenance, accepted DB migration/vacuum or experiment continuation. Ownership/locks,
+containment, complete per-file hashes and protected identities must be rechecked immediately
+before deletion. Results below will distinguish actual removal from this approved projection.
+
+| Exact approved workspace-relative path | Pre-cleanup logical bytes | Purpose |
+|---|---:|---|
+| `data/tmp/phase06` | 0 | Empty temporary namespace |
+| `data/tmp/phase06-targeted-remediation-browser-spill` | 0 | Empty temporary namespace |
+| `data/tmp/phase06-targeted-remediation-checks` | 0 | Empty temporary namespace |
+| `data/tmp/phase06b-accepted-final-cache` | 43421 | Pytest metadata cache |
+| `data/tmp/phase06b-cli-final-cache` | 1764 | Pytest metadata cache |
+| `data/tmp/phase06b-final-combined-cache` | 43617 | Pytest metadata cache |
+| `data/tmp/phase06b-final-controls-cache` | 8753 | Pytest metadata cache |
+| `data/tmp/phase06b-final-exact-combined-cache` | 43617 | Pytest metadata cache |
+| `data/tmp/phase06b-final-scientific-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06b-final-state-targeted-cache` | 3011 | Pytest metadata cache |
+| `data/tmp/phase06b-final-targeted-cache` | 532 | Pytest metadata cache |
+| `data/tmp/phase06b-final-targeted-cache-02` | 8834 | Pytest metadata cache |
+| `data/tmp/phase06b-foundation-targeted-cache` | 6100 | Pytest metadata cache |
+| `data/tmp/phase06b-index-thread-after-cache` | 3126 | Pytest metadata cache |
+| `data/tmp/phase06b-index-thread-before-cache` | 772 | Pytest metadata cache |
+| `data/tmp/phase06b-instrumentation-cache` | 2821 | Pytest metadata cache |
+| `data/tmp/phase06b-m062-cache` | 3365 | Pytest metadata cache |
+| `data/tmp/phase06b-m062-combined-native-cache` | 40147 | Pytest metadata cache |
+| `data/tmp/phase06b-m062-science-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06b-m063-cache` | 1675 | Pytest metadata cache |
+| `data/tmp/phase06b-m064-cache` | 1635 | Pytest metadata cache |
+| `data/tmp/phase06b-m064-cache-02` | 1505 | Pytest metadata cache |
+| `data/tmp/phase06b-m065-cache` | 1449 | Pytest metadata cache |
+| `data/tmp/phase06b-m065-cache-02` | 1154 | Pytest metadata cache |
+| `data/tmp/phase06b-recovery-targeted-cache` | 2770 | Pytest metadata cache |
+| `data/tmp/phase06b-resource-restart-cache` | 629 | Pytest metadata cache |
+| `data/tmp/phase06b-review-targeted-cache` | 2933 | Pytest metadata cache |
+| `data/tmp/phase06b-runner-cache` | 2098 | Pytest metadata cache |
+| `data/tmp/phase06b-targeted-coverage-cache` | 6523 | Pytest metadata cache |
+| `data/tmp/phase06c-api-native-cache` | 1200 | Pytest metadata cache |
+| `data/tmp/phase06c-api-native-cache-02` | 963 | Pytest metadata cache |
+| `data/tmp/phase06c-api-shutdown-cache` | 1086 | Pytest metadata cache |
+| `data/tmp/phase06c-codec-cache` | 8753 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-cache-01` | 47514 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-envelope-final-cache` | 49746 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-final-cache` | 47954 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-policy-final-cache` | 49738 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-readmission-final-cache` | 49738 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-remediation-cache` | 48197 | Pytest metadata cache |
+| `data/tmp/phase06c-combined-resource-final-cache` | 48197 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-combined-after-inventory-cache` | 54058 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-combined-cache` | 52827 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-inventory-supervisor-cache` | 3406 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-inventory-targeted-cache` | 2051 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-operational-after-inventory-cache` | 19390 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-operational-cache` | 18159 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-scientific-after-inventory-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06c-completion-scientific-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06c-continuation-v2-combined-cache` | 49859 | Pytest metadata cache |
+| `data/tmp/phase06c-continuation-v2-correction-cache` | 2066 | Pytest metadata cache |
+| `data/tmp/phase06c-continuation-v2-correction-cache-02` | 1933 | Pytest metadata cache |
+| `data/tmp/phase06c-continuation-v2-scientific-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06c-deep-monitors-cache` | 4467 | Pytest metadata cache |
+| `data/tmp/phase06c-deep-monitors-cache-02` | 4076 | Pytest metadata cache |
+| `data/tmp/phase06c-focused-final-cache` | 5772 | Pytest metadata cache |
+| `data/tmp/phase06c-integrated-cache` | 11429 | Pytest metadata cache |
+| `data/tmp/phase06c-interventions-target-02-cache` | 1728 | Pytest metadata cache |
+| `data/tmp/phase06c-interventions-target-03-cache` | 1837 | Pytest metadata cache |
+| `data/tmp/phase06c-interventions-target-cache` | 1728 | Pytest metadata cache |
+| `data/tmp/phase06c-monitors-cache` | 4296 | Pytest metadata cache |
+| `data/tmp/phase06c-monitors-cache-02` | 4044 | Pytest metadata cache |
+| `data/tmp/phase06c-operational-envelope-final-cache` | 15078 | Pytest metadata cache |
+| `data/tmp/phase06c-operational-last-cache` | 13529 | Pytest metadata cache |
+| `data/tmp/phase06c-rcp-combined-cache` | 52236 | Pytest metadata cache |
+| `data/tmp/phase06c-rcp-scientific-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06c-readmission-target-02-cache` | 3783 | Pytest metadata cache |
+| `data/tmp/phase06c-readmission-target-cache` | 3783 | Pytest metadata cache |
+| `data/tmp/phase06c-recovery-cache` | 5880 | Pytest metadata cache |
+| `data/tmp/phase06c-reference-cache` | 4545 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-native-security-cache` | 644 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-operational-native-cache` | 17568 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-scope-cache` | 2191 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-scope-cache-02` | 3961 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-scope-final-cache` | 3961 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-scope-parking-cache` | 1010 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-constrained-spill` | 0 | Empty temporary namespace |
+| `data/tmp/phase06c-resource-remediation-02-cache` | 1337 | Pytest metadata cache |
+| `data/tmp/phase06c-resource-remediation-cache` | 1468 | Pytest metadata cache |
+| `data/tmp/phase06c-retry-supervisor-cache` | 1124 | Pytest metadata cache |
+| `data/tmp/phase06c-retry-supervisor-final-cache` | 1124 | Pytest metadata cache |
+| `data/tmp/phase06c-scientific-cache` | 29799 | Pytest metadata cache |
+| `data/tmp/phase06c-spill` | 0 | Empty temporary namespace |
+| `data/tmp/phase06c-storage-cache` | 854 | Pytest metadata cache |
+
 
 ## Current status — owner technical acceptance, integration pending
 

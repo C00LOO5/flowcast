@@ -1,20 +1,30 @@
 # FlowCast roadmap
 
-## Current status — owner technical acceptance, integration pending
+## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
-M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
-regular-merge integration, post-merge checks and retention verification remain mandatory
-before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
-840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
-cases passed engineering criteria. Original317 origins/full-prefix drain and original
-seven-day requirements remain deferred under protocol030. No experiment resumes here.
-TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
-remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
-Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
-The original rejection and remediation history remain. No Phase07 work is authorized.
+M06.1–M06.10 technical evidence. Primary [PR7](https://github.com/C00LOO5/flowcast/pull/7)
+merged regularly at `b2ba1c484ab2eaa0f9111a5623efcb14cf14ba09`. Exact PR run47645254213
+and merged-main run47645934624 passed both platforms and the required frontend, OpenAPI,
+lock and Linux browser gates. The 90% combined coverage gate is unchanged.
 
-[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+Controlled retention verification removed only 83 approved cache/empty paths,1,171,132
+logical bytes; 106 other roots, all Git internals and all accepted evidence stay.
+Protected332, B71, C318 with historical-source provenance, review133, remediation154,
+focused44, all13 case databases and R02 prefixes131/308/332 verify. Ledger remains55/55.
+Original R02 stays parked355/355 bounded and355/672 original,840285 predictions/1420 hashes
+at C16 phase3; E9 final, E10–E15 provisional. Original317 origins/full-prefix drain and
+original seven-day requirements remain deferred. No accepted experiment was resumed.
+TD22 is mitigated for this workload; TD23's underlying memory pressure remains unresolved.
+Separate-WAL power-loss and historical neutral-observation audit limitations remain.
+
+Final administrative closure is attested by the write-once
+`data/processed/phase06-closure-v1/completion-manifest.json` **only after** the small
+closure-record PR and its final-main CI pass. Exact closing PR/head/merge/run identities
+belong to that seal; this source record does not substitute for those checks. No Phase07
+work is authorized; await the owner's next decision after closure.
+
+[Independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
 
 Earlier dated checkpoints below retain their historical scope.
 
@@ -90,7 +100,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
-| 06 | Streaming simulation, monitoring, drift detection, and MLOps | Revised M06.9 execution complete: R02 parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases complete. Original requirements deferred under030. M06.10 review rejected pending H1/M1-M4 correction; targeted remediation authorized, focused verification pending. TD22 mitigated in accepted envelope; TD23 residual headroom debt. Phase06 not formally accepted. See [review034](research/034-phase06-independent-review.md), [remediation035](research/035-phase06-targeted-remediation.md), [plan](plans/phase-06.md). |
+| 06 | Streaming simulation, monitoring, drift detection, and MLOps | Owner accepts all technical milestones and independent verdict A; H1/M1-M4/L1 resolved. PR7 regular integration and merged-main CI passed; controlled retention/protected verification complete. Final administrative attestation follows closure-record PR/main CI in the write-once seal. Original R02 stays parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases passed, original long-duration requirements deferred. TD22 workload-mitigated; TD23 underlying environmental cause unresolved. See [independent acceptance036](research/036-phase06-independent-remediation-verification.md), [formal acceptance037](research/037-phase06-formal-acceptance.md), [plan](plans/phase-06.md). |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 

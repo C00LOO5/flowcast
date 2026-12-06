@@ -1,5 +1,14 @@
 # Phase 06 formal acceptance and administrative closure
 
+## Current record — product integration and retention verified
+
+Primary PR7 and merged-main CI passed; controlled cache cleanup and post-cleanup integrity
+are verified. The exact results below supersede the historical preparation checkpoint.
+Final administrative closure is attested only after the closure-record PR/final-main gates
+pass and the write-once completion manifest is created. All final identities are bound there.
+No Phase07 work is authorized.
+
+
 **Preparation date:** 2026-12-06. **Technical decision: accepted by owner.** M06.1–M06.9
 and M06.10 independent technical verification are accepted following verdict **A — Accept**.
 At this preparation checkpoint, hosted CI, regular-merge integration, post-merge checks
@@ -164,3 +173,103 @@ The new ignored `data/processed/phase06-closure-v1/` retains preparation/protect
 hosted summaries/logs, PR/merge identities, exact inventory, cleanup results and final state.
 Its completion manifest is created **only after** final integration and administrative
 verification, with exact member hashes and no overwrite. No Phase07 work is authorized.
+
+## Actual integration and retention verification — 2026-12-06
+
+Acceptance-preparation commit `ab9b6d9d7833d37ee32c92f23e70b2b9a39d1ce3` was normally
+pushed on development/phase-06. [PR7](https://github.com/C00LOO5/flowcast/pull/7) passed
+[run47645254213](https://github.com/C00LOO5/flowcast/actions/runs/47645254213) at that
+exact head, was marked ready, and merged with a regular commit
+`b2ba1c484ab2eaa0f9111a5623efcb14cf14ba09`. Its exact parents are accepted main
+`c308c9ae96b6d624566b572e012d2fb8aaa4bc21` and that tested PR head. No squash, rebase,
+force push or branch deletion occurred. Local main fast-forwarded to origin/main.
+[Post-merge run47645934624](https://github.com/C00LOO5/flowcast/actions/runs/47645934624)
+passed for that exact merge. Both local and remote development branches remain at ab9b6d9.
+
+| Hosted gate | PR Windows | PR Ubuntu | Merged-main Windows | Merged-main Ubuntu |
+|---|---:|---:|---:|---:|
+| Scientific tests |327 passed|327 passed|327 passed|327 passed|
+| Combined science/backend |562 passed|562 passed|562 passed|562 passed|
+| Combined coverage |92.05%|91.65%|92.05%|91.68%|
+| Frontend unit/runtime |33 passed|33 passed|33 passed|33 passed|
+| Chromium browser |Linux-only policy|12 passed|Linux-only policy|12 passed|
+
+Ruff, Python/frontend formatting, locked uv/npm synchronization, strict TypeScript,
+production build and actual OpenAPI export passed on both platforms. Logs and step-level
+conclusions are retained, not inferred from a green badge. The unchanged combined90% gate
+passed. Cross-lock40-version/12-direct-requirement/frontend consistency was also verified
+locally with exact lock hashes. No mandatory check was silently skipped; supported Linux
+browser execution is the existing CI policy. Ignored real scientific/operational artifacts
+were not uploaded to hosted CI: retained-bundle inference evidence is reused separately.
+No concrete CI failure or runtime correction was needed. Local heavy suites were not
+repeated merely for documentation changes. Known TestClient/bundle warnings remain debt.
+
+### Exact controlled cleanup
+
+The current inventory was measured after successful product/main integration. Its193.734s
+metadata walk inspected221 accepted manifest files and189 historical candidate roots.
+Only78 pytest metadata caches and5 empty spill/check namespaces were selected, with no
+sealed member, Git internal, reparse point or retained-link target. Exact paths/sizes/file
+hashes were durably recorded **before deletion** in commit
+`39df9c1cf77910a3f83633f0ff3e8750ff4a4f4e` and the
+[retention plan](../plans/phase-06-storage-retention.md). No broad name-pattern deletion.
+
+All83 approved roots are absent;326 cache files and1,171,132 logical bytes were removed.
+All106 skipped roots retain their logical bytes/file counts, with individual reasons.
+A held workspace host lock covered validation/removal; all ancestors/children rejected
+reparses/Git internals, per-file hashes and exclusive-open ownership were verified, and
+only files plus non-recursive empty-directory removals were used. No process was killed.
+7,443 retained link path/target-text records match before/after, with no traversal into
+external targets. Accepted scientific/operational data, sidecars, environments, builds,
+source, Git history/temporary garbage and resumable R02 remain protected.
+
+| Logical measurement | Before cleanup | After cleanup |
+|---|---:|---:|
+| Entire workspace bytes |19,135,985,607|19,135,323,805|
+| Workspace files |110161|109844|
+| Phase06 bytes |10,945,947,202|10,945,285,400|
+| Free disk sample |60,597,518,336|60,598,280,192|
+
+Gross removal1,171,132 minus509,330 bytes of new verification/bookkeeping evidence gives
+**net workspace decrease661,802 bytes** during that measurement window. Later closure
+records/CI/Git/manifest bytes are additions, counted separately by the final seal. These
+are logical sizes and free-space observations, **not an attributed physical-reclamation
+claim**. Large ambiguous/linked/Git-bearing fixtures were retained; this was no cleanup
+campaign and no scalability or memory fix.
+
+The first pre-cleanup helper stopped on the inventory document while it was uncommitted;
+no deletion occurred. The inventory was committed and verification repeated at a stable
+head. Normal Windows checkout representation differences are accepted only when the
+original raw/filtered Git bytes match the sealed identity and the working content matches
+the unchanged current blob; no blanket newline normalization or manifest rewrite.
+An initial PowerShell JSON parse rejected empty extension-map keys before any deletion;
+using its supported hashtable parsing corrected that helper. Original failed logs/source
+are retained. The successful run removed exactly the approved population. An initial UTF-8 source
+conversion in the documentation helper also stopped before any tracked edit; explicit
+UTF-8 correction restored exact heading matching, with the original helper retained.
+
+### Post-cleanup integrity and milestone disposition
+
+Fresh post-cleanup332 protected identities, all accepted operational members, historical
+manifests and original131/308/332 R02 prefixes verify; all13 revised case DBs are unchanged.
+Ledger remains55/55 at its accepted digest. Historical-source results at this checkpoint:
+
+- `phase06c-completion-v1/completion-evidence.json`: 318 members; 306 current exact, 7 authorized documentation versions and 5 unchanged-source checkout representations verified against original Git bytes.
+- `phase06-independent-review-v1/review-manifest.json`: 133 members; 133 current exact, 0 authorized documentation versions and 0 unchanged-source checkout representations verified against original Git bytes.
+- `phase06b-verification-v1/completion-evidence.json`: 71 members; 71 current exact, 0 authorized documentation versions and 0 unchanged-source checkout representations verified against original Git bytes.
+- `phase06-targeted-remediation-v1/remediation-manifest.json`: 154 members; 139 current exact, 9 authorized documentation versions and 6 unchanged-source checkout representations verified against original Git bytes.
+- `phase06-independent-remediation-verification-v1/verification-manifest.json`: 44 members; 44 current exact, 0 authorized documentation versions and 0 unchanged-source checkout representations verified against original Git bytes.
+
+Further authorized current documentation edits in this follow-up are reconciled against
+original Git identities in the closing source proof. No immutable evidence identity is
+weakened. Whole R02 remains efb261701d2e1579a096c9813bd596fa840d5e6133ac76054b59e618a04b4c10,
+parked355/672 at C16/phase3 with840285 predictions/1420 hashes. E9 final/E10–E15 provisional;
+original317 origins/full-prefix drain and original seven-day requirements stay deferred.
+
+All ten milestones have owner-accepted technical evidence and successful primary hosted,
+integration and retention verification. Their final administrative acceptance is recorded
+in the completion manifest **only after this follow-up documentation PR and final-main CI
+also pass**. The report's initial preparation checkpoint remains historical. This avoids
+claiming the not-yet-executed final documentation gates, and avoids a circular source-commit/
+manifest hash. The seal records the final PR/head/merge/run, clean synchronized main, all
+member hashes, actual final storage and no assignment-owned workers. No Phase07 work starts.
