@@ -1,8 +1,10 @@
 # FlowCast decision evaluation specification
 
 **Version:** phase07-evaluation-v1. **Date:** 2026-12-06.
-**Status:** M07.1 prospective specification. Runtime, pilots and experiments are not
-implemented or authorized. Final freeze requires later pilot evidence and owner approval.
+**Status:** M07.1 accepted; Checkpoint B implements contracts, evaluation and immutable
+publications under explicit owner authority. Report039 distinguishes actual bounded pilots,
+regression evidence and scope exceptions. Final Q1/sensitivity execution is not authorized;
+its freeze still requires owner approval. API/dashboard contracts remain planned.
 
 ## 1. Inputs, epochs and causality
 

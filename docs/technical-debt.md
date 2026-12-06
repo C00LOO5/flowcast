@@ -1,5 +1,25 @@
 # FlowCast technical debt
 
+## Phase 07 Checkpoint B scope exception - 2026-12-06
+
+TD-24 (material to Checkpoint B acceptance): a recovery bug repeated24 already-passed LP
+checks, reaching96 actual calls against the approved72-call limit. Exact/numerical results
+are retained and no scientific allocation was altered. Per-case caching and pre-call
+budget admission are implemented and tested; the historical overrun remains for explicit
+owner review, not erased by the correction. See [report039](research/039-phase07-checkpoint-b-verification.md).
+
+Two2s secondary MILP timeouts are retained. Owner authorized5s secondary-only and exactly
+one revised-limit retry of each affected case; both passed. Primary2s and other guards stay.
+An initial combined regression hit its300s segment guard with healthy available RAM; fixed
+bounded shards cover the same full population and combine coverage under the unchanged90%
+gate. TD23 environmental cause remains unresolved; these measurements are no permanent
+memory fix. No unrelated debt remediation, model work, R02 resume or cleanup.
+
+The sandbox regression delay was isolated to Windows asyncio event-loop creation before
+application code; the minimal probe succeeds natively in0.254s. Native backend shard237
+and scientific shard406 pass; combined643 tests/92.5268187145% coverage. Original300s
+interruptions and owned diagnostic termination records remain in the evidence directory.
+
 ## Phase 07 Checkpoint A - retained limitations and future gates
 
 2026-12-06: M07.1 introduces no runtime defect or corrective implementation. TD23 remains

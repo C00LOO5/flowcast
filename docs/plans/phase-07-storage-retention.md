@@ -1,5 +1,27 @@
 # Phase 07 storage, retention and resource plan
 
+## Checkpoint B retention - 2026-12-06
+
+Owner-authorized M07.2-M07.6 evidence is under data/processed/phase07b-verification-v1/.
+Preserve the prospective48 fixtures, all workload events, original2s timeouts, the one5s
+retry per affected case, source snapshots, per-case references/cache recovery basis,
+DST/development publications, regression logs and interrupted attempts. No cleanup or
+accepted operational-state write is authorized. The final execution freeze remains a
+proposal, with exact metrics/inventory/member identities in [report039](../research/039-phase07-checkpoint-b-verification.md).
+
+Primary MILPs remain2s; owner amends secondary only to5s. Retained1GiB/spill1GiB/aggregate3GiB,
+RAM/RSS/concurrency,300s segments,4h allowance and30/20GiB disk reserves stay unchanged.
+A measured fresh inventory comparison returned identical byte totals in0.6403823s using
+repeated Path metadata versus0.0790101s using cached DirEntry metadata. The decision guard
+now uses the accepted Phase06-style fresh scandir approach, without a stale-size cache,
+link following, cap increase or lower sampling protection. Diagnostic JSON retains exact
+roots/sizes. This is measured verification-overhead correction, not a memory-pressure fix.
+
+Actual LP calls reached96 against72 because the interrupted pilot's24 already-passed LPs
+were repeated on resume. Retain all events and scope exception for owner review. Recovered
+per-case cache binds exact forecast/scenario identities; the pre-call guard counts failed
+and interrupted starts as consumed budget. No further LP calls are admitted.
+
 **Date:** 2026-12-06. **Status:** M07.1 planning/evidence only. No deletion authorized.
 No runtime, solver experiment, pilot or later checkpoint has begun.
 
@@ -114,3 +136,12 @@ net savings, and obtain owner approval for that exact list. Recheck idle jobs, a
 workspace containment and links. Preserve accepted evidence and Git history; any Git
 temporary garbage is a separate approval item. Record actual removal/net bytes and final
 protected verification. No cleanup follows automatically from a passing gate or this plan.
+
+## Checkpoint B measured inventory - 2026-12-06
+
+Read-only inventory:19266014493 logical bytes,114297 regular files,7935 skipped
+links/junctions, no errors; free disk60452143104 bytes. Exact group/path accounting
+is retained in data/processed/phase07b-verification-v1/storage-inventory-final.json
+and [report039](../research/039-phase07-checkpoint-b-verification.md). This snapshot
+precedes final small reports/commits. No deletion candidates; estimated net savings
+and actual removal0 bytes. All historical evidence and dependency environments retained.

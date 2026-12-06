@@ -2,8 +2,11 @@
 
 **Version:** phase07-decision-v1. **Date:** 2026-12-06.
 **Status:** Owner-approved abstraction and constraints; M07.1 mathematical specification.
-All interfaces and algorithms below are planned, not implemented. Only Checkpoint A is
-authorized. The reduced execution matrix and final experimental freeze await owner approval.
+M07.1 is owner-accepted. Checkpoint B authorizes M07.2-M07.6 core implementation and
+bounded verification; the standalone engine is implemented. API/dashboard/final Q1 runs
+remain unauthorized. P04/P06 aliasing and the reduced matrix are approved in principle;
+the final execution freeze still requires owner approval. Report039 records measured gates
+and scope exceptions; mathematical proof remains separate from implementation evidence.
 
 ## 1. Scientific scope and information
 
@@ -196,9 +199,15 @@ Reference MILP operates in float64. Independent acceptance tolerances are:
 
 Reference strategy: solve primary MILP, then (at most one additional solve) minimize
 sum(a)/2 on its numerically represented primary face. Reference options are presolve=true,
-time_limit=2 seconds and mip_rel_gap=0; record resolved native defaults/versions and actual
+primary time_limit=2 seconds, secondary time_limit=5 seconds and mip_rel_gap=0; record resolved native defaults/versions and actual
 termination/gap. A zero requested MIP gap does not imply exact rational arithmetic.
 Do not pass undocumented thread settings as if they were supported public SciPy options.
+The owner explicitly amended the secondary-only limit from2 to5 seconds during Checkpoint B
+after two real secondary timeouts. All other resource limits remain unchanged. Each affected
+case received one revised-limit retry; both passed. The original failures are retained.
+The verified primary incumbent's actual adjustment also supplies a valid total upper bound
+for the secondary problem; no minimum-adjustment optimum can be worse than that feasible
+incumbent. No per-zone restriction, objective perturbation or tolerance change is introduced.
 Independently recompute exact F/A from integer x. A secondary candidate with worse exact
 F is **not** an equally optimal
 allocation; reject that hierarchy claim even if its float objective is within tolerance.

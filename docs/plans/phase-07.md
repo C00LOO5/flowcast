@@ -1,5 +1,26 @@
 # Phase 07: Simulated resource allocation and decision optimization
 
+## Checkpoint B authority and local implementation - 2026-12-06
+
+Owner accepts M07.1 and authorizes M07.2-M07.6, bounded synthetic/development verification
+and local commits only. P04/P06 aliasing and the reduced matrix are approved in principle;
+no final Q1 comparison,503h sensitivity matrix, API/dashboard or independent review is
+authorized. The owner later permits5s secondary MILPs only; primary remains2s and all
+other guards remain unchanged. See [implementation report039](../research/039-phase07-checkpoint-b-verification.md).
+
+Implemented immutable contracts/causal retained readers, exact scenarios/Hamilton baselines,
+lazy exact optimization, independent enumeration/MILP/LP, quantile policies, alias-aware
+complete-epoch evaluation, separate hindsight and lossless Parquet/JSON partition restart.
+Application work is a catalog-only adapter, not an API/runner integration. Scientific
+forecasting sources, accepted artifacts and dependency locks remain unchanged.
+
+M07.2/M07.3/M07.5 core contracts and policies are implemented and synthetically verified.
+M07.4/M07.6 implementation and bounded evidence are recorded in039. Checkpoint acceptance
+must separately acknowledge the recovery bug that repeated24 LP calls (96 actual against
+the72-call limit); no calls are erased/reclassified. A durable per-case LP cache and pre-call
+budget guard prevent recurrence. Final milestone/gate counts and remaining owner decisions
+belong to039 and its completion evidence, not the historical A-only text below.
+
 **Date:** 2026-12-06. **Authority:** Owner accepts the onboarding proposal with refinements
 and authorizes **Checkpoint A/M07.1 only**, development/phase-07 and descriptive local
 documentation commits. No runtime, solver experiment, pilot, later checkpoint, push or merge.

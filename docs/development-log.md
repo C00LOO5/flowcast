@@ -1,5 +1,33 @@
 # FlowCast development log
 
+## Phase 07 Checkpoint B implementation and verification - 2026-12-06
+
+Implemented M07.2-M07.6: causal retained-input adapters, frozen decision contracts,
+Hamilton baselines, exact marginal allocation, independent enumeration/MILP/LP,
+quantile policies, separate outcomes/hindsight, common-support metrics and immutable
+restartable publications. No training, API/dashboard or final Q1 experiment. See
+[Checkpoint B report](research/039-phase07-checkpoint-b-verification.md).
+
+Two distinct secondary MILPs timed out at2s. Owner authorized5s exclusively for
+secondaries; the two single retries passed in1.922611s and2.999351s. Primary stays2s;
+exact objectives/minimum adjustment and independent feasibility checks remain required.
+All original attempts remain. Recovery mistakenly repeated24 real LP calls:96 actual
+against72 approved. Fixed identity-bound cache/pre-call accounting, retained every call,
+and recorded TD24. Checkpoint B remains incomplete pending owner scope disposition.
+
+Fixed48 enumeration cases pass exactly; numerical solver tolerance does not establish
+exact equality for the deliberate tiny-positive case. Development168 complete epochs
+produce1176 physical decisions/309288 rows. ML03 proportional beats ML03 exact by
+10278 served proxies/2014.4 utility; no date, scenario or quantile tuning. DST has25
+scheduled/23 complete epochs, preserving ambiguous outcomes. Independent reconstruction
+checks7056 exact metric aggregates;29/32 alternative optima change realized utility.
+
+Current scientific406 and backend237 tests pass, combined643 and92.5268187145% against
+unchanged90% coverage gate. Sandbox asyncio initialization hangs independently of app
+code; native backend verification passes119.21s under unchanged300s/resource controls.
+Interrupted attempts and diagnostic evidence retained. No dependency changes, cleanup,
+push or merge. Final matrix/resource projection remains a proposal for Checkpoint C.
+
 ## 2026-12-06 - Phase07 M07.1 mathematical formulation and architecture
 
 Owner accepts onboarding with explicit refinements and authorizes Checkpoint A only:

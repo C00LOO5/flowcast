@@ -1,5 +1,15 @@
 # FlowCast roadmap
 
+## Phase 07 Checkpoint B - bounded core implementation
+
+2026-12-06: Owner accepts A and authorizes M07.2-M07.6 only. Exact decision engine,
+baseline/quantile policies, causal retained adapters, independent verification, evaluation
+and immutable publications are implemented; [report039](research/039-phase07-checkpoint-b-verification.md)
+records actual pilots/gates and the LP-call scope exception requiring owner review.
+Owner amends secondary MILPs to5s only, primary remains2s. No final Q1/503h research,
+API/dashboard, independent review, push/merge or cleanup. Ledger55/55; accepted scientific/
+operational state and safeguards preserved. Checkpoint C requires explicit owner approval.
+
 ## Phase 07 Checkpoint A - mathematical specification
 
 2026-12-06: Owner accepts onboarding with refinements and authorizes M07.1 documentation,

@@ -1,5 +1,28 @@
 # Phase 07 prospective decision protocol
 
+## Owner-accepted Checkpoint B execution supplement - 2026-12-06
+
+M07.1 is accepted; owner authorizes core M07.2-M07.6 and the fixed bounded pilots only.
+P04/P06 aliasing and reduced physical matrix are approved in principle. Final Q1 and503h
+sensitivity experiments remain unexecuted and require a separately approved final freeze.
+The original prospective definitions below retain their exact M07.1 identity in its sealed
+completion manifest; mutable implementation-status additions do not silently change a
+pilot's logical configuration. Execution source/dependency/amendment identities are separate.
+
+After two real secondary MILPs timed out at2s, owner explicitly permits5s **secondary only**.
+Primary and LP limits remain2s; other memory/concurrency/storage/300s/4h controls unchanged.
+Retry each affected case once under5s; do not treat timeout/incumbent as optimal or
+automatically raise the cap again. Both affected retries passed; original events remain.
+Reference secondary constraints may validly cap total adjustment by the already verified
+primary incumbent, without restricting any better secondary solution or any zone choices.
+
+Report039 records actual execution and the LP recovery overrun:96 actual LPs versus72
+allowed, including24 unintended repetitions. No prospective population or result is
+changed to conceal it. All calls remain counted; a per-case cache and budget admission
+check prevent further solves. Owner review of this scope exception is required before
+Checkpoint B acceptance. Reference/future workload projections include failed/repeated
+attempts separately; the original unique-case matrix is not an unlimited retry allowance.
+
 **Version:** phase07-protocol-draft-v1. **Date:** 2026-12-06.
 **Status:** M07.1 prospective specification, not an experiment freeze or execution record.
 Owner approved periods/scenarios; the exact-algorithm assessment leads to the proposed
