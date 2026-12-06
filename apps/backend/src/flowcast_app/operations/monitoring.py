@@ -110,18 +110,18 @@ def persist(
                 checksum,
             ],
         )
-    if not cohort.startswith("zone:"):
-        alerts.observe(
-            store,
-            key,
-            family,
-            cutoff,
-            content.get("level"),
-            str(row.lastrowid),
-            reference,
-            primary=primary and old is None,
-            observation_time=end,
-        )
+        if not cohort.startswith("zone:"):
+            alerts.observe(
+                store,
+                key,
+                family,
+                cutoff,
+                content.get("level"),
+                str(row.lastrowid),
+                reference,
+                primary=primary and old is None,
+                observation_time=end,
+            )
 
 
 class Monitor:

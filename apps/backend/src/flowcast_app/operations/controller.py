@@ -15,7 +15,7 @@ from flowcast_app.operations import alerts
 from flowcast_app.operations.control import control
 from flowcast_app.operations.events import HOUR, digest, encoded, instant, stamp
 from flowcast_app.operations.runner import Runner
-from flowcast_app.operations.state import LEGACY_SCHEMA, SCHEMA, Store
+from flowcast_app.operations.state import LEGACY_SCHEMA, SCHEMA, Store, transaction
 
 
 def reader(path):
@@ -324,6 +324,7 @@ class Controller:
                     return store.command(
                         body.command_id, body.expected_state_revision, body.action, speed=body.speed
                     )
+                store.command_target(body.expected_state_revision, body.action)
                 if self.worker and self.worker.is_alive():
                     raise AppError(409, "active_run_conflict", "A simulation worker is active.")
                 runner = Runner(self.services)
@@ -336,20 +337,39 @@ class Controller:
                     raise AppError(
                         503, "integrity_blocked", "Verified restore required before resume."
                     )
-                self.host.activate(run)
-                result = store.command(
-                    body.command_id, body.expected_state_revision, body.action, speed=body.speed
-                )
+                ready = threading.Event()
+                committed = False
+                worker = None
+
+                def execute_committed():
+                    ready.wait()
+                    if committed:
+                        self.execute(runner, path, body.speed, body.action == "step")
+
+                try:
+                    # Keep both changes rollbackable on rejection or worker-start failure.
+                    # The worker must not read/run until both local commits have succeeded.
+                    with self.host.lock, transaction(self.host.db), transaction(store.db):
+                        result = store.command(
+                            body.command_id,
+                            body.expected_state_revision,
+                            body.action,
+                            speed=body.speed,
+                        )
+                        self.host.activate(run)
+                        worker = threading.Thread(
+                            target=execute_committed, name="FlowCast simulation", daemon=False
+                        )
+                        worker.start()
+                    self.worker = worker
+                    self.active = run
+                    committed = True
+                finally:
+                    ready.set()
+                    if not committed and worker is not None and worker.is_alive():
+                        worker.join()
             finally:
                 store.close()
-            self.active = run
-            self.worker = threading.Thread(
-                target=self.execute,
-                args=(runner, path, body.speed, body.action == "step"),
-                name="FlowCast simulation",
-                daemon=False,
-            )
-            self.worker.start()
             return result
 
     def execute(self, runner, path, speed, step):

@@ -1,6 +1,7 @@
 """Durable engineering alert episodes; human acknowledgement is orthogonal."""
 
 import json
+from contextlib import nullcontext
 
 from flowcast_app.errors import AppError
 from flowcast_app.forecast import now
@@ -54,7 +55,8 @@ def observe(
     observation_time=None,
 ):
     """Unknown breaks pending streaks, never resolves. Revisions never advance persistence."""
-    with transaction(store.db):
+    # Monitoring owns the transaction when committing an evidence/observation pair.
+    with nullcontext() if store.db.in_transaction else transaction(store.db):
         c = store.db.execute("SELECT * FROM conditions WHERE key=?", [key]).fetchone()
         if not c:
             store.db.execute("INSERT INTO conditions VALUES(?,NULL,NULL,0,0,0)", [key])
@@ -149,8 +151,6 @@ def observe(
 def human(store, episode, command, revision, action, note, clock, expiry=None):
     if not 1 <= len(note) <= 500 or action not in ("acknowledge", "suppress"):
         raise ValueError("Bounded action/note required")
-    if action == "suppress" and (expiry is None or not clock < expiry <= clock + 7 * DAY):
-        raise ValueError("Suppression expiry must be within seven simulated days")
     body = digest("alert-command-v1", [episode, revision, action, note, expiry])
     with transaction(store.db):
         prior = store.db.execute("SELECT * FROM alert_commands WHERE id=?", [command]).fetchone()
@@ -158,6 +158,8 @@ def human(store, episode, command, revision, action, note, clock, expiry=None):
             if prior["hash"] != body:
                 raise AppError(409, "command_conflict", "Command identity reused.")
             return json.loads(prior["result"])
+        if action == "suppress" and (expiry is None or not clock < expiry <= clock + 7 * DAY):
+            raise ValueError("Suppression expiry must be within seven simulated days")
         row = store.db.execute("SELECT * FROM episodes WHERE id=?", [episode]).fetchone()
         if not row:
             raise AppError(404, "alert_not_found", "Unknown alert.")

@@ -125,7 +125,7 @@ class Workspace:
 
     @serialized_index
     def activate(self, run):
-        with transaction(self.db):
+        with nullcontext() if self.db.in_transaction else transaction(self.db):
             active = self.db.execute("SELECT run FROM active WHERE id=1").fetchone()[0]
             if active and active != run:
                 # Inspect without invoking restart recovery on a live competing worker.
@@ -343,31 +343,36 @@ class Store:
             "UPDATE state SET state=?,reason=?,revision=revision+1 WHERE id=1", [state, reason]
         )
 
+    def command_target(self, revision, action):
+        """Validate without mutation; command repeats this check under its write transaction."""
+        state = self.info()
+        if state["revision"] != revision:
+            raise AppError(409, "state_conflict", "Stale state revision.")
+        allowed = {
+            ("paused", "start"): "running",
+            ("paused", "resume"): "running",
+            ("paused", "step"): "running",
+            ("running", "pause"): "pausing",
+            ("running", "stop"): "stopping",
+            ("paused", "stop"): "stopping",
+        }
+        target = allowed.get((state["state"], action))
+        if not target:
+            raise AppError(409, "state_conflict", "Invalid state transition.")
+        return target
+
     def command(self, identity, revision, action, *, speed=None):
         body = digest(
             "command-v1",
             [revision, action] if speed is None else [revision, action, {"speed": speed}],
         )
-        with transaction(self.db):
+        with nullcontext() if self.db.in_transaction else transaction(self.db):
             old = self.db.execute("SELECT * FROM commands WHERE id=?", [identity]).fetchone()
             if old:
                 if old["hash"] != body:
                     raise AppError(409, "command_conflict", "Command identity reused.")
                 return json.loads(old["result"])
-            state = self.info()
-            if state["revision"] != revision:
-                raise AppError(409, "state_conflict", "Stale state revision.")
-            allowed = {
-                ("paused", "start"): "running",
-                ("paused", "resume"): "running",
-                ("paused", "step"): "running",
-                ("running", "pause"): "pausing",
-                ("running", "stop"): "stopping",
-                ("paused", "stop"): "stopping",
-            }
-            target = allowed.get((state["state"], action))
-            if not target:
-                raise AppError(409, "state_conflict", "Invalid state transition.")
+            target = self.command_target(revision, action)
             self.change(target, action)
             result = self.info()
             if speed is not None:
