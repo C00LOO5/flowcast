@@ -1,5 +1,46 @@
 # FlowCast development log
 
+## 2026-12-06 — Mandatory targeted remediation after independent verdict C
+
+Started clean at10a05e4 on development/phase-06, with main/origin c308c9a unchanged.
+The owner authorizes H1/M1–M4 and L1 correction, not a new experiment or broad review.
+Monitoring evidence and alert observation now share one transaction; command validation
+precedes ownership, ordinary launch failures roll back, and a gated worker waits for both
+local commits. ADR031 explicitly limits cross-database power-loss guarantees. Suppression
+retries resolve the committed identity before clock-dependent validation. One bounded
+frontend poller recovers503/manual reads; chart latest revisions are sorted by window end.
+
+Original backend reproductions show the faults before and corrected outcomes after.
+Genuine child exits cover pre-observation, post-application and post-commit boundaries.
+The focused source review caught an overly broad admission index lock and restored the
+creation lock; a new concurrent status-read regression passes. No scientific source,
+model, threshold, reference, protocol, schema, lock or resource envelope changed.
+
+Read-only historical assessment covers14 runs:1008 positive primary observations all
+have alert-history links, and independently calculated final streaks match. Known R02
+cooperative guards, F06 ingestion/publication boundaries and F08 desktop interruption
+are separately inspected. No concrete effect on retained claims was found; old neutral
+observations without episodes have incomplete per-observation audit linkage, disclosed.
+
+Real R02 browser verification finds zero backward segments/model,14 exact retained-value
+points/model, recovery after503, no external HTTP/mutation/page errors. Desktop1440×900
+and narrow390×844 screenshots were inspected at100% zoom. Initial missing browser-cache
+configuration and two test-locator failures were corrected without installing anything;
+failed logs remain. No experiment was resumed and no accepted database was changed.
+Final327 scientific/562 combined/175 operational tests and33 frontend/12 browser tests
+pass. Combined coverage92.05398823%, statements93.90600106%, branches86.04651163%;90%
+gate unchanged. Ruff/format/strictTS/build/OpenAPI/locks/links/whitespace pass. Protected332,
+B71, C318 role-aware and review133 identities verify; original131/308/332 prefixes exact;
+ledger55/55. Inventory10,863,659,308 Phase06 bytes/new275,584,388/free60,686,450,688 at
+snapshot; closing additions accounted separately. No deleted bytes. Report035/new seal
+bind final commit, closing native state and evidence.
+The final gate remains subsequent focused independent verification with owner approval;
+Phase06 is not formally accepted. No push, merge, hosted CI or cleanup.
+
+[Original review034](research/034-phase06-independent-review.md),
+[remediation035](research/035-phase06-targeted-remediation.md),
+[ADR031](decisions/031-monitoring-and-command-transaction-boundaries.md).
+
 ### R02 sustained continuation and guarded stop — 2026-12-04 evening
 
 Same run advanced20→131 origins; then available minimum2767056896 caused safe pause

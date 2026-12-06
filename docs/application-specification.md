@@ -1,5 +1,20 @@
 # FlowCast application specification
 
+## Current status - M06.10 targeted remediation, not formal acceptance
+
+The owner accepted the independent verdict C (reject pending material correction).
+H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
+accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
+355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
+E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
+317 origins/full-prefix drain and original seven-day requirements remain deferred.
+No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
+TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
+debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+
 ## Checkpoint C implementation — 2026-12-04
 
 The authorized fourth `/operations` view is implemented additively. Run creation is paused;
@@ -54,7 +69,17 @@ not resolve a condition; suppression needs reason and expiry and never hides evi
 Poll one bounded summary request at a time every 2 wall seconds while running, 10s
 while paused/stopped, stopping in a hidden/unmounted view and on terminal completed/failed
 states unless manually refreshed. Browser poll cadence is not simulated arrival latency.
+Transient status/network failures remain visible and retain one bounded poll at the last
+accepted2s/10s cadence (10s before any successful status). Manual refresh shares that
+request/timer owner and restores normal scheduling after success. No concurrent requests
+for the selected run or accumulating timers. Hidden/unmounted views cancel/invalidate
+in-flight work; visible recovery schedules fresh work after an aborted pending read settles.
+Terminal states stay stopped unless manually refreshed. Nontransient4xx/backpressure,
+including429, require explicit manual recovery rather than automatic retry.
 Abort obsolete requests and check generation/run/revision before applying responses.
+Rolling MAE selects the latest published revision per window identity, then orders each
+model series by monitoring window end. Preserve null gaps, support/finality and stable
+model labels/colors. API cursor/publication order is unchanged.
 Detail reads are explicit/paged, not every poll. Controls disable while pending, retain
 command IDs for retries and refresh after revision conflict without auto-reissuing actions.
 No automatic 429 retries, SSE or WebSockets. Small status reads bypass heavy inference

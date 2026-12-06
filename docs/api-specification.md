@@ -1,5 +1,20 @@
 # FlowCast API specification
 
+## Current status - M06.10 targeted remediation, not formal acceptance
+
+The owner accepted the independent verdict C (reject pending material correction).
+H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
+accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
+355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
+E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
+317 origins/full-prefix drain and original seven-day requirements remain deferred.
+No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
+TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
+debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+
 ## Checkpoint C additive operational implementation — 2026-12-04
 
 Implemented namespace `/api/v1/operations`, schema `phase06-operations-api-v1`, mode

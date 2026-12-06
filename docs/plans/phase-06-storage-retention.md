@@ -1,4 +1,50 @@
-# Phase06 storage and retention — B accepted / C partial
+# Phase 06 storage and retention — targeted remediation pending independent verification
+
+## Latest targeted-remediation inventory — 2026-12-06
+
+Revised M06.9 is complete under protocol030; original R02 remains parked355/672,
+E9 final/E10–E15 provisional. M06.10 mandatory targeted corrections are implemented and
+locally verified; Phase06 is not formally accepted. Earlier dated inventories below are
+historical, including their former resume instructions; this assignment must not resume R02.
+
+`data/processed/phase06-targeted-remediation-v1/retention-inventory.json` inventories
+all immediate `data/processed/phase06*`, `data/tmp/phase06*` and operational Phase06 roots,
+including independent-review and remediation names. Logical aggregate at snapshot:
+10,863,659,308 bytes; new assignment roots275,584,388 bytes; free disk60,686,450,688.
+No reparse traversal, allocation/recovered-space claim or removal. The snapshot output
+itself, later closing proofs and seal are excluded and accounted separately by the new
+manifest. Aggregate remains below the unchanged20GiB cap; no new experiment admission.
+
+### New retained roots at the snapshot
+
+| Path | Logical bytes | Files |
+|---|---:|---:|
+| `data/processed/phase06-targeted-remediation-v1` | 8544954 | 125 |
+| `data/tmp/phase06-targeted-remediation-browser-spill` | 0 | 0 |
+| `data/tmp/phase06-targeted-remediation-checks` | 0 | 0 |
+| `data/tmp/phase06-targeted-remediation-final-02-targeted` | 3211271 | 42 |
+| `data/tmp/phase06-targeted-remediation-final-20261206-02-combined` | 70240923 | 1424 |
+| `data/tmp/phase06-targeted-remediation-final-20261206-02-operational` | 55456743 | 229 |
+| `data/tmp/phase06-targeted-remediation-final-20261206-combined` | 70052003 | 1420 |
+| `data/tmp/phase06-targeted-remediation-final-20261206-operational` | 55268326 | 225 |
+| `data/tmp/phase06-targeted-remediation-final-20261206-scientific` | 12810168 | 1066 |
+
+The processed root retains original-mechanism before/after reproductions, tiny isolated
+SQLite fixtures, genuine crash regressions, historical monitoring assessment,14-point/model
+chart parity, four desktop/narrow screenshots, isolated production bundle, frontend and
+Python gate logs/coverage/native samples, negative attempts, protection/prefix proofs and
+source/evidence seal. No duplicate accepted database or full feature matrix was created.
+All new test roots are disposable regeneration candidates **retained**, not a deletion
+approval. Regenerate targeted fixtures with the recorded pytest commands and a new unique
+basetemp; run `run_checks.py`/browser helpers only with fresh exclusive output names.
+Do not overwrite old proofs or re-run historical simulations to reproduce this verification.
+All pre-existing candidates and Git objects remain; zero bytes were deleted/recovered.
+
+The original accepted DBs/logs/references and scientific publications remain exact. Existing
+20GiB aggregate,7.75GiB R02 DB+WAL,30/20GiB disk, log/evidence/RAM/concurrency limits remain.
+TD22 is accepted refinement/envelope; TD23 remains residual shared-memory sensitivity.
+See [remediation035](../research/035-phase06-targeted-remediation.md) and
+[ADR031](../decisions/031-monitoring-and-command-transaction-boundaries.md).
 
 ## Latest quiescent retention at308 origins — 2026-12-05
 

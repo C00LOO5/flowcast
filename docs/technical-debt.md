@@ -1,6 +1,21 @@
 # FlowCast technical debt
 
-## Latest TD23 disposition - bounded matrix completed, residual constraint retained
+
+## M06.10 mandatory review remediation gate - 2026-12-06
+
+The owner accepts verdict C, reject pending correction. H1 monitoring recovery (High),
+M1 stale-command ownership, M2 suppression retries, M3 polling and M4 chronology (Medium)
+are mandatory corrections, not deferred enhancements. Implementation and targeted tests
+are complete; fresh562 combined/175 operational tests pass at92.05398823% combined
+coverage. Real-artifact browser verification and33 unit/12 browser regressions pass.
+L1 stale summaries are corrected while historical records remain. Phase06 is not formally
+accepted; focused independent verification remains required. No scientific/model/reference,
+threshold, protocol, memory/storage limit or dependency changes. TD22 accepted refinement
+and TD23 residual environmental sensitivity remain as recorded below; neither is reopened.
+See [review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+## Retained TD23 disposition - 2026-12-05, residual constraint retained
 
 The prepared memory window and managed fresh workers completed the approved bounded
 primary and all13 revised cases without an observed unexpected resource guard. This

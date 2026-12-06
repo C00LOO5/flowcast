@@ -1,6 +1,20 @@
 # FlowCast operational monitoring specification
 
-## Current operational evidence and limitations
+## Current status - M06.10 targeted remediation, not formal acceptance
+
+The owner accepted the independent verdict C (reject pending material correction).
+H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
+accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
+355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
+E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
+317 origins/full-prefix drain and original seven-day requirements remain deferred.
+No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
+TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
+debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+## Historical partial checkpoint - 2026-12-05 (superseded)
 
 Protocol030's partial R02 now supplies six eligible E9–14 provisional seven-day windows;
 required complete E9 finalization at C16 has not occurred. Observed108 feature/36 prediction
@@ -365,3 +379,16 @@ Checkpoint C ready for owner review; M06.10 not started and requires owner autho
 
 This execution record changes no frozen contract, method, eligibility, threshold or
 resource policy. Exact actual results and limitations: [report033](research/033-phase06-revised-operational-protocol-results.md).
+
+
+## M06.10 targeted durability correction - 2026-12-06
+
+Each new monitoring evidence revision and its non-zone alert observation commit in the
+same run transaction. The alert observer joins the caller transaction, or owns its own
+when invoked independently. A rollback/process exit before commit exposes neither side;
+retry after a committed pair does not advance persistence again. Identities, schema,
+thresholds, primary/revision/finality rules and recurrence remain unchanged. Previously
+committed suppression IDs/hash equivalence are resolved before moving-clock validation;
+returning the original result never reactivates an expired live suppression. No historical
+DB repair is implied. [ADR031](decisions/031-monitoring-and-command-transaction-boundaries.md)
+and [report035](research/035-phase06-targeted-remediation.md) describe scope and evidence.

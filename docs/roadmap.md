@@ -1,5 +1,19 @@
 # FlowCast roadmap
 
+## Current gate: M06.10 targeted remediation — 2026-12-06
+
+Revised M06.9 execution is complete under protocol030. Original R02 remains parked at
+355/672 (355/355 bounded),840285 predictions/1420 hashes/C16 phase3; E9 is finalized,
+E10–E15 provisional. All13 revised cases completed; original317 origins/full-prefix drain
+and original seven-day requirements stay deferred. The independent verdict C rejects
+pending mandatory H1/M1–M4 corrections; owner-authorized targeted remediation and fresh
+gates pass before focused independent verification. Phase06 is not formally
+accepted. TD22's accepted lossless refinement/envelope remains; TD23 is residual shared
+headroom debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md),
+[remediation035](research/035-phase06-targeted-remediation.md) and
+[Phase06 plan](plans/phase-06.md). Earlier dated summaries below are historical.
+
 ## Overnight Checkpoint C implementation and conditional experiments — 2026-12-04
 
 Owner accepted B. TD22 lossless storage refinement, frozen monitoring/references, durable
@@ -58,7 +72,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
-| 06 | Streaming simulation, monitoring, drift detection, and MLOps | M06.1–M06.8 accepted. M06.9 partial: R04 complete, R02 safely paused at131/672 origins after a renewed available-memory guard (TD23); updated storage admission also blocked (TD22). Remaining real scenarios unstarted. Checkpoint C incomplete; M06.10 not begun. See [plan](plans/phase-06.md) and [experiments](research/028-phase06-operational-experiments.md). |
+| 06 | Streaming simulation, monitoring, drift detection, and MLOps | Revised M06.9 execution complete: R02 parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases complete. Original requirements deferred under030. M06.10 review rejected pending H1/M1-M4 correction; targeted remediation authorized, focused verification pending. TD22 mitigated in accepted envelope; TD23 residual headroom debt. Phase06 not formally accepted. See [review034](research/034-phase06-independent-review.md), [remediation035](research/035-phase06-targeted-remediation.md), [plan](plans/phase-06.md). |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 

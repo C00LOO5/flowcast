@@ -1,6 +1,22 @@
 # Phase 06: Streaming simulation, monitoring and MLOps
 
-## Latest actual checkpoint - revised M06.9 engineering complete
+## Latest gate - M06.10 targeted remediation
+
+Owner accepts independent verdict C, reject pending material correction. H1/M1-M4 and
+L1 are the bounded authorized corrections; no new experiment or unrestricted audit.
+Backend crash/command/suppression reproductions now satisfy their contracts. Frontend
+33 unit tests and12 browser regressions pass; final562 combined/175 operational tests
+pass, with92.05398823% combined coverage and the unchanged90% gate. Retained
+monitoring assessment covers14 runs/1008 positive primary observations: no missing
+alert links or final streak mismatches. Original scientific/experimental results remain
+retained unchanged. Phase06 is not formally accepted; focused independent verification
+must follow this remediation, with further owner approval. Ruff/format/strictTS/build,
+OpenAPI/runtime, locks/links/whitespace and protected332/B71/review133 checks pass;
+retention-document provenance and closing seal are recorded with finalC318 verification. See
+[review034](../research/034-phase06-independent-review.md),
+[report035](../research/035-phase06-targeted-remediation.md) and ADR031.
+
+## Historical revised M06.9 completion checkpoint - 2026-12-05
 
 The revised protocol030 engineering criteria are satisfied: same R02 reached355/355
 bounded origins and proper C16/E9 finalization; all13 separate control/fault cases completed

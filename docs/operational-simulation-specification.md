@@ -1,6 +1,20 @@
 # FlowCast operational simulation specification
 
-## Resource-constrained execution status — partial
+## Current status - M06.10 targeted remediation, not formal acceptance
+
+The owner accepted the independent verdict C (reject pending material correction).
+H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
+accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
+355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
+E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
+317 origins/full-prefix drain and original seven-day requirements remain deferred.
+No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
+TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
+debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+## Historical partial checkpoint - 2026-12-05 (superseded)
 
 Prospective protocol030/ADR030 is implemented; it does not change the frozen event,
 forecast, availability or deadline definitions below. Same R02 is paused February14 01Z/
@@ -492,3 +506,14 @@ Checkpoint C ready for owner review; M06.10 not started and requires owner autho
 
 This execution record changes no frozen contract, method, eligibility, threshold or
 resource policy. Exact actual results and limitations: [report033](research/033-phase06-revised-operational-protocol-results.md).
+
+
+## M06.10 targeted command-admission correction - 2026-12-06
+
+Validate new command revision/state before resource admission and repeat validation in
+the run write transaction. Short serialized index/run transactions roll back rejected
+commands, conflicting ownership and ordinary pre-commit failures. A gated worker executes
+only after both commits succeed; launch failure does not reserve a run. Admissions stay
+outside the short index-lock/write section. This does not add cross-database WAL power-loss
+atomicity; existing explicit recovery handles uncertain interrupted commits, never auto-starts.
+[ADR031](decisions/031-monitoring-and-command-transaction-boundaries.md) records the decision.
