@@ -1,5 +1,22 @@
 # FlowCast roadmap
 
+## Phase 07 Checkpoint A - mathematical specification
+
+2026-12-06: Owner accepts onboarding with refinements and authorizes M07.1 documentation,
+development/phase-07 and local documentation commits only. Phase06 is administratively
+closed by its verified261-member completion seal at main1fcde7b. The
+[Phase07 plan](plans/phase-07.md), [optimization specification](decision-optimization-specification.md),
+[evaluation specification](decision-evaluation-specification.md) and
+[prospective protocol038](research/038-phase07-prospective-decision-protocol.md) define
+independent hourly synthetic integer capacity, exact marginal optimization proof,
+complete-epoch comparisons and bounded later pilots. P04/P06 are mathematical aliases;
+the reduced reference-solver matrix awaits owner approval before final execution freeze.
+Only A is authorized; B=core/pilots, C=application/admitted research, D=independent review
+each require owner approval. No runtime, solver experiment, new training, R02 resume,
+cleanup, push or merge. Ledger55/55; TD23 and all existing guards remain unchanged.
+The single live remote retry failed DNS; local main/origin identities match expected.
+Later historical Phase06/Phase07 authorization statements below retain their dated scope.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
@@ -101,7 +118,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Owner accepts all technical milestones and independent verdict A; H1/M1-M4/L1 resolved. PR7 regular integration and merged-main CI passed; controlled retention/protected verification complete. Final administrative attestation follows closure-record PR/main CI in the write-once seal. Original R02 stays parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases passed, original long-duration requirements deferred. TD22 workload-mitigated; TD23 underlying environmental cause unresolved. See [independent acceptance036](research/036-phase06-independent-remediation-verification.md), [formal acceptance037](research/037-phase06-formal-acceptance.md), [plan](plans/phase-06.md). |
-| 07 | Simulated resource allocation and optimization | Directional |
+| 07 | Simulated resource allocation and optimization | M07.1 mathematical specification prepared under owner-authorized Checkpoint A; core implementation/pilots and later checkpoints await approval. See [plan](plans/phase-07.md). |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
 Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence.

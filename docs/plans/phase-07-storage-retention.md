@@ -1,0 +1,116 @@
+# Phase 07 storage, retention and resource plan
+
+**Date:** 2026-12-06. **Status:** M07.1 planning/evidence only. No deletion authorized.
+No runtime, solver experiment, pilot or later checkpoint has begun.
+
+## 1. Protected starting identities
+
+Starting clean main/local origin/main:1fcde7b3f70ad9dff40db1b39d60e884efcc00e8.
+The single remote retry failed DNS; local documentation work is authorized in that case.
+Closure seal SHA-256:452b1a80558bed6150fadad44acbed208274da2dd0f7049b8dbeee09eb860a56,
+261 exact members. Training ledger remains55/55 at
+293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+
+Exact protected lock/catalog identities:
+
+| Path | SHA-256 |
+|---|---|
+| uv.lock | 7a03a5d039077017e62da1d550ffe7fd0a21733acc063969a7174bfb29e71555 |
+| apps/backend/uv.lock | 90f309f525e0648bbcc4ed21f315a83c677fb7c958c938103d694187e3a77056 |
+| apps/frontend/package-lock.json | 6d25c7dd7b4b3aea794b6f7c838665c4426a7b590c2b734c95ffe95dbeb81f7c |
+| apps/backend/runtime-catalog.json | b3e68de594df97e0f11117e4546de4ac79910bb4279b654abd9ee2f760228608 |
+
+Pre-edit snapshot data/processed/phase07a-specification-v1/protected-before.json records
+651 files/9,978,415,366 bytes: current332 protected identities, closure members/manifest,
+accepted Phase06 operational files and taxi-zone-v1 regular files. It does not recursively
+follow links. Hash pass26.674s is identity verification, not computational pilot timing.
+Preserve canonical/raw/reference data, all frozen models/publications/evidence, exact locks,
+runtime catalog, geography, all operational databases/sidecars, parked R02 and Git history.
+
+Post-edit protected-after-02.json verifies646 current exact files and5 authorized tracked
+documentation revisions. Of the261 closure members,256 remain current-byte exact; the five
+updated API/application/log/roadmap/debt members retain their original sealed checkout bytes
+through the verified main1fcde7b Git blobs and explicit LF-to-CRLF checkout reconstruction.
+All five are versioned_source_at_commit, not immutable evidence files. Original sealed
+digests match exactly; no lock/artifact normalization or manifest rewrite is accepted.
+The first helper incorrectly required raw LF Git blobs to match sealed CRLF checkout bytes
+and rejected those five only. Failed protected-after-01.json is retained; focused source
+representation diagnosis and corrected27.197s pass are explicit. No data integrity failure
+was found. Closure manifest/ledger/locks/catalog/geography/operational files remain unchanged.
+
+## 2. M07.1 outputs and measured inventory
+
+Tracked outputs are documentation only: four new plan/specification/retention files,
+research038, ADR032-034, and additive API/application/roadmap/log/debt updates. No runtime
+module or dependency file is changed. Ignored verification evidence is confined to
+data/processed/phase07a-specification-v1/ and records protected before/after hashes,
+documentation checks and metadata storage inventory. Exact measured totals are appended
+after checks, not invented from Phase06's historical inventory.
+
+Measured metadata snapshot storage-inventory-01.json:19,138,129,630 logical workspace bytes,
+109,950 regular files,7,443 skipped links,0 traversal errors,20.918s. Free disk sample
+60,595,281,920 bytes. Principal groups (bytes, included within workspace total):
+
+| Root | Logical bytes |
+|---|---:|
+| data/raw | 1,020,725,312 |
+| data/reference | 4,901,331 |
+| data/processed | 2,721,738,839 |
+| data/operations | 8,273,146,650 |
+| data/tmp | 3,952,475,001 |
+| .venv | 683,082,759 |
+| apps (including ignored dependencies/builds) | 737,086,788 |
+| .git | 1,664,887,852 |
+
+These are logical regular-file sizes without following links, not physical allocation or
+available-RAM measurements. The inventory excludes its own subsequent output and later
+documentation/commit evidence; retain the timestamped snapshot rather than implying an
+unchanging final workspace byte total. Git metadata is inventoried only, never cleaned.
+
+No cleanup candidate is proposed at this checkpoint. Exact deletion list: **empty**;
+estimated net savings0 bytes, actual removed0 bytes. Existing ambiguous/synthetic/linked
+outputs and all Git internals remain untouched. New verification evidence is retained.
+
+## 3. Future storage admission and outputs
+
+Proposed future destinations: data/processed/phase07-<run>/ for immutable configuration,
+allocation/status/support/metrics/reference verification and manifest-last publication;
+data/tmp/phase07/<operation-id>/ for bounded temporary work. Server chooses paths; users
+cannot upload/select arbitrary filesystem destinations through the API. No new mutable
+decision database, repeated dense matrices or copied forecast publications.
+
+Retained results1GiB, active spill1GiB, aggregate additional Phase07 storage3GiB including
+tests, pilots, failures, logs and intermediate evidence. Existing90% admission and twofold
+remaining-work projection apply; require30GiB free before large admission/20GiB during.
+Current disk must be remeasured at actual admission; M07.1's sample is not later admission.
+Shared RAM/concurrency guards remain unchanged, including3GiB available minimum and
+existing RSS thresholds. TD23 remains unresolved environmental pressure.
+
+The [prospective protocol](../research/038-phase07-prospective-decision-protocol.md) estimates
+9,304,940 physical allocation rows and18,340 exact research calls, plus fixed pilots and
+reference verification. Compressed100-500MiB is an unmeasured estimate; pilot measurements
+must project full result/support/failure evidence before scale. Aliases P04/P06 reference
+one stored physical allocation. Initial300s worker segments bound work between checks.
+
+## 4. Retention and regeneration contract
+
+Keep accepted next-phase publication, input/reference/model identities, scenario/protocol
+freeze, exact source/version/lock records, allocations, support/exclusions, primary/per-zone
+summaries, all reference comparisons, failure/resource evidence and pilot acceptance.
+Future CLI command syntax is not implemented; freeze actual reproduction commands in
+M07.6/M07.9 before claiming regeneration. Reproduction requires owner-local accepted
+artifacts, the exact locked environment and fresh destinations. No training/recalibration
+or raw-data reconstruction is a regeneration step.
+
+M07.1 checks can be repeated from the retained check-documentation.py with the existing
+.venv/Scripts/python.exe -B, choosing a fresh --output path; hashes/inventory use the
+retained inventory script and fresh destination. The protected baseline snapshot is
+historical, not regenerated by overwriting its original bytes. Commands are verification,
+not future experiment authority. The development log records actual executed commands.
+
+At later phase boundaries measure repository/ignored directories without following links,
+list exact proposed deletions/bytes and retained provenance/regeneration commands, estimate
+net savings, and obtain owner approval for that exact list. Recheck idle jobs, absolute
+workspace containment and links. Preserve accepted evidence and Git history; any Git
+temporary garbage is a separate approval item. Record actual removal/net bytes and final
+protected verification. No cleanup follows automatically from a passing gate or this plan.

@@ -1,5 +1,26 @@
 # FlowCast technical debt
 
+## Phase 07 Checkpoint A - retained limitations and future gates
+
+2026-12-06: M07.1 introduces no runtime defect or corrective implementation. TD23 remains
+unresolved environmental available-memory pressure: preserve3GiB available minimum,
+existing RSS/concurrency guards and measured later admission. TD22's accepted-workload
+mitigation is not unlimited storage feasibility. No accepted debt is silently closed or
+unrelated phase reopened. No training, recalibration, operational continuation or cleanup.
+
+The [decision specification](decision-optimization-specification.md) proves specialized
+exactness for the approved problem; implementation correctness/rational-arithmetic cost,
+reference numerical near-ties and real-resource feasibility remain future verification
+gates, not invented measured defects. P04/P06 aliasing and reduced physical execution
+matrix need owner approval before final research freeze. SciPy1.18.1 access is explicitly
+documented in the existing locked environment; standalone distribution/direct dependency
+maintenance is excluded. No lock change or hidden new install is authorized.
+
+The single remote-main retry failed DNS. Local expected main/origin identity was verified;
+this blocks no authorized documentation, but live remote identity must be checked before
+any separately authorized push/merge. See [plan](plans/phase-07.md) and
+[retention record](plans/phase-07-storage-retention.md). Historical debt/status entries follow.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and

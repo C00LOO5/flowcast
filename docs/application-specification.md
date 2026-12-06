@@ -1,5 +1,50 @@
 # FlowCast application specification
 
+## Phase 07 Checkpoint A - planned fifth view
+
+**2026-12-06:** Owner-approved scope; M07.1 design only. No frontend or API implemented.
+Add **Decision Allocation — Simulation** at proposed `/decisions` only after Checkpoint C
+approval. Preserve Explore, Forecast and Replay, Evidence and Provenance, and Operations —
+Simulation. Reuse typography/CSS variables, local MapLibre/ECharts/font assets, accessible
+tables, keyboard patterns, strict runtime validation and stale-request protection.
+
+Persistent explanation: **SYNTHETIC CAPACITY ALLOCATION**. One unit can serve at most one
+historical pickup proxy in its assigned hour. Capacity is not a taxi, driver, measured fleet
+or vehicle-hour. Hourly capacity renews from a fixed historical reference. There is no
+vehicle movement or inter-hour state. Results do not establish real trips, actual unmet
+demand, waiting-time, revenue or causal benefits. No vehicle icons or movement routes.
+
+Controls: select a completed experiment or explicitly submit a single historical origin,
+forecast version/source, supported D00-D07 scenario and policy. Show target interval,
+logical issuance, actual computation and provenance. Loading/navigating/selecting metadata
+never starts an experiment or inference. Quantile policy selection explains U01 q50/q90
+and the q10 sensitivity, uncalibrated marginal semantics and complete-triple availability.
+
+Panels: reference/recommended capacity and zone differences; map with accessible linked
+table; planning F and actual adjustment/cost; feasibility, exact-algorithm versus reference
+solver statuses and runtime; common-support policy comparison and retrospective served/
+unserved/unused proxies. Future outcomes are absent from compute input/results and shown
+only through separate completed evaluation retrieval. Missing is distinct from observed
+zero; empty/failed/resource-stopped and pending outcome states stay explicit. P04/P06 share
+one physical result and are labelled aliases, not separate empirical algorithm wins.
+
+Never sum marginal quantile intervals into calibrated citywide uncertainty. No demographic
+fairness inference from maps. Preserve Newark/accepted polygons and attribution; no external
+tiles/fonts/routing/map service. Geographical shapes communicate allocation, not road access.
+Display denominators and undefined zero-request/zero-capacity metrics with reasons.
+
+Reuse bounded single active request/queue behavior, explicit submission and generation checks.
+Cancel/discard stale UI responses without claiming native cancellation. Handle409/429/503
+with actionable bounded state; do not retry compute or launch research automatically.
+No training, delete/reset, operational replay continuation or long-experiment controls.
+Desktop/narrow layouts, keyboard/focus, legends/table alternatives, errors, alias accounting,
+offline assets and existing four-view regressions are mandatory later browser/unit checks.
+
+The [decision specification](decision-optimization-specification.md),
+[evaluation contract](decision-evaluation-specification.md), [API](api-specification.md)
+and [plan](plans/phase-07.md) own semantics, bounds and later acceptance. Runtime feasibility
+and product behavior remain unmeasured until authorized implementation/pilots.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and

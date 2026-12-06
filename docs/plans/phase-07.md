@@ -1,0 +1,119 @@
+# Phase 07: Simulated resource allocation and decision optimization
+
+**Date:** 2026-12-06. **Authority:** Owner accepts the onboarding proposal with refinements
+and authorizes **Checkpoint A/M07.1 only**, development/phase-07 and descriptive local
+documentation commits. No runtime, solver experiment, pilot, later checkpoint, push or merge.
+Phases00-06 remain accepted and administratively closed; historical reports are preserved.
+
+## 1. Starting evidence and objective
+
+Started clean on main at1fcde7b3f70ad9dff40db1b39d60e884efcc00e8; local origin/main matches.
+The one owner-requested live remote retry failed DNS resolution (git ls-remote origin
+refs/heads/main). Local documentation is explicitly permitted; remote identity must be
+verified before any later authorized push/merge. No existing Phase07 branch was overwritten.
+
+Closure manifest data/processed/phase06-closure-v1/completion-manifest.json has SHA-256
+452b1a80558bed6150fadad44acbed208274da2dd0f7049b8dbeee09eb860a56; all261 members verified.
+Ledger remains55/55 at293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+Pre-edit snapshot covers651 identities/9,978,415,366 bytes, including332 protected entries,
+closure members, all regular files under accepted Phase06 operations and taxi-zone geography.
+Hashing that snapshot took26.674s; this is integrity I/O, not an optimization benchmark.
+Local verification evidence lives in ignored data/processed/phase07a-specification-v1/.
+
+Investigate how forecast source, allocation algorithm and marginal-quantile planning affect
+service-proxy coverage and net simulated utility under fixed synthetic constraints. Capacity
+is renewed hourly, one unit serves at most one recorded-pickup proxy, and no physical fleet
+or causal improvement is claimed. Preserve accepted target/masks/model/provenance semantics.
+
+## 2. Normative specification and mathematical outcome
+
+The [optimization specification](../decision-optimization-specification.md) defines integer
+capacity x, served proxy s and deviation auxiliary a; exact synthetic scenario arithmetic;
+the objective sum(s)-lambda*sum(a)/2; conservation and adjustment bounds; and recomputed A(x).
+The ordered marginal recipient/donor algorithm is proven globally optimal for this specific
+concave separable problem, with minimum adjustment and deterministic zone-ID tie streams.
+Proof and arithmetic examples are specification work, not executed solver evidence.
+
+The [evaluation specification](../decision-evaluation-specification.md) defines causal
+contracts, outcome separation, aliases, complete-epoch support, exact metrics and immutable
+publications. The [prospective protocol](../research/038-phase07-prospective-decision-protocol.md)
+fixes periods, scenarios and proposed reduced verification matrix. The
+[retention plan](phase-07-storage-retention.md) owns storage limits/inventory/evidence.
+ADRs [032](../decisions/032-decision-semantics-and-scope.md),
+[033](../decisions/033-decision-methodology-and-evaluation.md) and
+[034](../decisions/034-decision-execution-and-application-integration.md) record decisions.
+
+## 3. Architecture and reusable boundaries
+
+Planned src/flowcast/decision/{contracts,settings,policies,optimization,simulation,evaluation,
+artifacts}.py contains domain logic, no FastAPI coupling. Application adapters remain in
+flowcast_app. Reuse accepted retained artifact readers, Registry.fitted/get, Observations,
+and ml_inference inference_features/predict/predict_quantiles for explicitly submitted
+inference; no feature duplication, refitting or accepted source-identity edits.
+
+Forecast adapters strip outcome columns from retained evaluation rows. Policy execution
+receives only valid forecast/scenario/reference metadata. Outcomes join after immutable
+allocation and logical target completion. H01 is separately noncausal. No new mutable
+database; Parquet/JSON, manifest-last publication and bounded partition restart suffice.
+
+Accepted taxi-zones-v1 has263 features including Newark,240 Polygon/23 MultiPolygon,
+source EPSG2263 and derived CRS84 geometry. Use it for offline display only. No graph,
+adjacency, invented road link, real travel time or relocation inference is required.
+
+Application integrates a bounded explicit single-epoch service and read-only result/
+provenance retrieval, sharing existing workspace ownership/heavy admission. No Phase06
+runner/DB integration. Planned fifth view is Decision Allocation — Simulation; preserve
+the four accepted views, map/chart/font assets and accessible/offline behavior. Exact planned
+contracts are in the [API](../api-specification.md) and [application](../application-specification.md)
+specifications. Those interfaces are not yet implemented.
+
+## 4. Ten milestones and acceptance
+
+Every implementation milestone later requires meaningful synthetic network-free tests,
+applicable real DuckDB execution, full scientific/backend suite and Ruff lint/format under
+existing Windows/Ubuntu conventions and unchanged90% combined coverage gate. Frontend/API
+milestones retain OpenAPI export, strict typing, unit/build/format and Linux browser checks.
+Use .venv executables and unique ignored data/tmp/ pytest basetemps. M07.1 is prose-only:
+documentation/equation/link/whitespace checks replace unnecessary expensive regression.
+
+| Milestone | Scope and dependencies | Deliverables and acceptance | Required verification/resources | Exclusions |
+|---|---|---|---|---|
+| M07.1 | Owner-approved formulation and architecture | Precise equations/scenarios, exactness proof, canonical/numerical contracts, protocol/pilots, architecture, three ADRs and remaining owner decisions | Documentation links/consistency/whitespace, protected identities; no solver | Runtime/pilot execution |
+| M07.2 | Simulation contracts and causal adapters; depends M07.1 approval | Immutable all-zone forecast/scenario/decision contracts, saved statistics, separate outcomes, identity validation | Future/outcome-mask mutation, wrong versions/horizons, missing/zero/DST and actual bounded reads; resource preflight | Vehicle dynamics, fitting |
+| M07.3 | Baseline policies; depends M07.2 | P01-P03 and stable registry/alias semantics; shared constraints/costs | Exact Hamilton, constrained transfers, ties, zero volume/capacity and conservation; bounded fixtures | Weak unconstrained policies |
+| M07.4 | Optimization and independent reference; depends M07.2-3 | Canonical exact algorithm, lazy reference MILP/LP, numerical/status contracts and pilot evidence | Exhaustive enumeration, proof-boundary fixtures, tiny differences, secondary optima, false-success/timeouts,24h resources and repeats | New solvers or epsilon perturbations |
+| M07.5 | Marginal-quantile planning; depends M07.4 | P07/P08/S01, complete U01 metadata and explicit limitations | Triple/crossing/missingness, same constraints, no joint assumptions | Training/calibration/stochastic spatial model |
+| M07.6 | Evaluation/publications; depends M07.3-5 | Fixed schedules, complete supports, precise sums/nulls, H01, immutable partition restart and final-freeze proposal | Independent metrics, masks, alias accounting, provenance/readback/interruption; full projected storage | Outcome-tuned matrix or premature final runs |
+| M07.7 | API; depends M07.6 and Checkpoint C | Additive bounded explicit compute and result/provenance reads, shared ownership/admission, strict contracts/errors | API/OpenAPI/runtime schemas, conflict/busy cases, no auto experiment, responsive health | Phase06 runner/DB changes |
+| M07.8 | Fifth dashboard; depends M07.7 | Decision Allocation - Simulation, synthetic explanations, accessible maps/tables, comparisons/provenance | Unit/types/build/browser, keyboard/narrow/offline/stale responses; one active compute | Redesign or physical dispatch visuals |
+| M07.9 | Comparative research; depends M07.6, successful pilots and owner-approved final freeze | Primary/sensitivity/H01 evidence, negative results, paired analysis and measured resources | Sequential admitted runs, fixed reference cases and independently reconstructed summaries;4h/3GiB-storage envelope | Additional fits/data, adaptive scenarios |
+| M07.10 | Independent verification/formal acceptance; depends M07.2-9 | One independent review, mandatory corrections, focused verification, final evidence/retention inventory and owner disposition | Full unchanged gates and proportionate real-world verification; exact retained evidence | Automatic cleanup, push/merge/release |
+
+## 5. Autonomous checkpoints and admission
+
+A=M07.1 only is authorized now. B=M07.2-6 core/pilots, C=M07.7-9 product/admitted research,
+D=M07.10 independent review/acceptance each require explicit owner approval. Within an
+approved checkpoint proceed through routine implementation, fixes and required gates
+without repeated handoffs. Escalate material methodology/architecture changes, dependency
+conflicts or resource infeasibility. No self-authorization from a passing pilot or this plan.
+
+Preserve3GiB available-memory minimum, existing RSS admission/running guards, one heavy
+operation, sequential CPU, initial300s segments,2s reference solves,4h research allowance,
+1GiB retained results/1GiB spill/3GiB aggregate additional storage, existing twofold storage
+projection/90% admission and30GiB large-admission/20GiB running free-disk reserve. TD23
+remains environmental debt, not a software fix; no unrelated process/settings changes.
+
+## 6. M07.1 disposition and owner decisions
+
+M07.1 deliverables establish exactness mathematically, not experimentally. Canonical exact
+arithmetic and fixed reference cases need later implementation/verification. Explicit
+remaining decisions: owner acceptance of M07.1 and authorization of Checkpoint B;
+approval of P04/P06 physical aliasing and reduced matrix before final experiments;
+successful pilots followed by approval of final execution freeze. Reference numerical
+equivalence does not establish exact tie identity. No new dependency/lock change is needed
+for the supported existing locked environment; standalone distribution remains excluded.
+
+No implementation, solver execution, experiment, training, recalibration, R02 resume,
+cleanup or external write occurred. Exact local commits and completed documentation
+checks are reported in the development log and ignored verification evidence. Stop after
+this checkpoint. Push/merge remain separately unauthorized, and remote identity unverified.

@@ -1,5 +1,71 @@
 # FlowCast development log
 
+## 2026-12-06 - Phase07 M07.1 mathematical formulation and architecture
+
+Owner accepts onboarding with explicit refinements and authorizes Checkpoint A only:
+development/phase-07, documentation/ADRs and natural local documentation commits.
+Started clean main/local origin1fcde7b3f70ad9dff40db1b39d60e884efcc00e8. Single live
+git ls-remote origin refs/heads/main retry failed DNS; owner permits local-only work.
+Initial sandbox branch creation could not write Git metadata; explicitly authorized
+git switch -c development/phase-07 then succeeded through the permission-controlled path.
+No branch overwritten or existing changes discarded. No push/merge authorized or attempted.
+
+Closure SHA452b1a80558bed6150fadad44acbed208274da2dd0f7049b8dbeee09eb860a56 and261 members
+verify. Ledger has3 pilots+52 completed charged entries=55/55 at accepted293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+Pre-edit integrity snapshot covers651 identities/9,978,415,366 bytes, including protected332,
+closure members, all regular Phase06 operation files and accepted geography;26.674s hash
+pass. This is read-only integrity verification, not a solver/resource experiment.
+
+The [optimization specification](decision-optimization-specification.md) gives a rigorous
+upper-bound/attainment proof: independently ordered recipient gains/donor losses have
+non-increasing net marginals; their strictly positive prefix cannot contain a zone on
+both sides. It attains the global bound, minimizes actual adjustment and yields fixed
+zone-ID canonical allocation. No generic greedy exactness assumption, reversal loophole
+or epsilon objective perturbation. Exact binary-rational forecast/decimal scenario
+arithmetic is specified; reference MILP uses separate stated numerical tolerances and
+cannot declare a worse exact primary objective to be an alternative optimum.
+
+P04/P06 become logical aliases; the prospective revised research matrix has18,340 exact
+specialized calls and9,304,940 physical allocation rows. Reference verification proposes
+732 real+at most48 synthetic primary MILPs, at most1,560 including secondary checks,
+plus at most72 LPs. These are counts/specifications, not executed results. Alias/reduced
+matrix and final experiment freeze require owner approval. Existing SciPy1.18.1 is explicitly
+provided/preflighted through the supported exact locked environment without lock edits.
+
+Created plan, optimization/evaluation specifications, retention plan, research038 and
+ADRs032-034; added planned API/fifth-view contracts and current roadmap/debt status.
+Primary/sensitivity dates, exact scenario arithmetic, complete-epoch support, outcome
+separation, metrics/nulls, immutable publications, milestones/pilots/resource guards and
+scope exclusions are specified. Application interfaces remain planned, not implemented.
+
+Documentation verification passed102 Markdown files/547 relative file links, no broken
+targets; schedule/workload/dimensions and three direct objective substitutions match.
+The checks are prose/arithmetic verification, not an optimizer, enumeration pilot or solver
+experiment. Whitespace includes staged/unstaged diffs and all13 changed Markdown files.
+Actual commands used existing .venv/Scripts/python.exe -B with the ignored
+data/processed/phase07a-specification-v1/check-documentation.py, inventory.py and
+verify-protected.py, each with a fresh --output JSON path. git diff --check and final
+staged diff inspection supplement them. No expensive regression suite is warranted for
+prose-only changes; no new runtime tests were invented.
+
+Metadata inventory20.918s:19,138,129,630 logical workspace bytes/109,950 regular files,
+7,443 links excluded,0 errors; free60,595,281,920 bytes. Exact root totals are retained
+in storage-inventory-01.json and the retention plan; subsequent evidence/Git bytes are
+additions, not a physical-reclamation claim. Deletion list empty, removed/savings0 bytes.
+
+Final protected pass27.197s:646 current exact files plus5 authorized documentation versions.
+Closure members256 current exact+5 original main Git checkout representations verified.
+The first source-proof helper rejected those five because Git blobs are LF while original
+sealed checkout bytes are CRLF; explicit core.autocrlf/attribute checks reconstruct the
+exact sealed original bytes. Failed JSON and corrected proof are retained. No scientific,
+lock, DB or manifest mismatch, blanket normalization or rewritten evidence. Ledger55/55
+and closure digest unchanged. Natural local commit identity/final clean status belong to
+the ignored completion-manifest.json after commit, avoiding a circular self-hash.
+
+No runtime module, solver/pilot, training/recalibration, R02 resume, new package/lock,
+accepted artifact/DB change, cleanup or external write occurred. Stop at M07.1 and await
+owner acceptance/Checkpoint B authorization. Historical log follows.
+
 ## 2026-12-06 — Phase06 product integration and controlled retention verified
 
 Owner accepts independent A, all findings resolved and technical M06.1–M06.10 evidence.

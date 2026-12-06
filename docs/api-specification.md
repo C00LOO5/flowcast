@@ -1,5 +1,64 @@
 # FlowCast API specification
 
+## Phase 07 Checkpoint A - planned additive decision contracts
+
+**2026-12-06:** M07.1 specification only; the endpoints below are **not implemented**.
+Owner authorized documentation/local commits, not API/runtime/solver work. Existing
+Phase05/06 endpoints and their accepted schemas remain implemented and unchanged.
+
+Proposed namespace `/api/v1/decisions`, schema `phase07-decision-api-v1`, mode
+`synthetic_capacity_allocation`. Every response identifies simulation=true and distinguishes
+logical issuance/target from actual computation. See the
+[optimization specification](decision-optimization-specification.md),
+[evaluation specification](decision-evaluation-specification.md) and
+[protocol](research/038-phase07-prospective-decision-protocol.md).
+
+| Method/path | Planned input and bound | Planned result |
+|---|---|---|
+| GET `/capabilities` | No body | Supported policies/aliases, D00-D07, model versions, periods and dependency capability; <=64KiB |
+| POST `/compute` | One exact origin, h1, known version/scenario, <=8 unique logical policy IDs; all263 zones; optional U01 required by chosen policies; body<=16KiB | One explicit bounded computation, immutable logical decision IDs/alias references, allocations, planning F/A, method/status/runtime/provenance; no outcome input |
+| GET `/experiments` | Server-indexed completed publications only, limit<=64 | Bounded descriptors/freeze identities and completion/support status |
+| GET `/experiments/{id}/results` | Known opaque ID, scenario/policy/time/zone filters, selected span<=744 elapsed hours and population<=50,000 rows before materialization | Allocations/retrospective evaluation, masks/reasons/support IDs, distinct logical/physical counts |
+| GET `/provenance/{id}` | Known opaque decision/publication ID | Versioned source/model/statistics/scenario/algorithm/lock identities, limitations; <=64KiB |
+
+No arbitrary paths, SQL, external URLs, uploads, custom resource-limit overrides or future
+outcomes in compute input. Accept canonical scenario IDs rather than unconstrained decimal
+parameters. Reject extra/unknown fields, duplicate policies, coerced Booleans/IDs, wrong
+horizon/version and out-of-scope origins before materialization. At most8*263=2,104 logical
+allocation rows for one compute; physical alias rows are not duplicated in work/storage.
+The existing50,000 total-selected-population bound cannot be bypassed by pagination.
+Overlarge reads fail rather than truncate; clients narrow/split explicitly.
+
+Success follows existing request_id/generated_at_utc/data/meta conventions, finite/null
+display values with reasons, exact rational objective representation as documented strings,
+input/decision/provenance IDs, algorithm version, aliases, warnings and method status.
+Read endpoints never recompute decisions. Compute returns no retrospective outcomes;
+those are retrieved separately from completed evaluations. Opening the view or retrieving
+metadata never starts a research experiment. Single-epoch compute may use accepted retained
+forecasts or explicit frozen inference, with source mode visible and causal contracts
+unchanged. No long experiment/start/resume endpoint is proposed.
+
+Reuse loopback Host/Origin checks, application/json and per-host-start control token for
+POST; no permissive cross-origin writes, arbitrary paths or token logging/storage in URLs.
+One worker, one heavy operation globally, shared admission/workspace ownership; decision
+compute cannot overlap operational replay, inference or admitted analytical reads. Reject
+busy work immediately429/Retry-After1; offload native blocking work. Hold admission until
+native work ends despite client cancellation. Health/status remain responsive.
+
+Errors use the existing bounded envelope:422 invalid schema/scenario/oversized selection;
+409 model unavailable at issuance, incompatible context or operational ownership conflict;
+429 busy admission;503 missing/invalid artifact or dependency, resource breach, timeout or
+unverified solver result;500 unexpected internal failure with generic client text and local
+diagnostic ID. Per-policy unavailable inputs/failures are explicit statuses in a compute
+result when other requested policies can finish; none is silently replaced by zero/B05.
+No completed decision is published for a failed policy. A reference numeric near-optimum
+is not labelled exact/canonical. No stack traces or filesystem paths in API errors.
+
+Later M07.7 must extend actual OpenAPI export, frontend runtime schemas and native route
+allowlist, with tests for bounds, aliases, causality, errors, ownership and responsive health.
+No accepted operational database, Phase06 runner, lock or scientific inference is modified
+by this planned contract. Later endpoint implementation requires Checkpoint C approval.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
