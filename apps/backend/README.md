@@ -156,3 +156,138 @@ are separate states. Import only authorized local artifacts; never disable ident
 Scientific/backend tests are unchanged in purpose. Frontend typecheck, unit/browser and
 build commands are in the [frontend guide](../frontend/README.md). Local screenshots and
 real-artifact verification remain ignored; no external distribution is authorized.
+
+## Headless operational foundation (Checkpoint B)
+
+Use the existing backend Python3.12 environment. Results explicitly identify SIMULATED
+HISTORICAL OPERATION: exposed historical replay, without live TLC ingestion or fitting.
+One Services/headless inference host owns the workspace. Stop the application before
+run/resume/step/backup/restore. Lightweight status/pause/stop clients work while that
+host runs and do not load models or claim inference ownership.
+
+The completed authorized R01 command has explicit bounds. Do not repeat it or expand
+experiments without authorization:
+
+```powershell
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations run --start 2026-02-03T05:00:00Z --end 2026-02-05T05:00:00Z --speed 0
+```
+
+The generic end default is start+7days, not permission for a seven-day experiment.
+Speed0 is unpaced;1/60/3600 pace logical advancement without skipping origins.
+State lives under data/operations/phase06/<run-id>/run.sqlite. Retain DB/WAL together
+after interruption. Never delete WAL or steal a host lock. Restart recovers paused at
+committed boundaries; interrupted native jobs may compute again using original snapshots.
+
+```powershell
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations status --run-id <run-id>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations pause --run-id <run-id> --command-id <stable-command-id> --expected-state-revision <revision>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations resume --run-id <run-id> --speed 0
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations step --run-id <run-id>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations stop --run-id <run-id> --command-id <stable-command-id>
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations backup --run-id <paused-run-id> --destination E:/github_projects/flowcast/data/operations/phase06/backup.sqlite
+apps/backend/.venv/Scripts/python.exe -B -m flowcast_app.operations restore --destination E:/github_projects/flowcast/data/operations/phase06/backup.sqlite
+```
+
+Pause/stop settle at cooperative safe boundaries, not inside native estimators. If the
+revision is omitted, the client reads it immediately before issuing the command; explicit
+revision provides caller concurrency control. Reusing the same command ID is idempotent;
+stale/conflicting commands fail. Paused stop can settle without an inference host.
+Backup requires a quiescent paused run and fresh destination. Hash/integrity checks
+protect restore, which creates a fresh paused generation and retains the original.
+SQLite supports one writer; busy clients may need a bounded retry. Unique transactional
+publication does not establish end-to-end exactly-once processing.
+
+Admission preserves1GB DuckDB/two threads, eight cached bundles, sequential horizons/
+quantiles,2GiB DB+WAL and10GiB aggregate storage. Larger-run projections fail the required
+storage margin. Do not start monthly/fault experiments before an owner-approved capacity
+resolution. See report026 and the Phase06 inventory. Operations HTTP routes, dashboard,
+detectors and the alert lifecycle remain future work.
+# Checkpoint C operational controls
+
+The native loopback server adds Operations — Simulation at `/operations`. It does not
+start a run on navigation. Writes require the per-host control token plus the exact
+configured local Host/Origin. Default native URL is `http://127.0.0.1:8000`; when using
+a separately served development frontend, explicitly configure its exact loopback origin.
+Keep one host only. Status readers remain separate from the single heavy worker.
+
+The frozen experiment driver is `scripts/run_operational_experiment.py R04` (then R02,
+R03 and authorized data faults only after admission). Use the existing backend Python
+from the repository root. Resume a partial run with `--resume RUN_ID`, preserving its
+configuration. Never start a second copy or overwrite accepted evidence. SQLite schema1
+Checkpoint B evidence is read-only; schema2 new runs retain WAL/FULL durability. Backups
+and restores preserve original logical identities in a fresh physical generation.
+Pause/stop acts at safe boundaries; close the server gracefully to checkpoint its worker.
+
+Review reports027–029, ADR029 and the Phase06 plan before a large run. Conditional
+storage limits are ceilings, not targets; memory/concurrency remain unchanged. No
+automatic retraining, external notifications or live TLC ingestion is implemented.
+
+Frozen failure presets use F06a/F06b/F06c/F06d for before/after ingestion/publication,
+F08 for ML03h3 failure and F09c for the three late-truth deadlines. F06 exits only its
+owned worker with code73 after durable pre-exit capture; confirm that exit and resume
+the SAME run identity. A SQLite one-shot marker survives restore. No arbitrary fault
+script/SQL is accepted over HTTP. The driver defaults to a3600s cooperative segment
+(60..7200s permitted); a paused segment is partial evidence, not a completed experiment.
+
+
+### Current M06.9 continuation admission
+
+R02 remains the same paused run4462215a1cc94d7f810a00546142bb5c at2026-02-06T16Z/phase0,
+131/672 origins, after a real available-memory stop. Do not recreate it or retry the
+same environmental failure. V5 storage projection also exceeds the unchanged7.75GiB
+90% gate; explicit readmission cannot silently raise accepted caps. Preserve DB/WAL and
+alert history. Further affected execution needs suitable memory and owner resource-policy
+review. Backup of paused evidence remains supported. Report028 records exact measurements;
+no source/model/reference/threshold change or M06.10 authorization.
+
+
+### Protocol030 resource-constrained execution
+
+The owner-authorized fixed amendment is docs/research/030-phase06-resource-constrained-experiment-protocol.md
+(committed bd8b443 before execution). The existing R02 birth configuration never changes.
+Use scripts/run_resource_constrained_experiment.py primary --install-scope for its first
+admitted segment; later primary segments reload the persistent scope automatically.
+Normal HTTP/headless resumes also honor that scope. It stops February16 00Z at phase3,
+before the original pending forecast, and finalizes only due existing windows. R02 stays
+Paused, not Completed; a separate windowed publication describes primary336+auxiliary19
+origins and right-censoring. Only this completed bounded boundary can be explicitly parked
+under workspace ownership, with an index audit; ordinary paused reservations cannot.
+
+The operator driver supports fixed C12/F01–F06/F08/F09c12h cases and records versioned
+event-policy metadata/anchors, original legacy IDs separately, actual source head, attempt
+identity and process/system diagnostics. F07 uses its dedicated real control-race harness.
+No arbitrary new API path/model/config override. New fault caps2.5GiB/control2GiB are the
+smallest justified quarter-GiB caps under explicit owner conditional authority; aggregate20GiB
+and all memory/concurrency safeguards remain. Diagnostics use stdlib Windows counters;
+summed RSS may share pages, system cache is not process-specific, tracemalloc is bounded
+and adds overhead. No leak inference from available memory alone, no new dependency.
+
+`scripts/run_resource_constrained_matrix.py` is the fixed Windows assignment supervisor,
+not an application service. `--wait-primary-attempt <opaque-attempt-id>` waits for the
+already managed primary segment, then continues the same R02 only if its normal pause
+and resource checks permit. It verifies the derived publication before reservation
+parking, runs C12 then the separate frozen cases sequentially, and performs comparisons
+before proceeding. Deliberate F06 exit73 resumes the same physical run once; environmental
+failures and failed gates stop the sequence without retry. Children are awaited, commands,
+PIDs, exit codes and append-only fsynced progress retained; no detached worker is created.
+The bounded supervisor wall window is a planning limit, not a forecast-period change.
+It refuses an existing C12 attempt: continue/verify retained physical runs explicitly,
+never restart the matrix to repeat controls. Completion of its execution list alone is
+not M06.9 acceptance, Phase06 closure or authorization for M06.10. Other supported hosts
+retain the individual operator drivers; private/tree telemetry is Windows-specific.
+
+
+For an explicitly planned pause of the first matching control, use
+`run_resource_constrained_matrix.py --resume-control <same-C12-run-id>` after resource
+admission and verification. It accepts only the exact frozen C12 config/event policy
+in planned paused state, refuses completed/resource-paused/mismatched runs, and resumes
+that physical database without reinitializing source history. An already parked R02
+is verified against its publication instead of stealing the control reservation.
+This does not turn an unexpected resource stop into an automatic retry. Old supervisor
+progress/attempts remain retained; the new supervisor records its separate identity.
+
+Resource inventories still enumerate all configured roots afresh at every accepted
+check. Cached DirEntry metadata within each walk avoids redundant Windows path-stat
+calls; no persistent byte-count cache, skipped root, changed cap/margin, memory sampler
+change or WAL/FULL relaxation. Logical bytes ignore symlinks/junctions as before; live
+walks remain cooperative observations rather than atomic filesystem snapshots.

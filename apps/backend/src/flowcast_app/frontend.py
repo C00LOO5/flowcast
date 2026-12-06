@@ -10,7 +10,7 @@ from flowcast_app.config import safe_path
 from flowcast_app.errors import AppError
 
 FRONTEND_ROOT = PROJECT_ROOT / "apps/frontend/dist"
-VIEWS = ("/", "/explore", "/forecast", "/evidence")
+VIEWS = ("/", "/explore", "/forecast", "/evidence", "/operations")
 
 
 def frontend_routes(app, settings):

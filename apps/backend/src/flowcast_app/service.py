@@ -5,6 +5,7 @@ from flowcast_app.data import Artifacts, Observations
 from flowcast_app.errors import AppError
 from flowcast_app.evidence import EvidenceRepository
 from flowcast_app.forecast import Forecasts
+from flowcast_app.operations.state import Workspace
 from flowcast_app.registry import Registry
 from flowcast_app.resources import Resources
 
@@ -13,6 +14,7 @@ class Services:
     def __init__(self, settings):
         self.settings = settings
         self.catalog = Catalog(settings)
+        self.operations_workspace = Workspace(settings.workspace)
         self.resources = Resources(settings)
         self.registry = Registry(self.catalog)
         self.capabilities = self.catalog.statuses()
@@ -63,3 +65,4 @@ class Services:
 
     def close(self):
         self.registry.close()
+        self.operations_workspace.close()

@@ -1,5 +1,310 @@
 # FlowCast development log
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+
+2026-12-06 preparation: clean97ad28e and remote mainc308c9a verified; remote phase06
+branch absent. New closure evidence root is exclusive. GitHub REST uses Git's existing
+credential broker in memory, without exposing/storing credentials or adding dependencies;
+the GitHub CLI is not installed. No local heavy verification is admitted with current
+available2733867008 bytes below3GiB. Hosted CI will cover the applicable withheld gates.
+Pre-integration protected332/B71/C318/review133/remediation154/focused44 and prefixes
+131/308/332 verify. Complete101-file integration inventory has no scientific-source/lock,
+large local evidence or credential-pattern inclusion. No experiment or cleanup is run.
+
+Earlier dated checkpoints below retain their historical scope.
+
+## 2026-12-06 — Mandatory targeted remediation after independent verdict C
+
+Started clean at10a05e4 on development/phase-06, with main/origin c308c9a unchanged.
+The owner authorizes H1/M1–M4 and L1 correction, not a new experiment or broad review.
+Monitoring evidence and alert observation now share one transaction; command validation
+precedes ownership, ordinary launch failures roll back, and a gated worker waits for both
+local commits. ADR031 explicitly limits cross-database power-loss guarantees. Suppression
+retries resolve the committed identity before clock-dependent validation. One bounded
+frontend poller recovers503/manual reads; chart latest revisions are sorted by window end.
+
+Original backend reproductions show the faults before and corrected outcomes after.
+Genuine child exits cover pre-observation, post-application and post-commit boundaries.
+The focused source review caught an overly broad admission index lock and restored the
+creation lock; a new concurrent status-read regression passes. No scientific source,
+model, threshold, reference, protocol, schema, lock or resource envelope changed.
+
+Read-only historical assessment covers14 runs:1008 positive primary observations all
+have alert-history links, and independently calculated final streaks match. Known R02
+cooperative guards, F06 ingestion/publication boundaries and F08 desktop interruption
+are separately inspected. No concrete effect on retained claims was found; old neutral
+observations without episodes have incomplete per-observation audit linkage, disclosed.
+
+Real R02 browser verification finds zero backward segments/model,14 exact retained-value
+points/model, recovery after503, no external HTTP/mutation/page errors. Desktop1440×900
+and narrow390×844 screenshots were inspected at100% zoom. Initial missing browser-cache
+configuration and two test-locator failures were corrected without installing anything;
+failed logs remain. No experiment was resumed and no accepted database was changed.
+Final327 scientific/562 combined/175 operational tests and33 frontend/12 browser tests
+pass. Combined coverage92.05398823%, statements93.90600106%, branches86.04651163%;90%
+gate unchanged. Ruff/format/strictTS/build/OpenAPI/locks/links/whitespace pass. Protected332,
+B71, C318 role-aware and review133 identities verify; original131/308/332 prefixes exact;
+ledger55/55. Inventory10,863,659,308 Phase06 bytes/new275,584,388/free60,686,450,688 at
+snapshot; closing additions accounted separately. No deleted bytes. Report035/new seal
+bind final commit, closing native state and evidence.
+The final gate remains subsequent focused independent verification with owner approval;
+Phase06 is not formally accepted. No push, merge, hosted CI or cleanup.
+
+[Original review034](research/034-phase06-independent-review.md),
+[remediation035](research/035-phase06-targeted-remediation.md),
+[ADR031](decisions/031-monitoring-and-command-transaction-boundaries.md).
+
+### R02 sustained continuation and guarded stop — 2026-12-04 evening
+
+Same run advanced20→131 origins; then available minimum2767056896 caused safe pause
+February6 16Z/phase0. Native1417560064/spill0. No experiment retry. Original prefix,
+524 publications/snapshot, and R01 overlap113616 scientific rows all verify; max difference0.
+Read-only page allocation exposes missing outcomes_status cost in old projection sample.
+Bounded v5 estimate correction retains approved caps and2x margin, rejecting R02 rather
+than raising7.75GiB. No schema/index/scientific/threshold change. Targeted12 pass13.12s;
+first new test fixture lacked its predictions table, corrected by realistic initialization,
+with failed log retained. Standalone/combined full regression underway. TD22/TD23 remain
+blocking; no M06.9 completion or M06.10. See report028 and phase06c-continuation-v2 evidence.
+
+## 2026-12-04 — Operational checkpoint retained after repeated memory guard
+
+R02's same-run continuation reached20/672 origins/80 jobs/47340 predictions and one
+provisional daily window. Available memory fell to2971795456 bytes while native process
+peak remained675438592/spill0. Guard paused safely at next February2 01Z/phase0; first
+resource episode open/severity2. No third retry, per owner rule. R03 and real faults
+are blocked/unstarted; M06.9/Checkpoint C incomplete, no M06.10 review. TD23 records the
+resource blocker without changing limits or attributing it to unrelated processes.
+
+All80 publication hashes verify; original23670 predictions/40 jobs/10 snapshots/config/
+birth policy exact after continuation; an original snapshot reconstructs after later
+arrivals. Read-only helper lookup-path error corrected from catalog, both logs retained.
+Four bounded synthetic owned-process exits73/recoveries reproduce526 records exactly
+against control with no resource breach; these supplement contracts, not real F06 runs.
+Reports027–029 preserve exact statuses, partial19h metrics and monitoring limitations.
+No further heavy real experiments; finish protected evidence/inventory/sealing and owner
+report. No training, cleanup, external action or accepted-publication regeneration.
+
+## 2026-12-04 — R02 durable checkpoint and measured WAL policy revision
+
+Focused retry passed source initialization,353472 prepared rows,10 completed origins,
+40 jobs/23670 prediction rows. Native peak667672576/min available3659194368/spill0;
+no repeated guard breach. Sampled WAL403121432 bytes exceeded the128MiB estimate, so
+paused safely at February1 14Z, retained all rows, and checkpointed DB510894080/WAL0.
+Projection v3 uses448MiB WAL before2x. Monthly7276722508 bytes needs7.75GiB;7.5 fails
+90% headroom. Quarter-GiB selection chooses the smallest fit within owner8GiB ceiling;
+R03=3.25GiB/R04=2GiB and aggregate20GiB. No RAM/concurrency increase. Explicit policy
+readmission appends parent-linked history, preserves birth records, and guards API/
+headless resume/backup consistently. Expanded512 tests passed before the final old-
+ceiling resume guard; exact-code follow-up gate underway. All10 browser tests12.9s and
+27 frontend units pass. Fixed Operations-only footer semantics and reused accepted model
+labels/colors; existing three views unchanged. Actual R04 and paused R02 screenshots
+captured/inspected with no page overflow/errors. Operator-only frozen F06/F08/F09c hooks
+have10 synthetic contract tests; real fault experiments remain unstarted. No C completion.
+
+## 2026-12-04 — DST compatibility completed; monthly initialization guarded
+
+R04 all48 origins/192 jobs/113616 rows completed, DB544043008 bytes, native peak888295424,
+minimum available5319663616, spill0. Seven selected DST-adjacent origins/16569 rows agree
+exactly with accepted frozen inference; B05 exact, original snapshots reconstruct after
+later arrivals. Warm-up/reference-unavailable monitoring and zero episodes do not establish
+detector effectiveness. F07 and F09a/b synthetic controls sealed. Report028 records exact
+resource/time admission for a bounded full-scope monthly segment.
+
+First R02 preparation stopped80.7469s in at49970 source rows with the unchanged memory/
+spill guard, before forecasting. Failed evidence retained; original sampler summary was
+discarded by the initialization exception path and cannot be claimed. Corrected failure
+identity/resource retention and verified with7 runner tests; final full gate in progress.
+Only one focused retry is allowed after renewed admission. No memory/concurrency increase,
+accepted evidence mutation, cleanup, source change, fit or independent review.
+
+## 2026-12-04 — Authorized overnight TD22 and Checkpoint C progress
+
+Owner accepted B at72423163e0f2ee16cdff73add9cfb79b22030c26 and authorized bounded
+storage refinement, M06.6–M06.8, conditional M06.9 and local commits. Starting332
+protected files/all71 B manifest members verify; ledger55/55. No dependencies installed.
+Read-only R01 page accounting disproves snapshot-duplication speculation: snapshots
+102,400 bytes versus677,359,616 total; predictions/deliveries/schedule/window revisions
+dominate. Lossless schema2 and incremental affected-window evaluation preserve identities,
+precision and append-only history; legacy schema1 read-only. Report029/ADR029 contain
+measured samples and conditional2/7GiB DB,20GiB aggregate policy with unchanged2x margin.
+Small real replay4734 predictions/triples exactly matches R01 subset; monitoring integration
+10600 point/267 uncertainty metric rows exact, warm-up only. References built without fit.
+Monitoring, durable alerts/health, loopback API and additive Operations view implemented.
+Full gate underway; report027 records genuine corrections and preliminary tests. Report028
+lists all experiment statuses; no Checkpoint C/M06.9 completion or M06.10 claim.
+
+## 2026-12-04 — M06.5 delayed outcomes and Checkpoint B verification
+
+Completed exact eligible prediction/outcome association, append-only provisional/final
+windows, accepted MAE/RMSE/WAPE/MASE/signed-error support, pooled/macro/native/final/
+common/own reporting and independent U01 metrics/crossing populations. Shared headless
+runner supports replay, step, restart, pause/stop, backup/restore and bounded resource
+checks. Metadata/control clients operate without creating a competing inference host.
+Operations HTTP/dashboard/drift/alert features are excluded; accepted frontend unchanged.
+
+Exact R01 [2026-02-03T05Z,2026-02-05T05Z), full-2025 ML03/F04+B05,263zones,h1/3/6/24,
+independent U01h1,672h bootstrap, seed6002/no fault, drain throughFeb12 05Z completed.
+189,360 deliveries accepted;48 snapshots/192 completed jobs/113,616 prediction rows.
+All100,992 points and12,624 triples agree with accepted inference (max difference0;
+B05 exact).97,836 matched-on-time plus15,780 outside-period; no missing/pending errors.
+Seven revisions/three final windows.21,200 batch metric values agree at1e-12; first
+2367-row snapshot reconstruction uses original cutoff despite later ledger arrivals.
+No republication/new attempt. U01440/12,624 crossings, separate all-finite/available IDs.
+
+First smoke segment exposed full-scan outcome lookups; interrupted owned process after
+requesting durable pause, added measured target index and resumed committed state.
+Later successful segments341.1328491s and1379.4692511s; no uninterrupted total invented.
+Final native peak704,610,304 bytes/min available6,148,235,264/spill0/cache7of8/no breach.
+Per-job p95=1.7113024s; not end-to-end issuance latency. DB677,359,616 bytes/WAL0 terminal;
+logs14,539 bytes. Source copies/hash identities preserve each dirty-checkout execution.
+Post-review bounded paged match/metrics7.7224373s verifies identical42,400 point/267
+uncertainty summaries and four original publication hashes without new attempts.
+
+One focused review corrected integer time, off-hour scheduling, SQLite thread-index use,
+result-key/hash validation, bounded reads, sampler lifecycle and headless control
+ownership; targeted real-SQLite regressions pass. Final327 scientific/128.70s/93.08%;
+458 combined/197.13s,94.69% statements/87.40% branches/93.00% combined, unchanged90% gate.
+71 operational tests/38.78s; Ruff lint/242-file format, actual OpenAPI contract and Git
+whitespace checks pass. Existing TD18 warning retained; no frontend behavior change or
+hosted Ubuntu execution claimed. Initial unsupported coverage JSON CLI flag corrected
+using installed coverage API; tests/data unchanged. Protected332 aggregate and55/55
+ledger reverified unchanged. No lock/dependency/scientific source/publication changes.
+
+Measured workload-aware seven-day2x projection3,373,499,908 bytes exceeds2GiB; February
+conservative5,981,923,122 and2x11,963,846,245 exceed per-run/aggregate gates before C costs.
+TD22 records material capacity decision before larger experiments. Limits unchanged;
+no monthly/fault matrix attempted. Existing debt remains deferred. Logical inventory
+9,412,311,676 bytes workspace,82,835,742,720 free,1,382,603,337 Phase06 generated before
+final evidence additions; candidates702,614,922 retained, nothing deleted. These are
+scoped logical observations, not allocated-space recovery or an exact B growth delta.
+See [verification026](research/026-phase06-operational-foundation-verification.md) and
+[retention inventory](plans/phase-06-storage-retention.md). M06.2–M06.5 have local milestone
+commits. Stop for owner acceptance before C; no push/merge, installation, fitting,
+publication regeneration, cleanup, new data, external deployment or Phase07 work.
+
+## 2026-12-04 — M06.4 scheduled frozen forecasting and immutable predictions
+
+Implemented complete-grid effective Panels, immutable issuance/cutoff snapshots,
+payload/digest reconstruction, durable horizon jobs/attempts and atomic unique publication.
+Thin adapters reuse existing Forecasts/features/Registry/B05/U01 unchanged. Computation
+is outside write transactions; retry verifies completed population hashes and never
+overwrites them. Exact expected zone/model/output keys are checked. Operational exceptions
+publish typed failed rows without ML substitution; U01 remains independent/uncalibrated.
+
+R01 published48 origins/192 jobs:100,992 points and12,624 U01 triples. All113,616 rows
+match retained B evidence with maximum difference0; B05 also checked exactly. Original
+first-issuance reconstruction after later observations reproduces2367 rows; four original
+attempts remain, no republishing. Synthetic payload perturbation, late-arrival, crash/
+rollback/uniqueness and corruption controls pass, comparing normalized scientific keys
+across separate run identities. Per-job latency192 samples: median0.7601416s,
+p95 nearest-rank1.7113024s, max2.5652631s; these are job computations, not whole-origin or
+end-to-end production latency guarantees. Raw source/execution/parity evidence retained
+under data/processed/phase06b-verification-v1. No fits/publication regeneration or C work.
+
+Uses the full460-test/93.03% combined gate and327-test standalone gate recorded above,
+plus targeted post-review checks verifying original publication hashes and identical
+42,400 point/267 uncertainty summary rows. Native post-review peak526,524,416 bytes is
+separate from R01 runtime measurement. Deferred debt and55/55 ledger remain unchanged.
+
+## 2026-12-04 — M06.3 durable ingestion and recovery
+
+Added real SQLite WAL/FULL/foreign-key operational ledgers, bounded index, held Windows/
+POSIX workspace ownership, deterministic receipt decisions, inclusive deadlines, commands,
+checkpoints and integrity-checked backup/restore. Effective-history payload evidence is
+retained for later original-boundary reconstruction. Added ignored data/operations root;
+existing application hosts and headless hosts share ownership. No source/artifact changes.
+
+Focused review reproduced cross-thread index use failing with sqlite3.ProgrammingError.
+Serialized shared-index connection access fixes application worker-thread ownership;
+per-run connections remain worker-owned. A real SQLite two-thread competing-start test
+now passes. Index/source/backup/control tests and existing application lifecycle tests
+pass. UTC parsing now uses exact integer timedelta arithmetic for microsecond boundaries.
+No new dependency, scientific source or frozen methodology change.
+
+Full standalone327 passed128.70s/93.08%; combined working checkout460 passed189.54s/
+93.03% combined statement+branch coverage, unchanged90% gate. These full-checkout gates
+also cover M06.4/5 work being verified; later milestone acceptance is not implied by
+this commit. Ruff and unchanged actual OpenAPI contract export pass. Bounded R01 finished
+without source/model changes; parity/recovery/evaluation results belong to the subsequent
+verification milestone. Earlier failed thread test and interrupted smoke evidence retained.
+
+## 2026-12-04 — M06.2 deterministic replay foundation
+
+Owner accepted M06.1 at77c5cd1 and authorized autonomous B through M06.5, exact R01 smoke
+and local milestone commits. Starting development/phase-06/main/origin-main and clean
+tree matched the request. Protected332-file aggregate d145c100aefafded192ca3e1aa475dd8bb92a536966ed775d415d3ac80c9a9e7
+and closure/55-of-55 ledger match. Added backend-only versioned identities/envelopes,
+seed-v1 scenario primitives, bounded verified source reads, UTC/New York calendar and
+monotonic paced/accelerated clock. No accepted scientific source or dependency changed.
+
+Targeted replay25 tests pass. Standalone scientific327 passed in182.20s,93.08% combined
+statement/branch coverage. Full combined working-checkout suite430 passed in205.97s,
+90.95% coverage (includes in-progress M06.3/4 tests, not a claim those milestones are
+complete);90% gate unchanged. Ruff lint/format pass. Evidence under ignored
+data/tmp/phase06b-checks/m062-*. The initial sandboxed combined run stalled after existing
+application CLI tests and was interrupted; native scoped-escalation rerun completed.
+Targeted snapshot test initially compared unordered SQL rows; explicit logical key
+selection corrected that fixture. No scientific failure or changed forecasting formula.
+Runtime state/prediction/evaluation work continues under B; no C implementation.
+
+## 2026-12-03–04 — Phase06 M06.1 architecture and methodology
+
+Owner authorized Checkpoint A documentation, development/phase-06 from accepted main
+c308c9ae96b6d624566b572e012d2fb8aaa4bc21 and a local descriptive commit. Starting main
+and local origin/main matched exactly; index/tree clean. Read AGENTS.md and the accepted
+onboarding proposal/refinements. Closure SHA-256 matched
+b8c8b578ca8bac18f174f200a0bec5e2265811b20a460eb23f25f4416979d2bd.
+Before edits, 332 protected catalog/closure/lock/ledger files verified with no mismatch;
+aggregate SHA-256 d145c100aefafded192ca3e1aa475dd8bb92a536966ed775d415d3ac80c9a9e7.
+Branch creation first encountered sandbox .git/index.lock permission denial; the same
+owner-authorized branch creation then succeeded with scoped escalation. No lock deletion
+or Git maintenance. No failed scientific experiment or runtime bug is inferred.
+
+Created ADR024–028, operational simulation/monitoring specifications and Phase06 plan;
+extended application/API specs and roadmap without changing accepted historical ADRs.
+Defined native SQLite WAL/FULL/foreign-key architecture, shared host ownership and heavy
+admission, effective Panel masks, immutable ledger-based snapshot reconstruction, fixed
+issuance and transactional predictions. Separated 24h inference correction from seven-day
+outcome eligibility and append-only provisional/final windows. January-origin reference
+includes February-maturing longer horizons and activates only February2T05Z.
+
+Frozen engineering JS/MAE/coverage/delivery thresholds, calendar/support weighting,
+unknown/persistence/resolution and alert lifecycle; exact 48h smoke, February control,
+seven-day faults, synthetic monitor fixtures and November DST case. Seven-day real
+faults cannot generally supply two full seven-day daily windows; this sensitivity limit
+is explicit, not disguised as detector success. The 31-day extension needs separate
+owner approval. Resource caps and smoke-based feasibility gate remain unmeasured design.
+
+Documentation verification on 2026-12-04: existing .venv/Scripts/python.exe -B in-memory
+checks covered all12 changed/new Markdown files,92 local links/anchors, final newlines,
+trailing whitespace, docs-only scope and unique ADR024–028 identities; zero errors.
+Parsed real experiment bounds measured R01=48h,R02=672h,R03=168h,R04=48h. Calendar
+arithmetic confirmed the last January-origin h24 outcome ends February2T04Z before
+reference activation February2T05Z. Checked all10 milestone/F01–F09 identities and
+263-zone delivery threshold counts (three warning,14 immediate alert). git diff --check
+passed. Protected332-file aggregate matches the pre-edit digest above, with zero
+mismatches; ledger52 completed entries plus three recorded StageA calls remains55/55.
+Final verification repeats these scoped checks after documentation edits and stages
+only the12 named documentation files before the authorized local commit. No full
+Python/frontend suite or benchmark was run for this documentation-only milestone.
+No runtime, dependencies, datasets, fits/calibration, accepted publication regeneration,
+cleanup, push/merge or Phase07 work. Deferred debt unchanged; 55/55 ledger protected.
+Stop at A completion and await owner acceptance before M06.2.
+
 ## 2026-12-03 - M05.9 native deployment and local Checkpoint C completion
 
 After M05.8 f883b69, integrated compiled frontend with one loopback Uvicorn worker;
@@ -726,3 +1031,618 @@ See [actual root inventory](plans/phase-05-storage-retention.md) and
 [acceptance025](research/025-phase05-formal-acceptance.md). A small follow-up documentation
 PR uses unchanged CI gates; final-main CI and immutable completion record finish closure.
 No new scientific fits/benchmarks/review, dependency upgrade, deployment or Phase06 work.
+
+
+### Final overnight evidence sealing — 2026-12-04
+
+Final logical Phase06 inventory3,802,320,061 bytes/free68,226,301,952; no deletion.
+Protected332 aggregate and all71 B evidence members verify, ledger55/55 unchanged.
+No assignment process remains after the scoped Windows metadata check. C reports027–029,
+final inventory and completion-evidence.json preserve exact partial/completed status,
+negative results, resources and hashes. R02 remains paused after the second memory guard;
+M06.9/Checkpoint C incomplete, TD23 blocks further real execution. No M06.10 review.
+Final documentation check corrected a local prose encoding mismatch before sealing;
+scientific source/locks/catalog/publications unchanged. Local documentation/evidence
+commit only, no push/merge/hosted CI, no further experimental retry.
+
+
+### M06.9 continuation preflight stopped before heavy execution — 2026-12-04
+
+Owner accepts TD22/M06.6–M06.8 and authorizes remaining frozen experiments under normal
+boundaries. Clean starting ce5120c verified. Windows preflight available2,485,174,272
+bytes (<3GiB), total16,435,761,152, commit17,513,775,104/32,541,888,512; free68,205,072,384.
+No prior assignment process; OS read-lock probe succeeds, same R02 reservation intact.
+No resume admitted. R02 exact accepted sealed DB551,997,440/WAL0,20 origins/80 jobs/
+47340 predictions; all80 publications/original prefix/quick_check/FKs verify. Earlier
+attempt551,944,192 predates the sealed file; no new operational growth. Protected332,
+B71/C233 pass before authorized doc updates; ledger55/55. No code change/full-suite
+repeat, no model fit, cleanup or external action. See [register](research/028-phase06-operational-experiments.md)
+and new phase06-m069-continuation-v1 evidence/inventory. TD23/M06.9 remain blocked/partial.
+
+
+### R02 renewed admission and bounded continuation — 2026-12-04
+
+Owner said continue. New preflight20:33:34Z min available7,584,174,080 bytes over2s,
+commit11,917,946,880/32,541,888,512; free68,092,588,032. Above desirable6GiB. No
+prior assignment worker; only the owned bounded integrity helper appeared in process
+inspection. Lock available/same R02 reservation, WAL0, accepted identity manifests and
+original prefix/snapshot/80 publications verify. Resume same4462215a1cc94d7f810a00546142bb5c
+from20 origins, February2 01Z/phase0 for initial300s cooperative segment. Configuration,
+7.75GiB/20GiB policy and all guards unchanged. No claim TD23 resolved from preflight.
+Evidence phase06c-continuation-v2; driver retains exact segment manifest.
+
+
+Initial300s segment safely paused February2 12Z/phase7:32/672 origins,128 jobs/75744
+predictions,12 added in305.2316 runner seconds (25.436s/origin). Native631726080,
+minimum available7037992960, spill0/cache7/8; resource alert verified resolved. DB586977280,
+WALpeak8520192; all prior immutable identities preserved by runner. Forecast-only remaining
+640 origins~16279s, excludes full-window monitoring overhead. Conservative measured growth
+plus full805306368 monitoring/469762048 WAL allowance and2x=7455274325 <90% cap7489349222.
+Frozen projection7276722508 retained; no ceiling change. Continue same run for3600s,
+remeasure actual daily/full-window overhead and storage, no concurrent heavy work. TD23
+environmental headroom is currently mitigated, not resolved by a short segment/software fix.
+
+### Final bounded-correction verification
+
+Standalone scientific327 passed150.70s/93.08% combined statement+branch coverage.
+Full combined513 passed237.42s, one existing TD18 warning. Statement6875/7328=93.82%,
+branch1928/2248=85.77%, combined8803/9576=91.93%; unchanged90% combined gate. All126
+operational cases are included (collection confirms126/186 backend cases; no needless
+second full operational execution). Focused12 tests pass13.12s. Ruff lint/format272
+files, OpenAPI generated-bindings check, documentation/whitespace checks pass. No API,
+frontend, scientific source or dependency/lock change; reuse accepted unaffected27
+frontend units/10 browsers/TypeScript/build/lock evidence rather than claim fresh runs.
+
+No experiment retry followed the new resource failure. Both TD23 memory and v5 storage
+admission block continuation. Forecast-only/sustained warm-up estimate for541 remaining
+origins is18305.95s (~5.09h) at33.8373s/completed origin; excludes unmeasured supported
+full-window/finalization/drain cost and is not current execution admission. Crossing
+populations in the latest h1 warm-up each have926/30245, with separate support identities;
+raw/final pinball, macro/cohort/zone diagnostics remain in descriptive-monitoring.json/DB.
+No observed statistical false-alert rate or missed-detection effectiveness can be inferred.
+
+The scoped final inventory measures4,309,565,085 Phase06 bytes/free67,516,715,008;
+subsequent small sealing additions excluded, no cleanup. Source/code/test correction is
+limited to limits.py and two operational test modules. No full-month, remaining real
+scenario, Checkpoint C or M06.10 completion claim. Owner resource-policy review is
+required before any ceiling increase; none was made. Same R02 resumable checkpoint is
+February6 16Z/phase0,131 origins/524 jobs; no worker/server/browser/observer remains.
+
+
+### Prospective resource-constrained M06.9 protocol
+
+Explicit owner overnight authority permits a bounded methodological amendment and its
+execution. Protocol030/ADR030 select14 scored days plus19 auxiliary R02 origins to meet
+first eligible-window finalization without changing birth config, clock/forecast schedule,
+outcome deadlines or thresholds. Original28-day/full-seven-day requirements are explicitly
+deferred, not silently claimed complete. Shared12h h1/h3+U01 real control/fault matrix and
+minimal conditional2.5GiB fault caps are fixed before execution. Original R02 cap7.75GiB,
+aggregate20GiB and all memory limits stay. No heavy revised execution before local commit.
+
+
+### Bounded runtime preparation before revised heavy execution
+
+Added persisted scope validation, explicit conservative continuation admission and
+hard-stop finalization leaving original phase3 pending. Per-run config/policy remains
+immutable; actual allocation plus remaining populations/allowances is checked in addition
+to the component projection, including aggregate/free-space admission. Parking is limited
+to completed bounded boundaries with no unfinished job. Versioned new-case event policies
+bind amended fault parameters without changing legacy event/config definitions.
+Targeted28 passed12.75s; parking4 passed1.65s; native operational145 passed61.44s. Ruff280
+files pass. Initial restricted TestClient security test stalled; only verified owned test
+PID18372 stopped, fixture retained; native identical test passed1.59s. No product defect
+inferred or sandbox/global setting changed. First synthetic fixture tried to move a clock
+backwards; corrected by creating a fresh fixture, preserving the invariant. Source
+scientific code/locks/publications unchanged; no revised real execution yet.
+
+### Resource-constrained execution: initial durable segment
+
+After amendment commit bd8b443 and runtime commit 8b5b3b4, same R02 resumed from131
+origins. Profiled attempt b7e70f078234485caf9ff6f460adfb46 ran23:08:07–23:13:33Z
+on2026-12-04, adding7 origins to138; runner252.4458s, total326.0092s including setup,
+profiling and settlement. Paused normally February6 22Z/phase7, not a resource stop.
+Native peak895778816/minimum available5420806144 bytes, spill0/cache7of8;
+settled DB963985408/WAL0, sampled WAL9307112. Original131 prediction/job/snapshot,
+configuration and policy digests remain exact. Explicit healthy resume resolved resource
+recurrence2 through the normal lifecycle; history retained, no manual alert erasure.
+
+Three traced quiescent origins show about235.6→241MB Python traced allocations, with
+~305.6MB traced peak. Disabling tracing is followed by lower working set; limited sample
+does not establish unbounded retention or assign external memory pressure to FlowCast.
+No speculative memory correction was made. Conservative bounded component projection
+5953720124, observed-allocation projection6369510592 bytes, each includes2x and retains
+all original monthly source/jobs/monitoring/evaluation/WAL allowances. Original7.75GiB
+cap and20GiB aggregate unchanged. Following untraced3600s segment remains in progress;
+these measurements do not establish primary/M06.9 completion or TD23 resolution.
+Evidence: data/processed/phase06c-resource-constrained-v1/attempts and prefix proofs.
+
+### Sustained bounded R02 checkpoint and regression
+
+Untraced attempt adbe9bbb58954ec5a4904a85018666bc completed December5 00:17:01Z,
+138→236 origins in3678.3264 runner seconds/3712.6779 total,37.53394s per origin including
+daily monitoring. Paused normally February11 00Z/phase7. Retained558612 predictions,
+944 jobs,238541 applied deliveries,122204 monitoring revisions; DB1353973760/WAL0 bytes.
+Native peak1861275648/minimum available4488372224, spill0/cache7of8. No memory correction
+or guard relaxation. TD23 mitigated in these segments, not resolved. All original131
+fields/332 protected files/55of55 ledger and B71/other immutable evidence verify, with
+authorized R02/log/docs progression separately listed. All944 job hashes and representative
+original snapshots reconstruct exactly read-only after later arrivals.
+
+E9/E10/E11 eligible windows remain provisional; first full finalization awaits C16.
+108 feature/36 prediction episodes open under frozen persistence, no error/coverage
+episode; both historical resource episodes resolved normally. Signals do not establish
+model failure or a calibrated false-positive rate. Full numerical records retained.
+Current bounded2x projection6504189704 passes7489349222 threshold;119 remaining origins
+project4466.54s at measured throughput, not a completion estimate for unmeasured faults.
+
+Scientific327 passed162.90s/93.08%. Combined532 passed238.81s, existing TD18 warning;
+statement7048/7505=93.91%, branch1991/2314=86.04%, combined92.06%, unchanged90% gate.
+Operational145 passed61.44s and are included in the combined suite. OpenAPI/Ruff284/
+70 Markdown links/whitespace/parsed accepted-lock consistency pass. No frontend or
+shared wire change; accepted frontend evidence reused. One focused implementation review,
+not M06.10, corrected verifier/diagnostic labels before affected use. No accepted
+scientific algorithm changed. R02 bounded primary and revised faults still incomplete.
+
+### Managed sequential experiment supervisor
+
+Added a fixed Windows operator supervisor around the approved individual runners, with
+append-only fsynced progress, awaited child PIDs/exit codes/logs, no automatic resource
+retry, and refusal to repeat an existing C12. It can wait for the already managed primary
+segment, continue the same R02, verify its publication before parking, then execute C12
+and each separate protocol030 fault with required comparisons. F06 exit73 resumes only
+its original physical run. Failed/partial gates stop downstream admission. Planning uses
+remaining supervisor wall time and measured C12 cost; original scientific periods/caps
+are unchanged. Invalid wall-window/opaque-identity CLI checks reject before execution;
+Ruff passes. Actual matrix execution/acceptance is still pending, not inferred from CLI
+tests. The late-outcome verifier explicitly checks that all three >24h releases remain
+history-ineligible while preserving their distinct outcome deadlines.
+
+An initial read-only activation assertion incorrectly treated feature and P/E/U reference
+activation as equal. Corrected against the frozen specification: F-full activates January1
+05Z, January P/E/U February2 05Z. Runtime protocol/reference identities were already
+correct; pre-activation P/E/U records are reference_not_active, all first supported
+families occur at E9. No methodology/runtime-reference change or accepted artifact failure.
+Exact evidence is in reference-activation-verification.json. No M06.10 work.
+
+Compact final metric export now retains pooled/macro summaries and both distinct U01
+crossing populations, while full per-zone evidence stays in SQLite. Read-only accepted
+small-run check exports80 point summaries/four uncertainty summaries, no estimator call.
+Invariant cases compare numeric metrics within accepted1e-6 tolerances, disclose exact
+equality and require exact B05 own metrics. B05's frozen calendar_mean is history-independent,
+so all B05 scientific rows are checked exactly even after data faults; changed ML/U01
+rows remain descriptive rather than wrongly forced equal. No metric/reference/threshold
+calculation changed. Protocol030 wording clarifies the already distinct F-full and
+January P/E/U activation dates. Actual fault comparisons remain pending.
+
+### Resource pause at308 and protected partial evidence
+
+Same R02 attempted normal segment1160ffde307a4e9183e939530c6a952f at08:50:00Z December5,
+adding72 origins in2975.001916 runner seconds/3017.620288 driver seconds. Available-memory
+minimum2119958528 triggered the unchanged guard; native peak1802506240/spill0. Completed
+current evaluation and paused February14 01Z/phase0 at308 origins/1232 jobs/729036 predictions.
+DB1642622976/WAL0, sampled WAL15664272. Scope355 still requires47 origins; first full E9
+window is not finalized. Six eligible windows E9–14 are provisional. All revised faults
+remain unstarted; the awaited supervisor stopped on the resource gate without retry or
+downstream admission. Open resource recurrence147 retains parent2/history; no manual reset.
+
+Actual system-commit increase3057197056 versus worker-private470138880 at retained
+snapshots does not establish sole FlowCast causation or a leak. Process enumeration in
+the tool is restricted. First observed2s crossing to cooperative safe pause332.33s is a
+limitation, not a hard latency promise. Post-exit available4.57GB/commit14.22GB did not
+improve pre-segment5.78GB/12.98GB; no conditional additional resume was attempted.
+
+Lightweight read-only follow-up: all1232 publication hashes, foreign keys, original131
+fields, complete308-prefix seal and first/latest snapshot reconstruction pass. The latter
+uses no estimator, native peak199168000 bytes.332 protected identities/55of55 ledger and
+accepted immutable B/C/continuation members remain valid. Full regression already passed;
+later changes are operator verification/supervision, not the tested package/test trees.
+Current bounded2x6609905992 remains below7489349222; storage is not the stop cause.
+[Report031](research/031-phase06-resource-constrained-continuation-results.md) records all
+25 requested outcomes. TD23 remains unresolved; M06.9/Checkpoint C partial, no M06.10.
+
+Final lightweight checks: Ruff lint/format286 Python files, actual OpenAPI contract drift,
+86 local Markdown links and whitespace pass. Production scientific/backend and test Git
+trees remain identical to8b5b3b4, the implementation exercised by full327/532 regressions;
+later operator-only paths and their unexecuted real fault sequence are disclosed. Quiescent
+all-root Phase06 inventory5212417435 bytes/free66604744704 at09:56:52Z excludes its own
+output/later seal additions explicitly. No file deletion. Final evidence/source commit
+identities and post-report preservation are sealed separately without rewriting older
+manifests. No heavy retry, competing run or M06.10 was started after the guard crossing.
+
+### Owner-freed memory and bounded retry authorization
+
+Owner explicitly requests another attempt after freeing memory. Starting685ed779 clean,
+main/origin c308 unchanged. Read-only4s preflight minimum6541692928 available/maximum
+12907515904 committed, total16435761152/commit limit32541888512, free66603995136;
+ownership available, same R02 paused308/WAL0. All96 sealed members and complete308
+field seal verify before any advancement;332 protected/original131 checks also pass.
+This is the permitted measured improvement, not a guard relaxation or software-fix claim.
+Launch a managed300s same-run continuation; any repeated memory guard failure stops
+heavy execution. No new source/code/dependency, fit, threshold/reference/period change.
+Earlier308 report/seal remain historical; new proofs are in the retry-v1 evidence root.
+
+Before supervised handoff, added a narrow resource-history gate: normal completion or
+host_shutdown cannot override a recorded breach/minimum below3GiB; planned crashes use
+their durable pre-exit measurements. Missing measurements fail closed. Five synthetic
+tests pass0.09s, including exact threshold, completed-with-breach and healthy crash cases.
+This changes orchestration admission only, not a memory algorithm, forecasting method,
+resource ceiling or source data. Full final applicable regression follows execution.
+
+
+### Initial bounded retry succeeded - 2026-12-05
+
+Attempt0c23e8b10d5445bfa859800b15719144 completed308 to316 normally at12:27:06Z:
+290.821303 runner seconds/333.598048 driver seconds, native peak630554624, minimum
+available4714647552, DB1666310144/WAL0, spill0/cache7/8. Clock February14 08Z/phase7.
+Verified healthy resume resolved resource episode147 without erasing its history.
+Supervisor2abd5b06 then attempted further same-run continuation. This short success
+did not resolve TD23 or establish full bounded protocol completion.
+
+### Renewed system-memory crossing at332; no further heavy work - 2026-12-05
+
+Awaited matrix2abd5b06e9a840ea9f48d9b25a71edf8 launched same-R02 attempt
+ec451c19b3bf4544992aa344693ffb06 at12:27:24.943766Z, ended12:43:44.817235Z. Added16
+origins in924.758830 durable runner seconds/979.824474 driver seconds. Native peak
+1655197696, budget minimum available3031994368 (<3221225472), spill0/cache7/8.
+Two-second observer minimum3061657600, maximum system commit17888649216; first observed
+crossing to safe segment end332.142761s. Cooperative boundary completion is not a hard
+latency guarantee. No attribution of all system pressure or demonstrated software leak.
+Supervisor stopped before C12/fault admission; per recurrence rule no further heavy retry.
+
+R02 paused February15 01Z/phase0,332/355 bounded (4 primary+19 auxiliary left),332/672
+original.785844 predictions/1328 completed jobs and hashes/263789 accepted deliveries;
+767697 matched/18147 pending outcomes. Seven E9-15 windows provisional, zero final full
+windows.148 episodes/2023 transitions; old147 resolved by healthy resume,148 open parent147.
+DB1738878976, WALpeak10580192/terminal0. Updated twofold bounded projection6645223944
+fits7489349222 threshold; unchanged7.75GiB/20GiB ceilings. TD23 unresolved, not cured by
+initial short success. Complete308 raw-field prefix and332 current prefix seals pass;
+all1328 publications/FK checks and332 protected files/55 ledger verify. Old96-member
+manifest remains immutable, source/docs/DB/log progression classified separately.
+
+Supervisor safeguard bc2c333 adds5 meaningful tests, fresh targeted final5/0.11s pass.
+Fresh full537/coverage not run after this operator correction under heavy-stop rule;
+unaffected prior scientific327/combined532 (92.0562% combined statement+branch) and
+frontend evidence reused. No M06.9 acceptance, M06.10, push/merge or cleanup.
+[Report032](research/032-phase06-memory-retry-results.md) and retry-v1 evidence preserve
+actual progress, negative resource result and all13 unstarted real cases.
+
+Lightweight closing Ruff lint/288-file format and actual OpenAPI drift passed; final
+local-link/scope/whitespace checks are retained in retry-v1. Production/scientific/frontend
+and lock scope unchanged. Read-only host lock available; R02 reservation retained;
+awaited child/supervisor exited1, no downstream child/server/browser. Closing available
+5352734720, commit13473763328/free66435465216; recovery is not another retry authorization.
+All-Phase06 inventory before output/final seal5312387968 logical bytes; no deletion.
+
+Final post-commit diff exposed a Windows default-codepage conversion in three reporting
+documents. Restored their original UTF-8 content from bc2c333 and reapplied only intended
+status additions using explicit UTF-8. A separate corrective local commit preserves
+history. No accepted scientific/operational artifact or protected identity was affected.
+
+
+### Revised protocol completion assignment preflight - 2026-12-05
+
+Owner authorized same-run332-origin recovery, bounded segments, exact13-case matrix and
+fresh full regression. Clean08bc3fe/main c308 verified. Initial4s native minimum available
+5659029504, maximum commit13283069952 of32541888512, physical total16435761152, free
+66434625536. Lock free/R02 reserved;332 snapshots/1328 jobs/785844 predictions, DB1738878976,
+WAL0. All45 sealed members/current332 raw-field prefix and332 protected artifacts/original
+131 prefix/quick_check verify; ledger55 remains intact. Read-only storage helper initially
+used incorrect RunConfig import, corrected to actual Configuration without database writes;
+projection6645223944 below7489349222. Use300s bounded workers with shutdown measurements;
+no guard/concurrency/cap or protocol amendment. New ignored evidence completion-v1.
+
+
+### First bounded continuation checkpoint - 2026-12-05
+
+Same R02 advanced332 to342/355, paused February15 10Z/phase7 by planned host_shutdown.
+Attempt0bf72b2a70dd4e70ae8a2ee7c8207d0d added10 origins in287.742695 runner seconds/
+344.418088 driver seconds. Native628891648/minimum available5307822080, spill0/cache7/8;
+DB1768087552/WALpeak15779632/terminal0. No guard event; resource148 resolved by verified
+healthy resume, full history retained. Post-worker4s minimum available5998628864; shutdown
+coincided with restored headroom, not proof of sole causation/permanent TD23 resolution.
+All1368 publications and original332-prefix fields/FKs verify. Updated twofold admission
+6638143576 fits unchanged7489349222 threshold.13 bounded origins remain; start another
+300s managed segment after fresh admission. Latest outcome association count807147 has
+2367 newest predictions not yet associated until the next normal match phase; no discard.
+Seven full windows still provisional; no derived-primary or M06.9 completion claim.
+
+
+### Second planned segment and resource-aware verification interval - 2026-12-05
+
+Attempta50904b14d9443bfa08c29c1fe159e4c advanced342 to351/355, paused February15 19Z/phase7
+by planned host_shutdown, no guard.286.124325 runner seconds/327.582965 driver seconds;
+native629940224/minimum available4065087488, spill0/cache7/8, DB1795235840, WAL10613152/
+terminal0. All1404 publications and accepted332-prefix fields/FKs verify. Post-shutdown
+4s minimum4149784576 (3.86GiB), much less than preferred6GiB; current2x projection
+6633492384 still fits.4 auxiliary origins remain, then C16 proper finalization.
+Use this interval for required fresh scientific regression before rechecking heavy
+finalization admission; no idle retries or memory/cap changes. Observed shutdown
+headroom improved strongly after first segment but only slightly after second; this
+does not demonstrate permanent TD23 resolution or sole process causation.
+
+
+### Fresh scientific gate and reduced system headroom - 2026-12-05
+
+Fresh standalone scientific327 passed130.11s, coverage93.08189655% combined statement+
+branch (3369/3550 statements,950/1090 branches), unchanged90% gate. Existing direct
+scientific environment, unique ignored fixture/cache/coverage destinations; no fitting
+experiment or accepted-publication regeneration. Ruff288/OpenAPI and40 shared lock
+versions/12 direct requirements/frontend lock-manifest checks pass; accepted unchanged
+frontend27 unit/10 browser/TypeScript/build evidence remains applicable.
+
+After suite exit,3s native minimum available3340120064 (3.11GiB), maximum commit
+15737892864/free66360180736. This is only118894592 bytes above3GiB, insufficient
+headroom for the remaining worker/finalization's previously measured peak. No new
+experiment admitted, no actual runtime guard event invented. Same R02 remains351/355
+February15 19Z/phase7 with4 origins/finalization remaining. Combined537 and operational
+150 gates are pending where resource conditions permit. Owner asked asynchronously
+to prepare a memory window while lightweight integrity/documentation continues.
+Neither planned segment failed, no unexpected-guard extra recovery allowance consumed.
+TD23 remains unresolved shared pressure, not a software fix; no resource-limit change.
+
+
+Owner-prepared resource window verified at completion-v1/owner-memory-window-check-01.json:
+4s minimum available7163006976 (6.67GiB), maximum commit11478351872, free66359689216.
+This materially restores comfortable headroom. Resume same351-origin R02 for final4
+auxiliary origins and exact C16 finalization with existing300s cooperative operator;
+no guard/cap/protocol change and no unexpected-guard retry allowance consumed.
+
+
+### Bounded primary reached and verified - 2026-12-05
+
+Third planned worker3b244fd80aea49c2be1d6c0ee99becb7 completed final4 origins and exact
+C16 finalization:355/355 bounded, original355/672 (317 deferred), Paused February16
+00Z/phase3/reason bounded_scope_complete. No original-month completion or new E16
+statistical opportunity.233.030001 runner seconds/266.022529 driver seconds, native
+1622085632/minimum available5665968128, spill0/cache7/8; DB1819197440, WAL13764952/
+terminal0.1420 jobs/840285 predictions;270101 applied deliveries,824505 matched and
+15780 pending outcomes.203582 monitoring rows/22 evaluation revisions/148 episodes/
+2168 transitions. No guard event or extra recovery.
+
+Windowed publication verifies all1420 hashes, representative original snapshots and
+seven eligible daily windows E9-15; E9 final at C16, E10-15 provisional. Accepted332
+raw-field prefix remains exact. Supplemental exact primary336 accounting:793208
+matched/2104 pending out of795312; auxiliary19:31297 matched/13676 pending out of44973.
+No matched outcome violates release availability or seven-day deadline. Current2x
+projection6654139328 fits unchanged admission; post-worker4s min7172612096 available.
+Publication retained at resource-constrained-v1/R02-P14-windowed-publication.json,
+18,787,401 bytes; supplemental/prefix/resource proofs at completion-v1. This completes
+the revised primary windowed evaluation, not M06.9: all13 real cases and remaining
+current-source regression gates still pending. No M06.10 or resource-limit change.
+
+
+### Fresh full regression gates complete; admit exact revised matrix - 2026-12-05
+
+Current-source standalone scientific327 passed130.11s,3369/3550 statements94.9014%,
+950/1090 branches87.1560%, combined93.08189655%. Combined537 passed179.03s:7046/7505
+statements93.8841%,1989/2314 branches85.9551%, combined92.01548019%, above unchanged90%.
+Dedicated operational150 passed46.61s (60 deselected); existing TD18 TestClient/httpx
+deprecation warning retained, no dependency change. Full coverage JSONs/logs retained.
+Ruff288/OpenAPI and40 shared lock versions/12 direct requirements pass; unchanged
+frontend/shared HTTP contracts justify accepted27-unit/10-browser/TypeScript/build reuse.
+
+Use existing managed matrix supervisor (maximum21600 wall seconds), exact frozen C12
+then F01/F02/F03/F04/F06a/F06b/F06c/F06d/F08/F05/F07/F09c dependency order. Native
+resource preflight is retained in matrix-resource-preflight.json; all case-specific
+storage admissions remain mandatory. Supervisor verifies primary publication and parks
+only its quiescent completed bound, preserving original paused R02 state/config/database.
+No synthetic reruns, scope reduction or automatic fault retries. All case outcomes are
+pending until actually executed/verified. No M06.9 completion or M06.10 yet.
+
+
+### Bounded resource inventory correction and explicit C12 recovery - 2026-12-05
+
+C12 actual initialization706.386883s; repeated resource inventories dominate drain
+boundary overhead. Read-only quiescent comparison across all existing budget roots
+returned identical5,938,089,745 bytes: prior9.055377s versus1.117979s with cached DirEntry
+metadata. No stale aggregate cache, skipped root, changed threshold/cap, sampling change
+or WAL/FULL weakening. Replace only resource size() enumeration internals; every check
+still walks the live tree, excludes symlinks/junctions and counts logical bytes afresh.
+This is a concrete bounded execution-cost correction, not a storage redesign or memory
+algorithm fix. Existing prototyped real fixture also agreed exactly (0.529346s vs0.064313s).
+
+Requested normal C12 pause with durable command phase06c-completion-planned-C12-inventory-
+verification-pause. Worker exited0, supervisor stopped before F01 after observing
+partial control; no resource breach or unexpected-guard recovery consumed. Same control
+4480e1eaa8924dde8c98d2f719ee3bd5 paused February13 02Z/phase7 with12 origins/24 jobs/
+15780 predictions/14728 matched/1052 outside-period outcomes, pending0, final window
+still due February17 17Z. DB353464320/WAL0, native718958592/minimum available6338068480,
+spill0/cache5/8; first attempt1583.807039 driver seconds/868.077386 runner seconds.
+No shortening or omitted drain. Seal560153 raw rows across10 tables before correction,
+including all observations, predictions, snapshots and existing window/monitor revisions.
+
+Existing supervisor gains explicit --resume-control for the same planned-paused exact
+C12 config/policy only, retaining the already parked R02 reservation history. Reject
+completed, resource-paused, mismatched config/policy controls; no replacement or hidden
+retry. Existing safeguards still gate every attempt and all later cases keep frozen order.
+Targeted24 tests pass9.98s, including real file/directory links, fresh growth/missing
+root handling and recovery rejections. An initial import-order lint issue corrected;
+Ruff4-file lint/format pass. Full required gates rerun sequentially before real recovery.
+
+
+Full post-correction gates pass: standalone327/103.69s,3367/3550 statements94.8451%,
+948/1090 branches86.9725%, combined92.99568966%; combined547/177.01s,7050/7513
+statements93.8373%,1990/2318 branches85.8499%, combined91.95402299%, unchanged90% gate.
+Operational160/46.68s (60 deselected); existing TD18 warning only. Ruff290-file format
+and lint/actual OpenAPI pass. Earlier547-minus10 and327 gates remain retained historical
+measurements; no coverage tuning or test weakening. Native file/directory link tests pass
+without skips. Current-source read-only inventories match every retained budget root
+exactly. Resource preflight C12-corrected-recovery-preflight.json confirms admission.
+
+Resume same paused4480e1eaa8924dde8c98d2f719ee3bd5 via explicit supervisor flag, complete
+unchanged February17 17Z drain/finalization, verify its560153-row preserved prefix and
+exact control comparisons, then frozen remaining12 faults. No replacement control, new
+period, resource increase, unexpected-guard retry or M06.10. Initial old supervisor
+remains honestly stopped at planned partial state; new identity/attempts retained.
+
+
+### Matching C12 completed and exact primary comparison - 2026-12-05
+
+Native supervisor55ed5e3904fe46658806602da9f3cfda resumed same4480e1eaa8924dde8c98d2f719ee3bd5
+without reinitialization. C12 recovery completed February17 17Z/phase7 at the exact
+seven-day drain deadline:12 origins/24 jobs/15780 prediction and outcome records;
+14728 matched_on_time/1052 outside_period, pending0. All24 publications, original
+snapshot reconstructions/causal cutoffs and15780 normalized scientific rows compare
+exactly to R02 overlap (max difference0, B05 exact). Final window is explicitly
+warmup_partial_window, zero alert episodes; no calibrated false-alert claim.
+
+Recovery attempt2688957a4de44f4e90dc500396b22830 used193.865651 driver/185.739704 runner
+seconds, native531853312/minimum available6651473920, spill0/cache1of8, DB359469056/
+WALpeak4161232/terminal0. Earlier full forecast attempt remains retained; verification
+14.13s and supervisor recovery+comparison215.156s. Planned offline verification pause
+is not computation. Old560153-row prefix verification remains an explicit closing gate.
+
+One prior corrected supervisor child exited before Python startup with Windows status
+3221225480 (0xC0000008 invalid handle), empty log/no new attempt or run mutation. Normal
+per-command native execution through tool approval succeeded; no global sandbox/settings
+change, guard relaxation or blind repeat. Failure context and both supervisor logs kept.
+Frozen F01 started only after C12 passed. Remaining12 faults are not yet completed.
+
+
+### F01 duplicate invariance verified - 2026-12-05
+
+F01 run94752d86dcc349c0999ea2c8d6d03913 completed all12 origins/24 jobs and exact
+February17 17Z drain.179892 applied sources and325 identical duplicates (deterministic
+10% selection probability; observed325/3156 ordinary sources),14728 matched/1052
+outside-period outcomes. All15780 normalized scientific rows agree with C12 exactly
+(max0); normalized outcomes and pooled/macro point/U01 metrics exact, B05 own metrics
+exact.24 publications and original snapshot/causal cutoff checks pass. DB362233856.
+Full corrected-case supervisor wall596.781s including verification, not an extrapolation.
+F02 starts only after this gate; remaining11 faults incomplete. No forecast/metric
+rounding, threshold tuning, changed period or new dataset. M06.9/Checkpoint C partial.
+
+
+### Arrival-aware and outage cases verified - 2026-12-05
+
+F02 run6e0fe7bba1bc4231b7edccf06e808294:78 source-order inversions,1294 matched_late/
+13434 on-time/1052 outside-period outcomes, pending0.7101 required pre-fault/B05 rows
+exact (max0);8480 post-fault other-model rows changed, availability changes0, largest
+point change306.225951859.24 publications/original snapshots/causal cutoffs verify,
+DB362270720; supervisor wall984.484s. Delivery alert opens at February10 08Z and stays
+open: the bounded run supplies no later pair of eligible healthy deadline cohorts.
+Late truth does not erase the old condition. No statistical effectiveness claim.
+
+F03 run17ba5b2309744737860f5427f0fe7e20:12098 matched/2630 missing_final/1052 outside,
+179366 applied sources.9468 required rows exact/B05 exact,6192 post-fault changes;
+largest point change82.281618287, availability changes0. All-zone dropped observations
+remain NaN/unavailable in reconstructed snapshots. U01 all-finite crossing210/3156
+versus available-target133/2630, distinct support identities. Delivery alert first11Z,
+resolved14Z after two healthy new cohorts; lost observations were not restored.
+DB358629376, wall565.781s including verification.
+
+F04 run0e1f2171454141f6960f17a0e94fa9b8:14683 matched/45 missing_final/1052 outside;
+11046 required pre-fault/B05 rows exact,3633 post-fault changes, largest point change
+68.329255207, availability changes0. Selected-zone missingness remains explicit.
+Delivery warning at13Z escalates by frozen persistence, resolved17Z; DB359391232.
+All cases preserve12 origins/24 publications/15780 rows, exact prescribed drain and
+short-window warm-up status. Data faults can change ML predictions without changing
+finite-publication availability; missing truth is never scored as zero.
+
+C12,F01-F04 now verified; eight cases remain (four F06 crashes,F08,F05,F07,F09c).
+Snapshot/publication/comparison JSONs and five-case progress summary retained. No
+threshold/reference change, M06.9 completion or M06.10 review.
+
+
+## Four owned crash boundaries verified - 2026-12-05
+
+F06a/b/c/d each exited73 at its exact first-boundary injection, then recovered the same
+physical run once. Every completed run has12 snapshots,24 completed jobs,15780 unique
+prediction records,24 verified publication hashes and14728 on-time/1052 outside-period
+outcomes. All normalized scientific values, outcome associations and pooled/macro
+point/U01 metrics equal C12 with maximum difference0. No visible duplicate publication.
+F06c retains one interrupted real computing attempt plus24 completed attempts; the lost
+calculation was recomputed from its original snapshot, not fabricated. F06d preserves
+the publication committed before exit. Parent case wall seconds including verification:
+563.860/600.015/578.797/574.640. F06b pre-exit WAL359132192 plus DB326230016 remains
+within its accepted envelope. These are deliberate contract failures, not unexpected
+resource breaches. No extra memory-guard recovery consumed. All resource series and
+same-ID proofs retained in the existing v1 root; nine-case summary in completion-v1.
+F08 running, F05/F07/F09c unstarted. Final closing integrity checks still pending;
+M06.9/Checkpoint C incomplete, no M06.10. No dependency/scientific methodology changes.
+
+
+## Desktop-update interruption and same-F08 recovery - 2026-12-05
+
+The desktop update interrupted native supervisor55ed5e3904fe46658806602da9f3cfda
+and initial F08 worker after the last retained16:27:24Z sample. Nine cases were already
+verified. No surviving FlowCast process was observed with native process diagnostics;
+OS lock free and index still reserved the same F08. Exact old exit time/final100ms
+extrema are unavailable; original running-attempt metadata and censored2s telemetry
+remain untouched, not relabelled completed or resource-failed. No observed resource
+crossing is asserted beyond the recorded samples.
+
+At19:44:42Z five-sample preflight minimum5385744384 bytes available, free62312304640,
+DB353861632/WAL98146672; read-only quick_check passes. Same F08 has12 snapshots,
+24 jobs/15780 rows, source clock1771124400000000/phase0. Sealed all existing rows across
+10 tables before normal recovery. The existing accepted driver resumed the same run
+without regenerating forecasts. Required drain completed; F08 verification passed19:49:53Z:
+263 typed ML03h3 failed rows and15517 unaffected scientific rows exact to C12, maximum0.
+The real inference alert resolved after healthy jobs. Tail supervisor is managed/awaited,
+uses only existing drivers and fixed cases F08 recovery,F05,F07,F09c. No new protocol,
+orchestration architecture, cap increase or completed-case rerun. Raw progress in existing
+v1/matrix-tail-desktop-update-v1.jsonl, helper/logs in completion-checks. F05 now running;
+F07/F09c unstarted, M06.9/Checkpoint C still incomplete pending these and closing gates.
+
+
+## Eleven revised cases verified - 2026-12-05
+
+F08 same-ID desktop-update recovery completed and verified, retaining263 typed ML03h3
+failure rows and15517 unaffected rows exact to C12. F05 completed17min17s wall time
+including comparison:179890 applied/1 quarantined_conflict/3 rejected_invalid deliveries;
+14718 matched/10 missing_final/1052 outside_period outcomes.12624 required scientific
+rows exact,1116 post-fault rows legitimately changed, maximum point change61.6141157497.
+Quality alert13Z to resolved15Z; invalid values never replaced truth. Peak native RSS
+693370880; no observed resource guard. F07 admitted at5334306816 available/free62043922432;
+initializing, F09c unstarted. Eleven-case summary retained. Closing integrity checks and
+these two cases remain necessary; M06.9/Checkpoint C still incomplete, no M06.10.
+
+
+## All13 revised executions verified; closing evidence corrections - 2026-12-05
+
+F07 completed1194.515s including control verification; incumbent won, initialized loser
+Stopped0 origins, native host lock refused the competing process; all15780 normalized
+scientific/outcome/pooled-macro metric comparisons exact to C12. F09c completed1088.922s:
+all3 late source events excluded from history;6 matched-late/3 beyond-deadline-unscored,
+14719 on-time/1052 outside-period associations.7101 required rows exact,4737 legitimate
+post-fault changes. Both sequential supervisors exited; no remaining revised experiment.
+Closing helper first over-assumed24 successful F08 jobs (actual intended23+1 failed),
+then required NULL index pointer although accepted activation permits replacing a
+terminal completed pointer. All scientific/integrity/prefix assertions passed before
+that final index assertion. Both helper source/failure records retained; no runtime or
+index modification and no experimental rerun. Corrected coherent read-only closing
+proof rerunning. Final seal/docs pending; no M06.9/Checkpoint C completion claimed yet.
+
+
+## Revised M06.9 engineering completion - 2026-12-05
+
+The revised protocol030 engineering criteria are satisfied: same R02 reached355/355
+bounded origins and proper C16/E9 finalization; all13 separate control/fault cases completed
+and verified. Original R02 stays parked Paused355/672;317 original origins/full-prefix
+drain and original seven-day matrix remain deferred under the accepted amendment.
+Seven selected windows: E9 final, E10-15 provisional/right-censored, not whole-prefix
+final forecasting evidence. All1420 primary and24 hashes/case verify, original332/C12/F08
+prefixes exact. No observed unexpected resource guard this assignment; desktop-update
+interruption recovered same F08 without rerunning its forecasts. Limits unchanged.
+Fresh current-source327 scientific/547 combined/160 operational gates pass; combined
+91.95402299% (93.83734860% statements,85.84987058% branches), unchanged90% gate.
+All332 protected identities/accepted seals and55/55 training ledger verify. No training,
+dependencies, scientific methodology/reference/threshold/model, cleanup, push/merge or
+hosted CI change. TD23 mitigated for this bounded workload through prepared headroom and
+fresh workers; residual environmental constraint remains, no permanent memory-fix claim.
+Checkpoint C ready for owner review; M06.10 not started and requires owner authorization.
+
+| C12 | `4480e1eaa8924dde8c98d2f719ee3bd5` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F01 | `94752d86dcc349c0999ea2c8d6d03913` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F02 | `6e0fe7bba1bc4231b7edccf06e808294` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F03 | `17ba5b2309744737860f5427f0fe7e20` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F04 | `0e1f2171454141f6960f17a0e94fa9b8` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06a | `c32479ac554b458b9b2f2dfebdcc00c2` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06b | `5045b032d8f64efeb8b19e69e3072376` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06c | `2fe672ac7193489e89b2e0ac4c8ebd3b` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F06d | `4538cb79e269428d8d3aa549aec50e0c` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F08 | `ae46ca34fc0c4c09831cc97c46667d51` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F05 | `080b1fc61c65489b8d3fa733ae4c003b` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F07 | `0692b770f9de49b99cd642264e6c6276` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+| F09c | `da2508e16dcc4d15a5cb9f01a74bc1a7` | Completed/verified12 origins,24 jobs,15780 records; final drain |
+
+Full resource/negative/support results and local commit sequence: report033. No independent review or formal phase closure.

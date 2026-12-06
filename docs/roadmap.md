@@ -1,5 +1,72 @@
 # FlowCast roadmap
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+
+Earlier dated checkpoints below retain their historical scope.
+
+## Current gate: M06.10 targeted remediation — 2026-12-06
+
+Revised M06.9 execution is complete under protocol030. Original R02 remains parked at
+355/672 (355/355 bounded),840285 predictions/1420 hashes/C16 phase3; E9 is finalized,
+E10–E15 provisional. All13 revised cases completed; original317 origins/full-prefix drain
+and original seven-day requirements stay deferred. The independent verdict C rejects
+pending mandatory H1/M1–M4 corrections; owner-authorized targeted remediation and fresh
+gates pass before focused independent verification. Phase06 is not formally
+accepted. TD22's accepted lossless refinement/envelope remains; TD23 is residual shared
+headroom debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md),
+[remediation035](research/035-phase06-targeted-remediation.md) and
+[Phase06 plan](plans/phase-06.md). Earlier dated summaries below are historical.
+
+## Overnight Checkpoint C implementation and conditional experiments — 2026-12-04
+
+Owner accepted B. TD22 lossless storage refinement, frozen monitoring/references, durable
+alerts/health and additive Operations API/view are locally implemented. R04 original/DST
+compatibility and synthetic monitor/control/budget scenarios completed; first monthly
+initialization was resource-guarded before forecasting. Reports027–029 retain measurements,
+negative results and exact experiment status. Conditional7GiB/20GiB storage retains2x
+safety and unchanged RAM/concurrency. No M06.9/Checkpoint C completion or M06.10 review
+claim; no fits, accepted publication changes, new dependencies, cleanup or external actions.
+Earlier authority/status entries below retain their historical scope.
+
+## Checkpoint B local completion — 2026-12-04
+
+M06.1 is owner-accepted. Authorized M06.2–M06.5 are locally implemented and verified,
+with four local milestone commits and the exact 48-hour R01 replay. See
+[verification026](research/026-phase06-operational-foundation-verification.md) and
+[storage inventory](plans/phase-06-storage-retention.md). Await owner acceptance before
+M06.6. Larger experiments require resolution of the measured storage projection risk.
+Earlier A-only/pending statements below are historical; scientific contracts are unchanged.
+
+## Phase 06 Checkpoint A authority — 2026-12-04
+
+Phases 00–05 are formally closed; Phase05 immutable completion evidence verifies the
+accepted main c308c9ae96b6d624566b572e012d2fb8aaa4bc21. The owner accepted the Phase06
+onboarding architecture with methodological refinements and authorized M06.1 documentation,
+development/phase-06 and a local commit. The [Phase06 plan](plans/phase-06.md),
+[simulation contract](operational-simulation-specification.md),
+[monitoring protocol](operational-monitoring-specification.md) and ADRs024–028 specify it.
+M06.1 documentation is complete for owner acceptance; no runtime has been implemented.
+Only A is authorized. B=M06.2–5, C=M06.6–9, D=M06.10 each require the stated owner gate.
+All 2025/Q1 replay is exposed historical operation; 55/55 training ledger and accepted
+publications remain unchanged. No installation, cleanup, push/merge or Phase07 work.
+Earlier Phase05/Phase06 authority entries below are historical and superseded only for
+the explicitly authorized Checkpoint A documentation/local Git actions.
+
 ## Current formal acceptance status — 2026-12-03
 
 The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
@@ -23,7 +90,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 03 | Statistical forecasting baselines and evaluation methodology | Complete. M03.1-M03.10 accepted on 2026-12-02 following independent review and successful current Windows/Ubuntu CI at 088d2c9. |
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
-| 06 | Streaming simulation, monitoring, drift detection, and MLOps | Directional |
+| 06 | Streaming simulation, monitoring, drift detection, and MLOps | Revised M06.9 execution complete: R02 parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases complete. Original requirements deferred under030. M06.10 review rejected pending H1/M1-M4 correction; targeted remediation authorized, focused verification pending. TD22 mitigated in accepted envelope; TD23 residual headroom debt. Phase06 not formally accepted. See [review034](research/034-phase06-independent-review.md), [remediation035](research/035-phase06-targeted-remediation.md), [plan](plans/phase-06.md). |
 | 07 | Simulated resource allocation and optimization | Directional |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
@@ -65,4 +132,4 @@ Phase05 is formally accepted and administratively verified closed: PR5 two-paren
 removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
-Phase06 has not started.
+That closure-time statement is historical; current Phase06 status is recorded in the roadmap table above.

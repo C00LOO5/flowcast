@@ -258,6 +258,7 @@ coverage.xml
 *.tmp
 *.duckdb.tmp/
 /data/tmp/
+/data/operations/
 
 # Local frontend dependencies, compiled assets and browser evidence
 node_modules/

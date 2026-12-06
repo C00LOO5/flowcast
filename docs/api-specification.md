@@ -1,5 +1,165 @@
 # FlowCast API specification
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+
+Earlier dated checkpoints below retain their historical scope.
+
+## Current status - M06.10 targeted remediation, not formal acceptance
+
+The owner accepted the independent verdict C (reject pending material correction).
+H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
+accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
+355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
+E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
+317 origins/full-prefix drain and original seven-day requirements remain deferred.
+No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
+TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
+debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+
+## Checkpoint C additive operational implementation — 2026-12-04
+
+Implemented namespace `/api/v1/operations`, schema `phase06-operations-api-v1`, mode
+`operational_simulation`, simulation=true. GET control-context supplies an in-memory local
+token. GET/POST runs list/create paused simulations; GET runs/{run} reads bounded summary;
+POST runs/{run}/commands accepts idempotent command_id, expected_state_revision, action
+and bounded speed. Reads remain available while the managed worker performs inference.
+Predictions, metrics and alerts are bounded GET subresources; alerts support acknowledge
+and suppress actions. OpenAPI is authoritative for strict fields/enums and maxima.
+
+Prediction reads require bounded exact-hour origin span and bounded model/horizon/zone
+population. Metric reads support family/sentinel/model/horizon/cohort/window and explicit
+revision/scoring/aggregation selectors. Alert reads distinguish episode snapshots and
+transition history. Pagination tokens authenticate query/run/high-water/revision, expire
+after10 minutes, hold no read transaction, and have32 active snapshot capacity per host.
+Restart invalidates tokens. Metadata readers are independently bounded by existing read
+concurrency. Command conflicts return409; capacity429; resource admission503.
+
+Control writes require exact configured loopback Host/Origin, JSON and X-FlowCast-Control;
+16KiB body ceiling, forwarded-host rejection and no-store responses apply. Local token is
+not authentication for remote deployment. No arbitrary paths/SQL/model upload or unbounded
+inference. See generated frontend contracts and ADR028; earlier proposed text is historical.
+
+## Checkpoint B implementation status — 2026-12-04
+
+M06.1 is accepted. B implements shared host ownership and internal operational state/
+runner contracts, plus trusted local headless status/pause/stop clients. Planned
+Operations HTTP resources below remain design contracts for C. Actual OpenAPI export
+is unchanged and verified; no new HTTP wire schema is exposed by B.
+
+## Phase 06 Operations contract — M06.1 design
+
+**2026-12-04:** Additive design only, pending Checkpoint A acceptance. The existing
+ten phase05 endpoints/envelopes below remain unchanged and implemented; the following
+endpoints do not exist yet. `/operations` becomes an explicit UI deployment route only
+in M06.8. See [application](application-specification.md#phase-06-operations-view--m061-design),
+[simulation](operational-simulation-specification.md) and
+[monitoring](operational-monitoring-specification.md) contracts.
+
+### Envelope, types and bounds
+
+Namespace `/api/v1/operations`, schema_version `phase06-operations-api-v1`, mode
+`operational_simulation`. Success: request_id, generated_at_utc (actual wall time),
+data and meta with run_id (when scoped), state_revision, simulation_spec_id,
+simulated_now_utc, row_count, provenance_ids, warnings, snapshot_id/next_cursor when
+paged. Scientific values finite/null with explicit reasons. UTC instants and exact
+hour origins/targets use accepted API types. Every run response includes simulation=true.
+Error envelope uses the new schema identifier and existing request_id/error structure.
+
+Opaque IDs are server-issued URL-safe strings, 1–128 characters, validated against the
+workspace index; never filesystem paths. Strict JSON request models reject extra fields,
+Boolean-to-integer/coerced IDs, duplicate models/horizons, unsupported versions and unknown
+query parameters. Request body <=16 KiB, note/reason 1–500 characters, no arbitrary SQL,
+paths, bundle/file uploads, external URLs or unbounded inference. Idempotency/command
+IDs 1–128 URL-safe characters. Only the server chooses storage/artifact paths.
+
+One active run, max64 indexed descriptors. Run configuration specifies allowed model
+profile/version, horizons, optional U01, exact issuance/scored bounds, scenario preset,
+seed and pacing; server derives frozen model/source/reference identities, deadlines and
+limits from protocol, not client overrides. Core profile permits only ML03+B05 and U01;
+default horizons all four, U01=true for primary control preset. Generic default run
+length seven days, max31 days; the optional 31-day experiment still needs separate owner
+approval. Duration/fault controls do not authorize any experiment outside the plan.
+
+List limit default1000/max5000; descriptor listing max64. Point/uncertainty tabular queries
+retain the 50000 total selected-population bound and <=744h selected span, both checked
+before materialization. A quantile triple counts one interval row. Explicit model/horizon/
+zone selection and origin bounds are required for prediction reads; metrics/alerts have
+bounded window/filter keys. No silent truncation/automatic aggregation. Small summary/state
+responses are <=64 KiB; return bounded counts/latest summaries, not complete histories.
+
+Cursor snapshot freezes committed ledger high-water IDs, run revision, query hash and
+sort order at first page. Sort predictions by origin, horizon, model identity, zone,
+output kind; metric/alert histories by append-only sequence then ID. New writes do not
+change this snapshot. Cursor is an opaque authenticated token using a per-host-start
+key, bound to run/query/upper-bound, expires after 10 wall minutes, max32 live snapshots
+per host. It must not pin a SQLite read transaction between requests. Expired/restarted
+cursor=409 cursor_expired, mismatched/tampered=422 invalid_cursor; caller starts again.
+Total selected population cannot be bypassed by paging. Clock/state in a page labels
+its snapshot; current live state is retrieved separately.
+
+### Endpoints
+
+| Method and suffix | Request | Result |
+|---|---|---|
+| GET `/control-context` | No body; validated same-origin/Host | no-store per-start control token and allowed local capabilities, <=4 KiB; not a run-state read |
+| POST `/runs` | creation_id + strict configuration | 201 paused descriptor after validated initialization, or stored creation result on identical retry; never starts execution |
+| GET `/runs` | bounded status filter/limit | retained descriptors, no file paths |
+| GET `/runs/{id}` | optional detail=`summary` (default) | state/reason/revision, clock/phase, source/model/reference IDs, limits, heartbeat/resources, counts and latest monitor state |
+| POST `/runs/{id}/commands` | command_id, expected_state_revision, action=start/pause/resume/step/stop; optional allowed pace | 202 durable accepted control/result, with pending/applied state; same ID/body returns same logical result |
+| GET `/runs/{id}/predictions` | origin_start/end, model_ids, horizons, zone_id or all_zones, include_uncertainty, limit/cursor | immutable points/triples including unavailable/failed rows and original snapshot/provenance |
+| GET `/runs/{id}/metrics` | family/sentinel, window_end bounds, horizon/model/cohort/scoring/aggregation, revision=`latest` or exact ID, limit/cursor | support/numerators/denominators/reference/threshold IDs, provisional/final revisions and reasons |
+| GET `/runs/{id}/alerts` | optional status/family, sequence bounds, limit/cursor | episodes/transitions, exact evidence, ack/suppression/resolution/recurrence |
+| POST `/runs/{id}/alerts/{alert}/acknowledgements` | command_id, expected_alert_revision, note | durable acknowledgement; condition not resolved |
+| POST `/runs/{id}/alerts/{alert}/suppressions` | command_id, expected_alert_revision, reason, expires_at_simulated_utc | suppression <=7d, immutable command history; no deletion of alert/evidence |
+
+Run creation IDs follow command deduplication semantics: identical ID/body returns original
+run; changed body=409. Bounded initialization is synchronous/off-event-loop with admission;
+failure exposes a disabled reservation/result rather than an executable partial run.
+Command payload hash is checked before expected revision for retries; new stale revision
+or invalid transition=409 state_conflict. Competing active run=409 active_run_conflict.
+Readiness/integrity/resource preflight=503; heavy capacity=429 with Retry-After1; malformed/
+oversized selection=422; unknown entity=404; wrong Host/Origin/token=403 control_forbidden;
+oversized body=413; unexpected error=500 without paths/trace. Acknowledgement/suppression
+use equivalent idempotency/revision rules. No endpoint deletes/repairs/restores databases;
+backup/restore are explicit local operator commands at safe boundaries.
+
+### Local controls and responsiveness
+
+Host binds only 127.0.0.1/::1; allow only exact configured loopback Host names/ports,
+reject forwarded-host overrides. No permissive CORS. All mutations require application/json,
+allowed Host and per-start unguessable control token header. Reject any explicit Origin
+not equal to configured UI origin, including null. No-Origin clients still require token
+and Host. Do not use wildcard Access-Control-Allow-Origin, URL tokens or untrusted
+cross-origin credential paths. A same-origin bootstrap endpoint returns the in-memory
+token with no-store and the same Host/Origin policy; never write it to logs/localStorage.
+Read routes expose no arbitrary local paths or credential data. These are local request
+protections, not authorization for remote deployment or multiuser access.
+
+Token/bootstrap metadata is bounded and outside heavy admission. Short SQLite summary
+reads and control receipt stay responsive while inference runs outside write transactions.
+No control promises hard native cancellation. Polling, staleness and visibility behavior
+follow the application specification. New operations must extend generated OpenAPI/types/
+runtime validators together, without changing accepted phase05 modes or field meanings.
+
+## Accepted Phase 05 API specification
+
 **Version:** `phase05-api-v1`, 2026-12-03, M05.1. **Status:** Accepted at checkpoint A;
 ten endpoints implemented locally in M05.4. This document defines their contract, while
 checkpoint B verification records actual acceptance evidence.

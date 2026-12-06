@@ -28,9 +28,24 @@ class Settings(BaseModel):
     operation_budget_seconds: float = Field(default=60, gt=0, le=300)
     default_version: Literal["full-2025", "original-2025-jan-aug"] = "full-2025"
     serve_frontend: bool = True
+    operations_origins: tuple[str, ...] = ("http://127.0.0.1:8000",)
 
     @model_validator(mode="after")
     def scoped(self):
+        from urllib.parse import urlsplit
+
+        for origin in self.operations_origins:
+            parsed = urlsplit(origin)
+            if (
+                parsed.scheme != "http"
+                or parsed.hostname not in ("127.0.0.1", "localhost", "::1")
+                or parsed.username
+                or parsed.password
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+            ):
+                raise ValueError("Exact loopback HTTP origins required")
         if not self.memory_limit.strip():
             raise ValueError("Memory limit required")
         for value in [*self.roots.values(), self.temp_relative]:

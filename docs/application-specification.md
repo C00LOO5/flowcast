@@ -1,5 +1,122 @@
 # FlowCast application specification
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+
+Earlier dated checkpoints below retain their historical scope.
+
+## Current status - M06.10 targeted remediation, not formal acceptance
+
+The owner accepted the independent verdict C (reject pending material correction).
+H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
+accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
+355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
+E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
+317 origins/full-prefix drain and original seven-day requirements remain deferred.
+No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
+TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
+debt, mitigated for the executed scope, not permanently resolved. See
+[review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+
+## Checkpoint C implementation — 2026-12-04
+
+The authorized fourth `/operations` view is implemented additively. Run creation is paused;
+loading the view never starts a replay. Persistent simulation identification, source/model/
+scenario identities, actual/virtual time, controls, resources, jobs, delivery diagnostics,
+explicit monitoring drill-down, prediction ledger and alert acknowledgement use actual
+operational evidence. Warm-up/unknown/pending are distinct from healthy/zero/finalized.
+Existing three views and visual identity are preserved. Report027 records verification;
+report028 records conditional experiments. Earlier design/B status below is historical.
+
+## Checkpoint B implementation status — 2026-12-04
+
+M06.1 is accepted; B implements the shared operational host, headless runner and local
+metadata/control clients. Accepted Explore, Forecast and Replay, and Evidence and
+Provenance views are unchanged. Operations frontend work remains future M06.8 scope.
+
+## Phase 06 Operations view — M06.1 design
+
+**2026-12-04:** This M06.1 design records the owner's architecture/documentation authority on
+development/phase-06. The Phase05 text below retains its accepted historical scope;
+its earlier prohibitions/pending closure statements do not revoke this new authority.
+No new view, endpoint, runner or dependency is implemented by this addition.
+
+Add Operations — Simulation at `/operations`, preserving Explore, Forecast and Replay,
+and Evidence and Provenance. Extend the explicit native route allowlist during M06.8;
+do not introduce a catch-all. Use existing React/ECharts/MapLibre, runtime schemas,
+stale-request protection, tables and provenance. No separate dashboard or frontend redesign.
+
+The view always displays **SIMULATED HISTORICAL OPERATION**, including paused, failed,
+loading and narrow layouts. Show source period, virtual clock, actual execution times,
+logical issuance, target interval, reference activation, run/scenario/model identities,
+requested/achieved pace and run state/reason. Never label this live TLC ingestion or
+actual historical forecast issuance. Keep existing retained replay/computed inference
+distinct from durable operational runs.
+
+Provide bounded run selection/creation, start/pause/resume/step/stop controls, current
+phase and last committed boundary. No delete/reset/training/model-swap controls. Primary
+profile is full-2025 ML03/F04+B05, all zones, h1/3/6/24, with optional independent U01
+h1 (enabled in the primary monitoring control). Server derives issuance/gates; clients
+cannot upload bundles, choose paths or bypass eligibility. A changed scientific/run
+configuration creates a new run rather than mutating old evidence.
+
+Panels: delivery/late/overdue/rejected counts and coverage; job/prediction failures and
+backlog; rolling MAE with B05 paired support and separate own-support diagnostics;
+feature/prediction JS, U01 coverage/width/pinball/crossing; durable alert timeline;
+zone/cohort drill-down and provenance. Distinguish source-unavailable, missing delivery,
+effective missing feature, observed zero, pending outcome, insufficient support,
+not-active reference, provisional revision and finalized window. Do not interpolate
+missing counts or sum zone intervals into citywide uncertainty. Acknowledgement does
+not resolve a condition; suppression needs reason and expiry and never hides evidence.
+
+Poll one bounded summary request at a time every 2 wall seconds while running, 10s
+while paused/stopped, stopping in a hidden/unmounted view and on terminal completed/failed
+states unless manually refreshed. Browser poll cadence is not simulated arrival latency.
+Transient status/network failures remain visible and retain one bounded poll at the last
+accepted2s/10s cadence (10s before any successful status). Manual refresh shares that
+request/timer owner and restores normal scheduling after success. No concurrent requests
+for the selected run or accumulating timers. Hidden/unmounted views cancel/invalidate
+in-flight work; visible recovery schedules fresh work after an aborted pending read settles.
+Terminal states stay stopped unless manually refreshed. Nontransient4xx/backpressure,
+including429, require explicit manual recovery rather than automatic retry.
+Abort obsolete requests and check generation/run/revision before applying responses.
+Rolling MAE selects the latest published revision per window identity, then orders each
+model series by monitoring window end. Preserve null gaps, support/finality and stable
+model labels/colors. API cursor/publication order is unchanged.
+Detail reads are explicit/paged, not every poll. Controls disable while pending, retain
+command IDs for retries and refresh after revision conflict without auto-reissuing actions.
+No automatic 429 retries, SSE or WebSockets. Small status reads bypass heavy inference
+admission; native work cannot be cancelled by closing the view.
+
+Loopback Host/Origin checks and a same-origin per-start control token protect mutations,
+without claiming user authentication. Frontend bootstrap supplies the token in memory;
+no URL/localStorage/logging. The headless runner shares workspace ownership and state;
+it is not a second concurrent host. Existing scientific lock/cache/versions stay fixed.
+
+Normative definitions: [simulation](operational-simulation-specification.md),
+[monitoring](operational-monitoring-specification.md),
+[Operations API](api-specification.md#phase-06-operations-contract--m061-design),
+[Phase06 plan](plans/phase-06.md), ADRs
+[024](decisions/024-local-simulation-architecture-and-sqlite-state.md)–
+[028](decisions/028-operations-api-ui-and-local-controls.md).
+
+## Accepted Phase 05 specification
+
 **Version:** 1.2, formal acceptance,2026-12-03. **Status:** M05.1–M05.10 accepted.
 The product merge/main CI and retention checks are complete; the closure-record PR and
 final-main CI complete the administrative record. See [acceptance025](research/025-phase05-formal-acceptance.md).

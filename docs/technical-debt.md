@@ -1,5 +1,110 @@
 # FlowCast technical debt
 
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+
+H1 (High), M1–M4 (Medium) and L1 (Low) are independently **resolved**, not deferred debt.
+Unrelated technical debt remains deferred; no unlimited scalability/permanent memory-fix claim.
+
+Earlier dated checkpoints below retain their historical scope.
+
+
+## M06.10 mandatory review remediation gate - 2026-12-06
+
+The owner accepts verdict C, reject pending correction. H1 monitoring recovery (High),
+M1 stale-command ownership, M2 suppression retries, M3 polling and M4 chronology (Medium)
+are mandatory corrections, not deferred enhancements. Implementation and targeted tests
+are complete; fresh562 combined/175 operational tests pass at92.05398823% combined
+coverage. Real-artifact browser verification and33 unit/12 browser regressions pass.
+L1 stale summaries are corrected while historical records remain. Phase06 is not formally
+accepted; focused independent verification remains required. No scientific/model/reference,
+threshold, protocol, memory/storage limit or dependency changes. TD22 accepted refinement
+and TD23 residual environmental sensitivity remain as recorded below; neither is reopened.
+See [review034](research/034-phase06-independent-review.md) and
+[remediation035](research/035-phase06-targeted-remediation.md).
+
+## Retained TD23 disposition - 2026-12-05, residual constraint retained
+
+The prepared memory window and managed fresh workers completed the approved bounded
+primary and all13 revised cases without an observed unexpected resource guard. This
+demonstrates mitigation for the executed scope, not permanent TD23 resolution or a
+software memory correction. System-wide pressure remains environmental/shared-resource
+debt for future heavy runs; preserve all admission/pause guards and remeasure each time.
+The desktop update interrupted F08; same-run normal recovery completed with immutable
+prefix parity. Its censored final telemetry is disclosed, not manufactured or erased.
+Confirmed fresh inventory traversal cost was corrected equivalently (9.055377s to1.117979s,
+exact5938089745 bytes); this is execution-cost remediation, not a memory-leak fix.
+TD22 accepted lossless refinement remains unchanged. Original month/storage/duration
+claims remain deferred; no additional optimization or resource increase. Other debt stays
+deferred. Revised M06.9 engineering criteria satisfied; Checkpoint C ready for owner review,
+M06.10 not started. [Report033](research/033-phase06-revised-operational-protocol-results.md).
+The following dated partial/resource-stop entries preserve historical states.
+
+
+## TD23 latest resource pause — 2026-12-05
+
+Unresolved. Same R02 progressed236→308, then available-memory minimum2119958528<3GiB
+triggered a durable pause February14 01Z/phase0. Native peak1802506240 stayed below4GiB,
+lower than earlier successful1861275648. Spill0; DB1642622976/WAL0; no storage blocker.
+At retained comparison snapshots, global commit rose3057197056 versus worker private
+commit470138880. Do not assign all pressure to FlowCast; tool process visibility is limited.
+No avoidable unbounded retention or software memory correction was demonstrated.
+
+Cooperative pause followed the first observed2s crossing by332.33s while current evaluation
+completed; no hard pause-latency guarantee. Original checkpoint semantics and resource alert
+history remain. Resource recurrence147 open/parent2, earlier1/2 resolved; no manual erasure.
+Post-exit4.57GB available/14.22GB commit does not improve pre-segment5.78GB/12.98GB demand.
+No further heavy retry or competing experiment was admitted; source/caps remain unchanged.
+TD22 lossless refinement remains accepted, current bounded2x6609905992 fits7.75GiB/90%;
+original month remains unverified. Other debt deferred. [Report031](research/031-phase06-resource-constrained-continuation-results.md)
+records six provisional windows,47 bounded origins outstanding and all revised faults
+unstarted. M06.9/Checkpoint C incomplete; M06.10 is not ready.
+
+## TD22/TD23 resource-constrained protocol disposition — partial
+
+Owner authorized prospective amendment030; committed before further execution. TD22
+lossless layout refinement remains accepted. Versioned continuation bound retains original
+R02 config/policy and all monthly fixed/source/monitoring/evaluation/WAL allowances;
+current2x6504189704<7489349222 admission. No new layout optimization. Original7.75GiB/
+20GiB envelope retained; only prospectively documented bounded fault cases use minimal
+conditional2.5GiB caps. Original full-month storage feasibility remains unverified.
+
+TD23 remains unresolved environmental pressure, currently mitigated during two stable
+segments131→236. Native peak1861275648/minimum available4488372224, no guard crossing,
+spill0. No demonstrated leak or memory correction: three traced early origins cannot
+establish unbounded retention; native/private/system/cache counters are separately retained.
+One profiled sample includes two small transient descendants; no model-parallelism claim.
+Observer SQLite cache setting is not worker cache residency. Original alert recurrence2
+resolved only after explicit healthy resume. Current preflight available4786593792, below
+desirable6GiB but above unchanged3GiB guard; recheck after regression before bounded resume.
+Short success does not resolve TD23. Other deferred debt remains deferred; M06.9 partial.
+
+## TD22/TD23 renewed measured blockers — 2026-12-04 evening
+
+TD23 unresolved: suitable initial7.58GB headroom allowed111 new R02 origins, but later
+available memory2767056896<3GiB paused at131/672. Native peak1417560064/spill0; this is
+not a proven software leak or resolution. No repeated retry, settings/process action.
+TD22's layout refinement stays accepted; its old short-sample projection understated
+retained outcome-index/matured-association cost. Reconciled current pages give2x7666774906;
+v5 admission estimate7688503892 exceeds unchanged7.75GiB90%=7489349222. The bounded
+projection correction preserves caps and rejects unsafe resume/readmission; no new
+optimization or index deletion. Owner review of resource policy is required before
+further affected execution; no automatic limit increase. [Register](research/028-phase06-operational-experiments.md)
+retains measurements, parity and exact remaining matrix. Other debt stays deferred.
+
 ## Current formal acceptance status — 2026-12-03
 
 The owner formally accepts Phase05/M05.1–M05.10; M05.10 is complete.
@@ -167,3 +272,112 @@ removed, protected identities/links unchanged and43 capabilities ready. M05.10 i
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
 Phase06 has not started.
+
+
+## Checkpoint B capacity disposition — 2026-12-04
+
+TD-22 (material before larger Phase06 experiments): measured R01 database677,359,616
+bytes. Workload-aware seven-day projection1,686,749,954 bytes; its required2x margin
+3,373,499,908 exceeds2GiB. February projection5,981,923,122 bytes exceeds the per-run
+ceiling before monitoring costs;2x11,963,846,245 exceeds aggregate10GiB. Estimates,
+not executed monthly/fault runs; additional C monitoring costs are unmeasured/excluded.
+Owner decision required before C experiments: a bounded storage/layout refinement
+proposal preserving science/retention, or an explicitly revised resource envelope.
+No automatic limit increase, scope reduction or deletion. See report026 and inventory.
+Existing TD13–21 remain deferred; no unrelated debt remediation. B foundation acceptance
+can be reviewed separately from this larger-experiment capacity decision.
+
+
+## Overnight TD22 conditional remediation — 2026-12-04
+
+Owner explicitly authorized bounded diagnosis/refinement and a conditional envelope.
+Read-only page accounting and bounded lossless comparisons identify JSON payloads/window
+revisions, not snapshot duplication. New schema2 preserves exact logical payloads and
+all revisions; accepted v1 evidence is read-only. See ADR029/report029 and retained
+compact projections. Original2GiB still fails the required margin for larger runs.
+Select7GiB DB+WAL (>48h only),20GiB aggregate,30GiB free admission/20GiB running; preserve
+all memory/concurrency and twofold safety. This is conditional remediation for admitted
+workloads, not proof the entire matrix fits or owner acceptance of C. Actual monitoring,
+WAL and experiment growth remain admission gates. Existing debt remains deferred.
+
+R04 observed544043008-byte compact DB including60682240 monitoring/health bytes; original
+DST parity16569 rows exact. A live WAL sample125907232 bytes justifies128MiB projected
+WAL before2x, not the original64MiB estimate. New monthly projection6605633868 still
+fits the selected7GiB ceiling; no limit increase. First monthly initialization stopped
+on the memory/spill guard before forecasts. Exact triggering sample was not retained by
+the old exception path; corrected failure/peak evidence retention is tested. This is an
+honest resource/observability limitation, not permission to increase RAM or drop scope.
+
+R02's focused retry safely paused after10 origins/40 jobs/23670 predictions at February1
+14Z. Native667672576/minimum available3659194368/spill0; sampled DB+WAL914015512 and
+WAL403121432 bytes. No repeated memory failure. This disproves the128MiB larger-run WAL
+estimate. V4 uses448MiB before2x; monthly7276722508 bytes needs7.75GiB (7.5 fails90%).
+Quarter-GiB selection chooses2.25GiB for a new48h full-scope run/3.25GiB R03; completed
+R04 retains its historical2GiB birth. A point sample cannot prove a smaller peak for
+the shared672h bootstrap. Aggregate20GiB and all memory limits
+unchanged. Explicit append-only paused-run policy readmission preserves birth policy,
+backup and resume semantics. TD22 remains conditional on actual full-window monitoring
+growth; the partial month is not a completed feasibility demonstration.
+
+## TD23 — Shared available-memory headroom blocks the remaining real matrix
+
+Material to M06.9 acceptance, not an accepted scientific defect. After a focused retry
+and measured storage readmission, R02 stopped again at20/672 completed origins when
+system available memory reached2971795456 bytes (<3GiB). Worker native peak675438592
+bytes stayed below4GiB; spill0. Resource alert open; partial data/configuration retained.
+The owner requires stopping that experiment after a repeated material failure, so no
+third retry or new heavy control/fault replay is admitted in this assignment. R03/faults
+remain unstarted, not failed. Do not lower guards, change scope or close unrelated apps.
+Owner review should arrange adequate shared memory headroom and authorize a continuation
+from the same paused run. No new dataset, fit, infrastructure or statistical change is
+needed/proposed. All earlier deferred debt remains deferred; M06.10 is not ready.
+
+
+## TD23 continuation disposition — 2026-12-04
+
+Owner authorized resource preflight and same-run continuation with unchanged limits.
+Preflight failed before heavy work: physical available2,485,174,272 of16,435,761,152
+bytes, below3GiB; system commit17,513,775,104 of32,541,888,512. No FlowCast worker was
+active and no causation is assigned to FlowCast. No unrelated process was closed.
+TD23 remains unresolved environmental pressure, neither a demonstrated software defect
+nor mitigation. R02 unchanged paused20/672 origins; no new guard-trigger/retry claimed.
+Owner review/a suitable memory window is required. [Register](research/028-phase06-operational-experiments.md)
+retains exact preflight/checkpoint evidence. All other debt remains deferred.
+
+
+## TD23 owner-freed-memory retry disposition — 2026-12-05
+
+Owner-reported improvement was measured: minimum available6541692928 over4s. Initial
+8-origin segment remained healthy, but next16-origin segment again crossed3GiB: minimum
+3031994368, native peak1655197696, spill0. Same R02 safely paused332/355 bounded origins,
+February15 01Z/phase0, with23 left; resource recurrence148 open. No further heavy retry
+in this assignment, no guard relaxation. Environmental mitigation was temporary; **TD23
+remains unresolved**, no demonstrated software leak/fix or sole-causation attribution.
+Durable supervisor now rejects any retained resource breach/missing evidence even if
+terminal status looks successful (5 targeted tests pass); this is not a memory remedy.
+Fresh full537 gate pending before completion; existing unaffected532 gate retained.
+All13 new real cases unstarted. TD22 accepted refinement stays; no further storage
+optimization, ceiling increase or unrelated debt work. See [report032](research/032-phase06-memory-retry-results.md).
+
+
+## TD23 revised-protocol completion assignment - 2026-12-05, interim
+
+Two fresh300s managed workers advanced same R02 from332 to351/355 without any guard
+trigger. Native peaks628891648/629940224, minimum available5307822080/4065087488.
+Post-shutdown minimum5998628864 then4149784576: bounded execution mitigated this part
+of replay, but system headroom was not durably restored. After fresh scientific327
+passed, minimum available3340120064 left only118894592 bytes over3GiB; defer final4
+origins/finalization and remaining heavy gates pending owner-prepared headroom. No new
+runtime guard failure or resource episode is claimed. Owner is freeing memory;
+remeasure before admission. TD23 remains environmental/shared-resource pressure, not
+a demonstrated software correction or permanent resolution. All guards/caps unchanged.
+
+
+Bounded execution-cost correction: repeated resource inventory metadata operations took
+9.055377s per full retained-root walk; cached DirEntry metadata produces exact same
+5938089745-byte total in1.117979s, with fresh walks at each check and unchanged link
+exclusions/caps/margins. This corrects demonstrated practical overhead, not memory
+pressure; no stale size cache or resource safeguard relaxation. C12 deliberately paused
+with all12 origins intact for targeted/full verification, not a resource failure.
+TD23 remains a shared-headroom constraint; no software memory-fix claim. No other
+deferred debt was reopened. Exact control recovery uses the same physical run.

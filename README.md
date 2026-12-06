@@ -1,4 +1,29 @@
 # FlowCast
+
+## Current status — owner technical acceptance, integration pending
+
+The owner accepts independent verdict **A — Accept**, all six resolved findings and
+M06.1–M06.10 technical evidence. Hosted Windows/Ubuntu/frontend/browser/OpenAPI gates,
+regular-merge integration, post-merge checks and retention verification remain mandatory
+before administrative closure. Original R02 stays parked355/355 bounded,355/672 original,
+840285 predictions/1420 hashes at C16 phase3; E9 final, E10–E15 provisional. All13 revised
+cases passed engineering criteria. Original317 origins/full-prefix drain and original
+seven-day requirements remain deferred under protocol030. No experiment resumes here.
+TD22 is mitigated within this workload; TD23 underlying environmental memory pressure
+remains unresolved. Separate-WAL power-loss and historical neutral-audit limitations stay.
+Ledger55/55; scientific identities, thresholds/references and resource guards unchanged.
+The original rejection and remediation history remain. No Phase07 work is authorized.
+
+[Focused independent acceptance036](docs/research/036-phase06-independent-remediation-verification.md); [formal acceptance037](docs/research/037-phase06-formal-acceptance.md).
+
+The local application now has four views: Explore, Forecast and Replay, Evidence and
+Provenance, and **Operations — Simulation**. Its persistent simulation identification,
+bounded loopback API controls, prediction ledger, delayed evaluation, monitoring and
+alerts consume frozen local artifacts without paid services, live TLC ingestion or new
+training. Setup remains in the backend/frontend guides. Prior phase descriptions below
+are historical; they do not limit the accepted fourth view or authorize Phase07.
+
+Earlier dated checkpoints below retain their historical scope.
 ![Continuous Integration](https://github.com/C00LOO5/flowcast/actions/workflows/ci.yml/badge.svg)
 
 ## Phase 05 local application

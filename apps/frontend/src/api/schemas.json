@@ -98,6 +98,36 @@
     ],
     "title": "AggregateRow"
   },
+  "AlertAction": {
+    "properties": {
+      "command_id": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Command Id"
+      },
+      "expected_alert_revision": {
+        "type": "integer",
+        "minimum": 0.0,
+        "title": "Expected Alert Revision"
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 500,
+        "minLength": 1,
+        "title": "Note"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "command_id",
+      "expected_alert_revision",
+      "note"
+    ],
+    "title": "AlertAction"
+  },
   "CatalogData": {
     "properties": {
       "catalog_sha256": {
@@ -188,6 +218,28 @@
       "provenance_ids"
     ],
     "title": "CatalogData"
+  },
+  "ControlContext": {
+    "properties": {
+      "control_token": {
+        "type": "string",
+        "title": "Control Token"
+      },
+      "capabilities": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Capabilities"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "control_token",
+      "capabilities"
+    ],
+    "title": "ControlContext"
   },
   "Envelope_CatalogData_": {
     "properties": {
@@ -589,6 +641,31 @@
     },
     "type": "object",
     "title": "HTTPValidationError"
+  },
+  "LedgerRow": {
+    "properties": {
+      "sequence": {
+        "type": "integer",
+        "title": "Sequence"
+      },
+      "identity": {
+        "type": "string",
+        "title": "Identity"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Payload"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "sequence",
+      "identity",
+      "payload"
+    ],
+    "title": "LedgerRow"
   },
   "Meta": {
     "properties": {
@@ -1011,6 +1088,338 @@
     ],
     "title": "ObservationRow"
   },
+  "OpsEnvelope_ControlContext_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase06-operations-api-v1",
+        "title": "Schema Version",
+        "default": "phase06-operations-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "const": "operational_simulation",
+        "title": "Mode",
+        "default": "operational_simulation"
+      },
+      "data": {
+        "$ref": "#/components/schemas/ControlContext"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/OpsMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "OpsEnvelope[ControlContext]"
+  },
+  "OpsEnvelope_RunDescriptor_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase06-operations-api-v1",
+        "title": "Schema Version",
+        "default": "phase06-operations-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "const": "operational_simulation",
+        "title": "Mode",
+        "default": "operational_simulation"
+      },
+      "data": {
+        "$ref": "#/components/schemas/RunDescriptor"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/OpsMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "OpsEnvelope[RunDescriptor]"
+  },
+  "OpsEnvelope_dict_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase06-operations-api-v1",
+        "title": "Schema Version",
+        "default": "phase06-operations-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "const": "operational_simulation",
+        "title": "Mode",
+        "default": "operational_simulation"
+      },
+      "data": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/OpsMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "OpsEnvelope[dict]"
+  },
+  "OpsEnvelope_list_LedgerRow__": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase06-operations-api-v1",
+        "title": "Schema Version",
+        "default": "phase06-operations-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "const": "operational_simulation",
+        "title": "Mode",
+        "default": "operational_simulation"
+      },
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/LedgerRow"
+        },
+        "type": "array",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/OpsMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "OpsEnvelope[list[LedgerRow]]"
+  },
+  "OpsEnvelope_list_RunDescriptor__": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase06-operations-api-v1",
+        "title": "Schema Version",
+        "default": "phase06-operations-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "mode": {
+        "type": "string",
+        "const": "operational_simulation",
+        "title": "Mode",
+        "default": "operational_simulation"
+      },
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/RunDescriptor"
+        },
+        "type": "array",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/OpsMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "OpsEnvelope[list[RunDescriptor]]"
+  },
+  "OpsMeta": {
+    "properties": {
+      "run_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Run Id"
+      },
+      "state_revision": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "State Revision"
+      },
+      "simulation_spec_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Simulation Spec Id"
+      },
+      "simulated_now_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Simulated Now Utc"
+      },
+      "row_count": {
+        "type": "integer",
+        "title": "Row Count"
+      },
+      "provenance_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Provenance Ids",
+        "default": []
+      },
+      "warnings": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "type": "array",
+        "title": "Warnings",
+        "default": []
+      },
+      "snapshot_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Snapshot Id"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "row_count"
+    ],
+    "title": "OpsMeta"
+  },
   "PointRow": {
     "properties": {
       "zone_id": {
@@ -1340,6 +1749,182 @@
     ],
     "title": "Quantiles"
   },
+  "RunCommand": {
+    "properties": {
+      "command_id": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Command Id"
+      },
+      "expected_state_revision": {
+        "type": "integer",
+        "minimum": 0.0,
+        "title": "Expected State Revision"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "start",
+          "pause",
+          "resume",
+          "step",
+          "stop"
+        ],
+        "title": "Action"
+      },
+      "speed": {
+        "type": "integer",
+        "title": "Speed",
+        "default": 0
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "command_id",
+      "expected_state_revision",
+      "action"
+    ],
+    "title": "RunCommand"
+  },
+  "RunCreate": {
+    "properties": {
+      "creation_id": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Creation Id"
+      },
+      "start_utc": {
+        "type": "string",
+        "title": "Start Utc"
+      },
+      "end_utc": {
+        "type": "string",
+        "title": "End Utc"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version",
+        "default": "full-2025"
+      },
+      "horizons": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "title": "Horizons",
+        "default": [
+          1,
+          3,
+          6,
+          24
+        ]
+      },
+      "include_uncertainty": {
+        "type": "boolean",
+        "title": "Include Uncertainty",
+        "default": true
+      },
+      "scenario": {
+        "type": "string",
+        "enum": [
+          "none",
+          "duplicates",
+          "delays",
+          "outage",
+          "drops",
+          "invalid"
+        ],
+        "title": "Scenario",
+        "default": "none"
+      },
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "default": 6002
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "creation_id",
+      "start_utc",
+      "end_utc"
+    ],
+    "title": "RunCreate"
+  },
+  "RunDescriptor": {
+    "properties": {
+      "run_id": {
+        "type": "string",
+        "title": "Run Id"
+      },
+      "state": {
+        "type": "string",
+        "title": "State"
+      },
+      "reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reason"
+      },
+      "state_revision": {
+        "type": "integer",
+        "title": "State Revision"
+      },
+      "simulated_now_utc": {
+        "type": "string",
+        "title": "Simulated Now Utc"
+      },
+      "phase": {
+        "type": "integer",
+        "title": "Phase"
+      },
+      "configuration": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Configuration"
+      },
+      "provenance": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Provenance"
+      },
+      "summary": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Summary"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "run_id",
+      "state",
+      "reason",
+      "state_revision",
+      "simulated_now_utc",
+      "phase",
+      "configuration",
+      "provenance",
+      "summary"
+    ],
+    "title": "RunDescriptor"
+  },
   "ScheduleGap": {
     "properties": {
       "model_id": {
@@ -1385,6 +1970,41 @@
       "reason"
     ],
     "title": "ScheduleGap"
+  },
+  "Suppression": {
+    "properties": {
+      "command_id": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "title": "Command Id"
+      },
+      "expected_alert_revision": {
+        "type": "integer",
+        "minimum": 0.0,
+        "title": "Expected Alert Revision"
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 500,
+        "minLength": 1,
+        "title": "Note"
+      },
+      "expires_at_simulated_utc": {
+        "type": "string",
+        "title": "Expires At Simulated Utc"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "command_id",
+      "expected_alert_revision",
+      "note",
+      "expires_at_simulated_utc"
+    ],
+    "title": "Suppression"
   },
   "UncertaintyRow": {
     "properties": {
