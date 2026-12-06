@@ -1,5 +1,36 @@
 # FlowCast development log
 
+## 2026-12-06 — Phase06 product integration and controlled retention verified
+
+Owner accepts independent A, all findings resolved and technical M06.1–M06.10 evidence.
+Preparation ab9b6d9 normally pushed; PR7 exact-head run47645254213 passed both platforms,
+327 science/562 combined/33 frontend each,12 Linux browser,92.05% Windows/91.65% Ubuntu.
+Regular merge b2ba1c4 has parents c308c9a/ab9b6d9; preserved development refs, clean main
+synchronized. Main run47645934624 passed the same populations at92.05%/91.68%. Ruff,
+format/types/build/OpenAPI/locked sync passed. No CI correction, experiment or new fit.
+
+After integration, exact inventory193.734s and221 manifest-reference checks classified189
+candidate roots. Durable pre-deletion inventory39df9c1 listed83 disposable cache/empty
+roots,1,171,132 bytes;106 Git/link/sealed/uncertain roots stayed. Fresh owner-continuation
+memory minimum4347453440 bytes and host-lock/process checks passed; no guard/settings
+change. Protected332 and38 accepted operational members rehashed immediately before
+cleanup. Held-lock per-file validation and non-recursive deletion removed all83 /326files.
+All106 retained roots and7443 links unchanged; post-cleanup full protected/manifest and
+131/308/332 prefix checks pass, ledger55/55. No accepted DB/evidence, Git internal,
+environment, asset or link target was deleted. New closure evidence remains ignored.
+
+Cleanup-window net decrease661802 bytes versus gross1171132 reflects509330 bytes of
+new retained verification. Snapshot figures and residual debt are in report037/retention.
+An uncommitted-source proof guard and initial PowerShell empty-key JSON parse each
+stopped before deletion; durable source commit/hashtable parsing corrected those helper
+issues, failed evidence retained. Normal Windows source checkout forms were matched
+against original Git bytes, with no scientific/lock identity normalization.
+
+This small documentation branch/PR must pass its own unchanged hosted gates and regular
+merge/main CI before the write-once completion manifest attests administrative closure.
+All final identities/results belong to that seal. No Phase07 work or further model action.
+
+
 ## Current status — owner technical acceptance, integration pending
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and

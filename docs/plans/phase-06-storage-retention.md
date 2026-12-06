@@ -1,4 +1,21 @@
-# Phase 06 storage and retention — targeted remediation pending independent verification
+# Phase 06 storage and retention — formal acceptance and controlled closure
+
+## Verified cleanup outcome — 2026-12-06
+
+Primary PR7/run47645254213 and merge b2ba1c4/run47645934624 passed all required hosted
+checks. Cleanup removed83 exact approved roots /326 pytest-cache files /1,171,132 logical
+bytes. All106 retained roots remain unchanged, all7443 retained link texts match and all
+post-cleanup scientific/operational/manifests/prefix/ledger checks pass. No Git, scientific,
+operational, sealed-evidence, dependency-environment or required-asset deletion; no reparse
+traversal. The exact pre-deletion inventory below remains an historical approval record.
+
+Fresh cleanup-window workspace19,135,985,607→19,135,323,805 bytes, Phase06
+10,945,947,202→10,945,285,400. Net decrease661,802 bytes differs from gross1,171,132 by
+509,330 bytes of added retained bookkeeping. Free disk60,597,518,336→60,598,280,192 bytes
+is observational; no physical-reclamation attribution. Later closing records/seal add
+further bytes. Exact retained/skipped reasons and removal evidence are in phase06-closure-v1.
+Final closure attestation follows the required record PR/main CI, then the write-once seal.
+
 
 ## Controlled closure cleanup inventory — 2026-12-06, before deletion
 
