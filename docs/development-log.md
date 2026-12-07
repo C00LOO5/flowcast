@@ -1818,3 +1818,14 @@ per-zone identity hashing was hoisted once/vector with identical rows; no algori
 First full combined regression663 passed/92.54%; final current-source gates and execution
 freeze follow in the C research report. No dependencies, scientific inputs, training, cleanup,
 R02 continuation, push/merge or M07.10. See [report041](research/041-phase07-checkpoint-c-integration.md).
+
+
+## 2026-12-07 — Frozen final decision research admission
+
+Verified implementation commit248a63c9b81eb3527a342134f4804858da1002f8. Prepared immutable
+freeze SHA cb02ef3157336f5e63aefbdcf3d03af345814ef899fbec95c25c5eacafa6fa82,
+recorded before outcome evaluation in [report042](research/042-phase07-final-execution-freeze.md).
+Fresh preparation minimum available5,803,307,008 bytes, native peak60,977,152, no breach;
+free disk60,277,899,264 bytes. Twofold separate retained projection527,578,209 bytes fits1GiB;
+projected guard charge13,971.256820266424s fits14,400s with accepted future margin.
+Activation remains subject to fresh admission in the bounded worker; no final result claimed.
