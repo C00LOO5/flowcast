@@ -131,7 +131,7 @@ without repeated handoffs. Escalate material methodology/architecture changes, d
 conflicts or resource infeasibility. No self-authorization from a passing pilot or this plan.
 
 Preserve3GiB available-memory minimum, existing RSS admission/running guards, one heavy
-operation, sequential CPU, initial300s segments,2s reference solves,4h research allowance,
+operation, sequential CPU, initial300s segments,2s primary/5s secondary reference solves,4h research allowance,
 1GiB retained results/1GiB spill/3GiB aggregate additional storage, existing twofold storage
 projection/90% admission and30GiB large-admission/20GiB running free-disk reserve. TD23
 remains environmental debt, not a software fix; no unrelated process/settings changes.
@@ -161,3 +161,12 @@ and fresh memory/runtime/separate retained-storage admission. New620/620 MILP, z
 cumulative798/798/1596; primary2s/secondary5s. No automatic retries/cap increases.
 M07.10 remains excluded pending explicit Checkpoint D authorization. Earlier authorization
 sections are the historical M07.1 disposition, not current implementation status.
+
+
+## Checkpoint C disposition — 2026-12-07
+
+M07.7/M07.8 are implemented and verified. Frozen M07.9 execution stopped after216 D00
+hours because a prospectively fixed P06 secondary MILP timed out at5s. No retry or budget
+increase; C remains incomplete. No final Q1/sensitivity/q10/H01 completion or verified
+regret claim. All partial evidence and exact remaining jobs/cases retained. See
+[report043](../research/043-phase07-checkpoint-c-results.md). M07.10 remains excluded.

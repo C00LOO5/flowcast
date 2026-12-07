@@ -172,3 +172,14 @@ full1GiB temporary reserve. Fresh freeze records actual current bytes/disk/memor
 No cap increase, evidence removal or cleanup is authorized. The measured198.5186111s
 compression segment and applicable browser/startup/publication/recovery overhead are
 carried into cumulative research accounting. No output-size estimate guarantees Q1 fit.
+
+
+Checkpoint C handoff inventory:19,434,728,646 repository logical bytes,118,269 files,
+8458 skipped links, no errors. Small-record Phase07 snapshot51,115,992 retained and
+244,630,125 temporary bytes; free disk60,268,359,680. Exact generated/candidate paths and
+sizes in data/processed/phase07c-verification-v1/storage-inventory-final.json. Twenty-three
+cache/temporary candidates total147,094,522 bytes; no removal approved/performed.
+Snapshot bootstrap source copied to retained C evidence. Three Git garbage objects total
+730,890,240 bytes are a separate future approval item. Preserve all partial experiments,
+raw reference responses, invocation starts/finishes, blockers, frozen identities and
+independent metric evidence while C is incomplete. See [report043](../research/043-phase07-checkpoint-c-results.md).

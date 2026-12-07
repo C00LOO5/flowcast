@@ -179,3 +179,9 @@ removed, protected identities/links unchanged and43 capabilities ready. M05.10 i
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
 That closure-time statement is historical; current Phase06 status is recorded in the roadmap table above.
+
+
+Checkpoint C update (2026-12-07): bounded decision API and fifth simulation dashboard
+implemented/verified. Fixed final research freeze activated, then stopped on a5s secondary
+reference timeout after216 D00 hours. C is incomplete; final comparative research and
+Checkpoint D are not complete/authorized. No Phase08. See [report043](research/043-phase07-checkpoint-c-results.md).

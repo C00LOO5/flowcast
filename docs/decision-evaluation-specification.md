@@ -189,3 +189,10 @@ manifests are last. Recovery journals bind freeze, inputs, settings and case ide
 fsynced invocation starts precede work, completed exact payloads are reused, failed and
 interrupted attempts remain consumed. No partial or feasible-only reference establishes
 optimality or verified regret. See [integration report041](research/041-phase07-checkpoint-c-integration.md).
+
+
+Checkpoint C status: frozen execution stopped on a fixed5s secondary timeout after216
+complete D00 epochs; no final publication manifest. Partial216-hour/56,808-key common and
+point-only supports remain descriptive, with all excluded/unexecuted work distinguished.
+No sensitivity/q10/H01 result or verified regret. Partial independent reconstruction,
+exact remaining case/job lists and failure evidence are retained in [report043](research/043-phase07-checkpoint-c-results.md).

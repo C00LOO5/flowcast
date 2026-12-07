@@ -1829,3 +1829,22 @@ Fresh preparation minimum available5,803,307,008 bytes, native peak60,977,152, n
 free disk60,277,899,264 bytes. Twofold separate retained projection527,578,209 bytes fits1GiB;
 projected guard charge13,971.256820266424s fits14,400s with accepted future margin.
 Activation remains subject to fresh admission in the bounded worker; no final result claimed.
+
+
+## 2026-12-07 — Checkpoint C stopped on fixed secondary verification
+
+Committed freeze8b9f23c was activated unchanged. The first worker stopped on P06 D00
+January10 midnight local secondary MILP status1 at5s, no incumbent (wrapper5.1079283s).
+No retry, new LP, method/limit increase or subsequent final allocation. New research
+865 specialized/651 baseline/37 primary/37 secondary; cumulative215/215/430 MILP and96
+historical LP. Retained9 daily parts/216 epochs/1512 physical vectors plus4 cached unscored.
+Independent exact reconstruction verifies1516 vectors and SQL outcome metrics1512 vectors.
+Partial findings: proportional beats exact in realized J under B05/ML03; q90 below q50;
+ML03 beats B05 under both methods. No full-quarter, sensitivity, q10 or H01 conclusion.
+Conservative guard charge1152.591702s; no resource guard breach; blocker is mandatory
+secondary verification. Protected durable artifacts/55-ledger/historical seals remain exact;
+normal SQLite close removed empty index WAL/transient SHM, explicitly disclosed.
+Final667 regression tests/92.5312% merged coverage,37 frontend/14 browser and all applicable
+format/contracts pass. Retained initial test/check failures and all optimizer evidence.
+Checkpoint C incomplete; M07.7–8 implemented/verified, M07.9 blocked; no M07.10.
+See [report043](research/043-phase07-checkpoint-c-results.md) for all36 disposition items.

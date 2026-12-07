@@ -452,3 +452,14 @@ it. Existing bundle-size and upstream Starlette/httpx deprecation warnings remai
 Windows verification does not claim a fresh hosted Ubuntu run. Live remote identity remains
 unverified. Historical LP detailed-bound equality limitation and numerical/exact distinction
 are preserved. No new dependency or infrastructure was introduced for decision integration.
+
+
+## Checkpoint C remaining verification blocker — 2026-12-07
+
+Frozen P06 D00 target2026-01-10T05Z secondary MILP timed out at approved5s with no
+incumbent; primary passed. No retry/cap change. M07.9 and C remain incomplete despite
+passing application gates and resource admission. Preserve9 daily parts,4 unscored cached
+vectors, all74 new native attempts, exact583 unexecuted fixed cases and342 remaining jobs.
+Owner disposition is required before this mandatory secondary slot can be revisited;
+unused global budget does not authorize repetition. No scientific defect or alternative
+solver fix is asserted from a timeout. See [report043](research/043-phase07-checkpoint-c-results.md).

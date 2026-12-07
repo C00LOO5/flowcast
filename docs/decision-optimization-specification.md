@@ -308,3 +308,10 @@ Every actual invocation consumes its slot before execution; no automatic retry a
 Another5s secondary timeout blocks completion. Numerical agreement, exact equality,
 allocation identity, minimum adjustment and feasibility are distinct unchanged checks.
 Normal application computation uses canonical specialized allocation and no MILP/LP.
+
+
+Checkpoint C measured outcome: fixed P06 D00 target2026-01-10T05Z primary passed;
+secondary timed out at5s without incumbent (wrapper5.1079283s). Execution stopped with
+37/37 new MILP calls consumed, no retries/LP/cap change. C remains incomplete; the limit
+amendment does not guarantee verification. Exact/numerical/allocation classifications
+and the remaining mandatory blocker are recorded in [report043](research/043-phase07-checkpoint-c-results.md).
