@@ -1,5 +1,12 @@
 # FlowCast decision optimization specification
 
+**2026-12-07 completion supplement:** the owner accepts the historical LP exception once
+(72 authorized/96 actual/24 recovery repeats), with no new LP authority. Exact objectives,
+minimum adjustment, numerical tolerances and primary2s/secondary5s limits are unchanged.
+[Report040](research/040-phase07-checkpoint-b-completion-review.md) records targeted
+recovery verification and inactive prospective620/620 reference-call budgets; those require
+separate owner approval. Original completion evidence and historical budget remain intact.
+
 **Version:** phase07-decision-v1. **Date:** 2026-12-06.
 **Status:** Owner-approved abstraction and constraints; M07.1 mathematical specification.
 M07.1 is owner-accepted. Checkpoint B authorizes M07.2-M07.6 core implementation and

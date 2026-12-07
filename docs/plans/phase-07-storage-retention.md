@@ -1,5 +1,18 @@
 # Phase 07 storage, retention and resource plan
 
+## Completion-review supplement - 2026-12-07
+
+Preserve original phase07b-verification-v1 and its189-member completion seal unchanged.
+New small evidence is isolated under data/processed/phase07b-completion-review-v1/.
+The owner accepts the historical LP exception once, without increasing any later budget.
+[Report040](../research/040-phase07-checkpoint-b-completion-review.md) records current
+named-path inventory and projected admission:675515708 new retained bytes plus current
+retained fit1GiB; twofold remaining plus current usage, even reserving full1GiB temporary,
+fits90% of3GiB aggregate. Doubling retained output would exceed its separate1GiB cap;
+this is a stop condition, not permission to increase it. Temporary97,566,835/current
+retained30,246,315 bytes are point-in-time measurements, not continuous peaks. No cleanup,
+deletion candidates or recovered space. Remeasure before future admission; freeze inactive.
+
 ## Checkpoint B retention - 2026-12-06
 
 Owner-authorized M07.2-M07.6 evidence is under data/processed/phase07b-verification-v1/.

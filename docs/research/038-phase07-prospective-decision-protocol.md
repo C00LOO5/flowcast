@@ -1,5 +1,15 @@
 # Phase 07 prospective decision protocol
 
+## Completion-review supplement - 2026-12-07
+
+Owner accepts the historical24-call LP recovery exception once (72 authorized/96 actual),
+without changing the original budget or granting more calls. [Report040](040-phase07-checkpoint-b-completion-review.md)
+reconciles144 scheduled completed reference identities+16 planned repetitions+18 incidental
+pairs=178 actual primary/178 secondary invocations. Remaining fixed620/620 would produce
+798/1596 cumulative, requiring separate approval; remaining under original caps is602
+primary/1204 total, new LP allowance0. The dates/scenarios/case definitions below remain
+historical prospective commitments. No final freeze, Q1 run or Checkpoint C is activated.
+
 ## Owner-accepted Checkpoint B execution supplement - 2026-12-06
 
 M07.1 is accepted; owner authorizes core M07.2-M07.6 and the fixed bounded pilots only.

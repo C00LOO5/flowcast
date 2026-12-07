@@ -1,5 +1,17 @@
 # Phase 07: Simulated resource allocation and decision optimization
 
+## Checkpoint B completion review - 2026-12-07
+
+The owner accepts a one-time retrospective exception for24 repeated LPs:72 originally
+authorized,96 actually executed. Cache/admission corrections pass17 targeted mocked
+controls; no additional real solver calls or full regression rerun. M07.2-M07.6 technical
+criteria are complete for owner acceptance. [Report040](../research/040-phase07-checkpoint-b-completion-review.md)
+supersedes the current disposition, preserving039 and its189-member historical seal.
+There is no Checkpoint C authority. Future fixed620 primary/at most620 secondary calls
+need approval (798/1596 cumulative versus original780/1560); new LP allowance0. Projected
+runtime/base retained/twofold aggregate reserve fit conditionally; separate1GiB retained
+ceiling and all other guards remain binding. Final execution freeze stays inactive.
+
 ## Checkpoint B authority and local implementation - 2026-12-06
 
 Owner accepts M07.1 and authorizes M07.2-M07.6, bounded synthetic/development verification

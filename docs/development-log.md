@@ -1,5 +1,34 @@
 # FlowCast development log
 
+## Phase 07 Checkpoint B budget disposition and completion review - 2026-12-07
+
+Started clean development/phase-07 e127673; implementation aa7201c unchanged. Owner accepts
+one retrospective LP exception:72 authorized,96 actual,24 recovery repetitions (33.33%),
+without redefining the old budget or authorizing another LP. Original189-member seal and
+all hashes verified at a19f1ce3b2577ed05786c532eeb526694a443b36f00b052bbbfa2ebae4ef3261;
+attachment's62-character transcription is not substituted. Preserve all original evidence.
+
+Fresh17 mocked recovery controls pass7.51s; real LP/MILP entry points forbidden. Restart,
+material cache identities, failed/interrupted starts and exhausted admission checked. No
+production change or full regression rerun. Read-only reconstruction matches24 LP keys;
+LP matrix/solver/forecast projection source ASTs agree across original/resumed runs. Both
+passed bound checks, but original detailed bounds were lost before partition publication,
+so exact original/repeated bound equality remains unprovable. No new solve fills that gap.
+
+Protected663 snapshot and261 Phase06 members verify under historical Git contracts;
+M07.1 evidence unchanged, ledger55/55. Current Phase07 retained30,246,315/temp97,566,835
+bytes are point-in-time sizes; no cleanup. Existing643 tests/92.5268187145% gate reused.
+Actual178 primary+178 secondary calls leave602 primary/1204 total under original caps.
+Fixed remaining620/620 needs a proposed798/1596 cumulative envelope, not yet approved.
+Projected future8705.255s; updated wall projection11329.885s including known verification
+and25% margin. Carry568.899s known conservative guard charge forward; projected nested
+guard accounting with margin13734.664s remains below14400s, without resetting usage. Base retained and
+twofold aggregate reserve fit; doubled retained output would exceed separate1GiB cap.
+All limits unchanged. [Report040](research/040-phase07-checkpoint-b-completion-review.md)
+and isolated supplemental evidence consolidate all M07.2-M07.6 dispositions. B technical
+work is complete for owner acceptance; stop without C, final Q1/sensitivity, real solver
+calls, training, dependencies, R02 work, cleanup, push/merge or hosted CI.
+
 ## Phase 07 Checkpoint B implementation and verification - 2026-12-06
 
 Implemented M07.2-M07.6: causal retained-input adapters, frozen decision contracts,

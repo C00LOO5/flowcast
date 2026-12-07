@@ -1,5 +1,17 @@
 # FlowCast technical debt
 
+## TD24 owner disposition - 2026-12-07
+
+The owner accepts a one-time retrospective exception: original LP budget72, actual96,
+24 recovery repetitions (33.33%). TD24's implementation correction is verified and its
+historical scope blocker is dispositioned. The budget is not retroactively96, and no new
+LP call is authorized. All original events and the189-member seal remain unchanged.
+Fresh17 mocked recovery controls pass; exact original-versus-repeat LP bound equality is
+not provable because the aborted attempt did not publish its in-memory bound list.
+See [completion review040](research/040-phase07-checkpoint-b-completion-review.md).
+TD23 remains unresolved. Prospective620 primary/620 secondary calls,798/1596 cumulative,
+and the final execution freeze require separate owner approval. No resource cap changes.
+
 ## Phase 07 Checkpoint B scope exception - 2026-12-06
 
 TD-24 (material to Checkpoint B acceptance): a recovery bug repeated24 already-passed LP

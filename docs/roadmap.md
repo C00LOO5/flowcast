@@ -1,5 +1,14 @@
 # FlowCast roadmap
 
+## Phase 07 Checkpoint B completion review - 2026-12-07
+
+Owner accepts the historical24-call LP overrun once; original budget72/actual96 remain
+recorded. M07.2-M07.6 technical implementation and bounded evidence are complete for owner
+acceptance, with17 fresh mocked recovery controls and no additional real solver call.
+[Review040](research/040-phase07-checkpoint-b-completion-review.md) consolidates results,
+limitations and the inactive620/620 prospective reference proposal. Original189-member
+seal preserved. Checkpoint C and final freeze remain unauthorized; no final Q1 run.
+
 ## Phase 07 Checkpoint B - bounded core implementation
 
 2026-12-06: Owner accepts A and authorizes M07.2-M07.6 only. Exact decision engine,
