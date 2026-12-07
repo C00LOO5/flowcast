@@ -158,3 +158,17 @@ is retained in data/processed/phase07b-verification-v1/storage-inventory-final.j
 and [report039](../research/039-phase07-checkpoint-b-verification.md). This snapshot
 precedes final small reports/commits. No deletion candidates; estimated net savings
 and actual removal0 bytes. All historical evidence and dependency environments retained.
+
+
+## Checkpoint C measured publication admission
+
+Lossless development re-encoding measured20,222,907 to1,389,435 bytes for the same
+1176 decisions/309288 physical rows and all evaluation/ledger metadata. Opt-in gzipJSON
+and zstdParquet retain exact rational reconstruction and v1 compatibility. Projection
+108,910,064 bytes includes64MiB evidence; reserve another128MiB for append-only compressed
+recovery journals. Admission must fit current retained plus TWO TIMES this whole remaining
+projection below the separate1GiB retained cap, as well as aggregate90% of3GiB with
+full1GiB temporary reserve. Fresh freeze records actual current bytes/disk/memory.
+No cap increase, evidence removal or cleanup is authorized. The measured198.5186111s
+compression segment and applicable browser/startup/publication/recovery overhead are
+carried into cumulative research accounting. No output-size estimate guarantees Q1 fit.

@@ -745,3 +745,29 @@ Single-horizon controls retain that horizon's bound; computed-origin rules are u
 Typed Meta.schedule_gaps records model, horizon, origin interval and reason. A boundary gap
 has no fabricated PointRow/value. UI displays gaps explicitly even when other horizons
 succeed; the selected issuance marker is independent of the last retained rolling point.
+
+
+## Phase 07 Checkpoint C implemented decision API
+
+The additive `/api/v1/decisions` namespace uses `phase07-decision-api-v1`,
+`simulation=true` and `synthetic_capacity_allocation`. `GET /capabilities` returns
+bounded policies/scenarios/retained periods and a local control token. Explicit
+`POST /compute` accepts origin UTC, model version, horizon exactly one, D00–D07,
+1–8 unique supported policies (including S01), and matching catalog SHA. H01 is
+excluded from compute. JSON/token/16KiB body and loopback/same-origin checks apply.
+No request exposes reference solver controls or launches research.
+
+`GET /experiments` lists completed server-indexed publications only;
+`/experiments/{id}/results` accepts bounded epoch/scenario/policy/zone/support
+selection and stable pagination. The entire selection is capped at50,000 rows,
+page at5,000, interval at744h, before materialization. Unknown queries fail.
+`GET /provenance/{id}` returns recent compute or completed experiment provenance.
+Exact quantities use integer-string numerator/denominator plus approximate display.
+Retrospective totals/zone outcomes/support/null reasons are a distinct typed contract.
+
+Compute validates before shared ownership and retains ownership inside native work
+through cancellation. It excludes active nonterminal operational reservations;
+operational start/activation/commands reject decision ownership. Reads use bounded
+read admission. Lossless completed v1/v2 publications are supported; arbitrary paths
+and incomplete results are unavailable. Full generated schemas are exported from
+actual OpenAPI. See [integration report041](research/041-phase07-checkpoint-c-integration.md).

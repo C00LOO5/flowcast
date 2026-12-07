@@ -252,6 +252,24 @@ def test_legitimate_paused_reservation_is_not_stolen_and_rejection_rolls_back(co
     assert not started.is_set() and c.worker is None
 
 
+def test_decision_reservation_blocks_replay_start_without_state_mutation(controls):
+    c, host, (_, run), started = controls
+    host.decision_busy = True
+    with closing(Store(c.path(run))) as store:
+        before = store.info()
+    with pytest.raises(AppError) as busy:
+        c.command(run, start())
+    assert (busy.value.status, busy.value.code) == (429, "capacity_exceeded")
+    assert host.db.execute("SELECT run FROM active").fetchone()[0] is None
+    with closing(Store(c.path(run))) as store:
+        assert store.info() == before
+        assert store.db.execute("SELECT count(*) FROM commands").fetchone()[0] == 0
+    assert not started.is_set() and c.worker is None
+    host.decision_busy = False
+    c.command(run, start())
+    assert started.wait(2)
+
+
 def test_slow_start_admission_does_not_hold_status_index_lock(controls, monkeypatch):
     from flowcast_app.operations import controller as module
 

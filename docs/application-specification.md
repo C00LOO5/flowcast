@@ -679,3 +679,19 @@ populations with distinct supports/sources; it does not fabricate validation or 
 all-finite statistics. Earlier model/scientific/temporal/availability contracts remain.
 See reports023/024. M05.10 remains pending hosted CI and formal acceptance; no closure,
 merge, cleanup or Phase06 authorization follows from a local pass.
+
+
+## Phase 07 Checkpoint C implemented fifth view
+
+Decision Allocation — Simulation is an additive lazy route `/decisions`. Opening it
+only reads capabilities/completed experiment metadata. Explicit compute supports
+source, epoch, scenario and policy selection, optional eight-logical/seven-physical
+comparison, duplicate prevention, cancellation and stale-response suppression.
+Planning exact evidence/feasibility/adjustment/runtime/provenance remains separate
+from retained retrospective service coverage, utility, actual denominators and support.
+H01 is read-only noncausal; q10/q50/q90 are uncalibrated marginal planning inputs.
+Accepted offline geometry displays reference/recommended capacity differences and a
+linked all-zone table. Units are not taxis; recorded pickups are not latent demand.
+Four existing views remain. Fifth navigation wraps at narrow widths without CSS zoom.
+Actual Chromium evidence at all four required sizes and verification findings are in
+[integration report041](research/041-phase07-checkpoint-c-integration.md).

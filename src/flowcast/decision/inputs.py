@@ -183,6 +183,8 @@ def read_forecasts(con, epoch, ml, statistical, uncertainty):
             "zone_id,origin_utc,target_timestamp_utc,raw_q10,raw_q50,raw_q90,constrained_q10,constrained_q50,constrained_q90,final_q10,final_q50,final_q90,interval_available,raw_crossing,raw_crossing_magnitude",
         ),
     ):
+        if artifact is None:
+            continue
         if artifact.version != epoch.version:
             raise ValueError("Retained forecast model-version mismatch")
         rows = (

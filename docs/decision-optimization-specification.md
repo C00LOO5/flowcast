@@ -293,3 +293,18 @@ database, accepted operational database changes or Phase06 runner integration. S
 [plan](plans/phase-07.md), [ADR032](decisions/032-decision-semantics-and-scope.md),
 [ADR033](decisions/033-decision-methodology-and-evaluation.md) and
 [ADR034](decisions/034-decision-execution-and-application-integration.md).
+
+
+## Checkpoint C owner-approved reference budget amendment — 2026-12-07
+
+The owner accepts B and authorizes at most620 new primary and620 new secondary MILP
+invocations, zero new LP. Historical actual178/178/96 is retained, including two
+original2s secondary timeouts and their two single authorized5s retries. The historical
+LP budget72 and accepted one-time24-call recovery exception remain explicit; original
+versus repeated detailed bound equality remains unprovable. New cumulative ceilings
+are798 primary,798 secondary,1596 total MILP. This expressly adds18 primary/36 total
+above the original prospective ceilings. Primary remains2s; secondary alone remains5s.
+Every actual invocation consumes its slot before execution; no automatic retry authority.
+Another5s secondary timeout blocks completion. Numerical agreement, exact equality,
+allocation identity, minimum adjustment and feasibility are distinct unchanged checks.
+Normal application computation uses canonical specialized allocation and no MILP/LP.

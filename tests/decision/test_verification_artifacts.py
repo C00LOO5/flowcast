@@ -6,11 +6,43 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from flowcast.decision.artifacts import Publication, read_publication, write_json
+from flowcast.decision.artifacts import Publication, read_metadata, read_publication, write_json
 from flowcast.decision.contracts import Problem
 from flowcast.decision.optimization import optimize
 from flowcast.decision.policies import allocate
 from flowcast.decision.verification import _matrix, lp_bound, reference, validate_result
+
+
+def test_compressed_publication_is_lossless_and_restartable(context, tmp_path):
+    from flowcast.decision.contracts import encoded
+
+    reference_, epoch, forecasts, _ = context
+    decisions, _ = allocate(reference_, epoch, forecasts)
+    rows = tuple(decisions.values())
+    config = {"json_encoding": "gzip", "parquet_compression": "zstd", "fixed": "inputs"}
+    evaluation = {"exact": Fraction(2**60 + 1, 2**59), "missing": None, "rows": [0, 3]}
+    ledger = [{"event": "started", "id": 1}, {"event": "finished", "id": 1, "status": "failed"}]
+    publication = Publication(tmp_path / "compressed", config)
+    assert publication.partition("day", rows, evaluation, ledger)
+    directory = publication.path / "day"
+    assert (directory / "evaluation.json.gz").is_file()
+    assert not (directory / "evaluation.json").exists()
+    assert read_metadata(directory, "evaluation") == encoded(evaluation)
+    assert read_metadata(directory, "ledger") == ledger
+    resumed = Publication(publication.path, config, resume=True)
+    assert not resumed.partition("day", rows, evaluation, ledger)
+    assert resumed.complete() == rows == read_publication(publication.path)
+    assert (
+        json.loads((publication.path / "manifest.json").read_text())["schema"]
+        == "phase07-publication-v2"
+    )
+    with pytest.raises(ValueError):
+        read_metadata(directory, "arbitrary")
+    with pytest.raises(ValueError):
+        Publication(tmp_path / "unsupported", {"json_encoding": "lossy"})
+    (directory / "evaluation.json.gz").write_bytes(b"corrupt")
+    with pytest.raises(ValueError):
+        read_publication(publication.path)
 
 
 def test_reference_status_and_exact_comparison(monkeypatch):

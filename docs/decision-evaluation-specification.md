@@ -170,3 +170,22 @@ support construction, metric denominators, failures, immutable identity/readback
 restart consistency. Existing Windows/Ubuntu and frontend/OpenAPI/browser gates remain;
 the 90% combined statement/branch coverage gate is unchanged. No expensive suite or pilot
 was run for this documentation milestone.
+
+
+## Checkpoint C publication and final execution contract
+
+Owner authorization fixes full-2025 Q1 `[2026-01-01T05Z,2026-04-01T04Z)` (2159h),
+503 sensitivity hours in the three accepted local weeks, D00–D07 one factor at a time,
+S01 q10 and separate H01. P04=P06 remains a physical alias. The620 fixed reference
+cases comprise460 D00,42 sensitivity,3 S01 and115 H01; no selection by realized results.
+The immutable execution freeze must be published/hashed and recorded in a local commit
+before outcome evaluation, followed by fresh admission. Specialized18340 calls and
+9,304,940 physical rows remain the approved matrix, not a completion claim.
+
+Opt-in publication v2 stores deterministic gzip evaluation/ledger JSON and zstd Parquet.
+Existing v1 defaults/readers remain. Rational payloads, nulls, every scheduled epoch,
+physical aliasing and full lossless readback/member hashes are preserved. Completion
+manifests are last. Recovery journals bind freeze, inputs, settings and case identities;
+fsynced invocation starts precede work, completed exact payloads are reused, failed and
+interrupted attempts remain consumed. No partial or feasible-only reference establishes
+optimality or verified regret. See [integration report041](research/041-phase07-checkpoint-c-integration.md).

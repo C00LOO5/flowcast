@@ -1800,3 +1800,21 @@ Checkpoint C ready for owner review; M06.10 not started and requires owner autho
 | F09c | `da2508e16dcc4d15a5cb9f01a74bc1a7` | Completed/verified12 origins,24 jobs,15780 records; final drain |
 
 Full resource/negative/support results and local commit sequence: report033. No independent review or formal phase closure.
+
+
+## 2026-12-07 — Phase 07 Checkpoint C integration
+
+Owner accepted B/M07.2–6 and authorized additive API/dashboard plus conditionally admitted
+final research. Implemented M07.7 and M07.8 using existing scientific policies, strict
+lossless contracts, shared operational/decision admission, native cancellation ownership,
+completed-only bounded retrieval and fifth offline dashboard. Actual browser rendering
+at all four required sizes exposed a prelude/evaluation partition join bug; corrected it
+with a dedicated test and second actual run requiring all seven physical metrics. Narrow
+navigation overflow and the cancellation test's controlled-worker ordering were corrected.
+Retained initial failures. Two explicit real browser computations consumed8 specialized,
+6 baseline, zero MILP/LP; vectors and exact objectives match B. Compression pilot retains
+all1176 vectors/evaluation/ledgers in1,389,435 versus20,222,907 bytes. Measured repeated
+per-zone identity hashing was hoisted once/vector with identical rows; no algorithm change.
+First full combined regression663 passed/92.54%; final current-source gates and execution
+freeze follow in the C research report. No dependencies, scientific inputs, training, cleanup,
+R02 continuation, push/merge or M07.10. See [report041](research/041-phase07-checkpoint-c-integration.md).

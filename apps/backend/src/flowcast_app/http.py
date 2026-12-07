@@ -92,6 +92,8 @@ def create_app(settings=None, services=None):
             {
                 "schema_version": "phase06-operations-api-v1"
                 if request.url.path.startswith("/api/v1/operations")
+                else "phase07-decision-api-v1"
+                if request.url.path.startswith("/api/v1/decisions")
                 else "phase05-api-v1",
                 "request_id": request.state.request_id,
                 "error": {
@@ -428,9 +430,11 @@ def create_app(settings=None, services=None):
 
         return await work(request, "provenance", query, dict)
 
+    from flowcast_app.decision_http import routes as decision_routes
     from flowcast_app.frontend import frontend_routes
     from flowcast_app.operations.http import routes as operations_routes
 
     operations_routes(app, settings, svc)
+    decision_routes(app, settings, svc)
     frontend_routes(app, settings)
     return app

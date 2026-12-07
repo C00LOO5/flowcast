@@ -443,3 +443,12 @@ pressure; no stale size cache or resource safeguard relaxation. C12 deliberately
 with all12 origins intact for targeted/full verification, not a resource failure.
 TD23 remains a shared-headroom constraint; no software memory-fix claim. No other
 deferred debt was reopened. Exact control recovery uses the same physical run.
+
+
+## Checkpoint C integration — 2026-12-07
+
+TD23 remains shared-system headroom debt; bounded workers and compression do not resolve
+it. Existing bundle-size and upstream Starlette/httpx deprecation warnings remain. Local
+Windows verification does not claim a fresh hosted Ubuntu run. Live remote identity remains
+unverified. Historical LP detailed-bound equality limitation and numerical/exact distinction
+are preserved. No new dependency or infrastructure was introduced for decision integration.

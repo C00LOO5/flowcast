@@ -2,6 +2,7 @@
 
 from flowcast_app.catalog import Catalog
 from flowcast_app.data import Artifacts, Observations
+from flowcast_app.decision_service import Decisions
 from flowcast_app.errors import AppError
 from flowcast_app.evidence import EvidenceRepository
 from flowcast_app.forecast import Forecasts
@@ -30,6 +31,7 @@ class Services:
             )
         self.artifacts = Artifacts(self.catalog, self.resources)
         self.evidence = EvidenceRepository(self.catalog, self.artifacts)
+        self.decisions = Decisions(self)
 
     def readiness(self):
         required = {

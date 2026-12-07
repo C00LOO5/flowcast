@@ -350,6 +350,10 @@ class Controller:
                     # Keep both changes rollbackable on rejection or worker-start failure.
                     # The worker must not read/run until both local commits have succeeded.
                     with self.host.lock, transaction(self.host.db), transaction(store.db):
+                        if self.host.decision_busy:
+                            raise AppError(
+                                429, "capacity_exceeded", "A decision computation is active."
+                            )
                         result = store.command(
                             body.command_id,
                             body.expected_state_revision,

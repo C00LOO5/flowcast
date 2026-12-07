@@ -98,7 +98,7 @@ provenance retrieval, sharing existing workspace ownership/heavy admission. No P
 runner/DB integration. Planned fifth view is Decision Allocation — Simulation; preserve
 the four accepted views, map/chart/font assets and accessible/offline behavior. Exact planned
 contracts are in the [API](../api-specification.md) and [application](../application-specification.md)
-specifications. Those interfaces are not yet implemented.
+specifications. Checkpoint C implements those interfaces; see report041.
 
 ## 4. Ten milestones and acceptance
 
@@ -150,3 +150,14 @@ No implementation, solver execution, experiment, training, recalibration, R02 re
 cleanup or external write occurred. Exact local commits and completed documentation
 checks are reported in the development log and ignored verification evidence. Stop after
 this checkpoint. Push/merge remain separately unauthorized, and remote identity unverified.
+
+
+## Checkpoint C authorization — 2026-12-07
+
+Owner formally accepts B/M07.2–6 and authorizes M07.7–9. API/dashboard implementation
+is documented in [report041](../research/041-phase07-checkpoint-c-integration.md). Final
+research requires immutable source/artifact/protocol/case freeze recorded in a local commit
+and fresh memory/runtime/separate retained-storage admission. New620/620 MILP, zero LP;
+cumulative798/798/1596; primary2s/secondary5s. No automatic retries/cap increases.
+M07.10 remains excluded pending explicit Checkpoint D authorization. Earlier authorization
+sections are the historical M07.1 disposition, not current implementation status.

@@ -4,7 +4,7 @@ from flowcast.decision.contracts import FULL, ORIGINAL
 from flowcast.decision.inputs import Artifact
 
 
-def decision_sources(catalog, version):
+def decision_sources(catalog, version, *, required=None):
     if version not in (ORIGINAL, FULL):
         raise ValueError("Unknown decision model version")
     publication = "A-2025" if version == ORIGINAL else "B-2026"
@@ -18,6 +18,8 @@ def decision_sources(catalog, version):
         "statistical": "reference-h01.parquet",
         "uncertainty": "quantile-intervals.parquet",
     }.items():
+        if required is not None and name not in required:
+            continue
         keys = [
             k
             for k, item in catalog.entries.items()

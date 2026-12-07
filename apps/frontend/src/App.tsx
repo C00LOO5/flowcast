@@ -9,14 +9,16 @@ const Explore = lazy(() => import('./views/Explore'));
 const Forecast = lazy(() => import('./views/Forecast'));
 const Evidence = lazy(() => import('./views/Evidence'));
 const Operations = lazy(() => import('./views/Operations'));
+const Decisions = lazy(() => import('./views/Decisions'));
 
 const pages = [
   'Explore',
   'Forecast and Replay',
   'Evidence and Provenance',
   'Operations — Simulation',
+  'Decision Allocation — Simulation',
 ] as const;
-const routes = ['/explore', '/forecast', '/evidence', '/operations'];
+const routes = ['/explore', '/forecast', '/evidence', '/operations', '/decisions'];
 const routePage = () => Math.max(0, routes.indexOf(window.location.pathname));
 export default function App() {
   const [page, setPage] = useState(routePage);
@@ -137,8 +139,10 @@ export default function App() {
                   select={select}
                   showProvenance={showProvenance}
                 />
-              ) : (
+              ) : page === 3 ? (
                 <Operations zones={zoneData.data?.data ?? []} />
+              ) : (
+                <Decisions catalog={data.data} zones={zoneData.data?.data ?? []} />
               )}
             </Suspense>
           )}
