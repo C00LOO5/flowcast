@@ -327,3 +327,14 @@ Reuse the valid bit-exact cached primary result; no primary rerun or mathematica
 Original5s attempt remains failed. Another failed retry or mandatory15s timeout stops
 execution with no further retry/timeout increase. Supplemental amendment is committed
 before retry; original freeze/seal remain immutable. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+Observed targeted continuation outcome: P06 retry passed, with unchanged cached primary.
+A different fixed P08 D00 target2026-02-08T05Z secondary reported infeasible (status2),
+not timeout; primary passed exact F/A/numerical checks. Execution stopped without another
+retry. Canonical feasible witness meets existing numerical residual thresholds, but does
+not certify secondary optimality. Floating objective-lock sensitivity is an unverified
+hypothesis. No presolve/formulation/tolerance/equality change was executed. Further recovery
+needs owner disposition;460 untouched secondary cases plus one recovery exceed460 remaining
+slots by1. A conditional smallest extra allowance is+1 secondary/+1 total (798/800/1598
+cumulative), currently unapproved. See [report044](research/044-phase07-checkpoint-c-continuation.md).

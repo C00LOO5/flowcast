@@ -463,3 +463,19 @@ vectors, all74 new native attempts, exact583 unexecuted fixed cases and342 remai
 Owner disposition is required before this mandatory secondary slot can be revisited;
 unused global budget does not authorize repetition. No scientific defect or alternative
 solver fix is asserted from a timeout. See [report043](research/043-phase07-checkpoint-c-results.md).
+
+
+## Targeted continuation remaining reference blocker — 2026-12-08
+
+P06 single authorized15s retry passes with primary cache reuse. New fixed P08 D00 target
+2026-02-08T05Z secondary reports infeasible under unchanged formulation; primary passes.
+Canonical exact witness is feasible and meets residual tolerance, so do not equate native
+status2 with scientific infeasibility. No cause or solver-setting fix is established; no
+presolve/tolerance/lock change or further retry executed. Mandatory verification blocks C.
+Conditional recovery needs explicit authority and one extra secondary/total slot beyond
+current798/799/1597. Preserve159 completed fixed cases, one blocked,460 untouched.
+External supervisor initially sampled Windows shim; authoritative inner guards remained
+correct/no breach. Corrected full-tree sampling passed a synthetic probe. Pre-edit launcher
+bytes were not independently hashed; semantically reconstructed source and exact scientific
+controller hashes are retained. TD23 remains environmental debt; no software memory-fix
+claim. See [report044](research/044-phase07-checkpoint-c-continuation.md).

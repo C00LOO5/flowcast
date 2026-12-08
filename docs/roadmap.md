@@ -185,3 +185,9 @@ Checkpoint C update (2026-12-07): bounded decision API and fifth simulation dash
 implemented/verified. Fixed final research freeze activated, then stopped on a5s secondary
 reference timeout after216 D00 hours. C is incomplete; final comparative research and
 Checkpoint D are not complete/authorized. No Phase08. See [report043](research/043-phase07-checkpoint-c-results.md).
+
+
+Targeted C continuation (2026-12-08): owner accepts M07.7/M07.8; P06 secondary recovery
+passed, but frozen M07.9 stopped at912 D00 hours on new P08 secondary infeasibility.
+C remains incomplete; no Checkpoint D/M07.10 or Phase08. Partial/negative results and all
+original evidence retained. See [report044](research/044-phase07-checkpoint-c-continuation.md).

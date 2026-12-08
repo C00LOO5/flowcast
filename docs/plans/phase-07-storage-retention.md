@@ -183,3 +183,17 @@ Snapshot bootstrap source copied to retained C evidence. Three Git garbage objec
 730,890,240 bytes are a separate future approval item. Preserve all partial experiments,
 raw reference responses, invocation starts/finishes, blockers, frozen identities and
 independent metric evidence while C is incomplete. See [report043](../research/043-phase07-checkpoint-c-results.md).
+
+
+## Targeted continuation retention — 2026-12-08
+
+Keep original C232 members byte-identical. Fresh phase07-final-v2 coalesces nine inherited
+byte-identical parts plus29 new parts, with read-only parent caches and child journals;
+no completed allocation/native work repeated. Preserve the successful P06 retry and new
+P08 status2 failure, exact native float caches and all partial/remaining schedules.
+Inventory snapshot19,466,746,573 logical bytes/118646 files,8466 skipped links, no errors;
+Phase07 retained81,389,712 and temp244,672,525 bytes before final small records/seal.
+Exact generated/candidate paths in continuation storage-inventory-final.json:24 candidates,
+147,137,888 estimated bytes; zero removal authorized/performed. Existing3 Git garbage files
+730,890,240 bytes remain a separate future approval item. Guard/static/admission/report
+scripts are retained for regeneration in fresh destinations; no cleanup follows this handoff.

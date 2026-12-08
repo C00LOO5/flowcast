@@ -1863,3 +1863,24 @@ retry. Revised projected guard13,598.63855917s/14,400, twofold retained463,728,7
 fresh minimum available6,557,368,320, native peak56,614,912, no breach. Exact primary cache
 reuse required; failed5s history preserved. No new solver/LP/allocation at amendment boundary.
 See [report044](research/044-phase07-checkpoint-c-continuation.md). M07.10 remains excluded.
+
+
+## 2026-12-08 — Continuation stopped on a different secondary reference failure
+
+P06 authorized15s retry passed exact F/A/numerical/feasibility checks (native4.8401298s,
+wrapper5.0311759s), zero primary rerun. No causal timing claim from limit increase. Resume
+retains38 D00 daily parts/912 epochs,6384 outcome vectors plus7 unscored cached vectors;
+all6391 vectors independently checked. Original C232 members/nine parts remain exact.
+New123 primary/124 secondary,2787 specialized/2088 baseline; cumulative338/339/677 MILP,
+96 historical LP; no new LP. Fixed P08/q90 target2026-02-08T05Z secondary reported status2
+infeasible after valid primary. This was not a timeout. No further solve admitted. Canonical
+witness is feasible, primary-lock residual9.09e-13 meets existing1e-7; no formulation/tolerance/
+presolve change executed. Recovered3 unpublished completed cases from cache without native
+calls, giving159 complete fixed cases, one blocked and460 untouched. New recovery would
+need owner approval plus exactly1 additional secondary/total beyond current798/799/1597.
+Guard2324.1582605s; no resource breach. External supervisor shim-RSS mistake disclosed;
+inner native guards remained correct, fixed-tree sampling passed32MiB probe. Source-provenance
+limitation retained. Planned clean-checkout pause was not executed: native failure stopped
+worker4 first. Fresh10 controls pass; reuse accepted667/92.53%,37 frontend/14 browser.
+Fresh protected pass44.748s preserves A/B/C/Phase06, locks/catalog and55-ledger. C incomplete;
+no M07.10, cleanup or external Git action. [Report044](research/044-phase07-checkpoint-c-continuation.md).

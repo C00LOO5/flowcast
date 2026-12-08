@@ -196,3 +196,12 @@ complete D00 epochs; no final publication manifest. Partial216-hour/56,808-key c
 point-only supports remain descriptive, with all excluded/unexecuted work distinguished.
 No sensitivity/q10/H01 result or verified regret. Partial independent reconstruction,
 exact remaining case/job lists and failure evidence are retained in [report043](research/043-phase07-checkpoint-c-results.md).
+
+
+Targeted continuation retains912 complete D00 epochs/239856 zone-hour keys per logical
+policy on separately identified primary and point-only supports. Original9 partitions and
+232-member C seal remain immutable;29 new daily parts in fresh phase07-final-v2 reuse
+prior decisions/reference/evaluation caches. Seven further vectors remain cached/unscored.
+No sensitivity, q10, H01 or verified regret result; no final completion manifest. Failed
+P08 secondary status2 is not converted into feasibility/optimality; all schedules and
+negative partial results remain. See [report044](research/044-phase07-checkpoint-c-continuation.md).

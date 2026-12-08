@@ -170,3 +170,13 @@ hours because a prospectively fixed P06 secondary MILP timed out at5s. No retry 
 increase; C remains incomplete. No final Q1/sensitivity/q10/H01 completion or verified
 regret claim. All partial evidence and exact remaining jobs/cases retained. See
 [report043](../research/043-phase07-checkpoint-c-results.md). M07.10 remains excluded.
+
+
+## Targeted continuation disposition — 2026-12-08
+
+Owner accepts M07.7/M07.8. Secondary-only15s and exactly+1 secondary/total were approved,
+recorded before the sole P06 retry; it passed without a primary rerun. Frozen research
+advanced to912 D00 hours but stopped on a different P08 secondary status2 infeasibility.
+M07.9/C remains incomplete. No new retry, resource-cap increase, case removal or methodology
+change.159 complete fixed cases, one blocked and460 untouched retained. M07.10 remains
+excluded. See [report044](../research/044-phase07-checkpoint-c-continuation.md).
