@@ -315,3 +315,15 @@ secondary timed out at5s without incumbent (wrapper5.1079283s). Execution stoppe
 37/37 new MILP calls consumed, no retries/LP/cap change. C remains incomplete; the limit
 amendment does not guarantee verification. Exact/numerical/allocation classifications
 and the remaining mandatory blocker are recorded in [report043](research/043-phase07-checkpoint-c-results.md).
+
+## Targeted continuation amendment — 2026-12-08
+
+Owner accepts application M07.7/M07.8 and authorizes prospective secondary-only15s,
+primary2s unchanged, plus one15s retry of failed fixed P06 D00 target2026-01-10T05Z.
+Reconcile583 untouched cases+one retry against583 remaining secondary slots: shortfall1.
+Owner explicitly approves exactly+1 secondary/+1 total: cumulative ceilings798 primary,
+799 secondary,1597 total; no new LP. Historical215/215/430 and96 LP remain consumed.
+Reuse the valid bit-exact cached primary result; no primary rerun or mathematical change.
+Original5s attempt remains failed. Another failed retry or mandatory15s timeout stops
+execution with no further retry/timeout increase. Supplemental amendment is committed
+before retry; original freeze/seal remain immutable. See [report044](research/044-phase07-checkpoint-c-continuation.md).

@@ -1848,3 +1848,18 @@ Final667 regression tests/92.5312% merged coverage,37 frontend/14 browser and al
 format/contracts pass. Retained initial test/check failures and all optimizer evidence.
 Checkpoint C incomplete; M07.7–8 implemented/verified, M07.9 blocked; no M07.10.
 See [report043](research/043-phase07-checkpoint-c-results.md) for all36 disposition items.
+
+## 2026-12-08 — Targeted research continuation amendment
+
+Owner accepts M07.7/M07.8; M07.9 remains incomplete. Starting clean84b5a53; verified all232
+original C members/freeze and nine partitions unchanged. Exact budget shortfall1 secondary
+was escalated under owner section5; explicit approval raises cumulative ceilings to798/799/
+1597, zero new LP. Prepared controller ae347ba with read-only parent caches and byte-identical
+partition inheritance into fresh v2 results, preserving the original sealed ledger/cache files.
+Ten mocked controls pass; retained667/92.53% app/science evidence is not redundantly rerun.
+Supplemental15s-secondary/2s-primary amendment SHA
+e2cb3efdea2e71e13f99ae3415f292cef1d5a78fc32c90457fbd7078241542c0 is recorded before
+retry. Revised projected guard13,598.63855917s/14,400, twofold retained463,728,760 bytes/1GiB;
+fresh minimum available6,557,368,320, native peak56,614,912, no breach. Exact primary cache
+reuse required; failed5s history preserved. No new solver/LP/allocation at amendment boundary.
+See [report044](research/044-phase07-checkpoint-c-continuation.md). M07.10 remains excluded.

@@ -85,3 +85,15 @@ exact supplemental amendment SHA and activation/retry outcome follow below. No c
 Continuation evidence: `data/processed/phase07c-continuation-v1/`. Original artifacts,
 all solver attempts and negative partial findings remain historical evidence. No completed
 quarter, sensitivity, q10 or hindsight/regret result is claimed at this preparation boundary.
+
+## Committed supplemental execution amendment
+
+Immutable `data/processed/phase07c-continuation-v1/execution-amendment.json` SHA-256:
+`e2cb3efdea2e71e13f99ae3415f292cef1d5a78fc32c90457fbd7078241542c0`.
+Controller commit `ae347ba5a6356b04f26af0bffdbb57daf2e4c563`. This identity is recorded
+before the authorized retry. Fresh preparation2.0710049s; minimum available6,557,368,320
+bytes, native peak56,614,912; no breach. Projected cumulative guard13,598.63855917s fits
+14,400; separate retained current+copies+twofold remaining463,728,760 bytes fits1GiB.
+All original freeze/scientific/case identities and limits except the explicit secondary
+timeout and owner-approved single invocation amendment are unchanged. Retry not yet run
+at this commit boundary; status remains incomplete until mandatory verification completes.
