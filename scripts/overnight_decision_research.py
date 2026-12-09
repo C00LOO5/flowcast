@@ -379,11 +379,23 @@ def publish_amendment():
     )
 
 
+PARENTS = (
+    ROOT / "data/processed/phase07-final-v1",
+    ROOT / "data/processed/phase07-final-v2",
+)
+
+
 class Layered:
-    """Read-only layered parents with an append-only child cache."""
+    """Read-only layered parents with an append-only child cache.
+
+    Both prior output roots are parents: the original Checkpoint C root holds
+    the earliest allocations, reference primaries and evaluations, while the
+    continuation root holds its successors. Missing either parent would force
+    needless fresh native invocations for historical cases.
+    """
 
     def __init__(self, kind, child_path):
-        self.parents = [r.Cache(parent / (kind + "-cache.jsonl")) for parent in (PREVIOUS,)]
+        self.parents = [r.Cache(parent / (kind + "-cache.jsonl")) for parent in PARENTS]
         self.child = r.Cache(child_path)
         for parent in self.parents:
             if parent.values.keys() & self.child.values.keys():

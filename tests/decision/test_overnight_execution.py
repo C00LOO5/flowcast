@@ -23,6 +23,7 @@ def overnight(monkeypatch, tmp_path):
     monkeypatch.setattr(o, "EVIDENCE", scratch)
     monkeypatch.setattr(o, "OUTPUT", scratch / "final")
     monkeypatch.setattr(o, "PREVIOUS", scratch / "previous")
+    monkeypatch.setattr(o, "PARENTS", (scratch / "previous",))
     (scratch / "previous").mkdir()
     return o
 
