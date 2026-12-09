@@ -411,22 +411,21 @@ def carried_journal(path, carry, limits):
 
 def find_historical_case(case_id, cache):
     for key in cache.values:
-        raw = cache.get(key)
-        target = (datetime.fromisoformat(raw["epoch"]["origin"]) + HOUR).isoformat()
+        decision = r.restore_decision(cache.get(key))
         case = identity(
             "final-reference-v1",
             [
                 FREEZE_ID,
                 "D00",
-                raw["policy"],
-                target,
-                raw["reference_id"],
-                raw["input_id"],
-                raw["id"],
+                decision.policy,
+                decision.epoch.target.isoformat(),
+                decision.reference_id,
+                decision.input_id,
+                decision.id,
             ],
         )
         if case == case_id:
-            return r.restore_decision(raw)
+            return decision
     return None
 
 
