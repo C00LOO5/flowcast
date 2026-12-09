@@ -1,5 +1,10 @@
 # FlowCast development log
 
+Entry ordering: chronological, appended at the end of this file; the newest
+entry is the final section below. Early Phase 07 entries near the top are a
+historical deviation, preserved unchanged. Current status:
+[roadmap](roadmap.md); unresolved issues: [technical debt](technical-debt.md).
+
 ## Phase 07 Checkpoint B budget disposition and completion review - 2026-12-07
 
 Started clean development/phase-07 e127673; implementation aa7201c unchanged. Owner accepts
@@ -1904,3 +1909,48 @@ wall/reserve; counters remain338 primary/339 secondary/677 total,96 historical L
 New immutable recovery disposition9ac7c64ab6545155aed80f9a87d729411b69324e775d81afdfbf74cc33f2f02b
 records approved-but-not-activated settings. [Report045](research/045-phase07-p08-objective-lock-inspection.md).
 No science/application source fix, methodology change, cleanup, push/merge or M07.10.
+
+
+## 2026-12-09 — Development-agent handoff, workspace verification and documentation correction
+
+The owner onboards a new primary implementation agent and authorizes documentation
+corrections plus development-environment readiness verification; no research execution.
+Both registered worktrees were inspected non-destructively. The authoritative
+implementation workspace is the original E:/github_projects/flowcast checkout on
+development/phase-07: it holds the ignored datasets, evidence roots, locked
+environments and node_modules. The T3 review worktree is a bare tracked checkout
+without those artifacts and cannot verify evidence or resume research. No other
+agent was active; no python/node process, backend server or simulation was
+running, and the host lock is unheld.
+
+The previous workflow's completed but uncommitted P08 pre-retry inspection was
+found in the working tree and preserved verbatim in its own commit7b44768 after
+its recorded checks were reviewed. It confirms TD25: the strict primary-objective
+equality in numerical reference verification is unattainable in exact arithmetic,
+443/2^52 below the certified integer cost floor of the submitted binary64 model,
+so the owner-authorized P08 presolve-disabled retry was correctly withheld under
+owner Section3. Approved ceilings798 primary/800 secondary/1598 total remain
+unspent at338/339/677 actual MILPs and96 historical LPs; the withheld-recovery
+disposition SHA 9ac7c64ab6545155aed80f9a87d729411b69324e775d81afdfbf74cc33f2f02b
+and its owner authorization record verify.
+
+This handoff then corrected agent instructions: AGENTS.md now records the authority
+hierarchy, authoritative-workspace and worktree coordination rules, the three
+locked environments, validation commands, resource safeguards and ignored-artifact
+requirements without weakening any existing rule; README current-status statements
+are reconciled with accepted phases00-06 and the actual Phase07 state; this log
+records its append-newest ordering convention; the roadmap Phase07 row reflects
+accepted M07.1-M07.8, incomplete M07.9 under TD25 and unauthorized M07.10.
+
+Fresh verification used existing mechanisms: direct identity hashing confirms the
+original freeze cb02ef3157336f5e63aefbdcf3d03af345814ef899fbec95c25c5eacafa6fa82,
+timeout amendment e2cb3efdea2e71e13f99ae3415f292cef1d5a78fc32c90457fbd7078241542c0,
+Checkpoint C manifest 34dc3f46b46dde415c9fbe213c2e4f57af292d3cc10e97f2dd1948577cecfc87/232
+members, continuation manifest ab3636aa27cfe04d42a3ac528c52072d330740f9ff3198d59fa1a69a3ce72e06/305
+members and the55/55 training ledger 293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+Documentation link/arithmetic/whitespace checks pass with a fresh output in
+data/processed/phase07-handoff-v1/. The final post-commit protected identity
+verification closes this handoff in that evidence root. No solver, training,
+research, cleanup, push or merge occurred; the working tree and index are left
+clean. M07.9/C remains incomplete under TD25 pending owner protocol disposition;
+the P08 recovery stays withheld; M07.10 and Phase08 remain unauthorized.

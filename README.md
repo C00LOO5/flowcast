@@ -1,5 +1,26 @@
 # FlowCast
 
+## Current status — 2026-12-09
+
+Phases 00–06 are formally accepted and administratively closed. Phase 07,
+simulated resource allocation and optimization, is in progress on
+`development/phase-07`: M07.1–M07.6 (mathematical specification and the exact
+decision core) and M07.7–M07.8 (bounded decision API and the fifth dashboard)
+are accepted. M07.9, the frozen comparative research, is incomplete. The
+owner-authorized P08 secondary recovery is withheld because the mandatory
+pre-retry inspection confirmed TD25, an unattainable strict primary-objective
+equality in the numerical reference construction; the correction protocol
+awaits owner disposition
+([report045](docs/research/045-phase07-p08-objective-lock-inspection.md)).
+Approved cumulative ceilings of 798 primary, 800 secondary and 1,598 total MILPs
+remain unspent at 338/339/677 actual calls with no new LP. M07.10 independent
+review and Phase 08 are not authorized. The authoritative status record is the
+[roadmap](docs/roadmap.md); see also the [Phase 07 plan](docs/plans/phase-07.md)
+and [development log](docs/development-log.md).
+
+Dated sections below are historical records that retain their original scope;
+they do not authorize further work.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
@@ -111,7 +132,13 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
 
 - [x] Phase 03 ? Statistical forecasting and baseline evaluation (M03.1-M03.10 accepted)
 
-See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
+Phase 04 (ML forecasting and uncertainty), Phase 05 (prediction API and
+dashboard) and Phase 06 (streaming simulation, monitoring and MLOps) are
+complete and formally accepted. Phase 07 (simulated resource allocation and
+optimization) is in progress with M07.1–M07.8 accepted and M07.9 incomplete and
+currently blocked by TD25. Phase 08 has not started.
+
+See the [project roadmap](docs/roadmap.md) for current status, the [Phase 07 plan](docs/plans/phase-07.md) for active milestones and acceptance criteria, and the archived [Phase 02 plan](docs/plans/phase-02.md) for the closed preprocessing phase.
 
 Preprocess the available local months under both policies into a new destination.
 
@@ -267,7 +294,7 @@ Phase 02 is complete. All ten milestones passed their acceptance criteria, inclu
 
 Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
 
-Phase 04 and M04.10 are **formally accepted and complete** on2026-12-03. See [formal acceptance020](docs/research/020-phase04-formal-acceptance.md), [benchmark016](docs/research/016-phase04-final-benchmark.md), [independent review018](docs/research/018-phase04-independent-review.md) and [supplement019](docs/research/019-phase04-validation-uncertainty-supplement.md). Frozen ML03 Poisson/F04 improves Q1-2026 MAE against preselected B05 by32.4828%/17.9223%/10.9142%/7.7745% at1/3/6/24h. These observed results retain all scientific qualifications. All55 experimental fits completed; no further experiments. Accepted hosted Windows/Ubuntu run46993581521 passed327 tests on each,93.04%/92.24% combined coverage and Ruff. TD-16 reporting is supplemented; its implementation correction remains deferred. PR3 was regularly merged at50e0872 and merged-main CI passed. Authorized cleanup removed all77 roots, recovered273,830,595 logical bytes and preserved all protected hashes/links. Actual outcomes are tracked in the [development log](docs/development-log.md) and [retention record](docs/plans/phase-04-storage-retention.md). Phase05 Checkpoint C is locally complete; M05.10 awaits owner authorization.
+Phase 04 and M04.10 are **formally accepted and complete** on2026-12-03. See [formal acceptance020](docs/research/020-phase04-formal-acceptance.md), [benchmark016](docs/research/016-phase04-final-benchmark.md), [independent review018](docs/research/018-phase04-independent-review.md) and [supplement019](docs/research/019-phase04-validation-uncertainty-supplement.md). Frozen ML03 Poisson/F04 improves Q1-2026 MAE against preselected B05 by32.4828%/17.9223%/10.9142%/7.7745% at1/3/6/24h. These observed results retain all scientific qualifications. All55 experimental fits completed; no further experiments. Accepted hosted Windows/Ubuntu run46993581521 passed327 tests on each,93.04%/92.24% combined coverage and Ruff. TD-16 reporting is supplemented; its implementation correction remains deferred. PR3 was regularly merged at50e0872 and merged-main CI passed. Authorized cleanup removed all77 roots, recovered273,830,595 logical bytes and preserved all protected hashes/links. Actual outcomes are tracked in the [development log](docs/development-log.md) and [retention record](docs/plans/phase-04-storage-retention.md). Phase 05 and Phase 06 are formally accepted and administratively closed; Phase 07 is in progress with M07.1–M07.8 accepted, M07.9 incomplete under TD25, and M07.10 pending.
 
 ## License
 
@@ -279,4 +306,5 @@ Phase05 is formally accepted and administratively verified closed: PR5 two-paren
 removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](docs/research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
-Phase06 has not started.
+Phase06 is formally accepted and closed at main commit `1fcde7b`; see
+[acceptance037](docs/research/037-phase06-formal-acceptance.md).

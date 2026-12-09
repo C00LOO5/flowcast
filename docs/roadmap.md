@@ -137,7 +137,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Owner accepts all technical milestones and independent verdict A; H1/M1-M4/L1 resolved. PR7 regular integration and merged-main CI passed; controlled retention/protected verification complete. Final administrative attestation follows closure-record PR/main CI in the write-once seal. Original R02 stays parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases passed, original long-duration requirements deferred. TD22 workload-mitigated; TD23 underlying environmental cause unresolved. See [independent acceptance036](research/036-phase06-independent-remediation-verification.md), [formal acceptance037](research/037-phase06-formal-acceptance.md), [plan](plans/phase-06.md). |
-| 07 | Simulated resource allocation and optimization | M07.1 mathematical specification prepared under owner-authorized Checkpoint A; core implementation/pilots and later checkpoints await approval. See [plan](plans/phase-07.md). |
+| 07 | Simulated resource allocation and optimization | M07.1–M07.8 accepted: mathematical specification, exact decision core with bounded pilots, and the M07.7/M07.8 bounded decision API and fifth dashboard. M07.9 frozen comparative research is incomplete; the owner-authorized P08 secondary recovery is withheld after pre-retry inspection confirmed TD25, an unattainable strict primary-objective equality in the numerical reference construction. Ceilings 798 primary/800 secondary/1,598 total remain unspent at 338/339/677 actual; no new LP. M07.10/Checkpoint D is not authorized. See [plan](plans/phase-07.md), [report045](research/045-phase07-p08-objective-lock-inspection.md) and [TD25](technical-debt.md). |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
 Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence.
@@ -197,3 +197,13 @@ P08 pre-retry inspection (2026-12-08) confirms TD25, an unattainable strict prim
 lock in numerical reference construction. The conditional retry was withheld as directed;
 M07.9/C remains incomplete. Accepted M07.7/M07.8 and all completed partial research remain
 unchanged. No M07.10/Phase08. See [report045](research/045-phase07-p08-objective-lock-inspection.md).
+
+
+Development-agent handoff (2026-12-09): the owner onboards a new primary implementation
+agent and authorizes documentation corrections and readiness verification only. The
+original E:/github_projects/flowcast workspace on development/phase-07 is the
+authoritative implementation workspace; the previous workflow's uncommitted P08
+inspection record is preserved in its own commit. Agent instructions, README status
+records and the Phase07 roadmap row are corrected to the verified current state, and
+protected identities re-verify. M07.9 remains incomplete under TD25 with the authorized
+P08 recovery withheld; no research, solver call, training, M07.10 or Phase08.
