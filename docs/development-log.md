@@ -2042,6 +2042,13 @@ disposition and a measured remaining projection of6432.2s guard
 (cumulative8776.2s of14400). Historical evidence keeps the report046
 qualifications; the optional95-case historical native upgrade is not executed.
 
+The first amendment publication7985c225 bound a controller whose validation
+lookup misread the cached decision record shape; the defect was corrected and
+committed before any activation or native call. A revision publication
+a72f7a4bfc9a8a3bd44c876d295c2e6c6359a3c261da6e8f6203e1b62bda1f74 at commit
+f3622a8 supersedes the unactivated first publication, preserves it untouched
+and records the same ceilings, identities and measured projection.
+
 Next: the approved sixteen-case native validation matrix (fixed blocked P08
 case, three below-floor cases including the recovered P06, two above-floor, two
 certificate-inconclusive and eight synthetic exact-arithmetic cases with
