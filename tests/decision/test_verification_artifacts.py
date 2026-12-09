@@ -52,7 +52,7 @@ def test_reference_status_and_exact_comparison(monkeypatch):
     vector = np.array([1.0, 1.0, 0.25, 1.0, 1.0, 1.0])
 
     def solver(costs, **kwargs):
-        assert kwargs["options"]["time_limit"] == (2 if np.any(costs < 0) else 5)
+        assert kwargs["options"]["time_limit"] == (2 if np.any(costs < 0) else 15)
         return SimpleNamespace(status=0, message="mock optimum", x=vector, fun=costs @ vector)
 
     checks = reference(problem, values, canonical, solver=solver)

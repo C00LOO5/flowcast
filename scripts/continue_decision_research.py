@@ -220,13 +220,14 @@ def check_reference(problem, values, canonical, key, journal, cache, guard):
         stage = "milp_primary" if np.any(costs < 0) else "milp_secondary"
         options = dict(kwargs["options"])
         if options != dict(
-            presolve=True, time_limit=2.0 if stage == "milp_primary" else 5.0, mip_rel_gap=0.0
+            presolve=True, time_limit=2.0 if stage == "milp_primary" else 15.0, mip_rel_gap=0.0
         ):
-            raise ValueError("Unexpected frozen native settings")
-        if stage == "milp_secondary":
-            options["time_limit"] = 15.0
-        kwargs = {**kwargs, "options": options}
-        case = identity("reference-native-v1", [key, stage, options])
+            raise ValueError("Unexpected corrected-protocol native settings")
+        # Corrected secondaries carry a new cache domain so equality-era
+        # secondary responses are never reused; primaries keep their original
+        # domain and remain reusable without a new native call.
+        domain = "reference-native-v1" if stage == "milp_primary" else "reference-native-v2"
+        case = identity(domain, [key, stage, options])
         if case in cache.values:
             raw = cache.get(case)
             return SimpleNamespace(
@@ -280,6 +281,18 @@ def check_reference(problem, values, canonical, key, journal, cache, guard):
         for v in checks
     ):
         r.block("Minimum-adjustment verification mismatch", case_id=key, reference=evidence)
+    if any(v.classification == "counterexample" for v in checks):
+        r.block(
+            "Genuine reference counterexample; stop and preserve evidence",
+            case_id=key,
+            reference=evidence,
+        )
+    if any(v.classification == "numerical_artifact" for v in checks):
+        r.block(
+            "Secondary numerical artifact; verification inconclusive",
+            case_id=key,
+            reference=evidence,
+        )
     return evidence
 
 

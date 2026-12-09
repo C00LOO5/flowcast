@@ -46,7 +46,10 @@ def seed_case(c, context, key):
     )
     costs, _, _, _ = _matrix(ref.problem, values)
     cache = c.r.Cache(c.PREVIOUS / "reference-cache.jsonl")
-    for kind, seconds, status in [("milp_primary", 2.0, 0), ("milp_secondary", 5.0, 1)]:
+    # The retained primary stays reusable under its original domain. The seeded
+    # equality-era secondary response (v1 domain, 15s) must NOT be reused: the
+    # corrected protocol looks secondaries up under a new cache domain.
+    for kind, seconds, status in [("milp_primary", 2.0, 0), ("milp_secondary", 15.0, 0)]:
         native = identity(
             "reference-native-v1",
             [key, kind, dict(presolve=True, time_limit=seconds, mip_rel_gap=0.0)],

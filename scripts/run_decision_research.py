@@ -447,7 +447,11 @@ def check_reference(problem, values, canonical, key, journal, cache, guard):
 
     def solve(costs, **kwargs):
         stage = "milp_primary" if np.any(costs < 0) else "milp_secondary"
-        case = identity("reference-native-v1", [key, stage, kwargs["options"]])
+        # Corrected secondaries carry a new cache domain so equality-era
+        # secondary responses are never reused; primaries keep their original
+        # domain and remain reusable without a new native call.
+        domain = "reference-native-v1" if stage == "milp_primary" else "reference-native-v2"
+        case = identity(domain, [key, stage, kwargs["options"]])
         if case in cache.values:
             raw = cache.get(case)
             return SimpleNamespace(
@@ -459,7 +463,7 @@ def check_reference(problem, values, canonical, key, journal, cache, guard):
         guard.sample()
         if guard.breach:
             raise RuntimeError(guard.breach)
-        expected = 2 if stage == "milp_primary" else 5
+        expected = 2.0 if stage == "milp_primary" else 15.0
         if kwargs["options"]["time_limit"] != expected:
             raise ValueError("Unapproved native time limit")
         with journal.call(stage, case) as record:
@@ -501,6 +505,18 @@ def check_reference(problem, values, canonical, key, journal, cache, guard):
         for r in checks
     ):
         block("Minimum-adjustment verification mismatch", case_id=key, reference=evidence)
+    if any(r.classification == "counterexample" for r in checks):
+        block(
+            "Genuine reference counterexample; stop and preserve evidence",
+            case_id=key,
+            reference=evidence,
+        )
+    if any(r.classification == "numerical_artifact" for r in checks):
+        block(
+            "Secondary numerical artifact; verification inconclusive",
+            case_id=key,
+            reference=evidence,
+        )
     return evidence
 
 
