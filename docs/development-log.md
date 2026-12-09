@@ -2003,3 +2003,47 @@ report's commit; the activated execution freeze is untouched. TD25 remains open
 pending owner disposition; the suspended P08 invocation stays unspent; M07.9/C
 remains incomplete; no M07.10 or Phase08. See
 [report046](research/046-phase07-td25-reference-protocol-correction.md).
+
+
+## 2026-12-10 — TD25 implementation, protocol amendment and overnight validation boundary
+
+Owner accepts the TD25 correction and authorizes autonomous overnight execution:
+implement the one-sided primary-preservation protocol, validate it, recover the
+blocked P08 case, resume and complete the frozen M07.9 workload, reconstruct
+metrics and leave Checkpoint C ready for owner acceptance. Started clean
+7a8f14d; main/origin-main remain1fcde7b.
+
+The correction is implemented exactly as approved: verification.py replaces the
+unattainable cost==primary.fun equality with a one-sided lock at the smallest
+binary64 value not below the canonical allocation's exact submitted cost,
+promotes the solver-free supporting-price certificate into the reference layer
+with explicit certified/inconclusive semantics, demotes primary.fun to
+numerical-consistency evidence, and classifies secondary outcomes as verified,
+counterexample, numerical artifact or unresolved. The runner and continuation
+controllers carry the corrected contract with a new reference-native-v2
+secondary cache domain (primaries stay reusable under v1), the owner-approved
+secondary limit15s and counterexample/artifact gates. Canonical scientific
+objectives, the specialized algorithm, scenarios and evaluation are unchanged;
+no weighted formulation, epsilon relaxation or integer-scaled objective was
+introduced. Commits b5fa802 (protocol implementation, 17 new synthetic exact and
+mocked controls,102 decision tests passing) and6ab81ee (overnight controller
+with amendment, validation, admission and supervised segments,7 further
+controls,109 decision tests passing).
+
+The immutable protocol amendment is published before any corrected-protocol
+native invocation: SHA-256
+7985c22546e03de76feaab68f382f4b2829741e9eaf026e233f99fe6e743075c at corrected
+source commit6ab81ee, superseding the frozen pins of verification.py and
+run_decision_research.py, recording ceilings806 primary/816 secondary/1622
+total with historical338/339/677 consumed and96 LP unchanged, validation
+limits8 primary/16 secondary, research limits460/461 secondary plus14688
+specialized/14301 baseline, the superseded presolve-disabled P08 retry
+disposition and a measured remaining projection of6432.2s guard
+(cumulative8776.2s of14400). Historical evidence keeps the report046
+qualifications; the optional95-case historical native upgrade is not executed.
+
+Next: the approved sixteen-case native validation matrix (fixed blocked P08
+case, three below-floor cases including the recovered P06, two above-floor, two
+certificate-inconclusive and eight synthetic exact-arithmetic cases with
+enumeration cross-checks), all historical primaries reused from cache. No
+M07.9 continuation, M07.10, Phase08, training, cleanup, push or merge.
