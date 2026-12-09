@@ -207,3 +207,15 @@ inspection record is preserved in its own commit. Agent instructions, README sta
 records and the Phase07 roadmap row are corrected to the verified current state, and
 protected identities re-verify. M07.9 remains incomplete under TD25 with the authorized
 P08 recovery withheld; no research, solver call, training, M07.10 or Phase08.
+
+
+TD25 correction proposal (2026-12-09): owner suspends the P08 retry and authorizes a
+bounded investigation and correction proposal only. The unattainable primary-objective
+equality mechanism is confirmed and freshly reconstructed (443/2^52 below the certified
+floor); evidence impact is classified without reopening accepted milestones; a
+one-sided-lock protocol with exact certificate and post-verification is recommended
+pending owner approval, with a bounded validation matrix (8 primary+16 secondary
+proposed, ceilings806/816/1622) and a prepared-but-inactive amendment. No native call,
+implementation or research continuation occurred; the suspended P08 invocation remains
+unspent; M07.9 stays incomplete; no M07.10/Phase08. See
+[report046](research/046-phase07-td25-reference-protocol-correction.md).

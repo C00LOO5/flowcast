@@ -190,3 +190,15 @@ M07.9/C remains incomplete under TD25. No new native/specialized work; all compl
 partitions/caches/records preserved. Owner protocol correction is needed before recovery;
 no automatic isolated retry, case removal, tolerance relaxation or M07.10. See
 [report045](../research/045-phase07-p08-objective-lock-inspection.md).
+
+
+## TD25 correction proposal — 2026-12-09
+
+Owner accepts the development-agent handoff, suspends the P08 retry and authorizes a
+bounded TD25 investigation, correction proposal and prospective validation plan only.
+The defect mechanism, evidence impact classification, alternatives and the recommended
+one-sided-lock protocol with exact certificate and post-verification are recorded in
+[report046](../research/046-phase07-td25-reference-protocol-correction.md). No correction
+is implemented and no native call is executed; proposed validation needs8 primary and16
+secondary MILPs with revised ceilings806/816/1622. M07.9/C remains incomplete under TD25;
+the suspended P08 invocation remains unspent; M07.10 and Phase08 remain unauthorized.

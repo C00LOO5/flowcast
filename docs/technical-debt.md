@@ -497,3 +497,31 @@ applied. New approved ceilings798/800/1598 remain unspent at338/339/677 actual. 
 justified primary-preservation/reference-protocol correction needs owner disposition before
 implementation or retry. No further isolated retry/limit increase requested. See
 [report045](research/045-phase07-p08-objective-lock-inspection.md).
+
+
+## TD25 correction investigation and proposal - 2026-12-09
+
+Owner authorizes a bounded investigation, correction proposal and prospective validation
+plan; no implementation or native execution. The mechanism is confirmed from source and
+retained evidence: verification.py line179 locks the secondary at the strict equality
+cost==primary.fun, a binary64 value that for85 of160 retained boundaries lies strictly
+below the certified exact integer floor of the submitted model, making the row exactly
+unattainable while native1e-7 row tolerance may still return status0 (84 cases) or
+status2 (P08). The443/2^52 P08 gap is freshly reconstructed from the captured matrix
+with zero solver calls. Evidence impact is classified: specialized allocation, exact
+proofs, enumeration, LP bounds, completed allocations/metrics and application
+computation are unaffected (class1); primary and secondary reference results carry
+explicit numerical qualifications (class2); the blocked P08 case and11
+certificate-inconclusive boundaries remain unresolved (class5). No accepted milestone
+is reopened; no affected reference claim is silently grandfathered.
+
+Recommended correction (pending owner approval): replace the equality with a one-sided
+lock at the certified canonical cost, promote the exact supporting-price certificate
+into the verification layer, demote primary.fun to numerical-consistency evidence, and
+extend exact post-verification so tolerance artifacts are recorded as inconclusive.
+Scientific objectives, the specialized algorithm, evaluation and application stay
+unchanged. Proposed validation:8 primary+16 secondary MILPs, zero LP, revised ceilings
+806/816/1622; an optional95-case historical upgrade is a separate decision. TD25
+remains open pending owner disposition; the suspended P08 invocation stays unspent.
+See [report046](research/046-phase07-td25-reference-protocol-correction.md) and
+data/processed/phase07c-td25-protocol-v1/.

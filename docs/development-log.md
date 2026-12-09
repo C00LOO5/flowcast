@@ -1954,3 +1954,52 @@ verification closes this handoff in that evidence root. No solver, training,
 research, cleanup, push or merge occurred; the working tree and index are left
 clean. M07.9/C remains incomplete under TD25 pending owner protocol disposition;
 the P08 recovery stays withheld; M07.10 and Phase08 remain unauthorized.
+
+
+## 2026-12-09 — TD25 correction investigation and proposal
+
+Owner accepts the handoff, suspends the approved P08 presolve-disabled retry and
+authorizes a bounded TD25 investigation, correction proposal and prospective
+validation plan; no implementation, native MILP/LP call, research continuation,
+training, cleanup, push or merge. Started clean9a4f885; main/origin-main unchanged
+at1fcde7b. Required reading covered the accepted optimization/evaluation
+specifications, plan, ADRs032-034, reports039-045, verification.py,
+optimization.py, contracts/settings, the research and continuation scripts,
+existing reference tests and retained solver evidence.
+
+The mechanism is confirmed from the implementation: the secondary reference MILP
+locks cost==primary.fun (verification.py line179); primary.fun is a binary64 image
+of a certified exact integer floor that generally exceeds53 significand bits, so
+the equality is exactly unattainable whenever rounding lands below the floor. The
+achievable submitted cost set is the interval[F_floor,U_max]; the P08 lock lies
+443/2^52 below the floor. A fresh read-only reconstruction from the captured NPZ
+re-verified the exact certificate (floor-18607404160008330821/2^52, lock
+-2271411640626017/2^39, price68454714336031539/2^56,791 rows exactly satisfied)
+with zero solver entry points, recorded in
+data/processed/phase07c-td25-protocol-v1/td25-reconstruction.json.
+
+Impact classification (data/processed/phase07c-td25-protocol-v1/impact-assessment.json):
+specialized allocation, exact proofs, enumeration, LP bounds, completed Checkpoint C
+allocations/metrics and application computation are unaffected; primary and secondary
+reference results carry explicit numerical qualifications (85 below-floor boundaries,
+84 tolerance-absorbed status0, one blocked P08,11 certificate-inconclusive); no
+accepted milestone is reopened and no affected claim is silently grandfathered.
+
+Alternatives A(exact-boundary equality),C(new exact adjustment certificate),
+D(weighted single objective) and E(integer-scaled coefficients) were assessed and
+rejected or deferred with reasons; no universal positive objective gap is claimed.
+The recommended correction is a narrow verification-layer change: one-sided lock at
+the certified canonical cost, mandatory exact supporting-price certificate, demoted
+primary.fun consistency role and exact artifact/falsification post-verification, with
+an honest verified/inconclusive contract. Proposed validation:16 bounded cases,
+8 new primary+16 new secondary MILPs, zero LP, revised ceilings806/816/1622; optional
+95-case historical upgrade is a separate owner decision. The protocol amendment is
+prepared but not activated (proposed-verification-protocol-amendment.json).
+
+Resource projection: validation~125s plus certificate overhead~44s over620 cases
+fits the conditional cumulative13153.6427775s/14400 allowance with unchanged guards.
+The withheld-recovery evidence root phase07c-p08-recovery-v1 is sealed after this
+report's commit; the activated execution freeze is untouched. TD25 remains open
+pending owner disposition; the suspended P08 invocation stays unspent; M07.9/C
+remains incomplete; no M07.10 or Phase08. See
+[report046](research/046-phase07-td25-reference-protocol-correction.md).
