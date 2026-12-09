@@ -197,3 +197,17 @@ Exact generated/candidate paths in continuation storage-inventory-final.json:24 
 147,137,888 estimated bytes; zero removal authorized/performed. Existing3 Git garbage files
 730,890,240 bytes remain a separate future approval item. Guard/static/admission/report
 scripts are retained for regeneration in fresh destinations; no cleanup follows this handoff.
+
+
+## P08 pre-retry inspection evidence — 2026-12-08
+
+Fresh data/processed/phase07c-p08-recovery-v1 retains actual submitted matrix NPZ, exact
+supporting-price certificate,160-case retained-boundary assessment,10 synthetic arithmetic
+controls and approved-but-not-activated recovery disposition. Original305-member continuation,
+232-member C, A/B and Phase06 evidence remain untouched. No new solver/allocation/outcome
+publication; all prior partial results preserved. Conditional current+twofold retained
+projection467,420,935 bytes/1GiB, plus full temporary reserve1,541,162,759 bytes under90%
+of3GiB. Actual Phase07 snapshot83,427,941 retained/244,672,525 temporary; no cleanup.
+Exact final file inventory/seal records later small additions. Prior candidate inventory
+and separate Git garbage items remain unapproved, with zero removal. See
+[report045](../research/045-phase07-p08-objective-lock-inspection.md).

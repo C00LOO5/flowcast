@@ -180,3 +180,13 @@ advanced to912 D00 hours but stopped on a different P08 secondary status2 infeas
 M07.9/C remains incomplete. No new retry, resource-cap increase, case removal or methodology
 change.159 complete fixed cases, one blocked and460 untouched retained. M07.10 remains
 excluded. See [report044](../research/044-phase07-checkpoint-c-continuation.md).
+
+
+## P08 pre-retry stop — 2026-12-08
+
+Approved one P08 presolve-disabled secondary retry and ceilings798/800/1598 were not
+activated: owner-required preflight found a concrete unattainable primary-objective equality.
+M07.9/C remains incomplete under TD25. No new native/specialized work; all completed
+partitions/caches/records preserved. Owner protocol correction is needed before recovery;
+no automatic isolated retry, case removal, tolerance relaxation or M07.10. See
+[report045](../research/045-phase07-p08-objective-lock-inspection.md).

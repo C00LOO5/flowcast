@@ -479,3 +479,21 @@ correct/no breach. Corrected full-tree sampling passed a synthetic probe. Pre-ed
 bytes were not independently hashed; semantically reconstructed source and exact scientific
 controller hashes are retained. TD23 remains environmental debt; no software memory-fix
 claim. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+## TD25 — Unattainable primary-objective lock in the numerical reference
+
+High for mandatory M07.9 verification, confirmed2026-12-08. Before the approved P08
+presolve-disabled retry, exact analysis of the actual submitted matrix proves the strict
+primary.fun equality is443/2^52 below its integer-feasible cost floor. All base/budget/
+tightening constraints are feasible; existing numerical tolerance accepts the residual,
+but the exact row is unattainable. Of160 retained primary boundaries,85 are below certified
+integer floors (84 latest secondaries returned numerical status0),64 above,11 inconclusive.
+This is a demonstrated protocol-level numerical construction limitation, not an isolated
+presolve hypothesis. Earlier numerical/exact reconstruction results remain historical;
+canonical allocations and accepted M07.7/M07.8 are unchanged. Owner Section3 required
+stopping before retry: zero new solver/LP/specialized calls, no formulation/tolerance fix
+applied. New approved ceilings798/800/1598 remain unspent at338/339/677 actual. A rigorously
+justified primary-preservation/reference-protocol correction needs owner disposition before
+implementation or retry. No further isolated retry/limit increase requested. See
+[report045](research/045-phase07-p08-objective-lock-inspection.md).

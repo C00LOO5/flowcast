@@ -191,3 +191,9 @@ Targeted C continuation (2026-12-08): owner accepts M07.7/M07.8; P06 secondary r
 passed, but frozen M07.9 stopped at912 D00 hours on new P08 secondary infeasibility.
 C remains incomplete; no Checkpoint D/M07.10 or Phase08. Partial/negative results and all
 original evidence retained. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+P08 pre-retry inspection (2026-12-08) confirms TD25, an unattainable strict primary-cost
+lock in numerical reference construction. The conditional retry was withheld as directed;
+M07.9/C remains incomplete. Accepted M07.7/M07.8 and all completed partial research remain
+unchanged. No M07.10/Phase08. See [report045](research/045-phase07-p08-objective-lock-inspection.md).

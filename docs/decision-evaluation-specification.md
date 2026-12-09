@@ -205,3 +205,13 @@ prior decisions/reference/evaluation caches. Seven further vectors remain cached
 No sensitivity, q10, H01 or verified regret result; no final completion manifest. Failed
 P08 secondary status2 is not converted into feasibility/optimality; all schedules and
 negative partial results remain. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+P08 inspection disposition (2026-12-08): no additional experiments/evaluations executed.
+All912 completed epochs,3652 specialized research calls,38 immutable parts and exact
+partial supports remain. Newly confirmed strict floating primary-objective-lock construction
+issue blocks mandatory reference verification; numerical feasibility/status0 is distinct
+from exact feasibility of that row. Existing numerical/exact F/A/allocation classifications
+and negative findings are retained, not rewritten. Correction/reverification methodology
+requires owner disposition; no final experiment/verified regret claim. See
+[report045](research/045-phase07-p08-objective-lock-inspection.md).

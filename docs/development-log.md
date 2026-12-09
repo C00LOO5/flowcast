@@ -1884,3 +1884,23 @@ limitation retained. Planned clean-checkout pause was not executed: native failu
 worker4 first. Fresh10 controls pass; reuse accepted667/92.53%,37 frontend/14 browser.
 Fresh protected pass44.748s preserves A/B/C/Phase06, locks/catalog and55-ledger. C incomplete;
 no M07.10, cleanup or external Git action. [Report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+## 2026-12-08 — P08 inspection stops the conditional retry
+
+Owner approved one P08 secondary with presolve=false/15s and cumulative798/800/1598,
+primary cached/2s unchanged. Verified clean48ce263, all305 continuation members and original
+freeze/timeout amendment. Pre-retry actual-matrix replay used cached primary and forbidden
+solver entry points: no native call. Independent full matrix/bounds/constraint check and
+supporting-price certificate prove raw primary.fun lock443/2^52 below the submitted model's
+integer cost floor. Canonical witness is scientific/base feasible and numerically within
+1e-7, but no exact integer solution satisfies that equality. Owner Section3 concrete-defect
+stop applies; presolve retry withheld. Bounded160-case arithmetic assessment:85 below-floor,
+64 above,11 inconclusive;84 below-floor latest secondary statuses were numerical0. Prior
+classifications/seals preserved; no result rewritten. Fresh10 pure arithmetic controls pass
+0.32s, zero production allocation or solver calls. TD25 records confirmed reference construction
+issue and required owner protocol disposition. Guard charge2344.0256946s including diagnostic
+wall/reserve; counters remain338 primary/339 secondary/677 total,96 historical LP;55/55 fits.
+New immutable recovery disposition9ac7c64ab6545155aed80f9a87d729411b69324e775d81afdfbf74cc33f2f02b
+records approved-but-not-activated settings. [Report045](research/045-phase07-p08-objective-lock-inspection.md).
+No science/application source fix, methodology change, cleanup, push/merge or M07.10.

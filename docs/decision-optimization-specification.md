@@ -338,3 +338,19 @@ hypothesis. No presolve/formulation/tolerance/equality change was executed. Furt
 needs owner disposition;460 untouched secondary cases plus one recovery exceed460 remaining
 slots by1. A conditional smallest extra allowance is+1 secondary/+1 total (798/800/1598
 cumulative), currently unapproved. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+## P08 pre-retry construction finding — 2026-12-08
+
+Owner approves cumulative798 primary/800 secondary/1598 total and one P08 secondary
+presolve-disabled15s retry, subject to prior formulation inspection. That inspection proves
+`verification.py` primary-preservation equality to raw primary.fun is443/2^52 below an exact
+integer-feasible lower bound of the actual submitted binary64 coefficient model. Existing
+1e-7 feasibility residuals do not imply exact equality feasibility. An independent supporting-
+price certificate and full matrix/bounds check establish a concrete construction defect;
+owner Section3 requires retry withheld. No presolve, formulation, lock, input, scenario,
+tolerance or acceptance change applied.85 of160 retained boundaries have this certified
+below-floor property;11 are inconclusive under this sufficient certificate. Prior numerical
+statuses/exact reconstruction statistics remain preserved. TD25 and
+[report045](research/045-phase07-p08-objective-lock-inspection.md) require owner-reviewed
+primary-preservation/reference-protocol correction before execution; no isolated retry request.
