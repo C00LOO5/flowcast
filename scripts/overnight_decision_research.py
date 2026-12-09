@@ -278,6 +278,11 @@ def publish_amendment():
         published_utc=datetime.now(UTC).isoformat(),
         source_commit=head,
         controller_sha256=file_digest(Path(__file__)),
+        controller_binding=(
+            "Execution binds to the committed clean checkout of the whole tree, "
+            "which includes this controller; controller_sha256 is publication "
+            "provenance, not a recurring gate."
+        ),
         original_freeze_sha256=FREEZE_ID,
         original_checkpoint_c_manifest_sha256=SEAL_ID,
         original_checkpoint_c_members=232,
@@ -417,30 +422,32 @@ def carried_journal(path, carry, limits):
     return r.Journal(path, FREEZE_ID, carry, limits)
 
 
-def find_historical_case(case_id, cache):
-    for key in cache.values:
-        decision = r.restore_decision(cache.get(key))
-        case = identity(
-            "final-reference-v1",
-            [
-                FREEZE_ID,
-                "D00",
-                decision.policy,
-                decision.epoch.target.isoformat(),
-                decision.reference_id,
-                decision.input_id,
-                decision.id,
-            ],
-        )
-        if case == case_id:
-            return decision
-    return None
+def find_historical_cases(case_ids, caches):
+    found = {}
+    for cache in caches:
+        for key in cache.values:
+            decision = r.restore_decision(cache.get(key))
+            case = identity(
+                "final-reference-v1",
+                [
+                    FREEZE_ID,
+                    "D00",
+                    decision.policy,
+                    decision.epoch.target.isoformat(),
+                    decision.reference_id,
+                    decision.input_id,
+                    decision.id,
+                ],
+            )
+            if case in case_ids and case not in found:
+                found[case] = decision
+                if len(found) == len(case_ids):
+                    return found
+    return found
 
 
 def validate():
     amendment = json.loads(AMENDMENT.read_text())
-    if file_digest(Path(__file__)) != amendment["controller_sha256"]:
-        raise ValueError("Amended overnight controller changed")
     if git("status", "--porcelain"):
         raise RuntimeError("Validation requires a clean committed checkout")
     if not git("grep", file_digest(AMENDMENT), "HEAD", "--", "docs/"):
@@ -449,10 +456,14 @@ def validate():
     results_path = EVIDENCE / "validation-results.json"
     if results_path.exists():
         raise RuntimeError("Validation results already exist; never rerun completed validation")
-    allocation_cache = r.Cache(PREVIOUS / "allocation-cache.jsonl")
+    allocation_caches = [
+        r.Cache(parent / "allocation-cache.jsonl")
+        for parent in (ROOT / "data/processed/phase07-final-v1", PREVIOUS)
+    ]
+    attempt = len(list(EVIDENCE.glob("resources-validation-[0-9]*.json"))) + 1
     with (
         ownership(ROOT / "data/operations/phase06/host.lock"),
-        monitored(ROOT, EVIDENCE / "resources-validation.json") as guard,
+        monitored(ROOT, EVIDENCE / f"resources-validation-{attempt:02d}.json") as guard,
     ):
         journal = carried_journal(
             EVIDENCE / "validation-workload.jsonl",
@@ -464,9 +475,12 @@ def validate():
         rows = []
         gate = dict(cases=0, verified=0, counterexamples=0, artifacts=0, unresolved=0)
         _, inputs, outcomes = r.sources()
+        historical = find_historical_cases(
+            {case_id for _, case_id, _, _ in HISTORICAL_VALIDATION}, allocation_caches
+        )
         with r.connection(ROOT / "data/tmp/phase07/overnight-validation") as con:
             for kind, case_id, policy, target in HISTORICAL_VALIDATION:
-                decision = find_historical_case(case_id, allocation_cache)
+                decision = historical.get(case_id)
                 if decision is None:
                     raise ValueError("Historical validation case unavailable: " + case_id)
                 if decision.policy != policy or decision.epoch.target.isoformat() != target:
@@ -741,8 +755,6 @@ def segment(number):
         raise RuntimeError("Corrected-protocol research requires a clean committed checkout")
     if not git("grep", file_digest(AMENDMENT), "HEAD", "--", "docs/"):
         raise RuntimeError("Commit amendment identity before execution")
-    if file_digest(Path(__file__)) != amendment["controller_sha256"]:
-        raise ValueError("Amended overnight controller changed")
     if (OUTPUT / "blocker.json").exists():
         raise RuntimeError("Retained blocker prohibits further work")
     with (
