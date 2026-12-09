@@ -2049,8 +2049,50 @@ a72f7a4bfc9a8a3bd44c876d295c2e6c6359a3c261da6e8f6203e1b62bda1f74 at commit
 f3622a8 supersedes the unactivated first publication, preserves it untouched
 and records the same ceilings, identities and measured projection.
 
-Next: the approved sixteen-case native validation matrix (fixed blocked P08
-case, three below-floor cases including the recovered P06, two above-floor, two
-certificate-inconclusive and eight synthetic exact-arithmetic cases with
-enumeration cross-checks), all historical primaries reused from cache. No
-M07.9 continuation, M07.10, Phase08, training, cleanup, push or merge.
+Next at that boundary: the approved sixteen-case native validation matrix
+(fixed blocked P08 case, three below-floor cases including the recovered P06,
+two above-floor, two certificate-inconclusive and eight synthetic
+exact-arithmetic cases with enumeration cross-checks), all historical
+primaries reused from cache. No M07.9 continuation, M07.10, Phase08, training,
+cleanup, push or merge.
+
+## 2026-12-10 — Corrected-protocol native validation and section18 stop
+
+The approved sixteen-case validation matrix began native execution after the
+amendment identity was committed. Thirteen native MILPs were consumed, every
+one status0, within limits and without any guard breach (peak RSS197193728,
+minimum available7252361216, cumulative guard charge2351.3142s including the
+historical carry). The previously blocked P08 case3dbc130d is recovered and
+verified under the corrected protocol with its cached primary reused
+(secondary0.395s, certified floor, exact F and minimum-adjustment equality);
+the recovered P06 case and four further representative historical cases
+verify end-to-end with certified floors and exact reconstructions.
+
+The matrix stopped incomplete under the assignment's section18 rule at
+certificate-inconclusive historical case54ffb976: its corrected secondary
+returned a lower-cost-point allocation with canonical-equal adjustment that is
+exactly primary-suboptimal, so exact post-verification classified a numerical
+artifact and verification is inconclusive. Its historical equality-era status0
+is thereby demonstrated to have been a tolerance artifact, confirming the
+report046 class5 qualification; expectations were not modified after observing
+the result, no retry was executed, and the second inconclusive historical case
+plus the eight synthetic controls remain unexecuted. A disclosed driver
+defect consumed six fresh historical primaries that should have been reused
+from the original Checkpoint C cache root (all status0, counted, never reset;
+the layering now includes both prior roots, commit fbe1f95); actual cumulative
+native execution is344 primary/346 secondary/690 total MILPs with96 LPs
+against ceilings806/816/1622.
+
+The frozen M07.9 research was correctly not admitted: the section18 gate is
+unsatisfied, so resource admission, the supervisor pause on a real worker,
+research continuation, metric reconstruction and final publication remain
+unexecuted, and the restart boundary is preserved exactly (912 D00 epochs,
+159 qualified complete cases,460 untouched,313 incomplete jobs,1247 unscored
+hours). An offline disposition record reconstructs all executed cases from
+retained cached evidence with zero native calls. The artifact-inconclusive
+disposition, matrix completion and the amended research acceptance contract
+require owner decisions; TD25 remains open with the implementation defect
+corrected. See
+[report047](research/047-phase07-corrected-protocol-validation-disposition.md)
+and data/processed/phase07c-overnight-v1/. No M07.10, Phase08, training,
+cleanup, push or merge.

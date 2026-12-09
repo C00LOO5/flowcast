@@ -219,3 +219,16 @@ proposed, ceilings806/816/1622) and a prepared-but-inactive amendment. No native
 implementation or research continuation occurred; the suspended P08 invocation remains
 unspent; M07.9 stays incomplete; no M07.10/Phase08. See
 [report046](research/046-phase07-td25-reference-protocol-correction.md).
+
+
+Overnight corrected-protocol execution (2026-12-10): the approved one-sided
+primary-preservation protocol is implemented with certificate, explicit
+classifications and corrected controllers; the blocked P08 case is recovered and
+verified with its cached primary reused, and five further representative historical
+cases verify end-to-end. The approved validation matrix stops incomplete under its
+section18 rule at certificate-inconclusive case54ffb976, whose historical status0 is
+demonstrated to be a tolerance artifact; the frozen research is correctly not admitted
+and its boundary preserved. Actual native consumption344/346/690 MILPs,96 LPs; TD25
+remains open pending the artifact-inconclusive disposition and matrix completion
+decisions. See
+[report047](research/047-phase07-corrected-protocol-validation-disposition.md).

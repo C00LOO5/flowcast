@@ -525,3 +525,33 @@ unchanged. Proposed validation:8 primary+16 secondary MILPs, zero LP, revised ce
 remains open pending owner disposition; the suspended P08 invocation stays unspent.
 See [report046](research/046-phase07-td25-reference-protocol-correction.md) and
 data/processed/phase07c-td25-protocol-v1/.
+
+
+## TD25 corrected-protocol implementation and stopped validation - 2026-12-10
+
+The owner-approved one-sided primary-preservation protocol is implemented
+(commit b5fa802): the unattainable equality lock is replaced by a one-sided row
+at the smallest binary64 bound not below the canonical allocation's exact
+submitted cost, with the solver-free supporting-price certificate promoted
+into the reference layer, explicit verified/counterexample/artifact/unresolved
+classifications, a reference-native-v2 secondary cache domain and the
+15s secondary limit. The constraint-construction defect itself is corrected:
+the previously blocked P08 case verified under the corrected protocol with its
+cached primary reused, and five further representative historical cases
+verified end-to-end with certified floors, exact objective equality and
+minimum-adjustment equality.
+
+The approved validation matrix stopped incomplete under the section18 stop
+rule: certificate-inconclusive historical case54ffb976 returned a
+numerical-artifact classification — its historical equality-era status0 was a
+tolerance artifact, confirming the report046 class5 qualification. Native
+consumption is344 primary/346 secondary/690 total with96 LPs (six primaries
+were consumed by a disclosed, corrected cache-layering defect and are counted,
+never reset). The frozen research was correctly not admitted; its boundary is
+preserved exactly. TD25 remains open: the implementation defect is corrected,
+but the artifact-inconclusive disposition, the unexecuted matrix remainder and
+the amended research acceptance contract require owner decisions. Floating-point
+reference behavior, exact-versus-numerical distinctions, historical qualified
+secondaries and certificate-inconclusive cases remain disclosed limitations.
+See [report047](research/047-phase07-corrected-protocol-validation-disposition.md)
+and data/processed/phase07c-overnight-v1/.

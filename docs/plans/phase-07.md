@@ -202,3 +202,21 @@ one-sided-lock protocol with exact certificate and post-verification are recorde
 is implemented and no native call is executed; proposed validation needs8 primary and16
 secondary MILPs with revised ceilings806/816/1622. M07.9/C remains incomplete under TD25;
 the suspended P08 invocation remains unspent; M07.10 and Phase08 remain unauthorized.
+
+
+## Overnight implementation and stopped validation — 2026-12-10
+
+Owner authorizes autonomous overnight execution of the approved correction. The
+one-sided primary-preservation protocol, certificate, classifications, corrected
+controllers and the overnight execution controller are implemented and unit-controlled
+(commits b5fa802 through fbe1f95); the immutable amendment revision a72f7a4b records
+ceilings806/816/1622 and the superseded presolve-disabled P08 retry. Native validation
+recovered the blocked P08 case and verified five further representative historical
+cases end-to-end, then stopped incomplete under the section18 rule when
+certificate-inconclusive case54ffb976 classified as a numerical artifact — its historical
+status0 was a tolerance artifact, confirming the class5 qualification. Actual native
+consumption is344/346/690 MILPs with96 LPs; the frozen research was correctly not
+admitted and its boundary is preserved exactly. M07.9/C remains incomplete; the
+artifact-inconclusive disposition, the unexecuted matrix remainder and the amended
+acceptance contract require owner decisions. See
+[report047](../research/047-phase07-corrected-protocol-validation-disposition.md).
