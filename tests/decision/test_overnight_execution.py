@@ -126,9 +126,11 @@ def test_layered_cache_keeps_parents_read_only_and_children_append_only(overnigh
 
 def test_synthetic_validation_fixtures_match_their_exact_expectations(overnight):
     o = overnight
-    for name, (zones, reference, budget), values, expected_certificate, _expected in (
-        o.SYNTHETIC_VALIDATION
-    ):
+    for name, (
+        zones,
+        reference,
+        budget,
+    ), values, expected_certificate, _expected in o.SYNTHETIC_VALIDATION:
         problem = Problem(zones, reference, budget, Fraction(1, 10))
         canonical = optimize(problem, values)
         certificate = certify_floor(problem, values, canonical.allocation)
