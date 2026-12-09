@@ -48,7 +48,8 @@ P08_RECOVERY = ROOT / "data/processed/phase07c-p08-recovery-v1"
 CONTINUATION = ROOT / "data/processed/phase07c-continuation-v1"
 PREVIOUS = ROOT / "data/processed/phase07-final-v2"
 OUTPUT = ROOT / "data/processed/phase07-final-v3"
-AMENDMENT = EVIDENCE / "verification-protocol-amendment.json"
+AMENDMENT = EVIDENCE / "verification-protocol-amendment-revision-1.json"
+UNACTIVATED_AMENDMENT_ID = "7985c22546e03de76feaab68f382f4b2829741e9eaf026e233f99fe6e743075c"
 BLOCKED_CASE = "3dbc130d4b967b948e94877a3f6d4c8b22b63071e48a295679ae8022c2a7bb9e"
 
 HISTORICAL_VALIDATION = [
@@ -267,6 +268,13 @@ def publish_amendment():
     result = dict(
         schema="phase07-corrected-verification-protocol-amendment-v1",
         status="published_activation_requires_passing_validation",
+        supersedes_unactivated_amendment_sha256=UNACTIVATED_AMENDMENT_ID,
+        supersession_reason=(
+            "The first publication bound a controller whose validation lookup "
+            "misread the cached decision record; the defect was corrected and "
+            "committed before activation. No native invocation was consumed "
+            "under the superseded publication and its file is preserved."
+        ),
         published_utc=datetime.now(UTC).isoformat(),
         source_commit=head,
         controller_sha256=file_digest(Path(__file__)),
