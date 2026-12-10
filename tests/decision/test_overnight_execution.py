@@ -4,7 +4,9 @@ import importlib
 import json
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from flowcast.decision.contracts import Problem
@@ -64,6 +66,8 @@ def test_amendment_is_published_once_only(overnight, monkeypatch):
     o = overnight
     monkeypatch.setattr(o, "AMENDMENT", o.EVIDENCE / "verification-protocol-amendment.json")
     _fake_clean_git(o, monkeypatch)
+    monkeypatch.setattr(o, "verify_overnight_seal", lambda: None)
+    (o.EVIDENCE / "validation-disposition.json").write_text("{}")
     monkeypatch.setattr(
         o,
         "projection",
@@ -77,9 +81,10 @@ def test_amendment_is_published_once_only(overnight, monkeypatch):
         o.publish_amendment()
         assert amendment_path.is_file()
         published = json.loads(amendment_path.read_text())
-        assert published["historical_consumed"] == dict(
-            primary=338, secondary=339, total_milp=677, lp=96
+        assert published["actual_cumulative_native"] == dict(
+            primary=344, secondary=346, total_milp=690, lp=96
         )
+        assert published["mandatory_workload_reconciliation"]["shortfall"]["primary"] == 6
         assert published["approved_cumulative_ceilings"]["total_milp"] == 1622
         assert "src/flowcast/decision/verification.py" in published["corrected_source_sha256"]
         with pytest.raises(RuntimeError, match="never overwrite"):
@@ -172,3 +177,147 @@ def test_validation_seconds_reads_only_finished_charge(overnight):
         {"event": "finished", "id": 1, "kind": "milp_secondary", "case_id": "x", "seconds": 2.5}
     )
     assert o.validation_seconds() == 7.5
+
+
+def _vector_of(problem, values, allocation):
+    served = [
+        min(Fraction(x), Fraction(v)) for x, v in zip(allocation, values, strict=True)
+    ]
+    deviation = [
+        abs(x - b) for x, b in zip(allocation, problem.reference, strict=True)
+    ]
+    return np.array(
+        [*(float(v) for v in allocation), *(float(s) for s in served), *deviation]
+    )
+
+
+def _guard_shim():
+    return SimpleNamespace(sample=lambda: None, breach=None)
+
+
+@pytest.fixture
+def disposition(overnight, monkeypatch, tmp_path):
+    o = overnight
+    monkeypatch.setattr(o.r, "OUTPUT", tmp_path / "blocker-root")
+    (tmp_path / "blocker-root").mkdir()
+    return o
+
+
+def test_artifact_disposition_continues(disposition, monkeypatch, tmp_path):
+    o = disposition
+    problem = Problem((1, 2, 3), (0, 0, 4), 4, Fraction(1, 10))
+    values = (0.5, 0.5, 0.5)
+    canonical = optimize(problem, values)
+    artifact = _vector_of(problem, values, (0, 0, 4))
+
+    def solver(costs, **kwargs):
+        return SimpleNamespace(
+            status=0, message="mock", x=artifact, fun=costs @ artifact
+        )
+
+    monkeypatch.setattr("scipy.optimize.milp", solver)
+    journal = o.carried_journal(
+        tmp_path / "journal-artifact.jsonl", 0, dict(milp_primary=8, milp_secondary=16, lp=0)
+    )
+    cache = o.Layered("reference", tmp_path / "cache-artifact.jsonl")
+    evidence = o.check_reference(
+        problem, values, canonical, "artifact-case", journal, cache, _guard_shim()
+    )
+    assert evidence[-1]["disposition"] == "numerical_artifact_inconclusive"
+    assert not (o.r.OUTPUT / "blocker.json").exists()
+    assert journal.counts["milp_primary"] == 1 and journal.counts["milp_secondary"] == 1
+
+
+def test_timeout_and_witnessed_infeasibility_continue(disposition, monkeypatch, tmp_path):
+    o = disposition
+    problem = Problem((1, 2), (2, 0), 1, Fraction(1, 10))
+    values = (0.25, 1.5)
+    canonical = optimize(problem, values)
+    vector = _vector_of(problem, values, canonical.allocation)
+
+    def timeout(costs, **kwargs):
+        return SimpleNamespace(status=1, message="limit", x=None, fun=None)
+
+    monkeypatch.setattr("scipy.optimize.milp", timeout)
+    journal = o.carried_journal(
+        tmp_path / "journal-timeout.jsonl", 0, dict(milp_primary=8, milp_secondary=16, lp=0)
+    )
+    cache = o.Layered("reference", tmp_path / "cache-timeout.jsonl")
+    evidence = o.check_reference(
+        problem, values, canonical, "timeout-case", journal, cache, _guard_shim()
+    )
+    assert len(evidence) == 1
+    assert evidence[-1]["disposition"] == "native_timeout_unresolved"
+    assert journal.counts["milp_primary"] == 1
+
+    def primary_ok_secondary_infeasible(costs, **kwargs):
+        if np.any(costs < 0):
+            return SimpleNamespace(status=0, message="mock", x=vector, fun=costs @ vector)
+        return SimpleNamespace(status=2, x=None, message="infeasible", fun=None)
+
+    monkeypatch.setattr("scipy.optimize.milp", primary_ok_secondary_infeasible)
+    journal2 = o.carried_journal(
+        tmp_path / "journal-infeasible.jsonl", 0, dict(milp_primary=8, milp_secondary=16, lp=0)
+    )
+    cache2 = o.Layered("reference", tmp_path / "cache-infeasible.jsonl")
+    evidence2 = o.check_reference(
+        problem, values, canonical, "infeasible-case", journal2, cache2, _guard_shim()
+    )
+    assert evidence2[-1]["disposition"] == "native_infeasibility_numerical_failure"
+    assert "feasible_witness_note" in evidence2[-1]
+    assert journal2.counts["milp_secondary"] == 1
+
+
+def test_genuine_counterexample_blocks(disposition, monkeypatch, tmp_path):
+    o = disposition
+    problem = Problem((1, 2), (1, 0), 1, Fraction(1, 10))
+    values = (Fraction(1, 2), Fraction(3, 5))
+    claimed = assess(problem, values, (0, 1))
+    vector = _vector_of(problem, values, (1, 0))
+
+    def solver(costs, **kwargs):
+        return SimpleNamespace(status=0, message="mock", x=vector, fun=costs @ vector)
+
+    monkeypatch.setattr("scipy.optimize.milp", solver)
+    journal = o.carried_journal(
+        tmp_path / "journal-counter.jsonl", 0, dict(milp_primary=8, milp_secondary=16, lp=0)
+    )
+    cache = o.Layered("reference", tmp_path / "cache-counter.jsonl")
+    with pytest.raises(RuntimeError, match="counterexample"):
+        o.check_reference(
+            problem, values, claimed, "counter-case", journal, cache, _guard_shim()
+        )
+    assert (o.r.OUTPUT / "blocker.json").exists()
+
+
+def test_verified_disposition_continues(disposition, monkeypatch, tmp_path):
+    o = disposition
+    problem = Problem((1, 2), (1, 1), 2, Fraction(1, 10))
+    values = (0.01, 0.01)
+    canonical = optimize(problem, values)
+    vector = _vector_of(problem, values, canonical.allocation)
+
+    def solver(costs, **kwargs):
+        return SimpleNamespace(status=0, message="mock", x=vector, fun=costs @ vector)
+
+    monkeypatch.setattr("scipy.optimize.milp", solver)
+    journal = o.carried_journal(
+        tmp_path / "journal-verified.jsonl", 0, dict(milp_primary=8, milp_secondary=16, lp=0)
+    )
+    cache = o.Layered("reference", tmp_path / "cache-verified.jsonl")
+    evidence = o.check_reference(
+        problem, values, canonical, "verified-case", journal, cache, _guard_shim()
+    )
+    assert evidence[-1]["disposition"] == "verified"
+
+
+def test_research_journal_exhaustion_blocks_new_primary(overnight, tmp_path):
+    o = overnight
+    journal = o.carried_journal(
+        tmp_path / "journal-exhausted.jsonl", 0, dict(milp_primary=1, milp_secondary=1, lp=0)
+    )
+    with journal.call("milp_primary", "case-1"):
+        pass
+    with pytest.raises(RuntimeError, match="budget exhausted"):
+        with journal.call("milp_primary", "case-2"):
+            pass

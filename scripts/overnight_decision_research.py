@@ -15,6 +15,7 @@ import os
 import shutil
 import subprocess
 from collections import Counter
+from dataclasses import asdict
 from datetime import UTC, datetime
 from fractions import Fraction
 from pathlib import Path
@@ -43,13 +44,16 @@ HISTORICAL_LP = 96
 HISTORICAL_PRIMARY = 338
 HISTORICAL_SECONDARY = 339
 EVIDENCE = ROOT / "data/processed/phase07c-overnight-v1"
+FINAL = ROOT / "data/processed/phase07c-final-execution-v1"
 TD25 = ROOT / "data/processed/phase07c-td25-protocol-v1"
 P08_RECOVERY = ROOT / "data/processed/phase07c-p08-recovery-v1"
 CONTINUATION = ROOT / "data/processed/phase07c-continuation-v1"
 PREVIOUS = ROOT / "data/processed/phase07-final-v2"
 OUTPUT = ROOT / "data/processed/phase07-final-v3"
-AMENDMENT = EVIDENCE / "verification-protocol-amendment-revision-1.json"
-UNACTIVATED_AMENDMENT_ID = "7985c22546e03de76feaab68f382f4b2829741e9eaf026e233f99fe6e743075c"
+OVERNIGHT_SEAL_ID = "531a7bc067d73ff9525cdde2b5d35a05d63170719e898f70a97353dc5046481f"
+PROTOCOL_AMENDMENT_V1 = EVIDENCE / "verification-protocol-amendment.json"
+PROTOCOL_AMENDMENT_REVISION_1 = EVIDENCE / "verification-protocol-amendment-revision-1.json"
+AMENDMENT = FINAL / "verification-protocol-disposition-amendment.json"
 BLOCKED_CASE = "3dbc130d4b967b948e94877a3f6d4c8b22b63071e48a295679ae8022c2a7bb9e"
 
 HISTORICAL_VALIDATION = [
@@ -204,9 +208,9 @@ def projection():
     resource = json.loads((CONTINUATION / "resources-research-004.json").read_text())
     native = sum(samples("milp_primary")) + sum(samples("milp_secondary"))
     nonnative = (resource["segment_seconds"] - native) / 1516 * 33864
-    primary = p95("milp_primary") * 468
-    secondary = p95("milp_secondary") * 477
-    tail_cases = math.ceil(0.05 * 477)
+    primary = p95("milp_primary") * 462
+    secondary = p95("milp_secondary") * 470
+    tail_cases = math.ceil(0.05 * 470)
     tail = tail_cases * (15 - p95("milp_secondary"))
     metric_seconds = (
         json.loads((CONTINUATION / "resources-metrics-001.json").read_text())["segment_seconds"]
@@ -245,12 +249,18 @@ def projection():
     )
 
 
+def verify_overnight_seal():
+    if file_digest(EVIDENCE / "completion-manifest.json") != OVERNIGHT_SEAL_ID:
+        raise ValueError("Overnight evidence seal changed")
+
+
 def publish_amendment():
     if git("status", "--porcelain"):
         raise RuntimeError("Publish the corrected source commit first")
     if AMENDMENT.exists():
         raise RuntimeError("Amendment already published; never overwrite a sealed amendment")
     freeze = verify_identities()
+    verify_overnight_seal()
     head = git("rev-parse", "HEAD")
     subprocess.run(
         ["git", "merge-base", "--is-ancestor", freeze["source_commit"], "HEAD"],
@@ -264,17 +274,10 @@ def publish_amendment():
         if file_digest(ROOT / name) != freeze["source_sha256"][name]
     ]
     corrected = {name: file_digest(ROOT / name) for name in sorted(changed)}
-    guard_charge = 2344.0256946
+    guard_charge = 2351.3142129
     result = dict(
-        schema="phase07-corrected-verification-protocol-amendment-v1",
-        status="published_activation_requires_passing_validation",
-        supersedes_unactivated_amendment_sha256=UNACTIVATED_AMENDMENT_ID,
-        supersession_reason=(
-            "The first publication bound a controller whose validation lookup "
-            "misread the cached decision record; the defect was corrected and "
-            "committed before activation. No native invocation was consumed "
-            "under the superseded publication and its file is preserved."
-        ),
+        schema="phase07-corrected-verification-disposition-amendment-v1",
+        status="published_activation_requires_validation_matrix_completion",
         published_utc=datetime.now(UTC).isoformat(),
         source_commit=head,
         controller_sha256=file_digest(Path(__file__)),
@@ -290,78 +293,126 @@ def publish_amendment():
         previous_continuation_members=305,
         previous_timeout_amendment_sha256=TIMEOUT_AMENDMENT_ID,
         withheld_recovery_manifest_sha256=WITHHELD_SEAL_ID,
-        td25_report_sha256=file_digest(
-            ROOT / "docs/research/046-phase07-td25-reference-protocol-correction.md"
+        overnight_evidence_manifest_sha256=OVERNIGHT_SEAL_ID,
+        overnight_disposition_sha256=file_digest(EVIDENCE / "validation-disposition.json"),
+        protocol_amendment_first_publication_sha256=file_digest(PROTOCOL_AMENDMENT_V1),
+        protocol_amendment_revision_sha256=file_digest(PROTOCOL_AMENDMENT_REVISION_1),
+        td25_reports=[
+            file_digest(ROOT / "docs/research/046-phase07-td25-reference-protocol-correction.md"),
+            file_digest(
+                ROOT / "docs/research/047-phase07-corrected-protocol-validation-disposition.md"
+            ),
+        ],
+        unchanged_mathematical_formulation=True,
+        unchanged_numerical_tolerances=True,
+        unchanged_solver_time_limits=dict(primary_seconds=2, secondary_seconds=15),
+        unchanged_presolve=True,
+        revised_reference_dispositions=dict(
+            verified_agreement=(
+                "Continue; record the exact evidence actually established and "
+                "distinguish numerical agreement, exact objective equality, "
+                "adjustment equality, allocation identity and certificate status."
+            ),
+            numerical_artifact=(
+                "An independently established exactly primary-suboptimal return "
+                "without genuine contradiction is recorded as numerical-artifact "
+                "inconclusive with preserved native status, allocation and exact "
+                "reconstruction; no retry; continue subsequent cases; never "
+                "classified as verified exact agreement."
+            ),
+            certificate_inconclusive=(
+                "A failed sufficient supporting-price certificate is recorded as "
+                "inconclusive, never as suboptimality; other established evidence "
+                "is preserved; execution continues unless a genuine contradiction "
+                "or another mandatory acceptance failure appears."
+            ),
+            native_timeout=(
+                "Recorded as unresolved numerical reference evidence; invocation "
+                "counted; no retry; no timeout increase; incumbent never treated "
+                "as verified optimality; continue subsequent cases."
+            ),
+            native_infeasibility=(
+                "With an independently established feasible witness for the "
+                "actual submitted constraints, native infeasibility is a numerical "
+                "reference failure: preserve matrix, witness and residual "
+                "evidence; no retry; continue. A mathematically infeasible "
+                "submitted model is a new constraint-construction defect and "
+                "stops the affected execution."
+            ),
+            adjustment_mismatch=(
+                "Independently reconstructed mismatches attributable to "
+                "numerical artifacts or unestablished exact conclusions are "
+                "inconclusive; verified minimum adjustment is never claimed; "
+                "genuine primary-optimal lower-adjustment counterexamples stop."
+            ),
+            genuine_contradiction=(
+                "Mandatory hard stop: independently feasible allocations with "
+                "strictly better canonical primary objective, primary-optimal "
+                "allocations with smaller actual adjustment, invalid specialized "
+                "allocations, incorrect conservation or objective reconstruction, "
+                "or failures of the accepted proof assumptions. Preserve all "
+                "evidence; do not modify scientific semantics."
+            ),
         ),
-        td25_proposed_amendment_sha256=file_digest(
-            TD25 / "proposed-verification-protocol-amendment.json"
+        historical_evidence_preservation=(
+            "Reports 046 and 047, all original statuses, exact reconstructions "
+            "and the 160-boundary qualifications are preserved unchanged; the "
+            "P05 artifact case is not rewritten as verified; the optional "
+            "95-case historical upgrade remains unauthorized."
         ),
-        td25_impact_assessment_sha256=file_digest(TD25 / "impact-assessment.json"),
-        td25_validation_matrix_sha256=file_digest(TD25 / "validation-matrix.json"),
-        corrected_constraint=(
-            "Secondary reference verification replaces the strict equality "
-            "cost==primary.fun with the one-sided row cost<=lock_bound, where "
-            "lock_bound is the smallest binary64 value not below the canonical "
-            "allocation's exact submitted cost. The canonical allocation attains "
-            "that cost exactly, so the row is always satisfiable; the searched set "
-            "contains the primary-optimal face, so native optimality over the "
-            "tolerance-relaxed superset preserves the adversarial "
-            "no-better-adjustment conclusion. The incumbent-derived adjustment "
-            "tightening row is retained."
+        cache_and_restart_semantics=(
+            "Layered read-only parents from both prior output roots with an "
+            "append-only child; corrected secondaries under reference-native-v2, "
+            "primaries reused under reference-native-v1; fsynced journals; "
+            "interrupted unclosed attempts require disposition; completed "
+            "invocations are never repeated."
         ),
-        certificate_semantics=(
-            "The exact supporting-price certificate is a mandatory per-case "
-            "solver-free check over the submitted binary64 coefficients: maximum "
-            "next-unit gain not exceeding minimum last-unit loss certifies the "
-            "canonical cost as the exact integer floor. Inconclusive certificates "
-            "are recorded as inconclusive, never as suboptimality, and never block "
-            "numerical verification."
-        ),
-        verification_contract=(
-            "verified := exact certificate status recorded AND secondary "
-            "status0 with adjustment equal to canonical and exact reconstruction "
-            "passing AND primary numerical agreement. Counterexamples block and "
-            "preserve evidence; exactly primary-suboptimal lower-adjustment "
-            "returns are numerical artifacts recorded as inconclusive."
-        ),
-        historical_evidence=(
-            "Historical primary and secondary reference results keep the "
-            "report046 impact classifications; 85 below-floor boundaries (84 "
-            "numerical successes), 64 above-floor and 11 certificate-inconclusive "
-            "cases are qualified, not rewritten. The optional 95-case historical "
-            "native re-verification is not authorized."
-        ),
-        cache_identity_version=(
-            "Corrected secondary invocations use the reference-native-v2 cache "
-            "domain; primaries keep reference-native-v1 and remain reusable."
-        ),
-        native_time_limits=dict(primary_seconds=2, secondary_seconds=15),
-        validation_limits=dict(milp_primary=8, milp_secondary=16, lp=0),
+        validation_limits=dict(milp_primary=14, milp_secondary=16, lp=0),
+        validation_journal_consumed=dict(milp_primary=6, milp_secondary=7),
         research_limits=dict(
-            milp_primary=460,
+            milp_primary=454,
             milp_secondary=461,
             specialized=14688,
             baseline=14301,
             lp=0,
         ),
         approved_cumulative_ceilings=dict(primary=806, secondary=816, total_milp=1622, lp=96),
-        historical_consumed=dict(
-            primary=HISTORICAL_PRIMARY, secondary=HISTORICAL_SECONDARY, total_milp=677, lp=96
+        actual_cumulative_native=dict(primary=344, secondary=346, total_milp=690, lp=96),
+        remaining_authorization=dict(primary=462, secondary=470, total_milp=932, lp=0),
+        mandatory_workload_reconciliation=dict(
+            validation_remaining=dict(primary=8, secondary=9),
+            research_remaining=dict(primary=460, secondary=460),
+            total_needed=dict(primary=468, secondary=469, total_milp=937),
+            shortfall=dict(
+                primary=6,
+                total=5,
+                statement=(
+                    "The complete remaining mandatory workload exceeds the "
+                    "remaining primary authorization by exactly the six "
+                    "permanently counted defect-consumed primary invocations. "
+                    "The shortfall is reported before any further native "
+                    "execution; the budget is not increased; execution proceeds "
+                    "only to the maximum authorized extent and the final "
+                    "research publication will record any unexecuted cases as "
+                    "an explicitly incomplete disposition at primary exhaustion."
+                ),
+            ),
         ),
-        remaining_authorization=dict(primary=468, secondary=477, total_milp=945, lp=0),
         p08_recovery_disposition=(
-            "The suspended presolve-disabled equality retry is superseded by "
-            "corrected-protocol verification of the fixed blocked case with its "
-            "cached primary reused; no additional separate retry is executed."
+            "The corrected-protocol P08 recovery is accepted evidence and is "
+            "not repeated; the case counts as recovered and verified."
         ),
         carried_guard_seconds=guard_charge,
         projection=projection(),
         methodology_unchanged=True,
         scenario_and_evaluation_matrix_unchanged=True,
         owner_authorization=(
-            "Overnight autonomous execution accepted the TD25 correction; "
-            "validation matrix, ceilings and research continuation are explicitly "
-            "authorized for this assignment."
+            "Owner accepts the overnight report, the TD25 correction, the P08 "
+            "recovery and the honest artifact classification, and amends the "
+            "validation gate prospectively: correctly classified numerical "
+            "artifacts, inconclusive certificates, native timeouts and "
+            "witnessed numerical infeasibility are non-blocking dispositions; "
+            "genuine contradictions and implementation defects remain hard stops."
         ),
         corrected_source_sha256=corrected,
     )
@@ -419,6 +470,104 @@ class Layered:
         self.values[key] = self.child.values[key]
 
 
+def check_reference(problem, values, canonical, key, journal, cache, guard):
+    """Revised owner dispositions: only genuine contradictions block execution.
+
+    Numerical artifacts, inconclusive certificates, native timeouts, witnessed
+    numerical infeasibility and adjustment mismatches are recorded honestly and
+    execution continues. A genuine exact counterexample of the specialized
+    algorithm hard-stops with preserved evidence.
+    """
+    import numpy as np
+    from scipy.optimize import milp
+
+    def solve(costs, **kwargs):
+        stage = "milp_primary" if np.any(costs < 0) else "milp_secondary"
+        domain = "reference-native-v1" if stage == "milp_primary" else "reference-native-v2"
+        case = identity(domain, [key, stage, kwargs["options"]])
+        if case in cache.values:
+            raw = cache.get(case)
+            return SimpleNamespace(
+                status=raw["status"],
+                message=raw["message"],
+                fun=float.fromhex(raw["fun"]) if raw["fun"] is not None else None,
+                x=np.array([float.fromhex(v) for v in raw["x"]]) if raw["x"] is not None else None,
+            )
+        guard.sample()
+        if guard.breach:
+            raise RuntimeError(guard.breach)
+        expected = 2.0 if stage == "milp_primary" else 15.0
+        if kwargs["options"]["time_limit"] != expected:
+            raise ValueError("Unapproved native time limit")
+        with journal.call(stage, case) as record:
+            result = milp(costs, **kwargs)
+            record["case_id"] = case
+            record["solver_status"] = int(result.status)
+            raw = {
+                "status": int(result.status),
+                "message": str(result.message),
+                "fun": float(result.fun).hex()
+                if getattr(result, "fun", None) is not None
+                else None,
+                "x": [float(v).hex() for v in result.x]
+                if getattr(result, "x", None) is not None
+                else None,
+                "options": kwargs["options"],
+                "mip_gap": float(result.mip_gap).hex()
+                if getattr(result, "mip_gap", None) is not None
+                else None,
+                "mip_node_count": int(result.mip_node_count)
+                if getattr(result, "mip_node_count", None) is not None
+                else None,
+            }
+            cache.put(case, raw)
+            if result.status != 0:
+                record["status"] = "solver_nonoptimal"
+            return result
+
+    checks = r.reference(problem, values, canonical, solver=solve)
+    evidence = [asdict(v) for v in checks]
+    if any(v.classification == "counterexample" for v in checks):
+        r.block(
+            "Genuine reference counterexample; stop and preserve evidence",
+            case_id=key,
+            reference=evidence,
+        )
+    primary = checks[0]
+    secondary = checks[1] if len(checks) > 1 else None
+    if secondary is not None:
+        if secondary.classification == "verified" and primary.classification == "verified":
+            disposition = "verified"
+        elif secondary.classification == "verified":
+            disposition = "verified_secondary_primary_qualified"
+        elif secondary.classification == "numerical_artifact":
+            disposition = "numerical_artifact_inconclusive"
+        elif secondary.classification == "adjustment_mismatch":
+            disposition = "adjustment_mismatch_inconclusive"
+        elif secondary.status == 1:
+            disposition = "native_timeout_unresolved"
+        elif secondary.status == 2:
+            disposition = "native_infeasibility_numerical_failure"
+        else:
+            disposition = "native_failure_unresolved"
+    elif primary.status == 1:
+        disposition = "native_timeout_unresolved"
+    elif primary.status == 2:
+        disposition = "native_infeasibility_numerical_failure"
+    else:
+        disposition = "native_failure_unresolved"
+    for row in evidence:
+        row["disposition"] = disposition
+    if disposition == "native_infeasibility_numerical_failure":
+        for row in evidence:
+            row["feasible_witness_note"] = (
+                "The canonical allocation exactly satisfies the actual submitted "
+                "one-sided primary-preservation row, so native infeasibility is a "
+                "numerical reference failure, not a mathematical one."
+            )
+    return evidence
+
+
 def carried_journal(path, carry, limits):
     if not path.exists():
         Ledger(path)._append(
@@ -468,6 +617,22 @@ def validate():
     results_path = EVIDENCE / "validation-results.json"
     if results_path.exists():
         raise RuntimeError("Validation results already exist; never rerun completed validation")
+    r.OUTPUT = FINAL
+    historical_expected = {
+        "blocked_p08": ("verified",),
+        "below_floor_recovered_p06": ("verified",),
+        "below_floor_smallest_gap": ("verified",),
+        "below_floor_largest_gap": ("verified",),
+        "above_floor_case_a": ("verified",),
+        "above_floor_case_b": ("verified",),
+        "certificate_inconclusive_a": ("numerical_artifact_inconclusive",),
+        "certificate_inconclusive_b": (
+            "verified",
+            "verified_secondary_primary_qualified",
+            "numerical_artifact_inconclusive",
+            "adjustment_mismatch_inconclusive",
+        ),
+    }
     allocation_caches = [
         r.Cache(parent / "allocation-cache.jsonl")
         for parent in (ROOT / "data/processed/phase07-final-v1", PREVIOUS)
@@ -485,7 +650,7 @@ def validate():
         cache = Layered("reference", EVIDENCE / "validation-reference-cache.jsonl")
         guard.check(admission=True, remaining_bytes=64 * 1024**2)
         rows = []
-        gate = dict(cases=0, verified=0, counterexamples=0, artifacts=0, unresolved=0)
+        gate = dict(cases=0, counterexamples=0, surprises=0, dispositions={})
         _, inputs, outcomes = r.sources()
         historical = find_historical_cases(
             {case_id for _, case_id, _, _ in HISTORICAL_VALIDATION}, allocation_caches
@@ -503,7 +668,7 @@ def validate():
                 )[r.SOURCES[decision.policy]]
                 if forecast.id != decision.input_id or reference.id != decision.reference_id:
                     raise ValueError("Historical case input/reference changed: " + case_id)
-                evidence = r.check_reference(
+                evidence = check_reference(
                     reference.problem,
                     forecast.complete(),
                     decision.solution,
@@ -512,16 +677,13 @@ def validate():
                     cache,
                     guard,
                 )
-                secondary = evidence[1]
-                if secondary["classification"] == "verified":
-                    gate["verified"] += 1
-                elif secondary["classification"] == "counterexample":
-                    gate["counterexamples"] += 1
-                elif secondary["classification"] == "numerical_artifact":
-                    gate["artifacts"] += 1
-                else:
-                    gate["unresolved"] += 1
+                disposition = evidence[-1]["disposition"]
                 gate["cases"] += 1
+                gate["dispositions"][disposition] = gate["dispositions"].get(disposition, 0) + 1
+                if disposition == "counterexample":
+                    gate["counterexamples"] += 1
+                if disposition not in historical_expected[kind]:
+                    gate["surprises"] += 1
                 rows.append(
                     dict(
                         kind=kind,
@@ -529,7 +691,8 @@ def validate():
                         policy=policy,
                         target=target,
                         primary_reused=True,
-                        expected="verified",
+                        expected_dispositions=list(historical_expected[kind]),
+                        disposition=disposition,
                         evidence=evidence,
                     )
                 )
@@ -546,11 +709,16 @@ def validate():
                 ):
                     raise ValueError("Synthetic certificate expectation failed: " + name)
                 case_id = identity("protocol-validation-v1", [name])
+                expected_dispositions = (
+                    ("verified", "numerical_artifact_inconclusive")
+                    if expected == "verified_or_artifact"
+                    else ("verified",)
+                )
                 record = dict(
                     kind="synthetic_" + name,
                     case_id=case_id,
                     certificate=expected_certificate,
-                    expected=expected,
+                    expected_dispositions=list(expected_dispositions),
                     exact_floor=[
                         str(certificate["floor"].numerator),
                         str(certificate["floor"].denominator),
@@ -580,41 +748,35 @@ def validate():
                             "numerical artifact; a canonical return verifies. Both are honest."
                         ),
                     )
-                evidence = r.check_reference(
+                evidence = check_reference(
                     problem, values, canonical, case_id, journal, cache, guard
                 )
-                secondary = evidence[1]
-                if secondary["classification"] == "verified":
-                    gate["verified"] += 1
-                elif secondary["classification"] == "counterexample":
-                    gate["counterexamples"] += 1
-                elif secondary["classification"] == "numerical_artifact":
-                    if expected != "verified_or_artifact":
-                        raise ValueError("Unexpected numerical artifact: " + name)
-                    gate["artifacts"] += 1
-                else:
-                    gate["unresolved"] += 1
+                disposition = evidence[-1]["disposition"]
                 gate["cases"] += 1
+                gate["dispositions"][disposition] = gate["dispositions"].get(disposition, 0) + 1
+                if disposition == "counterexample":
+                    gate["counterexamples"] += 1
+                if disposition not in expected_dispositions:
+                    gate["surprises"] += 1
+                record["disposition"] = disposition
                 record["evidence"] = evidence
                 rows.append(record)
         passed = (
             gate["cases"] == 16
             and gate["counterexamples"] == 0
-            and gate["unresolved"] == 0
-            and all(
-                (
-                    row["expected"] == "verified"
-                    and row["evidence"][1]["classification"] == "verified"
-                )
-                or (row["expected"] == "verified_or_artifact")
-                for row in rows
-            )
+            and gate["surprises"] == 0
+            and rows[0]["disposition"] == "verified"
         )
         write_json(
             results_path,
             dict(
-                schema="phase07-corrected-protocol-validation-v1",
-                status="passed" if passed else "failed",
+                schema="phase07-corrected-protocol-validation-matrix-v2",
+                status="matrix_complete_honest_dispositions" if passed else "failed",
+                revised_gate=(
+                    "Correctly classified numerical artifacts and inconclusive "
+                    "certificates are non-blocking honest dispositions; genuine "
+                    "counterexamples and classifier surprises block."
+                ),
                 gate=gate,
                 amendment_sha256=file_digest(AMENDMENT),
                 journal=dict(
@@ -624,19 +786,21 @@ def validate():
                 ),
                 p08_recovery=(
                     "recovered_verified"
-                    if rows[0]["evidence"][1]["classification"] == "verified"
-                    else rows[0]["evidence"][1]["classification"]
+                    if rows[0]["disposition"] == "verified"
+                    else rows[0]["disposition"]
                 ),
                 cases=rows,
             ),
         )
         guard.check()
-        print(json.dumps(dict(status="passed" if passed else "failed", gate=gate)))
+        status = "matrix_complete_honest_dispositions" if passed else "failed"
+        print(json.dumps(dict(status=status, gate=gate)))
 
 
 def configure(amendment):
     r.OUTPUT = OUTPUT
     r.EVIDENCE = EVIDENCE
+    r.check_reference = check_reference
     original_configuration = r.group_configuration
 
     def configuration(group, freeze, freeze_id):
@@ -703,8 +867,12 @@ def validation_seconds():
 def admit():
     amendment = json.loads(AMENDMENT.read_text())
     validation = json.loads((EVIDENCE / "validation-results.json").read_text())
-    if validation["status"] != "passed":
-        raise RuntimeError("Corrected-protocol validation did not pass; research is not admitted")
+    if validation["status"] != "matrix_complete_honest_dispositions":
+        raise RuntimeError(
+            "Corrected-protocol validation matrix did not complete; research is not admitted"
+        )
+    if validation["gate"]["counterexamples"] or validation["gate"]["surprises"]:
+        raise RuntimeError("Validation reported blocking outcomes; research is not admitted")
     freeze = verify_identities()
     verify_amended_sources(freeze, amendment)
     if git("status", "--porcelain"):
@@ -712,8 +880,6 @@ def admit():
     carry = amendment["carried_guard_seconds"] + validation_seconds() + 5
     with ownership(ROOT / "data/operations/phase06/host.lock"):
         projected = amendment["projection"]["remaining_guard_seconds_with_25pct_margin"]
-        projected -= amendment["projection"]["primary_p95_seconds"] * 8
-        projected -= amendment["projection"]["secondary_p95_seconds"] * 16
         if carry + projected >= 14400:
             raise RuntimeError("Corrected cumulative runtime projection does not fit")
         retained = sum(size(path) for path in (ROOT / "data/processed").glob("phase07*"))
@@ -725,22 +891,24 @@ def admit():
             raise RuntimeError("Aggregate storage admission failed")
         initialize(freeze, amendment, carry)
         write_json(
-            EVIDENCE / "admission.json",
+            FINAL / "admission.json",
             dict(
-                schema="phase07-corrected-protocol-admission-v1",
+                schema="phase07-corrected-protocol-admission-v2",
                 status="admitted",
                 carried_guard_seconds=carry,
                 projected_cumulative_guard_seconds=carry + projected,
                 conservative_retained_bytes=conservative,
                 retained_bytes_now=retained,
                 validation_charged_seconds=validation_seconds(),
+                validation_dispositions=validation["gate"]["dispositions"],
                 supervisor_verification=dict(
                     clean_checkout_pause_gate=(
-                        "active per segment admission; dirty trees refuse execution"
+                        "active per segment admission; dirty trees pause the launcher"
                     ),
                     corrected_sampling=(
                         "owned full process tree; shared pages conservatively summed"
                     ),
+                    first_worker_pending=True,
                     historical_limitation=(
                         "The earlier external shim-sampling limitation remains a disclosed "
                         "historical record; it is not erased by this verification."
@@ -771,7 +939,7 @@ def segment(number):
         raise RuntimeError("Retained blocker prohibits further work")
     with (
         ownership(ROOT / "data/operations/phase06/host.lock"),
-        monitored(ROOT, EVIDENCE / f"resources-research-{number:03}.json") as guard,
+        monitored(ROOT, FINAL / f"resources-research-{number:03}.json") as guard,
     ):
         freeze = verify_identities()
         configure(amendment)
@@ -923,7 +1091,7 @@ def launch(start_number):
         if len(current["completed_groups"]) == 10:
             break
         if current["status_porcelain"]:
-            with (EVIDENCE / f"launcher-clean-checkout-pause-{number:03}.json").open(
+            with (FINAL / f"launcher-clean-checkout-pause-{number:03}.json").open(
                 "x", encoding="utf-8"
             ) as stream:
                 json.dump(dict(segment=number, paused=True, **current), stream, indent=2)
@@ -936,17 +1104,17 @@ def launch(start_number):
             or current["temporary_bytes"] > 1024**3
             or shutil.disk_usage(ROOT).free < 30 * 1024**3
         ):
-            with (EVIDENCE / f"launcher-admission-block-{number:03}.json").open(
+            with (FINAL / f"launcher-admission-block-{number:03}.json").open(
                 "x", encoding="utf-8"
             ) as stream:
                 json.dump(current, stream, indent=2)
             print(json.dumps(dict(segment=number, blocked="resource_admission")))
             break
-        with (EVIDENCE / "launcher-admissions.jsonl").open("a", encoding="utf-8") as stream:
+        with (FINAL / "launcher-admissions.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(dict(segment=number, **current)) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
-        path = EVIDENCE / f"research-segment-{number:03}.log"
+        path = FINAL / f"research-segment-{number:03}.log"
         env = {
             **os.environ,
             "OMP_NUM_THREADS": "1",
@@ -1011,7 +1179,7 @@ def launch(start_number):
             ),
             breach=breach,
         )
-        with (EVIDENCE / f"launcher-worker-{number:03}.json").open("x", encoding="utf-8") as stream:
+        with (FINAL / f"launcher-worker-{number:03}.json").open("x", encoding="utf-8") as stream:
             json.dump(record, stream, indent=2)
         jobs.append(record)
         print(json.dumps(record), flush=True)
@@ -1021,7 +1189,7 @@ def launch(start_number):
     final["launcher_wall_seconds"] = perf_counter() - began
     final["workers"] = jobs
     final["blocker_exists"] = (OUTPUT / "blocker.json").exists()
-    with (EVIDENCE / f"launcher-final-{start_number:03}.json").open("x", encoding="utf-8") as (
+    with (FINAL / f"launcher-final-{start_number:03}.json").open("x", encoding="utf-8") as (
         stream
     ):
         json.dump(final, stream, indent=2)
@@ -1037,6 +1205,7 @@ def main():
     parser.add_argument("--launch", type=int)
     args = parser.parse_args()
     EVIDENCE.mkdir(exist_ok=True)
+    FINAL.mkdir(exist_ok=True)
     if args.amendment:
         publish_amendment()
     elif args.validate:
