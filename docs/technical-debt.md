@@ -603,4 +603,8 @@ reference cases (`0` genuine counterexamples); residual `12` numerical-artifact
 inconclusive cases, `1` witnessed numerical infeasibility (`2026-03-15T04:00:00Z`),
 `156` historical qualified secondaries, `2,044` non-reference-checked `H01`
 epochs, and TD23 shared-host memory pressure remain documented non-blocking
-limitations. See [remediation051](research/051-phase07-checkpoint-d-remediation.md).
+limitations. See [remediation051](research/051-phase07-checkpoint-d-remediation.md)
+and [formal acceptance052](research/052-phase07-formal-acceptance.md); PR #9
+merged into `main` at `0d38f33`, hosted PR/main CI passed (`48639140574` /
+`48641070315`), and conservative cleanup verified with protected identities
+intact.

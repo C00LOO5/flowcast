@@ -2479,3 +2479,29 @@ strict TypeScript/Vite build, `14` Playwright browser tests, and documentation
 checks (`115` files, `658` links). Next: commit and push `development/phase-07`,
 open the Phase 07 PR to `main`, verify hosted Windows/Ubuntu CI, merge, execute
 conservative storage cleanup, and seal formal closure.
+
+
+## 2026-12-10 — Formal M07.10 acceptance, PR #9 merge, cleanup, and Phase 07 closure
+
+- **Commit & hosted CI integration:** Committed remediation at `4f3ddcd`, isolated
+  controller tests from gitignored local seals/locks on hosted CI at `055b88f`,
+  and mocked `disk_usage` in `tests/decision/test_resources.py` for GitHub
+  Windows runners at `eb78d1e` (`development/phase-07` preserved at `eb78d1e`).
+  Hosted PR #9 CI (`48639140574`) passed on Windows (`450 passed, 1 skipped`,
+  `93.62%` / `707 passed, 1 skipped`, `92.52%`, `37` Vitest) and Ubuntu (`450`
+  / `707`, `92.94%` / `92.15%`, `37` Vitest, `14` Playwright). PR #9 regularly
+  merged into `main` at `0d38f33`; merged-main CI (`48641070315`) passed on both
+  platforms (`92.40%` Windows, `92.17%` Ubuntu combined branch coverage).
+- **Conservative cleanup & protected integrity:** Removed `99` clearly disposable
+  Phase 07 temp/pytest/cache roots (`11,327` files, `101,508,391` logical bytes,
+  `1,740` link-only pytest symlinks unlinked safely); skipped `6` synthetic
+  `.git`-fixture roots and retained all scripts, environments, databases, and
+  `data/processed/` byte-identically (`3,024,310,697` bytes). All `280/280`
+  Checkpoint C, `264/264` resumption, `9` Phase 07 manifests, and `55/55` fit
+  ledgers verified exact pre/post cleanup (`cleanup-record.json`).
+- **Closure documentation:** Published
+  [formal acceptance052](research/052-phase07-formal-acceptance.md), updated
+  [roadmap](roadmap.md), [Phase 07 plan](plans/phase-07.md),
+  [retention plan](plans/phase-07-storage-retention.md), and
+  [technical debt](technical-debt.md); closure-record PR CI and final
+  `completion-manifest.json` follow.
