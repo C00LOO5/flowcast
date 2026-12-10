@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -34,6 +35,10 @@ def test_guard_admission_breach_and_measurement(context, tmp_path, monkeypatch):
     monkeypatch.setattr("flowcast.decision.resources.system_memory", lambda: 5 * GIB)
     monkeypatch.setattr("flowcast.decision.resources.process_rss", lambda _: 100000)
     monkeypatch.setattr("flowcast.decision.resources.size", lambda _: 0)
+    monkeypatch.setattr(
+        "flowcast.decision.resources.shutil.disk_usage",
+        lambda _: SimpleNamespace(free=40 * GIB),
+    )
     with monitored(tmp_path, tmp_path / "resources.json") as guard:
         assert guard.check() == {"retained_bytes": 0, "temporary_bytes": 0}
     assert json.loads((tmp_path / "resources.json").read_text())["breach"] is None
