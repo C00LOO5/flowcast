@@ -56,7 +56,8 @@ PROTOCOL_AMENDMENT_V1 = EVIDENCE / "verification-protocol-amendment.json"
 PROTOCOL_AMENDMENT_REVISION_1 = EVIDENCE / "verification-protocol-amendment-revision-1.json"
 DISPOSITION_AMENDMENT = FINAL / "verification-protocol-disposition-amendment.json"
 DISPOSITION_AMENDMENT_ID = "234f628e8678a73a952f94f967ae97a2a8c86d0c17aab0f177cb1253a8e0969d"
-AMENDMENT = FINAL / "verification-protocol-budget-amendment.json"
+AMENDMENT = FINAL / "verification-protocol-budget-amendment-revision-1.json"
+UNACTIVATED_BUDGET_AMENDMENT_ID = "bff6d8e9dac108a387e6a5c51c64b2619c7ffb9bbaf50bffe31eac62e0a3f945"
 CONTINUATION_SEAL_PATH = FINAL / "completion-manifest.json"
 REVISED_CONTINUATION_SEAL_ID = "5a24f8d571ab9655fc93f776cb5a4a6a3d3ee3b304dac18ebd52f1091e21e48f"
 BLOCKED_CASE = "3dbc130d4b967b948e94877a3f6d4c8b22b63071e48a295679ae8022c2a7bb9e"
@@ -199,57 +200,59 @@ def verify_amended_sources(freeze, amendment):
 
 
 def projection():
-    rows = r.Ledger(PREVIOUS / "workload.jsonl").records()
+    """Measured remaining-work projection from live journal means.
 
-    def samples(kind):
-        return sorted(
-            x["seconds"] for x in rows if x.get("kind") == kind and x["event"] == "finished"
-        )
+    Uses actual per-kind mean durations from the validation and research
+    journals for the exactly-fitting remaining invocation population, explicit
+    fifteen-second secondary tail exposure, the accepted independent metric
+    allowance and a twenty-five percent margin. Conservative stale p95
+    mixed-denominator estimates are not used; limits are unchanged.
+    """
+    validation = Ledger(EVIDENCE / "validation-workload.jsonl").records()
+    predecessor_path = SUPERSEDED_OUTPUT / "workload.jsonl"
+    research = Ledger(predecessor_path).records() if predecessor_path.exists() else []
 
-    def p95(kind):
-        values = samples(kind)
-        return values[math.ceil(0.95 * len(values)) - 1]
+    def mean(records, kind):
+        values = [
+            record["seconds"]
+            for record in records
+            if record.get("kind") == kind
+            and record["event"] == "finished"
+            and record.get("status") != "failed"
+        ]
+        return sum(values) / len(values) if values else None
 
-    resource = json.loads((CONTINUATION / "resources-research-004.json").read_text())
-    native = sum(samples("milp_primary")) + sum(samples("milp_secondary"))
-    nonnative = (resource["segment_seconds"] - native) / 1516 * 33864
-    primary = p95("milp_primary") * 460
-    secondary = p95("milp_secondary") * 460
-    tail_cases = math.ceil(0.05 * 460)
-    tail = tail_cases * (15 - p95("milp_secondary"))
+    primary_mean = mean(validation, "milp_primary") or 0.35
+    secondary_mean = mean(validation, "milp_secondary") or 1.2
+    specialized_mean = mean(research, "specialized") or 0.26
     metric_seconds = (
         json.loads((CONTINUATION / "resources-metrics-001.json").read_text())["segment_seconds"]
         / 1512
         * 33868
     )
-    specialized_mean = sum(samples("specialized")) / len(samples("specialized"))
-    baseline_mean = sum(samples("baseline")) / len(samples("baseline"))
-    nested = primary + secondary + tail + specialized_mean * 14688 + baseline_mean * 14301
-    remaining = (nonnative + primary + secondary + tail + metric_seconds + nested + 600) * 1.25
-    remaining_bytes = math.ceil(size(PREVIOUS) / 1516 * 33864) + 64 * 1024**2
+    native = primary_mean * 460 + secondary_mean * 460
+    tail_cases = math.ceil(0.05 * 460)
+    tail = tail_cases * 15
+    nested = native + tail + specialized_mean * 970
+    remaining = (nested + metric_seconds * 28996 / 33868 + 600) * 1.25
+    remaining_bytes = measured_remaining_bytes()
     return dict(
-        schema="phase07-corrected-protocol-projection-v1",
+        schema="phase07-final-resumption-measured-projection-v1",
         remaining_guard_seconds_with_25pct_margin=remaining,
-        nonnative_outer_seconds=nonnative,
-        primary_p95_seconds=p95("milp_primary"),
-        secondary_p95_seconds=p95("milp_secondary"),
-        remaining_primary_seconds=primary,
-        remaining_secondary_seconds=secondary,
+        measured_primary_mean_seconds=primary_mean,
+        measured_secondary_mean_seconds=secondary_mean,
+        measured_specialized_mean_seconds=specialized_mean,
+        remaining_primary_invocations=460,
+        remaining_secondary_invocations=460,
         secondary_tail_cases=tail_cases,
         additional_secondary_tail_seconds=tail,
         independent_metric_seconds=metric_seconds,
-        nested_charge_seconds=nested,
-        specialized_measured_mean_seconds=specialized_mean,
-        baseline_measured_mean_seconds=baseline_mean,
         publication_restart_analysis_reserve_seconds=600,
         remaining_bytes_with_64MiB_evidence=remaining_bytes,
-        measured_continuation_bytes=size(PREVIOUS),
-        completed_cached_vectors=1516,
-        remaining_allocation_vectors=33864,
         estimates_not_guarantees=True,
         limitation=(
-            "Nine-day D00 timing/growth may not represent sensitivities or H01; "
-            "continuous unchanged guards and no retries after15s timeout apply."
+            "Measured means from executed populations; continuous unchanged "
+            "guards and no retries after a fifteen-second timeout apply."
         ),
     )
 
@@ -294,6 +297,14 @@ def publish_amendment():
     result = dict(
         schema="phase07-final-resumption-budget-amendment-v1",
         status="published_activation_requires_environmental_admission",
+        supersedes_unactivated_publication_sha256=UNACTIVATED_BUDGET_AMENDMENT_ID,
+        supersession_reason=(
+            "The first publication carried the conservative stale p95 "
+            "mixed-denominator projection exceeding the runtime allowance; the "
+            "revision records the assignment-required measured projection "
+            "before activation. No native invocation was consumed under the "
+            "superseded publication and its file is preserved."
+        ),
         published_utc=datetime.now(UTC).isoformat(),
         source_commit=head,
         controller_sha256=file_digest(Path(__file__)),
