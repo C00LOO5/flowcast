@@ -721,3 +721,22 @@ def test_final_runtime_amendment_raises_ceiling_to_18000(overnight):
     with journal.call("milp_primary", "under-18000"):
         pass
     assert journal.counts["milp_primary"] == 1
+
+
+def test_cleanup_interrupted_partitions_removes_only_incomplete_dirs(overnight):
+    o = overnight
+    complete = o.OUTPUT / "D05/day-20260105-00"
+    incomplete = o.OUTPUT / "D05/day-20260203-00"
+    sealed_group = o.OUTPUT / "D00/incomplete-ignored"
+    complete.mkdir(parents=True)
+    (complete / "partition.json").write_text("{}")
+    incomplete.mkdir(parents=True)
+    (incomplete / "allocations.parquet").write_bytes(b"partial")
+    sealed_group.mkdir(parents=True)
+    (o.OUTPUT / "D00/manifest.json").write_text("{}")
+
+    removed = o.cleanup_interrupted_partitions(dict(policies={"D00": [], "D05": []}))
+    assert removed == ["D05/day-20260203-00"]
+    assert complete.exists()
+    assert not incomplete.exists()
+    assert sealed_group.exists()

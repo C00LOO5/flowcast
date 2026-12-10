@@ -1714,6 +1714,25 @@ def admit():
         )
 
 
+def cleanup_interrupted_partitions(freeze):
+    """Remove uncompleted partition directories left by a guard-killed worker.
+
+    Publication.partition writes partition.json last; any partition directory
+    inside an unsealed group that lacks partition.json is incomplete output
+    from an interrupted worker and must be removed before resuming.
+    """
+    removed = []
+    for group in freeze["policies"]:
+        group_dir = OUTPUT / group
+        if not group_dir.exists() or (group_dir / "manifest.json").exists():
+            continue
+        for entry in sorted(group_dir.iterdir()):
+            if entry.is_dir() and not (entry / "partition.json").exists():
+                shutil.rmtree(entry)
+                removed.append(f"{group}/{entry.name}")
+    return removed
+
+
 def segment(number):
     amendment = json.loads(AMENDMENT.read_text())
     if git("status", "--porcelain"):
@@ -1764,6 +1783,7 @@ def segment(number):
                     for kind in ("allocation", "reference", "evaluation")
                 }
                 _, inputs, outcomes = r.sources()
+                cleanup_interrupted_partitions(freeze)
                 cases = {tuple(case) for case in freeze["reference_cases"]}
                 with r.connection(ROOT / "data/tmp/phase07/overnight") as con:
                     for job in freeze["jobs"]:
