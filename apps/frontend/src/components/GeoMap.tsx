@@ -15,12 +15,16 @@ export default function GeoMap({
   visible,
   selected,
   onSelect,
+  unitLabel = 'pickups',
+  signed = false,
 }: {
   geometry: Geometry;
   values: MapValue[];
   visible: number[];
   selected: number;
   onSelect: (id: number) => void;
+  unitLabel?: string;
+  signed?: boolean;
 }) {
   const container = useRef<HTMLDivElement>(null),
     map = useRef<maplibregl.Map | null>(null);
@@ -123,13 +127,19 @@ export default function GeoMap({
       map.current?.setFeatureState(
         { source: 'zones', id: Number(f.id) },
         {
-          color: color(byId.get(Number(f.id))?.value),
+          color: signed
+            ? (byId.get(Number(f.id))?.value ?? 0) < 0
+              ? '#e5b878'
+              : (byId.get(Number(f.id))?.value ?? 0) > 0
+                ? '#80dbbf'
+                : '#677987'
+            : color(byId.get(Number(f.id))?.value),
           visible: visible.includes(Number(f.id)),
           selected: f.id === selected,
         },
       ),
     );
-  }, [loaded, geometry, values, visible, selected]);
+  }, [loaded, geometry, values, visible, selected, signed]);
   const hovered = values.find((v) => v.zone === hover),
     name = geometry.features.find((f) => f.id === hover)?.properties.zone_name;
   return (
@@ -151,7 +161,9 @@ export default function GeoMap({
       {name && (
         <div className="map-hover">
           {name}
-          <strong>{format(hovered?.value)} pickups</strong>
+          <strong>
+            {format(hovered?.value)} {unitLabel}
+          </strong>
           {hovered?.reason && <small>{explain(hovered.reason)}</small>}
         </div>
       )}

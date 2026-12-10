@@ -241,6 +241,843 @@
     ],
     "title": "ControlContext"
   },
+  "DecisionCapabilities": {
+    "properties": {
+      "control_token": {
+        "type": "string",
+        "title": "Control Token"
+      },
+      "catalog_sha256": {
+        "type": "string",
+        "title": "Catalog Sha256"
+      },
+      "policies": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Policies"
+      },
+      "aliases": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Aliases"
+      },
+      "scenarios": {
+        "additionalProperties": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": "object",
+        "title": "Scenarios"
+      },
+      "periods": {
+        "additionalProperties": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": "object",
+        "title": "Periods"
+      },
+      "algorithm": {
+        "type": "string",
+        "title": "Algorithm"
+      },
+      "reference_solver_in_application": {
+        "type": "boolean",
+        "const": false,
+        "title": "Reference Solver In Application"
+      },
+      "qualifications": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Qualifications"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "control_token",
+      "catalog_sha256",
+      "policies",
+      "aliases",
+      "scenarios",
+      "periods",
+      "algorithm",
+      "reference_solver_in_application",
+      "qualifications"
+    ],
+    "title": "DecisionCapabilities"
+  },
+  "DecisionData": {
+    "properties": {
+      "origin_utc": {
+        "type": "string",
+        "title": "Origin Utc"
+      },
+      "logical_issued_at_utc": {
+        "type": "string",
+        "title": "Logical Issued At Utc"
+      },
+      "target_start_utc": {
+        "type": "string",
+        "title": "Target Start Utc"
+      },
+      "target_end_utc": {
+        "type": "string",
+        "title": "Target End Utc"
+      },
+      "computed_at_utc": {
+        "type": "string",
+        "title": "Computed At Utc"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "scenario_id": {
+        "type": "string",
+        "enum": [
+          "D00",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07"
+        ],
+        "title": "Scenario Id"
+      },
+      "capacity": {
+        "type": "integer",
+        "title": "Capacity"
+      },
+      "adjustment_budget": {
+        "type": "integer",
+        "title": "Adjustment Budget"
+      },
+      "penalty": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "zone_ids": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "title": "Zone Ids"
+      },
+      "reference_allocation": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "title": "Reference Allocation"
+      },
+      "decisions": {
+        "items": {
+          "$ref": "#/components/schemas/DecisionVector"
+        },
+        "type": "array",
+        "title": "Decisions"
+      },
+      "failures": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Failures"
+      },
+      "aliases": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Aliases"
+      },
+      "provenance": {
+        "$ref": "#/components/schemas/DecisionProvenance"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "origin_utc",
+      "logical_issued_at_utc",
+      "target_start_utc",
+      "target_end_utc",
+      "computed_at_utc",
+      "model_version",
+      "scenario_id",
+      "capacity",
+      "adjustment_budget",
+      "penalty",
+      "zone_ids",
+      "reference_allocation",
+      "decisions",
+      "failures",
+      "aliases",
+      "provenance"
+    ],
+    "title": "DecisionData"
+  },
+  "DecisionEnvelope_DecisionCapabilities_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase07-decision-api-v1",
+        "title": "Schema Version",
+        "default": "phase07-decision-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "mode": {
+        "type": "string",
+        "const": "synthetic_capacity_allocation",
+        "title": "Mode",
+        "default": "synthetic_capacity_allocation"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "data": {
+        "$ref": "#/components/schemas/DecisionCapabilities"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/DecisionMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "DecisionEnvelope[DecisionCapabilities]"
+  },
+  "DecisionEnvelope_DecisionData_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase07-decision-api-v1",
+        "title": "Schema Version",
+        "default": "phase07-decision-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "mode": {
+        "type": "string",
+        "const": "synthetic_capacity_allocation",
+        "title": "Mode",
+        "default": "synthetic_capacity_allocation"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "data": {
+        "$ref": "#/components/schemas/DecisionData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/DecisionMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "DecisionEnvelope[DecisionData]"
+  },
+  "DecisionEnvelope_DecisionResults_": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase07-decision-api-v1",
+        "title": "Schema Version",
+        "default": "phase07-decision-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "mode": {
+        "type": "string",
+        "const": "synthetic_capacity_allocation",
+        "title": "Mode",
+        "default": "synthetic_capacity_allocation"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "data": {
+        "$ref": "#/components/schemas/DecisionResults"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/DecisionMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "DecisionEnvelope[DecisionResults]"
+  },
+  "DecisionEnvelope_Union_DecisionProvenance__ExperimentDescriptor__": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase07-decision-api-v1",
+        "title": "Schema Version",
+        "default": "phase07-decision-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "mode": {
+        "type": "string",
+        "const": "synthetic_capacity_allocation",
+        "title": "Mode",
+        "default": "synthetic_capacity_allocation"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "data": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/DecisionProvenance"
+          },
+          {
+            "$ref": "#/components/schemas/ExperimentDescriptor"
+          }
+        ],
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/DecisionMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "DecisionEnvelope[Union[DecisionProvenance, ExperimentDescriptor]]"
+  },
+  "DecisionEnvelope_list_ExperimentDescriptor__": {
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "phase07-decision-api-v1",
+        "title": "Schema Version",
+        "default": "phase07-decision-api-v1"
+      },
+      "simulation": {
+        "type": "boolean",
+        "const": true,
+        "title": "Simulation",
+        "default": true
+      },
+      "mode": {
+        "type": "string",
+        "const": "synthetic_capacity_allocation",
+        "title": "Mode",
+        "default": "synthetic_capacity_allocation"
+      },
+      "request_id": {
+        "type": "string",
+        "title": "Request Id"
+      },
+      "generated_at_utc": {
+        "type": "string",
+        "title": "Generated At Utc"
+      },
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/ExperimentDescriptor"
+        },
+        "type": "array",
+        "title": "Data"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/DecisionMeta"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "request_id",
+      "generated_at_utc",
+      "data",
+      "meta"
+    ],
+    "title": "DecisionEnvelope[list[ExperimentDescriptor]]"
+  },
+  "DecisionMeta": {
+    "properties": {
+      "row_count": {
+        "type": "integer",
+        "title": "Row Count"
+      },
+      "provenance_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Provenance Ids",
+        "default": []
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Warnings",
+        "default": []
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "row_count"
+    ],
+    "title": "DecisionMeta"
+  },
+  "DecisionProvenance": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "catalog_sha256": {
+        "type": "string",
+        "title": "Catalog Sha256"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "scenario_id": {
+        "type": "string",
+        "enum": [
+          "D00",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07"
+        ],
+        "title": "Scenario Id"
+      },
+      "reference_id": {
+        "type": "string",
+        "title": "Reference Id"
+      },
+      "algorithm": {
+        "type": "string",
+        "const": "phase07-exact-marginal-v1",
+        "title": "Algorithm"
+      },
+      "source_mode": {
+        "type": "string",
+        "const": "accepted_retained_h1",
+        "title": "Source Mode"
+      },
+      "artifact_sha256": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Artifact Sha256"
+      },
+      "model_sha256": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Model Sha256"
+      },
+      "source_commit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Commit"
+      },
+      "source_dirty": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Dirty"
+      },
+      "source_sha256": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Source Sha256"
+      },
+      "dependency_lock_sha256": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Dependency Lock Sha256"
+      },
+      "package_versions": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Package Versions"
+      },
+      "limitations": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Limitations"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "id",
+      "catalog_sha256",
+      "model_version",
+      "scenario_id",
+      "reference_id",
+      "algorithm",
+      "source_mode",
+      "artifact_sha256",
+      "model_sha256",
+      "source_commit",
+      "source_dirty",
+      "source_sha256",
+      "dependency_lock_sha256",
+      "package_versions",
+      "limitations"
+    ],
+    "title": "DecisionProvenance"
+  },
+  "DecisionRequest": {
+    "properties": {
+      "origin_utc": {
+        "type": "string",
+        "title": "Origin Utc"
+      },
+      "model_version": {
+        "type": "string",
+        "enum": [
+          "original-2025-jan-aug",
+          "full-2025"
+        ],
+        "title": "Model Version"
+      },
+      "scenario_id": {
+        "type": "string",
+        "enum": [
+          "D00",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07"
+        ],
+        "title": "Scenario Id",
+        "default": "D00"
+      },
+      "policy_ids": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07",
+            "P08",
+            "S01"
+          ]
+        },
+        "type": "array",
+        "maxItems": 8,
+        "minItems": 1,
+        "title": "Policy Ids"
+      },
+      "horizon_hours": {
+        "type": "integer",
+        "maximum": 1.0,
+        "minimum": 1.0,
+        "title": "Horizon Hours",
+        "default": 1
+      },
+      "catalog_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Catalog Sha256"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "origin_utc",
+      "model_version",
+      "policy_ids",
+      "catalog_sha256"
+    ],
+    "title": "DecisionRequest"
+  },
+  "DecisionResults": {
+    "properties": {
+      "experiment_id": {
+        "type": "string",
+        "title": "Experiment Id"
+      },
+      "scenario_id": {
+        "type": "string",
+        "enum": [
+          "D00",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07"
+        ],
+        "title": "Scenario Id"
+      },
+      "total_selected_rows": {
+        "type": "integer",
+        "title": "Total Selected Rows"
+      },
+      "next_offset": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Offset"
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/components/schemas/RetrospectiveRow"
+        },
+        "type": "array",
+        "title": "Rows"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "experiment_id",
+      "scenario_id",
+      "total_selected_rows",
+      "next_offset",
+      "rows"
+    ],
+    "title": "DecisionResults"
+  },
+  "DecisionVector": {
+    "properties": {
+      "decision_id": {
+        "type": "string",
+        "title": "Decision Id"
+      },
+      "physical_policy_id": {
+        "type": "string",
+        "enum": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "S01"
+        ],
+        "title": "Physical Policy Id"
+      },
+      "logical_policy_ids": {
+        "items": {
+          "type": "string",
+          "enum": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P06",
+            "P07",
+            "P08",
+            "S01"
+          ]
+        },
+        "type": "array",
+        "title": "Logical Policy Ids"
+      },
+      "forecast_source": {
+        "type": "string",
+        "title": "Forecast Source"
+      },
+      "input_id": {
+        "type": "string",
+        "title": "Input Id"
+      },
+      "allocation": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array",
+        "maxItems": 263,
+        "minItems": 263,
+        "title": "Allocation"
+      },
+      "planning_objective": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "planning_served": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "adjustment": {
+        "type": "integer",
+        "title": "Adjustment"
+      },
+      "adjustment_cost": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "feasible": {
+        "type": "boolean",
+        "const": true,
+        "title": "Feasible"
+      },
+      "method": {
+        "type": "string",
+        "enum": [
+          "exact_marginal",
+          "static",
+          "constrained_proportional"
+        ],
+        "title": "Method"
+      },
+      "status": {
+        "type": "string",
+        "title": "Status"
+      },
+      "runtime_seconds": {
+        "type": "number",
+        "title": "Runtime Seconds"
+      },
+      "quantile_metadata": {
+        "items": {
+          "$ref": "#/components/schemas/JsonValue"
+        },
+        "type": "array",
+        "title": "Quantile Metadata"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "decision_id",
+      "physical_policy_id",
+      "logical_policy_ids",
+      "forecast_source",
+      "input_id",
+      "allocation",
+      "planning_objective",
+      "planning_served",
+      "adjustment",
+      "adjustment_cost",
+      "feasible",
+      "method",
+      "status",
+      "runtime_seconds",
+      "quantile_metadata"
+    ],
+    "title": "DecisionVector"
+  },
   "Envelope_CatalogData_": {
     "properties": {
       "schema_version": {
@@ -544,6 +1381,150 @@
     ],
     "title": "EvidenceInfo"
   },
+  "ExactQuantity": {
+    "properties": {
+      "numerator": {
+        "type": "string",
+        "pattern": "^-?\\d+$",
+        "title": "Numerator"
+      },
+      "denominator": {
+        "type": "string",
+        "pattern": "^[1-9]\\d*$",
+        "title": "Denominator"
+      },
+      "approximate": {
+        "type": "number",
+        "title": "Approximate"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "numerator",
+      "denominator",
+      "approximate"
+    ],
+    "title": "ExactQuantity"
+  },
+  "ExperimentDescriptor": {
+    "properties": {
+      "id": {
+        "type": "string",
+        "title": "Id"
+      },
+      "manifest_sha256": {
+        "type": "string",
+        "title": "Manifest Sha256"
+      },
+      "configuration_sha256": {
+        "type": "string",
+        "title": "Configuration Sha256"
+      },
+      "completed": {
+        "type": "boolean",
+        "const": true,
+        "title": "Completed"
+      },
+      "physical_decisions": {
+        "type": "integer",
+        "title": "Physical Decisions"
+      },
+      "aliases": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object",
+        "title": "Aliases"
+      },
+      "scenario_id": {
+        "type": "string",
+        "enum": [
+          "D00",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07"
+        ],
+        "title": "Scenario Id"
+      },
+      "physical_policy_ids": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "P07",
+                "P08",
+                "S01"
+              ]
+            },
+            {
+              "type": "string",
+              "const": "H01"
+            }
+          ]
+        },
+        "type": "array",
+        "title": "Physical Policy Ids"
+      },
+      "noncausal": {
+        "type": "boolean",
+        "title": "Noncausal"
+      },
+      "target_start_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Target Start Utc"
+      },
+      "target_end_utc": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Target End Utc"
+      },
+      "configuration": {
+        "$ref": "#/components/schemas/JsonValue"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "id",
+      "manifest_sha256",
+      "configuration_sha256",
+      "completed",
+      "physical_decisions",
+      "aliases",
+      "scenario_id",
+      "physical_policy_ids",
+      "noncausal",
+      "target_start_utc",
+      "target_end_utc",
+      "configuration"
+    ],
+    "title": "ExperimentDescriptor"
+  },
   "ForecastData": {
     "properties": {
       "points": {
@@ -642,6 +1623,7 @@
     "type": "object",
     "title": "HTTPValidationError"
   },
+  "JsonValue": {},
   "LedgerRow": {
     "properties": {
       "sequence": {
@@ -1748,6 +2730,278 @@
       "final"
     ],
     "title": "Quantiles"
+  },
+  "RetrospectiveEvaluation": {
+    "properties": {
+      "primary_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Primary Reason"
+      },
+      "point_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Point Reason"
+      },
+      "support_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Support Id"
+      },
+      "comparison_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Comparison Reason"
+      },
+      "comparison_mode": {
+        "type": "string",
+        "enum": [
+          "primary",
+          "point_only"
+        ],
+        "title": "Comparison Mode"
+      },
+      "comparison_support_id": {
+        "type": "string",
+        "title": "Comparison Support Id"
+      },
+      "totals": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/RetrospectiveTotals"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "zone": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/RetrospectiveZone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "primary_reason",
+      "point_reason",
+      "support_id",
+      "comparison_reason",
+      "comparison_mode",
+      "comparison_support_id",
+      "totals",
+      "zone"
+    ],
+    "title": "RetrospectiveEvaluation"
+  },
+  "RetrospectiveRow": {
+    "properties": {
+      "origin_utc": {
+        "type": "string",
+        "title": "Origin Utc"
+      },
+      "logical_policy_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "P01",
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "S01"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "H01"
+          }
+        ],
+        "title": "Logical Policy Id"
+      },
+      "physical_policy_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "P01",
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "S01"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "H01"
+          }
+        ],
+        "title": "Physical Policy Id"
+      },
+      "zone_id": {
+        "type": "integer",
+        "title": "Zone Id"
+      },
+      "allocation": {
+        "type": "integer",
+        "title": "Allocation"
+      },
+      "decision_id": {
+        "type": "string",
+        "title": "Decision Id"
+      },
+      "planning_objective": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "adjustment": {
+        "type": "integer",
+        "title": "Adjustment"
+      },
+      "evaluation": {
+        "$ref": "#/components/schemas/RetrospectiveEvaluation"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "origin_utc",
+      "logical_policy_id",
+      "physical_policy_id",
+      "zone_id",
+      "allocation",
+      "decision_id",
+      "planning_objective",
+      "adjustment",
+      "evaluation"
+    ],
+    "title": "RetrospectiveRow"
+  },
+  "RetrospectiveTotals": {
+    "properties": {
+      "decision_id": {
+        "type": "string",
+        "title": "Decision Id"
+      },
+      "adjustment": {
+        "type": "integer",
+        "title": "Adjustment"
+      },
+      "cost": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "utility": {
+        "$ref": "#/components/schemas/ExactQuantity"
+      },
+      "actual_total": {
+        "type": "integer",
+        "title": "Actual Total"
+      },
+      "capacity": {
+        "type": "integer",
+        "title": "Capacity"
+      },
+      "served_total": {
+        "type": "integer",
+        "title": "Served Total"
+      },
+      "unserved_total": {
+        "type": "integer",
+        "title": "Unserved Total"
+      },
+      "unused_total": {
+        "type": "integer",
+        "title": "Unused Total"
+      },
+      "coverage_undefined_reason": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "zero_requests"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Coverage Undefined Reason"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "decision_id",
+      "adjustment",
+      "cost",
+      "utility",
+      "actual_total",
+      "capacity",
+      "served_total",
+      "unserved_total",
+      "unused_total",
+      "coverage_undefined_reason"
+    ],
+    "title": "RetrospectiveTotals"
+  },
+  "RetrospectiveZone": {
+    "properties": {
+      "served": {
+        "type": "integer",
+        "title": "Served"
+      },
+      "unserved": {
+        "type": "integer",
+        "title": "Unserved"
+      },
+      "unused": {
+        "type": "integer",
+        "title": "Unused"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "served",
+      "unserved",
+      "unused"
+    ],
+    "title": "RetrospectiveZone"
   },
   "RunCommand": {
     "properties": {

@@ -1,5 +1,133 @@
 # FlowCast development log
 
+Entry ordering: chronological, appended at the end of this file; the newest
+entry is the final section below. Early Phase 07 entries near the top are a
+historical deviation, preserved unchanged. Current status:
+[roadmap](roadmap.md); unresolved issues: [technical debt](technical-debt.md).
+
+## Phase 07 Checkpoint B budget disposition and completion review - 2026-12-07
+
+Started clean development/phase-07 e127673; implementation aa7201c unchanged. Owner accepts
+one retrospective LP exception:72 authorized,96 actual,24 recovery repetitions (33.33%),
+without redefining the old budget or authorizing another LP. Original189-member seal and
+all hashes verified at a19f1ce3b2577ed05786c532eeb526694a443b36f00b052bbbfa2ebae4ef3261;
+attachment's62-character transcription is not substituted. Preserve all original evidence.
+
+Fresh17 mocked recovery controls pass7.51s; real LP/MILP entry points forbidden. Restart,
+material cache identities, failed/interrupted starts and exhausted admission checked. No
+production change or full regression rerun. Read-only reconstruction matches24 LP keys;
+LP matrix/solver/forecast projection source ASTs agree across original/resumed runs. Both
+passed bound checks, but original detailed bounds were lost before partition publication,
+so exact original/repeated bound equality remains unprovable. No new solve fills that gap.
+
+Protected663 snapshot and261 Phase06 members verify under historical Git contracts;
+M07.1 evidence unchanged, ledger55/55. Current Phase07 retained30,246,315/temp97,566,835
+bytes are point-in-time sizes; no cleanup. Existing643 tests/92.5268187145% gate reused.
+Actual178 primary+178 secondary calls leave602 primary/1204 total under original caps.
+Fixed remaining620/620 needs a proposed798/1596 cumulative envelope, not yet approved.
+Projected future8705.255s; updated wall projection11329.885s including known verification
+and25% margin. Carry568.899s known conservative guard charge forward; projected nested
+guard accounting with margin13734.664s remains below14400s, without resetting usage. Base retained and
+twofold aggregate reserve fit; doubled retained output would exceed separate1GiB cap.
+All limits unchanged. [Report040](research/040-phase07-checkpoint-b-completion-review.md)
+and isolated supplemental evidence consolidate all M07.2-M07.6 dispositions. B technical
+work is complete for owner acceptance; stop without C, final Q1/sensitivity, real solver
+calls, training, dependencies, R02 work, cleanup, push/merge or hosted CI.
+
+## Phase 07 Checkpoint B implementation and verification - 2026-12-06
+
+Implemented M07.2-M07.6: causal retained-input adapters, frozen decision contracts,
+Hamilton baselines, exact marginal allocation, independent enumeration/MILP/LP,
+quantile policies, separate outcomes/hindsight, common-support metrics and immutable
+restartable publications. No training, API/dashboard or final Q1 experiment. See
+[Checkpoint B report](research/039-phase07-checkpoint-b-verification.md).
+
+Two distinct secondary MILPs timed out at2s. Owner authorized5s exclusively for
+secondaries; the two single retries passed in1.922611s and2.999351s. Primary stays2s;
+exact objectives/minimum adjustment and independent feasibility checks remain required.
+All original attempts remain. Recovery mistakenly repeated24 real LP calls:96 actual
+against72 approved. Fixed identity-bound cache/pre-call accounting, retained every call,
+and recorded TD24. Checkpoint B remains incomplete pending owner scope disposition.
+
+Fixed48 enumeration cases pass exactly; numerical solver tolerance does not establish
+exact equality for the deliberate tiny-positive case. Development168 complete epochs
+produce1176 physical decisions/309288 rows. ML03 proportional beats ML03 exact by
+10278 served proxies/2014.4 utility; no date, scenario or quantile tuning. DST has25
+scheduled/23 complete epochs, preserving ambiguous outcomes. Independent reconstruction
+checks7056 exact metric aggregates;29/32 alternative optima change realized utility.
+
+Current scientific406 and backend237 tests pass, combined643 and92.5268187145% against
+unchanged90% coverage gate. Sandbox asyncio initialization hangs independently of app
+code; native backend verification passes119.21s under unchanged300s/resource controls.
+Interrupted attempts and diagnostic evidence retained. No dependency changes, cleanup,
+push or merge. Final matrix/resource projection remains a proposal for Checkpoint C.
+
+## 2026-12-06 - Phase07 M07.1 mathematical formulation and architecture
+
+Owner accepts onboarding with explicit refinements and authorizes Checkpoint A only:
+development/phase-07, documentation/ADRs and natural local documentation commits.
+Started clean main/local origin1fcde7b3f70ad9dff40db1b39d60e884efcc00e8. Single live
+git ls-remote origin refs/heads/main retry failed DNS; owner permits local-only work.
+Initial sandbox branch creation could not write Git metadata; explicitly authorized
+git switch -c development/phase-07 then succeeded through the permission-controlled path.
+No branch overwritten or existing changes discarded. No push/merge authorized or attempted.
+
+Closure SHA452b1a80558bed6150fadad44acbed208274da2dd0f7049b8dbeee09eb860a56 and261 members
+verify. Ledger has3 pilots+52 completed charged entries=55/55 at accepted293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+Pre-edit integrity snapshot covers651 identities/9,978,415,366 bytes, including protected332,
+closure members, all regular Phase06 operation files and accepted geography;26.674s hash
+pass. This is read-only integrity verification, not a solver/resource experiment.
+
+The [optimization specification](decision-optimization-specification.md) gives a rigorous
+upper-bound/attainment proof: independently ordered recipient gains/donor losses have
+non-increasing net marginals; their strictly positive prefix cannot contain a zone on
+both sides. It attains the global bound, minimizes actual adjustment and yields fixed
+zone-ID canonical allocation. No generic greedy exactness assumption, reversal loophole
+or epsilon objective perturbation. Exact binary-rational forecast/decimal scenario
+arithmetic is specified; reference MILP uses separate stated numerical tolerances and
+cannot declare a worse exact primary objective to be an alternative optimum.
+
+P04/P06 become logical aliases; the prospective revised research matrix has18,340 exact
+specialized calls and9,304,940 physical allocation rows. Reference verification proposes
+732 real+at most48 synthetic primary MILPs, at most1,560 including secondary checks,
+plus at most72 LPs. These are counts/specifications, not executed results. Alias/reduced
+matrix and final experiment freeze require owner approval. Existing SciPy1.18.1 is explicitly
+provided/preflighted through the supported exact locked environment without lock edits.
+
+Created plan, optimization/evaluation specifications, retention plan, research038 and
+ADRs032-034; added planned API/fifth-view contracts and current roadmap/debt status.
+Primary/sensitivity dates, exact scenario arithmetic, complete-epoch support, outcome
+separation, metrics/nulls, immutable publications, milestones/pilots/resource guards and
+scope exclusions are specified. Application interfaces remain planned, not implemented.
+
+Documentation verification passed102 Markdown files/547 relative file links, no broken
+targets; schedule/workload/dimensions and three direct objective substitutions match.
+The checks are prose/arithmetic verification, not an optimizer, enumeration pilot or solver
+experiment. Whitespace includes staged/unstaged diffs and all13 changed Markdown files.
+Actual commands used existing .venv/Scripts/python.exe -B with the ignored
+data/processed/phase07a-specification-v1/check-documentation.py, inventory.py and
+verify-protected.py, each with a fresh --output JSON path. git diff --check and final
+staged diff inspection supplement them. No expensive regression suite is warranted for
+prose-only changes; no new runtime tests were invented.
+
+Metadata inventory20.918s:19,138,129,630 logical workspace bytes/109,950 regular files,
+7,443 links excluded,0 errors; free60,595,281,920 bytes. Exact root totals are retained
+in storage-inventory-01.json and the retention plan; subsequent evidence/Git bytes are
+additions, not a physical-reclamation claim. Deletion list empty, removed/savings0 bytes.
+
+Final protected pass27.197s:646 current exact files plus5 authorized documentation versions.
+Closure members256 current exact+5 original main Git checkout representations verified.
+The first source-proof helper rejected those five because Git blobs are LF while original
+sealed checkout bytes are CRLF; explicit core.autocrlf/attribute checks reconstruct the
+exact sealed original bytes. Failed JSON and corrected proof are retained. No scientific,
+lock, DB or manifest mismatch, blanket normalization or rewritten evidence. Ledger55/55
+and closure digest unchanged. Natural local commit identity/final clean status belong to
+the ignored completion-manifest.json after commit, avoiding a circular self-hash.
+
+No runtime module, solver/pilot, training/recalibration, R02 resume, new package/lock,
+accepted artifact/DB change, cleanup or external write occurred. Stop at M07.1 and await
+owner acceptance/Checkpoint B authorization. Historical log follows.
+
 ## 2026-12-06 — Phase06 product integration and controlled retention verified
 
 Owner accepts independent A, all findings resolved and technical M06.1–M06.10 evidence.
@@ -1677,3 +1805,677 @@ Checkpoint C ready for owner review; M06.10 not started and requires owner autho
 | F09c | `da2508e16dcc4d15a5cb9f01a74bc1a7` | Completed/verified12 origins,24 jobs,15780 records; final drain |
 
 Full resource/negative/support results and local commit sequence: report033. No independent review or formal phase closure.
+
+
+## 2026-12-07 — Phase 07 Checkpoint C integration
+
+Owner accepted B/M07.2–6 and authorized additive API/dashboard plus conditionally admitted
+final research. Implemented M07.7 and M07.8 using existing scientific policies, strict
+lossless contracts, shared operational/decision admission, native cancellation ownership,
+completed-only bounded retrieval and fifth offline dashboard. Actual browser rendering
+at all four required sizes exposed a prelude/evaluation partition join bug; corrected it
+with a dedicated test and second actual run requiring all seven physical metrics. Narrow
+navigation overflow and the cancellation test's controlled-worker ordering were corrected.
+Retained initial failures. Two explicit real browser computations consumed8 specialized,
+6 baseline, zero MILP/LP; vectors and exact objectives match B. Compression pilot retains
+all1176 vectors/evaluation/ledgers in1,389,435 versus20,222,907 bytes. Measured repeated
+per-zone identity hashing was hoisted once/vector with identical rows; no algorithm change.
+First full combined regression663 passed/92.54%; final current-source gates and execution
+freeze follow in the C research report. No dependencies, scientific inputs, training, cleanup,
+R02 continuation, push/merge or M07.10. See [report041](research/041-phase07-checkpoint-c-integration.md).
+
+
+## 2026-12-07 — Frozen final decision research admission
+
+Verified implementation commit248a63c9b81eb3527a342134f4804858da1002f8. Prepared immutable
+freeze SHA cb02ef3157336f5e63aefbdcf3d03af345814ef899fbec95c25c5eacafa6fa82,
+recorded before outcome evaluation in [report042](research/042-phase07-final-execution-freeze.md).
+Fresh preparation minimum available5,803,307,008 bytes, native peak60,977,152, no breach;
+free disk60,277,899,264 bytes. Twofold separate retained projection527,578,209 bytes fits1GiB;
+projected guard charge13,971.256820266424s fits14,400s with accepted future margin.
+Activation remains subject to fresh admission in the bounded worker; no final result claimed.
+
+
+## 2026-12-07 — Checkpoint C stopped on fixed secondary verification
+
+Committed freeze8b9f23c was activated unchanged. The first worker stopped on P06 D00
+January10 midnight local secondary MILP status1 at5s, no incumbent (wrapper5.1079283s).
+No retry, new LP, method/limit increase or subsequent final allocation. New research
+865 specialized/651 baseline/37 primary/37 secondary; cumulative215/215/430 MILP and96
+historical LP. Retained9 daily parts/216 epochs/1512 physical vectors plus4 cached unscored.
+Independent exact reconstruction verifies1516 vectors and SQL outcome metrics1512 vectors.
+Partial findings: proportional beats exact in realized J under B05/ML03; q90 below q50;
+ML03 beats B05 under both methods. No full-quarter, sensitivity, q10 or H01 conclusion.
+Conservative guard charge1152.591702s; no resource guard breach; blocker is mandatory
+secondary verification. Protected durable artifacts/55-ledger/historical seals remain exact;
+normal SQLite close removed empty index WAL/transient SHM, explicitly disclosed.
+Final667 regression tests/92.5312% merged coverage,37 frontend/14 browser and all applicable
+format/contracts pass. Retained initial test/check failures and all optimizer evidence.
+Checkpoint C incomplete; M07.7–8 implemented/verified, M07.9 blocked; no M07.10.
+See [report043](research/043-phase07-checkpoint-c-results.md) for all36 disposition items.
+
+## 2026-12-08 — Targeted research continuation amendment
+
+Owner accepts M07.7/M07.8; M07.9 remains incomplete. Starting clean84b5a53; verified all232
+original C members/freeze and nine partitions unchanged. Exact budget shortfall1 secondary
+was escalated under owner section5; explicit approval raises cumulative ceilings to798/799/
+1597, zero new LP. Prepared controller ae347ba with read-only parent caches and byte-identical
+partition inheritance into fresh v2 results, preserving the original sealed ledger/cache files.
+Ten mocked controls pass; retained667/92.53% app/science evidence is not redundantly rerun.
+Supplemental15s-secondary/2s-primary amendment SHA
+e2cb3efdea2e71e13f99ae3415f292cef1d5a78fc32c90457fbd7078241542c0 is recorded before
+retry. Revised projected guard13,598.63855917s/14,400, twofold retained463,728,760 bytes/1GiB;
+fresh minimum available6,557,368,320, native peak56,614,912, no breach. Exact primary cache
+reuse required; failed5s history preserved. No new solver/LP/allocation at amendment boundary.
+See [report044](research/044-phase07-checkpoint-c-continuation.md). M07.10 remains excluded.
+
+
+## 2026-12-08 — Continuation stopped on a different secondary reference failure
+
+P06 authorized15s retry passed exact F/A/numerical/feasibility checks (native4.8401298s,
+wrapper5.0311759s), zero primary rerun. No causal timing claim from limit increase. Resume
+retains38 D00 daily parts/912 epochs,6384 outcome vectors plus7 unscored cached vectors;
+all6391 vectors independently checked. Original C232 members/nine parts remain exact.
+New123 primary/124 secondary,2787 specialized/2088 baseline; cumulative338/339/677 MILP,
+96 historical LP; no new LP. Fixed P08/q90 target2026-02-08T05Z secondary reported status2
+infeasible after valid primary. This was not a timeout. No further solve admitted. Canonical
+witness is feasible, primary-lock residual9.09e-13 meets existing1e-7; no formulation/tolerance/
+presolve change executed. Recovered3 unpublished completed cases from cache without native
+calls, giving159 complete fixed cases, one blocked and460 untouched. New recovery would
+need owner approval plus exactly1 additional secondary/total beyond current798/799/1597.
+Guard2324.1582605s; no resource breach. External supervisor shim-RSS mistake disclosed;
+inner native guards remained correct, fixed-tree sampling passed32MiB probe. Source-provenance
+limitation retained. Planned clean-checkout pause was not executed: native failure stopped
+worker4 first. Fresh10 controls pass; reuse accepted667/92.53%,37 frontend/14 browser.
+Fresh protected pass44.748s preserves A/B/C/Phase06, locks/catalog and55-ledger. C incomplete;
+no M07.10, cleanup or external Git action. [Report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+## 2026-12-08 — P08 inspection stops the conditional retry
+
+Owner approved one P08 secondary with presolve=false/15s and cumulative798/800/1598,
+primary cached/2s unchanged. Verified clean48ce263, all305 continuation members and original
+freeze/timeout amendment. Pre-retry actual-matrix replay used cached primary and forbidden
+solver entry points: no native call. Independent full matrix/bounds/constraint check and
+supporting-price certificate prove raw primary.fun lock443/2^52 below the submitted model's
+integer cost floor. Canonical witness is scientific/base feasible and numerically within
+1e-7, but no exact integer solution satisfies that equality. Owner Section3 concrete-defect
+stop applies; presolve retry withheld. Bounded160-case arithmetic assessment:85 below-floor,
+64 above,11 inconclusive;84 below-floor latest secondary statuses were numerical0. Prior
+classifications/seals preserved; no result rewritten. Fresh10 pure arithmetic controls pass
+0.32s, zero production allocation or solver calls. TD25 records confirmed reference construction
+issue and required owner protocol disposition. Guard charge2344.0256946s including diagnostic
+wall/reserve; counters remain338 primary/339 secondary/677 total,96 historical LP;55/55 fits.
+New immutable recovery disposition9ac7c64ab6545155aed80f9a87d729411b69324e775d81afdfbf74cc33f2f02b
+records approved-but-not-activated settings. [Report045](research/045-phase07-p08-objective-lock-inspection.md).
+No science/application source fix, methodology change, cleanup, push/merge or M07.10.
+
+
+## 2026-12-09 — Development-agent handoff, workspace verification and documentation correction
+
+The owner onboards a new primary implementation agent and authorizes documentation
+corrections plus development-environment readiness verification; no research execution.
+Both registered worktrees were inspected non-destructively. The authoritative
+implementation workspace is the original E:/github_projects/flowcast checkout on
+development/phase-07: it holds the ignored datasets, evidence roots, locked
+environments and node_modules. The T3 review worktree is a bare tracked checkout
+without those artifacts and cannot verify evidence or resume research. No other
+agent was active; no python/node process, backend server or simulation was
+running, and the host lock is unheld.
+
+The previous workflow's completed but uncommitted P08 pre-retry inspection was
+found in the working tree and preserved verbatim in its own commit7b44768 after
+its recorded checks were reviewed. It confirms TD25: the strict primary-objective
+equality in numerical reference verification is unattainable in exact arithmetic,
+443/2^52 below the certified integer cost floor of the submitted binary64 model,
+so the owner-authorized P08 presolve-disabled retry was correctly withheld under
+owner Section3. Approved ceilings798 primary/800 secondary/1598 total remain
+unspent at338/339/677 actual MILPs and96 historical LPs; the withheld-recovery
+disposition SHA 9ac7c64ab6545155aed80f9a87d729411b69324e775d81afdfbf74cc33f2f02b
+and its owner authorization record verify.
+
+This handoff then corrected agent instructions: AGENTS.md now records the authority
+hierarchy, authoritative-workspace and worktree coordination rules, the three
+locked environments, validation commands, resource safeguards and ignored-artifact
+requirements without weakening any existing rule; README current-status statements
+are reconciled with accepted phases00-06 and the actual Phase07 state; this log
+records its append-newest ordering convention; the roadmap Phase07 row reflects
+accepted M07.1-M07.8, incomplete M07.9 under TD25 and unauthorized M07.10.
+
+Fresh verification used existing mechanisms: direct identity hashing confirms the
+original freeze cb02ef3157336f5e63aefbdcf3d03af345814ef899fbec95c25c5eacafa6fa82,
+timeout amendment e2cb3efdea2e71e13f99ae3415f292cef1d5a78fc32c90457fbd7078241542c0,
+Checkpoint C manifest 34dc3f46b46dde415c9fbe213c2e4f57af292d3cc10e97f2dd1948577cecfc87/232
+members, continuation manifest ab3636aa27cfe04d42a3ac528c52072d330740f9ff3198d59fa1a69a3ce72e06/305
+members and the55/55 training ledger 293c11778b80a6bfe3fb1865b8566bf713e286c8690299ad827193400a4aee9d.
+Documentation link/arithmetic/whitespace checks pass with a fresh output in
+data/processed/phase07-handoff-v1/. The final post-commit protected identity
+verification closes this handoff in that evidence root. No solver, training,
+research, cleanup, push or merge occurred; the working tree and index are left
+clean. M07.9/C remains incomplete under TD25 pending owner protocol disposition;
+the P08 recovery stays withheld; M07.10 and Phase08 remain unauthorized.
+
+
+## 2026-12-09 — TD25 correction investigation and proposal
+
+Owner accepts the handoff, suspends the approved P08 presolve-disabled retry and
+authorizes a bounded TD25 investigation, correction proposal and prospective
+validation plan; no implementation, native MILP/LP call, research continuation,
+training, cleanup, push or merge. Started clean9a4f885; main/origin-main unchanged
+at1fcde7b. Required reading covered the accepted optimization/evaluation
+specifications, plan, ADRs032-034, reports039-045, verification.py,
+optimization.py, contracts/settings, the research and continuation scripts,
+existing reference tests and retained solver evidence.
+
+The mechanism is confirmed from the implementation: the secondary reference MILP
+locks cost==primary.fun (verification.py line179); primary.fun is a binary64 image
+of a certified exact integer floor that generally exceeds53 significand bits, so
+the equality is exactly unattainable whenever rounding lands below the floor. The
+achievable submitted cost set is the interval[F_floor,U_max]; the P08 lock lies
+443/2^52 below the floor. A fresh read-only reconstruction from the captured NPZ
+re-verified the exact certificate (floor-18607404160008330821/2^52, lock
+-2271411640626017/2^39, price68454714336031539/2^56,791 rows exactly satisfied)
+with zero solver entry points, recorded in
+data/processed/phase07c-td25-protocol-v1/td25-reconstruction.json.
+
+Impact classification (data/processed/phase07c-td25-protocol-v1/impact-assessment.json):
+specialized allocation, exact proofs, enumeration, LP bounds, completed Checkpoint C
+allocations/metrics and application computation are unaffected; primary and secondary
+reference results carry explicit numerical qualifications (85 below-floor boundaries,
+84 tolerance-absorbed status0, one blocked P08,11 certificate-inconclusive); no
+accepted milestone is reopened and no affected claim is silently grandfathered.
+
+Alternatives A(exact-boundary equality),C(new exact adjustment certificate),
+D(weighted single objective) and E(integer-scaled coefficients) were assessed and
+rejected or deferred with reasons; no universal positive objective gap is claimed.
+The recommended correction is a narrow verification-layer change: one-sided lock at
+the certified canonical cost, mandatory exact supporting-price certificate, demoted
+primary.fun consistency role and exact artifact/falsification post-verification, with
+an honest verified/inconclusive contract. Proposed validation:16 bounded cases,
+8 new primary+16 new secondary MILPs, zero LP, revised ceilings806/816/1622; optional
+95-case historical upgrade is a separate owner decision. The protocol amendment is
+prepared but not activated (proposed-verification-protocol-amendment.json).
+
+Resource projection: validation~125s plus certificate overhead~44s over620 cases
+fits the conditional cumulative13153.6427775s/14400 allowance with unchanged guards.
+The withheld-recovery evidence root phase07c-p08-recovery-v1 is sealed after this
+report's commit; the activated execution freeze is untouched. TD25 remains open
+pending owner disposition; the suspended P08 invocation stays unspent; M07.9/C
+remains incomplete; no M07.10 or Phase08. See
+[report046](research/046-phase07-td25-reference-protocol-correction.md).
+
+
+## 2026-12-10 — TD25 implementation, protocol amendment and overnight validation boundary
+
+Owner accepts the TD25 correction and authorizes autonomous overnight execution:
+implement the one-sided primary-preservation protocol, validate it, recover the
+blocked P08 case, resume and complete the frozen M07.9 workload, reconstruct
+metrics and leave Checkpoint C ready for owner acceptance. Started clean
+7a8f14d; main/origin-main remain1fcde7b.
+
+The correction is implemented exactly as approved: verification.py replaces the
+unattainable cost==primary.fun equality with a one-sided lock at the smallest
+binary64 value not below the canonical allocation's exact submitted cost,
+promotes the solver-free supporting-price certificate into the reference layer
+with explicit certified/inconclusive semantics, demotes primary.fun to
+numerical-consistency evidence, and classifies secondary outcomes as verified,
+counterexample, numerical artifact or unresolved. The runner and continuation
+controllers carry the corrected contract with a new reference-native-v2
+secondary cache domain (primaries stay reusable under v1), the owner-approved
+secondary limit15s and counterexample/artifact gates. Canonical scientific
+objectives, the specialized algorithm, scenarios and evaluation are unchanged;
+no weighted formulation, epsilon relaxation or integer-scaled objective was
+introduced. Commits b5fa802 (protocol implementation, 17 new synthetic exact and
+mocked controls,102 decision tests passing) and6ab81ee (overnight controller
+with amendment, validation, admission and supervised segments,7 further
+controls,109 decision tests passing).
+
+The immutable protocol amendment is published before any corrected-protocol
+native invocation: SHA-256
+7985c22546e03de76feaab68f382f4b2829741e9eaf026e233f99fe6e743075c at corrected
+source commit6ab81ee, superseding the frozen pins of verification.py and
+run_decision_research.py, recording ceilings806 primary/816 secondary/1622
+total with historical338/339/677 consumed and96 LP unchanged, validation
+limits8 primary/16 secondary, research limits460/461 secondary plus14688
+specialized/14301 baseline, the superseded presolve-disabled P08 retry
+disposition and a measured remaining projection of6432.2s guard
+(cumulative8776.2s of14400). Historical evidence keeps the report046
+qualifications; the optional95-case historical native upgrade is not executed.
+
+The first amendment publication7985c225 bound a controller whose validation
+lookup misread the cached decision record shape; the defect was corrected and
+committed before any activation or native call. A revision publication
+a72f7a4bfc9a8a3bd44c876d295c2e6c6359a3c261da6e8f6203e1b62bda1f74 at commit
+f3622a8 supersedes the unactivated first publication, preserves it untouched
+and records the same ceilings, identities and measured projection.
+
+Next at that boundary: the approved sixteen-case native validation matrix
+(fixed blocked P08 case, three below-floor cases including the recovered P06,
+two above-floor, two certificate-inconclusive and eight synthetic
+exact-arithmetic cases with enumeration cross-checks), all historical
+primaries reused from cache. No M07.9 continuation, M07.10, Phase08, training,
+cleanup, push or merge.
+
+## 2026-12-10 — Corrected-protocol native validation and section18 stop
+
+The approved sixteen-case validation matrix began native execution after the
+amendment identity was committed. Thirteen native MILPs were consumed, every
+one status0, within limits and without any guard breach (peak RSS197193728,
+minimum available7252361216, cumulative guard charge2351.3142s including the
+historical carry). The previously blocked P08 case3dbc130d is recovered and
+verified under the corrected protocol with its cached primary reused
+(secondary0.395s, certified floor, exact F and minimum-adjustment equality);
+the recovered P06 case and four further representative historical cases
+verify end-to-end with certified floors and exact reconstructions.
+
+The matrix stopped incomplete under the assignment's section18 rule at
+certificate-inconclusive historical case54ffb976: its corrected secondary
+returned a lower-cost-point allocation with canonical-equal adjustment that is
+exactly primary-suboptimal, so exact post-verification classified a numerical
+artifact and verification is inconclusive. Its historical equality-era status0
+is thereby demonstrated to have been a tolerance artifact, confirming the
+report046 class5 qualification; expectations were not modified after observing
+the result, no retry was executed, and the second inconclusive historical case
+plus the eight synthetic controls remain unexecuted. A disclosed driver
+defect consumed six fresh historical primaries that should have been reused
+from the original Checkpoint C cache root (all status0, counted, never reset;
+the layering now includes both prior roots, commit fbe1f95); actual cumulative
+native execution is344 primary/346 secondary/690 total MILPs with96 LPs
+against ceilings806/816/1622.
+
+The frozen M07.9 research was correctly not admitted: the section18 gate is
+unsatisfied, so resource admission, the supervisor pause on a real worker,
+research continuation, metric reconstruction and final publication remain
+unexecuted, and the restart boundary is preserved exactly (912 D00 epochs,
+159 qualified complete cases,460 untouched,313 incomplete jobs,1247 unscored
+hours). An offline disposition record reconstructs all executed cases from
+retained cached evidence with zero native calls. The artifact-inconclusive
+disposition, matrix completion and the amended research acceptance contract
+require owner decisions; TD25 remains open with the implementation defect
+corrected. See
+[report047](research/047-phase07-corrected-protocol-validation-disposition.md)
+and data/processed/phase07c-overnight-v1/. No M07.10, Phase08, training,
+cleanup, push or merge.
+
+
+## 2026-12-10 — Revised reference dispositions and validation-matrix completion authorization
+
+The owner accepts the overnight report, the TD25 correction, the corrected-protocol
+P08 recovery, the honest artifact classification and the six permanently counted
+defect-consumed primaries, and amends the validation gate prospectively: the
+native reference solver is independent adversarial verification, not an
+operational dependency, so correctly classified numerical artifacts, inconclusive
+certificates, native timeouts, witnessed numerical infeasibility and numerical
+adjustment mismatches are non-blocking honest dispositions; genuine exact
+contradictions and implementation defects remain mandatory hard stops.
+
+The controller applies the revised dispositions (commit2acbf48): a
+case-disposition layer classifies every reference outcome as verified,
+verified-secondary-primary-qualified, numerical-artifact inconclusive,
+adjustment-mismatch inconclusive, native timeout, witnessed numerical
+infeasibility or native failure, and blocks only genuine counterexamples with
+preserved evidence. Twelve mocked controller controls cover each disposition,
+the hard stop, budget exhaustion and dual-root cache reuse;114 decision tests
+pass. The immutable disposition amendment is published before further native
+execution: SHA-256
+234f628e8678a73a952f94f967ae97a2a8c86d0c17aab0f177cb1253a8e0969d at commit
+2acbf48, binding ceilings806/816/1622 with actual344/346/690 and96 LPs,
+validation journal limits14/16 over the six/seven consumed, research limits
+454 primary/461 secondary/14688 specialized/14301 baseline, and the owner
+dispositions A-H unchanged in mathematical formulation, tolerances and solver
+settings.
+
+Mandatory workload reconciliation before execution: the remaining matrix needs
+eight primary and nine secondary invocations and the remaining frozen research
+needs460 primary and460 secondary, totaling468/469/937 against remaining
+authorization462/470/932 — an exact shortfall of six primary and five total,
+precisely the six permanently counted defect-consumed primaries. The shortfall
+is reported before any further native execution; the budget is not increased;
+execution proceeds only to the maximum authorized extent and the final research
+publication will record any unexecuted cases as an explicitly incomplete
+disposition at primary exhaustion. Projected cumulative guard8725.87s of14400.
+Next: complete the remaining validation matrix from its exact stopped boundary,
+then admit and resume the frozen research workload. No M07.10, Phase08,
+training, cleanup, push or merge.
+
+
+## 2026-12-10 — Revised-disposition validation completion and environmental research stop
+
+The remaining validation matrix completed from its exact stopped boundary:
+sixteen cases, **14 verified and 2 numerical-artifact-inconclusive, zero
+counterexamples, zero classifier surprises**. The previously blocked P08 case
+remains recovered-verified with its cached primary reused, the second
+certificate-inconclusive historical case verified natively, and the designed
+artifact-guard synthetic correctly classified its designed tolerance-admitted
+point. Amendment234f628e bound the execution with the exact six-primary
+shortfall reported before any further native call.
+
+Research admission passed on measured bases (carried guard8982.27s, projected
+cumulative13368.96s of14400, conservative retained519.7MB). Four
+execution-control defect classes were diagnosed and corrected autonomously
+with full disclosure: the launcher environment split, publication-configuration
+ordering, the guard-delegation defect that published the first research run's
+new reference rows as unresolved (that publication, phase07-final-v3, is
+superseded and retained as negative evidence; its scientific allocations and
+evaluations remain valid cached evidence), and cache layering/naming that
+re-executed the P08 secondary once. A fully delegating guard view, four-root
+layered caches and the validation cache naming are corrected and unit
+controlled;117 decision tests pass.
+
+The successor republish worker was terminated correctly by the external guard
+at0.24GiB available memory under a concurrent3.4GiB game session — TD23
+environmental pressure in its documented form. The launcher now admits workers
+only above the three-gigabyte floor; per the mandatory admission rule, heavy
+execution stops with the boundary durable and resumable at the next segment
+number. Cumulative actual is352 primary/359 secondary/711 total MILPs with96
+LPs against ceilings806/816/1622, leaving454/457/911 for the460 untouched
+research cases (six-primary shortfall as reconciled, the P08 repeat and three
+boundary secondaries disclosed and counted). See
+[report048](research/048-phase07-revised-dispositions-execution.md) and
+data/processed/phase07c-final-execution-v1/. No M07.10, Phase08, training,
+cleanup, push or merge.
+
+
+## 2026-12-10 — Final resumption budget reconciliation and activation
+
+The owner accepts the continuation report, retains the superseded
+phase07-final-v3 publication as negative execution evidence with its valid
+cached scientific allocations and evaluations reusable, and authorizes
+continuous completion of M07.9 under revised cumulative ceilings
+**812 primary/819 secondary/1631 total with96 LPs**. Environmental admission
+recovers: the concurrent game session is closed, available memory is
+3.53GiB above the unchanged floor, no competing workers remain.
+
+An independent read-only reconciliation from the persistent ledgers and caches
+(budget-reconciliation.json, zero native calls) confirms: actual cumulative
+352/359/711 with96 LPs;160 attempted fixed cases with primary evidence;460
+untouched reference cases; remaining authorization exactly460 primary and460
+secondary — an **exact fit with zero surplus**, so no invocation can be
+consumed unnecessarily. Reusable layered caches hold34,410 allocation and
+7,372 evaluation entries across the three prior output roots.
+
+The immutable budget amendment revision is published before any further native
+execution: SHA-256
+88f312e77816cf297ba6b703f9180705b4e6cea33c856f915371f461b4d5d16f at commit
+fca606d, superseding the unactivated first publication bff6d8e9 (preserved
+with its conservative stale projection disclosed), binding the revised
+ceilings, successor journal limits460 primary/460 secondary/970 specialized
+after predecessor consumption, unchanged formulation, tolerances, time limits
+and the3GiB environmental floor, with a measured projection of cumulative
+13066.28s of14400. Next: fresh admission and resumption at the next derived
+segment number. No M07.10, Phase08, training, cleanup, push or merge.
+
+
+## 2026-12-10 — Final resumption: complete Q1 primary evaluation and projection stop
+
+Environmental admission passed (3.53GiB, game closed). Eight supervised
+segments consumed314 primary and318 secondary MILPs with zero guard breaches,
+completing the D00 group (93 partitions, the complete Q1 primary evaluation),
+D01 and D02 and publishing3 D03 partitions; every scientific allocation and
+evaluation was reused from the layered caches. Two further execution-control
+defects were remediated with zero native waste (carry double-count, publication
+identity instability across budget revisions).
+
+The launcher stopped at the accepted projection of14,567.33s against the14,400
+allowance — an exact167.33s shortfall dominated by the accepted independent
+metric-reconstruction allowance; no limit was increased or projection refined
+to force a fit. The completed work was then independently reconstructed: all
+138 published partitions verified (exact feasibility, conservation, rational
+objectives on20,503 decisions, SQL outcome cross-checks), charged to
+11,413.18s of14,400.
+
+**Complete-quarter primary results (D00, 2159 epochs, 11,059,964 exact
+denominator): ML03 exceeds B05 under the exact algorithm by61,842 served and
+56,841.7 realized J; proportional exceeds exact realized utility under both
+forecast sources (B05 -72,714.6 J, ML03 -30,527.1 J), confirming the partial
+negative finding on complete support; q50 exceeds q90 by82,598 served and
+83,862.9 J.** Reference dispositions across the reconstructed partitions:
+305 corrected-protocol verified,156 historical qualified,12
+artifact-inconclusive,1 witnessed numerical infeasibility. Cumulative native
+execution is666 primary/677 secondary/1343 total MILPs with96 LPs against
+ceilings812/819/1631, leaving146 untouched cases (D03 remainder, D04-D07, S01,
+H01) durably resumable pending an owner runtime disposition. See
+[report049](research/049-phase07-final-resumption-complete-quarter.md). No
+M07.10, Phase08, training, cleanup, push or merge.
+
+
+## 2026-12-10 — Supplemental runtime ceiling amendment and invocation reconciliation
+
+The owner accepts the partial Checkpoint C final-resumption report (complete
+D00 primary Q1 evaluation, D01, D02, 3 D03 partitions, all 138 independently
+reconstructed partitions and 20,503 rational objective reconstructions) and
+prospectively authorizes a revised cumulative runtime ceiling of **15,300
+seconds** (preserving the original 14,400-second limit, the 11,413.18s
+recorded charge, the 14,567.33s projection and the 167.33s stop record
+unchanged).
+
+Per-journal reconciliation (`runtime-reconciliation.json`, zero native calls)
+corrects a four-secondary double-count in the prior report: the four segment-20
+boundary secondaries were already counted inside the successor journal's 318
+secondaries. True cumulative execution is **666 primary / 673 secondary /
+1,339 total MILPs with 96 LPs** against unchanged ceilings 812/819/1631,
+leaving **146 primary / 146 secondary / 292 total** — an exact fit for the
+146 untouched reference cases with zero surplus.
+
+Controller and test updates pass Ruff lint/formatting and 120 decision tests
+at commit `4bd189f`. The immutable supplemental runtime amendment is published
+before heavy execution: SHA-256
+`c17af0548ffb74e3b1dffa668fc8cdcb54cc798b7c308e3bf0fffaba450e59b4` in
+`data/processed/phase07c-completion-v1/verification-protocol-runtime-amendment.json`,
+binding the freeze (`cb02ef31...`), budget amendment (`88f312e7...`),
+disposition amendment (`234f628e...`) and 264-member resumption seal
+(`90f79034...`), and directing new execution evidence into
+`data/processed/phase07c-completion-v1/`. Next: fresh environmental admission
+and resumption from segment 33. No M07.10, Phase08, training, cleanup, push or
+merge.
+
+
+## 2026-12-10 — Final completion partial progress: D03 and D04 completed, segment 35 projection stop
+
+Fresh environmental admission passed (`11,414.18s` carried charge,
+`14,968.41s < 15,300s`, `4.507 GiB` available). Two supervised segments (33
+and 34, exit `0`, zero guard breaches, minimum available `4.22 GiB`)
+consumed `12` primary and `12` secondary MILPs, completing **D03** (capacity
+6,938, budget 1,734; 21/21 partitions) and **D04** (capacity 4,163, budget 0;
+21/21 partitions) and publishing 3 of 21 **D05** partitions (`180/351` total
+partitions published).
+
+Segment 35 stopped at `launcher-admission-block-035.json` when the unchanged
+`measured_projection` reached **15,360.11s >= 15,300s** (actual cumulative
+guard charge `11,833.54s`). Under the accepted projection formula, `metric_remaining`
+(`2,024.10s`) and the `600s` reserve remain static rather than decrementing as
+partitions are reconstructed, while each segment's ~208s of DuckDB/Parquet I/O
+adds directly to `charged_seconds` without a corresponding reduction in
+`nested`. Per the owner rule prohibiting projection refinement merely to force
+admission, `measured_projection` was left unchanged and heavy execution stopped
+at the durable boundary.
+
+Independent exact metric reconstruction (`verify-completion-metrics.py`, zero
+solver calls) verified all 138 previously reconstructed partition hashes
+without repetition and reconstructed the 42 newly published partitions (`180`
+total, `25,533` exact rational objective reconstructions, journal now at
+`11,929.00s` of `15,300s`). In **D01** (capacity 2,775), exact optimization
+exceeds proportional in realized utility under ML03 (`+2,204.3 J`) while
+proportional remains higher under B05 (`-3,188.8 J`); in **D02** (5,550) and
+**D03** (6,938), ML03 beats B05 (`+31,078.0 J` and `+31,641.4 J`) and
+proportional beats exact under both sources; in **D04** (budget 0), all
+policies produce zero differences (`0 served / 0 J`). Reference dispositions
+across all 180 reconstructed partitions: `317` corrected-protocol verified,
+`156` historical qualified, `12` numerical-artifact inconclusive, `1` witnessed
+numerical infeasibility, `0` genuine counterexamples.
+
+Cumulative native execution is **678 primary / 685 secondary / 1,363 total
+MILPs with 96 LPs**, leaving **134 primary / 134 secondary / 268 total** for
+the `134` untouched fixed cases (`D05` remainder, `D06`, `D07`, `S01`, `H01`).
+Protected verification passes with zero failures, including the 264-member
+resumption seal (`90f79034...`) and `55/55` training ledger. Remaining work is
+blocked by the static admission-projection gate and requires owner direction
+(e.g., an approved progress-adjusted projection or pre-segment projection waiver
+preserving the hard `15,300s` runtime allowance). No M07.10, Phase 08, training,
+cleanup, push or merge.
+
+
+## 2026-12-10 — Progress-aware projection correction and honest admission stop
+
+Per owner authorization (Option 1), `measured_projection` was investigated
+and corrected at commit `2fa6050` (`122` decision tests and Ruff clean).
+
+### Defect analysis and corrected formula
+
+1. **Static reconstruction allowance:** The prior formula held
+   `metric_remaining = 2,024.10s` fixed regardless of completed reconstruction.
+   Measured reconstruction across all `180` verified partitions in `v4` is
+   `485.53s` (`2.6974s/partition`), leaving `461.26s` for the `171` remaining
+   unreconstructed partitions (down from `608.25s` at segment 35 for `213`).
+2. **Omitted publication & DuckDB I/O:** Completed segments `25`–`34` show
+   `1,753.21s` of pure non-solver publication/DuckDB I/O across `3,331`
+   newly published forecast epochs (`0.52633s/epoch`), while `v3` `H01`-only
+   segments (`16`–`18`) show `596.16s` across `1,628` epochs (`0.36619s/epoch`).
+   Unfinished I/O is `1,021.08s` (`1,940` forecast epochs in `D05`–`S01`) +
+   `790.61s` (`2,159` `H01` epochs) = `1,811.69s`.
+3. **Nested journal billing:** `Journal` sums both enclosing `segment` wall
+   duration and inner `milp_primary`/`milp_secondary`/`specialized` calls, so
+   with pure I/O separated, remaining inner calls (`197.13s`) count `2x`
+   (`394.26s`).
+4. **Preserved reserve and margin:** The `600s` reserve and `1.25x` admission
+   multiplier remain unchanged; zero remaining work produces `0.0s`
+   workload-dependent cost (`750.0s` reserve).
+
+### Old vs corrected projections and amendment
+
+- **Segment 35 (`11,833.54s` charged, `213` unreconstructed):** old
+  `15,360.11s` vs corrected `16,101.29s` (`+801.29s` over `15,300s`).
+- **Current boundary (`11,929.00s` charged, `171` unreconstructed):**
+  corrected `16,013.00s` (`+713.00s` over `15,300s`). Reconstruction of the `42`
+  newly published partitions lowered the cumulative projection by `88.29s`.
+- **Immutable projection amendment:** SHA-256
+  `c2a3c5a3a661c06918a723eb3c08183427260e5af42dc72a8913ef46553a181b` in
+  `data/processed/phase07c-completion-v1/verification-protocol-projection-amendment.json`.
+
+Fresh admission (`--admit`) under the unchanged `15,300s` ceiling and `600s` /
+`1.25x` margin honestly blocks at `16,013.00s >= 15,300s` (`713.00s`
+projected shortfall) and is preserved without tuning the estimator. Remaining
+groups (`D05` remainder, `D06`, `D07`, `S01`, `H01`; `171` partitions, `134`
+fixed reference cases matching `134/134` remaining MILPs) await owner
+disposition on the runtime ceiling (`15,300s`) vs admission margin.
+
+
+## 2026-12-10 — Final 18,000-second runtime ceiling amendment and activation
+
+The owner accepts the progress-aware projection correction (`123` decision
+tests and Ruff clean at commit `b805216`) and prospectively authorizes a
+revised cumulative runtime ceiling of **18,000 seconds (5 hours)**, preserving
+all prior seals, `14,400s`/`15,300s` stop and admission-block records, the
+`600s` reserve, `1.25x` multiplier, `11,929.00s` charge, and unchanged
+invocation ceilings `812/819/1,631` (`134/134/268` remaining for the `134`
+untouched fixed reference cases).
+
+Immutable supplemental runtime amendment revision 1 is published at commit
+`b805216`: SHA-256
+`8d12ddde538cfb0eb459eb085976e44d4de1c31cee3063da9a574bd819180801` in
+`data/processed/phase07c-completion-v1/verification-protocol-runtime-amendment-revision-1.json`,
+binding the freeze (`cb02ef31...`), budget amendment (`88f312e7...`),
+projection amendment (`c2a3c5a3...`), previous runtime amendment
+(`c17af054...`), 264-member resumption seal (`90f79034...`), and
+`admission-blocked-02.json`. Next: fresh admission and uninterrupted resumption
+from segment 35 through `D05`–`H01` and independent reconstruction.
+
+
+## 2026-12-10 — Segment 35 TD23 environmental memory stop
+
+Fresh admission under the `18,000s` runtime ceiling (`8d12ddde...`) passed at
+`3.684 GiB` available RAM (`11,930.00s` carried, `16,014.00s` projected
+cumulative). Segment 35 published 5 additional `D05` partitions (`185/351`
+total, `8/21` `D05`; all 8 `D05` partitions verified intact) and consumed `2`
+primary and `2` secondary MILPs (`680` primary / `687` secondary / `1,367`
+total MILPs + `96` LPs; `132/132` remaining for `132` untouched fixed cases),
+then was terminated cleanly by `external_worker_resource_guard` at `84.08s`
+when host available memory dipped to `2.944 GiB` (`3,161,157,632` bytes <
+`3.0 GiB` floor; worker tree peak RSS `395.3 MB`, concurrent host processes
+including browsers/chat).
+
+Current recorded charge in `v4/workload.jsonl` is `11,934.07s` (plus
+`300s` unclosed-segment `interruption_reserve` applied automatically on next
+journal open -> `12,234.07s`, projected cumulative `~16,194.52s < 18,000s`).
+Host available memory remains near the floor (`3.11–3.33 GiB`), so heavy
+execution is paused cleanly at the durable boundary pending TD23 host memory
+headroom; resume from segment 36 once available RAM recovers comfortably
+above `3.5+ GiB`.
+
+
+## 2026-12-10 — Complete M07.9 research and Checkpoint C seal
+
+Host memory recovered (`5.769 GiB` available); fresh admission passed
+(`11,935.07s` carried, `15,895.52s < 18,000s`). Segment 36 exited in `11.56s`
+with `FileExistsError` on the uncompleted `D05/day-20260203-00` staging
+directory left by segment 35's guard termination; `cleanup_interrupted_partitions`
+(`9643e4a`, `124` decision tests, `95.36%` branch coverage, Ruff clean)
+cleared interrupted staging cleanly without consuming any native invocation.
+Segments `37`–`44` then completed `D05`–`D07`, `S01`, and `H01` with zero guard
+breaches (`minimum_available >= 5.26 GiB`, peak tree RSS `412.1 MB`), reaching
+**351/351** partitions across all 10 frozen groups and **812 primary / 819
+secondary / 1,631 total MILPs with 96 LPs** (`0/0` remaining).
+
+Independent reconstruction (`verify-completion-metrics.py 3` and
+`consolidate-final-metrics.py`, zero solver calls) verified all `138` prior
+partition hashes without repetition and reconstructed all `213` remaining
+partitions (`351` total, `35,380` exact rational objectives, final cumulative
+charge **`13,941.07s` of `18,000s`**). Key completed findings:
+- **Sensitivity (`D01`–`D07`):** `ML03` beats `B05` across every nonzero-budget
+  scenario; proportional beats exact under `penalty = 0.0` (`D06`) and `0.1`
+  (`D00`, `D02`, `D03`, `D05`), whereas exact beats proportional in realized
+  utility under scarce capacity with `ML03` (`D01`: `+2,204.3 J`) and across
+  both sources under high penalty (`D07`: `+78,945.5 J` B05, `+95,212.0 J` ML03).
+- **`q10`/`q50`/`q90` (503-epoch support):** `q50` (`1,602,263.1 J`) > `q10`
+  (`1,586,941.8 J`) > `q90` (`1,579,849.8 J`).
+- **Hindsight (`H01`) & regret:** `7,087,468` served (`64.0822%`, `7,029,455.4 J`)
+  on full support (`P03` lowest regret `230,865.6 J`); `115/115` fixed `H01`
+  reference cases independently verified (`P03` lowest subset regret `15,402.9 J`).
+- **620-case reference census:** `451` verified, `156` historical qualified,
+  `12` artifact-inconclusive, `1` witnessed numerical infeasibility, `0` counterexamples.
+
+Protected verification (`completion-protected.json`, zero failures), `124`
+decision tests (`95.36%` coverage), Ruff, and documentation checks pass.
+M07.9 and Checkpoint C are complete and sealed under
+`data/processed/phase07c-completion-v1/completion-manifest.json`; see
+[report050](research/050-phase07-checkpoint-c-completion.md). Ready for separate
+owner-authorized M07.10 independent verification; no Phase 08, training,
+cleanup, push or merge.
+
+
+## 2026-12-10 — Checkpoint D remediation (H1, L1, L2) and M07.10 acceptance
+
+Owner approved Checkpoint D Recommendation B (accept after narrowly scoped
+material remediation), targeting H1, L1, and immediate L2 documentation updates,
+followed by M07.10 acceptance, regression/hosted CI, `main` merge, conservative
+cleanup, and closure manifest publication under strict scope freeze:
+- **H1 (`phase07-final-v4/` publication paths):** Updated `Decisions.publications`
+  in `apps/backend/src/flowcast_app/decision_service.py` from
+  `data/processed/phase07-final-v1/` to `data/processed/phase07-final-v4/`. Added
+  `test_default_final_publications_resolve_phase07_final_v4_and_handle_incomplete`
+  in `apps/backend/tests/test_decision_api.py`. Verified all 12 experiments
+  (`development`, `dst-control`, `final-D00`..`final-D07`, `final-S01`, `final-H01`;
+  `35,380` final physical decisions) return HTTP 200 through the loopback
+  FastAPI app and render on `/decisions` in headless Chromium with zero page or
+  console errors (`final-D00`: 270 rows, `final-D01`: 268 rows, `final-H01`:
+  264 rows).
+- **L1 (Witnessed infeasibility timestamp):** Verified `D00/independent-metrics/`
+  contains `day-20260315-00` `P08 2026-03-15T04:00:00+00:00` (`d041769f...`) as
+  the sole status-2 case; corrected
+  [report050](research/050-phase07-checkpoint-c-completion.md) from
+  `2026-02-08T05Z` to `2026-03-15T04:00:00Z` without altering
+  `phase07c-completion-v1/completion-manifest.json` (280 members, `490b9b7a...`).
+- **L2 (Immediate status and application documentation):** Updated root
+  [README](../README.md), [backend guide](../apps/backend/README.md),
+  [roadmap](roadmap.md), [Phase 07 plan](plans/phase-07.md),
+  [technical debt](technical-debt.md), and this log to remove active claims that
+  TD25 still blocks Phase 07 and to document `/decisions` startup and retrieval.
+
+Recorded in [remediation051](research/051-phase07-checkpoint-d-remediation.md).
+Local full-gate verification passed before push: `451` scientific (`93.52%`
+branch coverage), `257` backend, `708` combined (`92.52%` branch coverage),
+Ruff (`350` files), offline lock checks, OpenAPI export, Prettier, `37` Vitest,
+strict TypeScript/Vite build, `14` Playwright browser tests, and documentation
+checks (`115` files, `658` links). Next: commit and push `development/phase-07`,
+open the Phase 07 PR to `main`, verify hosted Windows/Ubuntu CI, merge, execute
+conservative storage cleanup, and seal formal closure.

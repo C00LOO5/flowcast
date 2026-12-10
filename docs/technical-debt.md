@@ -1,5 +1,58 @@
 # FlowCast technical debt
 
+## TD24 owner disposition - 2026-12-07
+
+The owner accepts a one-time retrospective exception: original LP budget72, actual96,
+24 recovery repetitions (33.33%). TD24's implementation correction is verified and its
+historical scope blocker is dispositioned. The budget is not retroactively96, and no new
+LP call is authorized. All original events and the189-member seal remain unchanged.
+Fresh17 mocked recovery controls pass; exact original-versus-repeat LP bound equality is
+not provable because the aborted attempt did not publish its in-memory bound list.
+See [completion review040](research/040-phase07-checkpoint-b-completion-review.md).
+TD23 remains unresolved. Prospective620 primary/620 secondary calls,798/1596 cumulative,
+and the final execution freeze require separate owner approval. No resource cap changes.
+
+## Phase 07 Checkpoint B scope exception - 2026-12-06
+
+TD-24 (material to Checkpoint B acceptance): a recovery bug repeated24 already-passed LP
+checks, reaching96 actual calls against the approved72-call limit. Exact/numerical results
+are retained and no scientific allocation was altered. Per-case caching and pre-call
+budget admission are implemented and tested; the historical overrun remains for explicit
+owner review, not erased by the correction. See [report039](research/039-phase07-checkpoint-b-verification.md).
+
+Two2s secondary MILP timeouts are retained. Owner authorized5s secondary-only and exactly
+one revised-limit retry of each affected case; both passed. Primary2s and other guards stay.
+An initial combined regression hit its300s segment guard with healthy available RAM; fixed
+bounded shards cover the same full population and combine coverage under the unchanged90%
+gate. TD23 environmental cause remains unresolved; these measurements are no permanent
+memory fix. No unrelated debt remediation, model work, R02 resume or cleanup.
+
+The sandbox regression delay was isolated to Windows asyncio event-loop creation before
+application code; the minimal probe succeeds natively in0.254s. Native backend shard237
+and scientific shard406 pass; combined643 tests/92.5268187145% coverage. Original300s
+interruptions and owned diagnostic termination records remain in the evidence directory.
+
+## Phase 07 Checkpoint A - retained limitations and future gates
+
+2026-12-06: M07.1 introduces no runtime defect or corrective implementation. TD23 remains
+unresolved environmental available-memory pressure: preserve3GiB available minimum,
+existing RSS/concurrency guards and measured later admission. TD22's accepted-workload
+mitigation is not unlimited storage feasibility. No accepted debt is silently closed or
+unrelated phase reopened. No training, recalibration, operational continuation or cleanup.
+
+The [decision specification](decision-optimization-specification.md) proves specialized
+exactness for the approved problem; implementation correctness/rational-arithmetic cost,
+reference numerical near-ties and real-resource feasibility remain future verification
+gates, not invented measured defects. P04/P06 aliasing and reduced physical execution
+matrix need owner approval before final research freeze. SciPy1.18.1 access is explicitly
+documented in the existing locked environment; standalone distribution/direct dependency
+maintenance is excluded. No lock change or hidden new install is authorized.
+
+The single remote-main retry failed DNS. Local expected main/origin identity was verified;
+this blocks no authorized documentation, but live remote identity must be checked before
+any separately authorized push/merge. See [plan](plans/phase-07.md) and
+[retention record](plans/phase-07-storage-retention.md). Historical debt/status entries follow.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
@@ -390,3 +443,164 @@ pressure; no stale size cache or resource safeguard relaxation. C12 deliberately
 with all12 origins intact for targeted/full verification, not a resource failure.
 TD23 remains a shared-headroom constraint; no software memory-fix claim. No other
 deferred debt was reopened. Exact control recovery uses the same physical run.
+
+
+## Checkpoint C integration — 2026-12-07
+
+TD23 remains shared-system headroom debt; bounded workers and compression do not resolve
+it. Existing bundle-size and upstream Starlette/httpx deprecation warnings remain. Local
+Windows verification does not claim a fresh hosted Ubuntu run. Live remote identity remains
+unverified. Historical LP detailed-bound equality limitation and numerical/exact distinction
+are preserved. No new dependency or infrastructure was introduced for decision integration.
+
+
+## Checkpoint C remaining verification blocker — 2026-12-07
+
+Frozen P06 D00 target2026-01-10T05Z secondary MILP timed out at approved5s with no
+incumbent; primary passed. No retry/cap change. M07.9 and C remain incomplete despite
+passing application gates and resource admission. Preserve9 daily parts,4 unscored cached
+vectors, all74 new native attempts, exact583 unexecuted fixed cases and342 remaining jobs.
+Owner disposition is required before this mandatory secondary slot can be revisited;
+unused global budget does not authorize repetition. No scientific defect or alternative
+solver fix is asserted from a timeout. See [report043](research/043-phase07-checkpoint-c-results.md).
+
+
+## Targeted continuation remaining reference blocker — 2026-12-08
+
+P06 single authorized15s retry passes with primary cache reuse. New fixed P08 D00 target
+2026-02-08T05Z secondary reports infeasible under unchanged formulation; primary passes.
+Canonical exact witness is feasible and meets residual tolerance, so do not equate native
+status2 with scientific infeasibility. No cause or solver-setting fix is established; no
+presolve/tolerance/lock change or further retry executed. Mandatory verification blocks C.
+Conditional recovery needs explicit authority and one extra secondary/total slot beyond
+current798/799/1597. Preserve159 completed fixed cases, one blocked,460 untouched.
+External supervisor initially sampled Windows shim; authoritative inner guards remained
+correct/no breach. Corrected full-tree sampling passed a synthetic probe. Pre-edit launcher
+bytes were not independently hashed; semantically reconstructed source and exact scientific
+controller hashes are retained. TD23 remains environmental debt; no software memory-fix
+claim. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+## TD25 — Unattainable primary-objective lock in the numerical reference
+
+High for mandatory M07.9 verification, confirmed2026-12-08. Before the approved P08
+presolve-disabled retry, exact analysis of the actual submitted matrix proves the strict
+primary.fun equality is443/2^52 below its integer-feasible cost floor. All base/budget/
+tightening constraints are feasible; existing numerical tolerance accepts the residual,
+but the exact row is unattainable. Of160 retained primary boundaries,85 are below certified
+integer floors (84 latest secondaries returned numerical status0),64 above,11 inconclusive.
+This is a demonstrated protocol-level numerical construction limitation, not an isolated
+presolve hypothesis. Earlier numerical/exact reconstruction results remain historical;
+canonical allocations and accepted M07.7/M07.8 are unchanged. Owner Section3 required
+stopping before retry: zero new solver/LP/specialized calls, no formulation/tolerance fix
+applied. New approved ceilings798/800/1598 remain unspent at338/339/677 actual. A rigorously
+justified primary-preservation/reference-protocol correction needs owner disposition before
+implementation or retry. No further isolated retry/limit increase requested. See
+[report045](research/045-phase07-p08-objective-lock-inspection.md).
+
+
+## TD25 correction investigation and proposal - 2026-12-09
+
+Owner authorizes a bounded investigation, correction proposal and prospective validation
+plan; no implementation or native execution. The mechanism is confirmed from source and
+retained evidence: verification.py line179 locks the secondary at the strict equality
+cost==primary.fun, a binary64 value that for85 of160 retained boundaries lies strictly
+below the certified exact integer floor of the submitted model, making the row exactly
+unattainable while native1e-7 row tolerance may still return status0 (84 cases) or
+status2 (P08). The443/2^52 P08 gap is freshly reconstructed from the captured matrix
+with zero solver calls. Evidence impact is classified: specialized allocation, exact
+proofs, enumeration, LP bounds, completed allocations/metrics and application
+computation are unaffected (class1); primary and secondary reference results carry
+explicit numerical qualifications (class2); the blocked P08 case and11
+certificate-inconclusive boundaries remain unresolved (class5). No accepted milestone
+is reopened; no affected reference claim is silently grandfathered.
+
+Recommended correction (pending owner approval): replace the equality with a one-sided
+lock at the certified canonical cost, promote the exact supporting-price certificate
+into the verification layer, demote primary.fun to numerical-consistency evidence, and
+extend exact post-verification so tolerance artifacts are recorded as inconclusive.
+Scientific objectives, the specialized algorithm, evaluation and application stay
+unchanged. Proposed validation:8 primary+16 secondary MILPs, zero LP, revised ceilings
+806/816/1622; an optional95-case historical upgrade is a separate decision. TD25
+remains open pending owner disposition; the suspended P08 invocation stays unspent.
+See [report046](research/046-phase07-td25-reference-protocol-correction.md) and
+data/processed/phase07c-td25-protocol-v1/.
+
+
+## TD25 corrected-protocol implementation and stopped validation - 2026-12-10
+
+The owner-approved one-sided primary-preservation protocol is implemented
+(commit b5fa802): the unattainable equality lock is replaced by a one-sided row
+at the smallest binary64 bound not below the canonical allocation's exact
+submitted cost, with the solver-free supporting-price certificate promoted
+into the reference layer, explicit verified/counterexample/artifact/unresolved
+classifications, a reference-native-v2 secondary cache domain and the
+15s secondary limit. The constraint-construction defect itself is corrected:
+the previously blocked P08 case verified under the corrected protocol with its
+cached primary reused, and five further representative historical cases
+verified end-to-end with certified floors, exact objective equality and
+minimum-adjustment equality.
+
+The approved validation matrix stopped incomplete under the section18 stop
+rule: certificate-inconclusive historical case54ffb976 returned a
+numerical-artifact classification — its historical equality-era status0 was a
+tolerance artifact, confirming the report046 class5 qualification. Native
+consumption is344 primary/346 secondary/690 total with96 LPs (six primaries
+were consumed by a disclosed, corrected cache-layering defect and are counted,
+never reset). The frozen research was correctly not admitted; its boundary is
+preserved exactly. TD25 remains open: the implementation defect is corrected,
+but the artifact-inconclusive disposition, the unexecuted matrix remainder and
+the amended research acceptance contract require owner decisions. Floating-point
+reference behavior, exact-versus-numerical distinctions, historical qualified
+secondaries and certificate-inconclusive cases remain disclosed limitations.
+See [report047](research/047-phase07-corrected-protocol-validation-disposition.md)
+and data/processed/phase07c-overnight-v1/.
+
+
+## TD25 revised dispositions and validated acceptance machinery - 2026-12-10
+
+The owner amends the validation gate prospectively: numerical artifacts,
+inconclusive certificates, native timeouts, witnessed infeasibility and
+adjustment mismatches are non-blocking honest dispositions; genuine
+contradictions and implementation defects remain hard stops. The sixteen-case
+matrix completes with14 verified,2 artifact-inconclusive, zero
+counterexamples and zero classifier surprises; the recovered P08 case and the
+second certificate-inconclusive case both verify natively, and the
+artifact-guard control behaves exactly as designed. TD25's
+constraint-construction defect remains corrected with its acceptance
+machinery demonstrated end-to-end; residual floating-point reference
+limitations, the artifact-inconclusive population and the historical
+qualified secondaries remain explicitly documented, not eliminated. The
+frozen research republish is blocked by TD23 environmental memory admission
+under a concurrent game session with all work preserved and resumable; the
+superseded first-republish publication is retained negative evidence of the
+remediated guard-delegation defect. See
+[report048](research/048-phase07-revised-dispositions-execution.md).
+
+
+## Checkpoint C completion disposition - 2026-12-10
+
+M07.9 is complete across all 10 frozen groups (`351/351` partitions, `35,380`
+decisions) and all `620` fixed reference cases (`451` corrected-protocol
+verified, `156` historical qualified, `12` numerical-artifact inconclusive, `1`
+witnessed numerical infeasibility, `0` genuine counterexamples, `0` timeouts).
+TD25's protocol-level constraint defect remains corrected; the residual
+floating-point reference limitations (`12` inconclusive, `1` witnessed
+infeasibility), `156` historical qualified secondaries, `2,044`
+non-reference-checked `H01` epochs, and TD23 shared-host memory pressure remain
+explicitly recorded non-blocking limitations for Checkpoint D independent
+review. See [report050](research/050-phase07-checkpoint-c-completion.md).
+
+
+## Checkpoint D remediation and Phase 07 closure disposition - 2026-12-10
+
+The owner accepted Checkpoint D Recommendation B, targeted remediation of H1
+(`phase07-final-v4/` decision publication paths), L1 (`D00 P08 2026-03-15T04:00:00Z`
+witnessed infeasibility record in `day-20260315-00`), and L2 (active status and
+Decision Allocation usage documentation), and formal M07.10 acceptance under
+scope freeze. TD25's protocol correction remains closed across all `620` fixed
+reference cases (`0` genuine counterexamples); residual `12` numerical-artifact
+inconclusive cases, `1` witnessed numerical infeasibility (`2026-03-15T04:00:00Z`),
+`156` historical qualified secondaries, `2,044` non-reference-checked `H01`
+epochs, and TD23 shared-host memory pressure remain documented non-blocking
+limitations. See [remediation051](research/051-phase07-checkpoint-d-remediation.md).

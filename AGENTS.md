@@ -18,6 +18,18 @@
 - During explicitly authorized implementation, independently inspect code, implement and test the approved scope, fix failures, run reasonable local experiments, update documentation, and carry the milestone through acceptance. Resolve routine implementation choices within scope.
 - Obtain owner approval for major architecture or objective changes, changes to accepted methodology, substantial dependencies or infrastructure, paid APIs or external services, external data uploads, raw-data changes or deletion, destructive filesystem operations, access to credentials or unrelated personal files, and irreversible external actions. Escalate material ambiguities that prevent a scientifically defensible result. Observe sandbox and permission controls.
 
+### Authority hierarchy
+
+1. This file — permanent engineering and execution rules.
+2. Current owner authorization — the only source of permitted work for the active assignment.
+3. [roadmap](docs/roadmap.md) — overall project status, current phase and blocker.
+4. Current phase plan under [docs/plans/](docs/plans/) — milestone sequencing and acceptance criteria.
+5. Accepted specifications and [ADRs](docs/decisions/) — technical and scientific methodology.
+6. [development log](docs/development-log.md) and [research reports](docs/research/) — historical execution evidence.
+7. Sealed completion manifests under `data/processed/` — immutable evidence identities.
+
+A roadmap entry, milestone description or research proposal does not by itself authorize execution. Dated status records preserve the scope of their dates; only the current owner authorization permits new work.
+
 ## Engineering and data
 
 - Inspect existing code and Git status before changes. Follow repository conventions, prefer straightforward implementations and existing dependencies, and preserve the behavior of existing CLI commands where practical.
@@ -34,6 +46,15 @@
 - Prevent temporal and target leakage. Use chronological evaluation and training-period information for modelling eligibility. Treat the 2025 EDA results as regression references and investigate discrepancies.
 - For each implementation milestone, add meaningful synthetic tests without network dependencies. Execute real DuckDB transformations where relevant and cover boundaries, failures, and invariants. Run the full suite and Ruff lint and formatting checks. Keep the 90% combined statement and branch coverage threshold unless the owner approves a justified change. Avoid coverage manipulation or cosmetic coverage goals. Perform proportionate real-world verification.
 
+## Development environment and validation
+
+- One authoritative implementation workspace holds the ignored raw datasets, accepted publications, operational databases and locked environments. Confirm it from the newest [development log](docs/development-log.md) entry before starting work; other registered checkouts are read-only for implementation. Do not duplicate datasets, environments, databases or publications between worktrees, and do not introduce junctions, symbolic links or shared mutable databases without explicit approval.
+- Coordinate worktrees and branches before committing: `git worktree list` shows every registered checkout and a branch is checked out in exactly one worktree. Never commit the same phase branch from two workspaces and never commit independently to competing implementation branches.
+- Three separate locked environments exist: the root `uv.lock` for the scientific package, `apps/backend/uv.lock` for the application backend and `apps/frontend/package-lock.json` for the frontend. Use `--locked` syncs and the existing environments; never mix them.
+- Validation commands: `.venv/Scripts/ruff.exe check .` and `ruff format --check .`; pytest with `--cov` under the unchanged 90% combined statement-and-branch gate; the combined science and backend gate `uv run --project apps/backend --locked python -B -m pytest tests apps/backend/tests --cov=flowcast --cov=flowcast_app --cov-branch --cov-fail-under=90`; OpenAPI contract verification `uv run --project apps/backend --locked python -B scripts/export_application_contracts.py --check`; frontend `npm --prefix apps/frontend run format:check`, `test`, `build` and Linux-only `test:browser`.
+- Ignored artifacts are required for verification and research: `data/raw`, `data/processed`, `data/operations`, `.venv`, `apps/backend/.venv` and `apps/frontend/node_modules` are not in Git. A fresh clone or review worktree cannot test against accepted artifacts, verify evidence or resume research until the owner provides them. Report missing or inaccessible evidence as a blocker instead of regenerating it.
+- Heavy operations run one at a time globally under the existing host lock and sequential-CPU guards, within the three-GiB available-memory minimum, existing RSS safeguards, four-hour cumulative research allowance, storage caps and disk reserves, primary two-second and secondary fifteen-second MILP limits, and persistent invocation accounting. No additional LP calls.
+
 ## End-of-phase retention and cleanup
 
 - At each phase boundary, measure repository and ignored-directory storage and inventory generated outputs. Report exact candidate paths, sizes, retained evidence, regeneration commands and estimated net savings.
@@ -44,7 +65,7 @@
 
 ## Documentation and Git
 
-- Use the [roadmap](docs/roadmap.md) and [Phase 02 plan](docs/plans/phase-02.md) for sequencing. Verify the checkout and historical results before relying on them. Future phases are directional, with technology choices deferred until needed.
+- Use the [roadmap](docs/roadmap.md) for current project status and the current phase plan it references for milestone sequencing and acceptance criteria. Verify the checkout and historical results before relying on them. Future phases are directional, with technology choices deferred until needed.
 - Record significant decisions in ADRs with context, decision, alternatives, rationale, consequences, limitations, and status. Propose amendments or superseding decisions for accepted ADRs. Update the specification when implementation details are established. Record measured results, genuine setbacks, and open issues in the [development log](docs/development-log.md) and track unresolved issues in [technical debt](docs/technical-debt.md).
-- Work on `development/phase-02` for Phase 02 unless the owner authorizes a branch change. Preserve user changes and inspect diffs before proposing commits. Use descriptive natural-language commit messages without conventional prefixes. Never rewrite development history or force-push. Pushing, merging, and releases require explicit owner authorization.
+- Work on the development branch recorded for the current phase in its plan and owner authorization unless the owner approves a branch change. Preserve user changes and inspect diffs before proposing commits. Use descriptive natural-language commit messages without conventional prefixes. Never rewrite development history or force-push. Pushing, merging, and releases require explicit owner authorization.
 - Keep raw datasets, large generated datasets, temporary files, credentials, and environment artifacts out of Git.

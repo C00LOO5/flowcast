@@ -70,6 +70,7 @@ class Workspace:
 
     def __init__(self, workspace):
         self.lock = RLock()
+        self.decision_busy = False
         self.root = safe_path(workspace, "data/operations/phase06")
         self.root.mkdir(parents=True, exist_ok=True)
         self.handle = (self.root / "host.lock").open("a+b")

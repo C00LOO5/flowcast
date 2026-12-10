@@ -1,4 +1,36 @@
 @import 'maplibre-gl/dist/maplibre-gl.css';
+.decision-workspace {
+  display: grid;
+  gap: 20px;
+}
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.decision-actions [role='status'] {
+  flex: 1 1 240px;
+}
+.decision-exact {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.decision-zone-table {
+  max-height: 420px;
+  overflow: auto;
+}
+.decision-workspace .map-canvas {
+  min-height: 340px;
+}
+.decision-workspace .controls {
+  align-items: end;
+}
+.decision-workspace summary {
+  cursor: pointer;
+  font-weight: 600;
+}
 :root {
   font-family:
     Inter,
@@ -359,6 +391,7 @@ small {
   }
   .sidebar nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 18px;
   }

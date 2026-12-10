@@ -1,5 +1,20 @@
 # FlowCast
 
+## Current status — 2026-12-10
+
+Phases 00–06 are formally accepted and administratively closed. Phase 07,
+simulated resource allocation and optimization, has completed M07.1–M07.9
+(mathematical specification, exact decision core, bounded decision API, fifth
+dashboard view, and all 10 frozen comparative research groups across 351
+partitions and 620 fixed reference cases) and Checkpoint D targeted
+remediation; formal M07.10 closure and merge into `main` are completing in
+this milestone. See [report050](docs/research/050-phase07-checkpoint-c-completion.md),
+[roadmap](docs/roadmap.md), [Phase 07 plan](docs/plans/phase-07.md), and
+[development log](docs/development-log.md). Phase 08 has not started.
+
+Dated sections below are historical records that retain their original scope;
+they do not authorize further work.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
@@ -26,10 +41,15 @@ work is authorized; await the owner's next decision after closure.
 
 [Independent acceptance036](docs/research/036-phase06-independent-remediation-verification.md); [formal acceptance037](docs/research/037-phase06-formal-acceptance.md).
 
-The accepted local application has four views: Explore, Forecast and Replay, Evidence
-and Provenance, and Operations — Simulation. Persistent simulation labeling, bounded
-loopback controls and frozen local artifacts remain mandatory. Runtime maps/charts/fonts
-need no external service. Local setup remains in the backend/frontend guides.
+The local application provides five views: Explore, Forecast and Replay, Evidence
+and Provenance, Operations — Simulation, and **Decision Allocation — Simulation**
+(`/decisions`, allowing explicit single-epoch synthetic capacity planning and
+read-only inspection of the completed `development`, `dst-control`, and
+`final-D00`–`final-H01` experiment publications). Persistent simulation labeling,
+bounded loopback controls and frozen local artifacts remain mandatory. Runtime
+maps/charts/fonts need no external service. Local setup remains in
+[apps/backend/README.md](apps/backend/README.md) and
+[apps/frontend/README.md](apps/frontend/README.md).
 
 Earlier dated checkpoints below retain their historical scope.
 ![Continuous Integration](https://github.com/C00LOO5/flowcast/actions/workflows/ci.yml/badge.svg)
@@ -74,8 +94,10 @@ uv run --project apps/backend --locked python -m flowcast_app verify
 uv run --project apps/backend --locked python -m flowcast_app serve --port 8000
 ```
 
-Open `http://127.0.0.1:8000/`; stop with Ctrl+C. Node is needed to build, not to serve
-the compiled application. No public deployment, containers, streaming or new scientific fits.
+Open `http://127.0.0.1:8000/` (or `http://127.0.0.1:8000/decisions` for the
+Decision Allocation view and `http://127.0.0.1:8000/docs` for the OpenAPI UI);
+stop with Ctrl+C. Node is needed to build, not to serve the compiled
+application. No public deployment, containers, streaming or new scientific fits.
 Historical checkpoint descriptions below do not authorize further work.
 
 An end-to-end predictive intelligence platform for urban mobility, combining data engineering, machine learning, real-time analytics, and resource optimization.
@@ -111,7 +133,13 @@ The initial forecasting target is recorded Yellow Taxi pickups per zone per hour
 
 - [x] Phase 03 ? Statistical forecasting and baseline evaluation (M03.1-M03.10 accepted)
 
-See the [project roadmap](docs/roadmap.md) for future phases and the [Phase 02 plan](docs/plans/phase-02.md) for milestones and acceptance criteria.
+Phase 04 (ML forecasting and uncertainty), Phase 05 (prediction API and
+dashboard) and Phase 06 (streaming simulation, monitoring and MLOps) are
+complete and formally accepted. Phase 07 (simulated resource allocation and
+optimization) has completed M07.1–M07.9 and Checkpoint D remediation. Phase 08
+has not started.
+
+See the [project roadmap](docs/roadmap.md) for current status, the [Phase 07 plan](docs/plans/phase-07.md) for active milestones and acceptance criteria, and the archived [Phase 02 plan](docs/plans/phase-02.md) for the closed preprocessing phase.
 
 Preprocess the available local months under both policies into a new destination.
 
@@ -267,7 +295,7 @@ Phase 02 is complete. All ten milestones passed their acceptance criteria, inclu
 
 Phase 03/M03.1-M03.10 are accepted and merged into main at 97b553b. The [formal acceptance record](docs/research/013-phase03-formal-acceptance.md), [independent review](docs/research/012-phase03-independent-review.md), [benchmark results](docs/research/010-phase03-final-benchmark.md) and retained closure evidence distinguish local/reviewer checks from hosted CI. The [Phase 03 plan](docs/plans/phase-03.md), [forecasting specification](docs/forecasting-specification.md) and [local review record](docs/research/011-phase03-local-review.md) preserve the accepted methodology and limitations.
 
-Phase 04 and M04.10 are **formally accepted and complete** on2026-12-03. See [formal acceptance020](docs/research/020-phase04-formal-acceptance.md), [benchmark016](docs/research/016-phase04-final-benchmark.md), [independent review018](docs/research/018-phase04-independent-review.md) and [supplement019](docs/research/019-phase04-validation-uncertainty-supplement.md). Frozen ML03 Poisson/F04 improves Q1-2026 MAE against preselected B05 by32.4828%/17.9223%/10.9142%/7.7745% at1/3/6/24h. These observed results retain all scientific qualifications. All55 experimental fits completed; no further experiments. Accepted hosted Windows/Ubuntu run46993581521 passed327 tests on each,93.04%/92.24% combined coverage and Ruff. TD-16 reporting is supplemented; its implementation correction remains deferred. PR3 was regularly merged at50e0872 and merged-main CI passed. Authorized cleanup removed all77 roots, recovered273,830,595 logical bytes and preserved all protected hashes/links. Actual outcomes are tracked in the [development log](docs/development-log.md) and [retention record](docs/plans/phase-04-storage-retention.md). Phase05 Checkpoint C is locally complete; M05.10 awaits owner authorization.
+Phase 04 and M04.10 are **formally accepted and complete** on2026-12-03. See [formal acceptance020](docs/research/020-phase04-formal-acceptance.md), [benchmark016](docs/research/016-phase04-final-benchmark.md), [independent review018](docs/research/018-phase04-independent-review.md) and [supplement019](docs/research/019-phase04-validation-uncertainty-supplement.md). Frozen ML03 Poisson/F04 improves Q1-2026 MAE against preselected B05 by32.4828%/17.9223%/10.9142%/7.7745% at1/3/6/24h. These observed results retain all scientific qualifications. All55 experimental fits completed; no further experiments. Accepted hosted Windows/Ubuntu run46993581521 passed327 tests on each,93.04%/92.24% combined coverage and Ruff. TD-16 reporting is supplemented; its implementation correction remains deferred. PR3 was regularly merged at50e0872 and merged-main CI passed. Authorized cleanup removed all77 roots, recovered273,830,595 logical bytes and preserved all protected hashes/links. Actual outcomes are tracked in the [development log](docs/development-log.md) and [retention record](docs/plans/phase-04-storage-retention.md). Phase 05, Phase 06, and Phase 07 M07.1–M07.9 are complete; M07.10 formal closure is recorded in the [development log](docs/development-log.md) and [roadmap](docs/roadmap.md).
 
 ## License
 
@@ -279,4 +307,5 @@ Phase05 is formally accepted and administratively verified closed: PR5 two-paren
 removed, protected identities/links unchanged and43 capabilities ready. M05.10 is complete;
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](docs/research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
-Phase06 has not started.
+Phase06 is formally accepted and closed at main commit `1fcde7b`; see
+[acceptance037](docs/research/037-phase06-formal-acceptance.md).

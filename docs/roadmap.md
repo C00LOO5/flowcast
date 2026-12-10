@@ -1,5 +1,71 @@
 # FlowCast roadmap
 
+## Phase 07 Checkpoint D remediation and M07.10 acceptance - 2026-12-10
+
+The owner accepted Checkpoint D independent review Recommendation B (accept after
+narrowly scoped remediation) and approved H1, L1, and L2 fixes, formal M07.10
+acceptance, hosted CI and `main` integration, conservative storage cleanup, and
+final closure evidence under scope freeze. H1 (`phase07-final-v4/` publication
+paths in `decision_service.py`), L1 (`2026-03-15T04:00:00Z` timestamp in
+[report050](research/050-phase07-checkpoint-c-completion.md)), and L2
+immediate status/usage documentation corrections are implemented and locally
+verified (12 experiments accessible via API and rendered on `/decisions`). See
+[remediation report051](research/051-phase07-checkpoint-d-remediation.md) and
+[report050](research/050-phase07-checkpoint-c-completion.md); hosted CI,
+`main` merge, cleanup, and closure manifest execution follow. No Phase 08 work.
+
+## Phase 07 Checkpoint C completion - 2026-12-10
+
+M07.7–M07.9 and Checkpoint C are complete: all 10 frozen decision groups
+(`D00`–`D07`, `S01`, `H01`) and all 351 partitions (`35,380` physical
+policy-epoch decisions) are published and independently reconstructed within
+the owner-authorized `18,000s` cumulative runtime ceiling (`13,941.07s`
+charged) and unchanged `812/819/1,631` MILP ceilings (`0/0` remaining, `96`
+historical LPs). All `620` fixed reference cases are accounted for (`451`
+corrected-protocol verified, `156` historical qualified, `12` numerical-artifact
+inconclusive, `1` witnessed numerical infeasibility, `0` counterexamples).
+[Report050](research/050-phase07-checkpoint-c-completion.md) consolidates full
+Q1, sensitivity (`D01`–`D07`), `q10`/`q50`/`q90`, hindsight/regret, and borough
+results. Sealed under `data/processed/phase07c-completion-v1/completion-manifest.json`.
+Ready for separate owner-authorized M07.10 independent verification (Checkpoint D);
+no Phase 08, training, cleanup, push, or merge.
+
+## Phase 07 Checkpoint B completion review - 2026-12-07
+
+Owner accepts the historical24-call LP overrun once; original budget72/actual96 remain
+recorded. M07.2-M07.6 technical implementation and bounded evidence are complete for owner
+acceptance, with17 fresh mocked recovery controls and no additional real solver call.
+[Review040](research/040-phase07-checkpoint-b-completion-review.md) consolidates results,
+limitations and the inactive620/620 prospective reference proposal. Original189-member
+seal preserved. Checkpoint C and final freeze remain unauthorized; no final Q1 run.
+
+## Phase 07 Checkpoint B - bounded core implementation
+
+2026-12-06: Owner accepts A and authorizes M07.2-M07.6 only. Exact decision engine,
+baseline/quantile policies, causal retained adapters, independent verification, evaluation
+and immutable publications are implemented; [report039](research/039-phase07-checkpoint-b-verification.md)
+records actual pilots/gates and the LP-call scope exception requiring owner review.
+Owner amends secondary MILPs to5s only, primary remains2s. No final Q1/503h research,
+API/dashboard, independent review, push/merge or cleanup. Ledger55/55; accepted scientific/
+operational state and safeguards preserved. Checkpoint C requires explicit owner approval.
+
+## Phase 07 Checkpoint A - mathematical specification
+
+2026-12-06: Owner accepts onboarding with refinements and authorizes M07.1 documentation,
+development/phase-07 and local documentation commits only. Phase06 is administratively
+closed by its verified261-member completion seal at main1fcde7b. The
+[Phase07 plan](plans/phase-07.md), [optimization specification](decision-optimization-specification.md),
+[evaluation specification](decision-evaluation-specification.md) and
+[prospective protocol038](research/038-phase07-prospective-decision-protocol.md) define
+independent hourly synthetic integer capacity, exact marginal optimization proof,
+complete-epoch comparisons and bounded later pilots. P04/P06 are mathematical aliases;
+the reduced reference-solver matrix awaits owner approval before final execution freeze.
+Only A is authorized; B=core/pilots, C=application/admitted research, D=independent review
+each require owner approval. No runtime, solver experiment, new training, R02 resume,
+cleanup, push or merge. Ledger55/55; TD23 and all existing guards remain unchanged.
+The single live remote retry failed DNS; local main/origin identities match expected.
+Later historical Phase06/Phase07 authorization statements below retain their dated scope.
+
 ## Phase 06 acceptance and closure record — 2026-12-06
 
 The owner accepts independent verdict **A — Accept**, all six resolved findings and
@@ -101,7 +167,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Owner accepts all technical milestones and independent verdict A; H1/M1-M4/L1 resolved. PR7 regular integration and merged-main CI passed; controlled retention/protected verification complete. Final administrative attestation follows closure-record PR/main CI in the write-once seal. Original R02 stays parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases passed, original long-duration requirements deferred. TD22 workload-mitigated; TD23 underlying environmental cause unresolved. See [independent acceptance036](research/036-phase06-independent-remediation-verification.md), [formal acceptance037](research/037-phase06-formal-acceptance.md), [plan](plans/phase-06.md). |
-| 07 | Simulated resource allocation and optimization | Directional |
+| 07 | Simulated resource allocation and optimization | M07.1–M07.9 complete (`351/351` partitions, `35,380` physical policy-epoch decisions, `620` fixed reference cases, unchanged `55/55` training ledger); Checkpoint D Verdict B targeted remediation (`H1`, `L1`, `L2`) verified; M07.10 formal acceptance, hosted CI integration, conservative cleanup, and closure evidence in progress under scope freeze. See [plan](plans/phase-07.md), [report050](research/050-phase07-checkpoint-c-completion.md), [remediation051](research/051-phase07-checkpoint-d-remediation.md), and [TD25](technical-debt.md). |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
 Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence.
@@ -143,3 +209,83 @@ removed, protected identities/links unchanged and43 capabilities ready. M05.10 i
 55/55 ledger and all deferred debt remain unchanged. See [final acceptance record](research/025-phase05-formal-acceptance.md)
 and its immutable local completion manifest for final documentation PR/main CI identities.
 That closure-time statement is historical; current Phase06 status is recorded in the roadmap table above.
+
+
+Checkpoint C update (2026-12-07): bounded decision API and fifth simulation dashboard
+implemented/verified. Fixed final research freeze activated, then stopped on a5s secondary
+reference timeout after216 D00 hours. C is incomplete; final comparative research and
+Checkpoint D are not complete/authorized. No Phase08. See [report043](research/043-phase07-checkpoint-c-results.md).
+
+
+Targeted C continuation (2026-12-08): owner accepts M07.7/M07.8; P06 secondary recovery
+passed, but frozen M07.9 stopped at912 D00 hours on new P08 secondary infeasibility.
+C remains incomplete; no Checkpoint D/M07.10 or Phase08. Partial/negative results and all
+original evidence retained. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+
+
+P08 pre-retry inspection (2026-12-08) confirms TD25, an unattainable strict primary-cost
+lock in numerical reference construction. The conditional retry was withheld as directed;
+M07.9/C remains incomplete. Accepted M07.7/M07.8 and all completed partial research remain
+unchanged. No M07.10/Phase08. See [report045](research/045-phase07-p08-objective-lock-inspection.md).
+
+
+Development-agent handoff (2026-12-09): the owner onboards a new primary implementation
+agent and authorizes documentation corrections and readiness verification only. The
+original E:/github_projects/flowcast workspace on development/phase-07 is the
+authoritative implementation workspace; the previous workflow's uncommitted P08
+inspection record is preserved in its own commit. Agent instructions, README status
+records and the Phase07 roadmap row are corrected to the verified current state, and
+protected identities re-verify. M07.9 remains incomplete under TD25 with the authorized
+P08 recovery withheld; no research, solver call, training, M07.10 or Phase08.
+
+
+TD25 correction proposal (2026-12-09): owner suspends the P08 retry and authorizes a
+bounded investigation and correction proposal only. The unattainable primary-objective
+equality mechanism is confirmed and freshly reconstructed (443/2^52 below the certified
+floor); evidence impact is classified without reopening accepted milestones; a
+one-sided-lock protocol with exact certificate and post-verification is recommended
+pending owner approval, with a bounded validation matrix (8 primary+16 secondary
+proposed, ceilings806/816/1622) and a prepared-but-inactive amendment. No native call,
+implementation or research continuation occurred; the suspended P08 invocation remains
+unspent; M07.9 stays incomplete; no M07.10/Phase08. See
+[report046](research/046-phase07-td25-reference-protocol-correction.md).
+
+
+Overnight corrected-protocol execution (2026-12-10): the approved one-sided
+primary-preservation protocol is implemented with certificate, explicit
+classifications and corrected controllers; the blocked P08 case is recovered and
+verified with its cached primary reused, and five further representative historical
+cases verify end-to-end. The approved validation matrix stops incomplete under its
+section18 rule at certificate-inconclusive case54ffb976, whose historical status0 is
+demonstrated to be a tolerance artifact; the frozen research is correctly not admitted
+and its boundary preserved. Actual native consumption344/346/690 MILPs,96 LPs; TD25
+remains open pending the artifact-inconclusive disposition and matrix completion
+decisions. See
+[report047](research/047-phase07-corrected-protocol-validation-disposition.md).
+
+
+Revised-disposition continuation (2026-12-10): the owner amends the validation
+gate prospectively; the remaining matrix completes with14 verified and2
+honest artifact-inconclusive dispositions, zero counterexamples, and the
+recovered P08 case and second inconclusive case verified natively. The frozen
+research republish passes measured admission but stops correctly on TD23
+environmental memory pressure under a concurrent game session; four
+execution-control defect classes are remediated with full disclosure and the
+boundary is durable and resumable. Cumulative actual352/359/711 MILPs with96
+LPs against ceilings806/816/1622. M07.9 remains incomplete; no M07.10 or
+Phase08. See
+[report048](research/048-phase07-revised-dispositions-execution.md).
+
+
+Final resumption (2026-12-10): owner authorizes completion under revised
+ceilings812/819/1631 after an exact-fit reconciliation. Eight supervised
+segments publish and verify the complete D00 primary Q1 evaluation plus D01,
+D02 and3 D03 partitions (314/318 native MILPs, zero breaches); the launcher
+then stops at the accepted projection of14,567.33s against14,400, an exact
+167.33s shortfall dominated by the independent metric-reconstruction
+allowance. The completed quarter is independently reconstructed: ML03 exceeds
+B05(+61,842 served, +56,841.7 J), proportional exceeds exact realized utility
+under both sources, q50 exceeds q90;305 cases verified,12 artifact-inconclusive,
+1 witnessed infeasibility,156 historical qualified. M07.9 remains incomplete
+(D03-D07, S01, H01 durably resumable); no M07.10/Phase08. See
+[report049](research/049-phase07-final-resumption-complete-quarter.md).
