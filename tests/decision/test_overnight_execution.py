@@ -1,5 +1,6 @@
 """Corrected-protocol overnight controller controls; every native solver is mocked or absent."""
 
+import contextlib
 import importlib
 import json
 from fractions import Fraction
@@ -79,11 +80,69 @@ def test_segment_and_validate_require_clean_committed_checkout(overnight, monkey
         o.validate()
 
 
-def test_amendment_is_published_once_only(overnight, monkeypatch):
+_P08_ASSESSMENT = (
+    Path(__file__).resolve().parents[2]
+    / "data/processed/phase07c-p08-recovery-v1/existing-boundary-assessment.json"
+)
+
+
+def _mock_amendment_seals(o, monkeypatch, tmp_path, *, include_budget_amendment=False):
+    meta = tmp_path / "amendment-meta"
+    meta.mkdir(exist_ok=True)
+    head = o.git("rev-parse", "HEAD")
+    monkeypatch.setattr(
+        o,
+        "verify_identities",
+        lambda: dict(
+            source_commit=head,
+            source_sha256={
+                "src/flowcast/decision/verification.py": "0" * 64,
+                "scripts/run_decision_research.py": "0" * 64,
+            },
+        ),
+    )
+    monkeypatch.setattr(o, "verify_overnight_seal", lambda: None)
+    monkeypatch.setattr(o, "FINAL", meta)
+
+    cont = meta / "completion-manifest.json"
+    cont.write_text("{}")
+    monkeypatch.setattr(o, "CONTINUATION_SEAL_PATH", cont)
+    monkeypatch.setattr(o, "REVISED_CONTINUATION_SEAL_ID", o.file_digest(cont))
+
+    resump = meta / "resumption-completion-manifest.json"
+    resump.write_text("{}")
+    monkeypatch.setattr(o, "RESUMPTION_SEAL_PATH", resump)
+    monkeypatch.setattr(o, "RESUMPTION_SEAL_ID", o.file_digest(resump))
+
+    disp = meta / "verification-protocol-disposition-amendment.json"
+    disp.write_text("{}")
+    monkeypatch.setattr(o, "DISPOSITION_AMENDMENT", disp)
+    monkeypatch.setattr(o, "DISPOSITION_AMENDMENT_ID", o.file_digest(disp))
+
+    if include_budget_amendment:
+        budget = meta / "verification-protocol-budget-amendment-revision-1.json"
+        budget.write_text("{}")
+        monkeypatch.setattr(o, "AMENDMENT", budget)
+        monkeypatch.setattr(o, "BUDGET_AMENDMENT_ID", o.file_digest(budget))
+    return meta
+
+
+def test_amendment_is_published_once_only(overnight, monkeypatch, tmp_path):
     o = overnight
+    meta = _mock_amendment_seals(o, monkeypatch, tmp_path)
+    (meta / "budget-reconciliation.json").write_text(
+        json.dumps(
+            dict(
+                exact_fit=dict(primary=True, secondary=True, statement="exact fit"),
+                cumulative_actual=dict(primary=352, secondary=359, total_milp=711, lp=96),
+                fixed_case_population=dict(attempted_with_primary=160),
+                untouched_reference_cases=460,
+                validation_journal_counts=dict(milp_primary=8, milp_secondary=16),
+            )
+        )
+    )
     monkeypatch.setattr(o, "AMENDMENT", o.EVIDENCE / "verification-protocol-amendment.json")
     _fake_clean_git(o, monkeypatch)
-    monkeypatch.setattr(o, "verify_overnight_seal", lambda: None)
     (o.EVIDENCE / "validation-disposition.json").write_text("{}")
     monkeypatch.setattr(
         o,
@@ -195,14 +254,13 @@ def test_synthetic_validation_fixtures_match_their_exact_expectations(overnight)
             assert artifact.objective < canonical.objective
 
 
+@pytest.mark.skipif(
+    not _P08_ASSESSMENT.is_file(),
+    reason="Retained ignored Phase 07c P08 assessment not present in clean checkout",
+)
 def test_blocked_p08_case_identity_is_the_assessment_record(overnight):
     o = overnight
-    assessment = json.loads(
-        (
-            Path(o.ROOT)
-            / "data/processed/phase07c-p08-recovery-v1/existing-boundary-assessment.json"
-        ).read_text()
-    )
+    assessment = json.loads(_P08_ASSESSMENT.read_text())
     rows = {row["case_id"]: row for row in assessment["rows"]}
     assert o.BLOCKED_CASE in rows
     assert rows[o.BLOCKED_CASE]["certificate"]["lock_below_floor"]
@@ -463,10 +521,10 @@ def test_verify_amended_sources_includes_runtime_amendment_hashes(overnight):
     o.verify_amended_sources(freeze, budget)
 
 
-def test_runtime_amendment_is_published_once_only(overnight, monkeypatch):
+def test_runtime_amendment_is_published_once_only(overnight, monkeypatch, tmp_path):
     o = overnight
     _fake_clean_git(o, monkeypatch)
-    monkeypatch.setattr(o, "verify_overnight_seal", lambda: None)
+    _mock_amendment_seals(o, monkeypatch, tmp_path, include_budget_amendment=True)
     (o.COMPLETION / "runtime-reconciliation.json").write_text(
         json.dumps(
             dict(
@@ -696,6 +754,7 @@ def test_projection_increases_on_slower_work_and_blocks_insufficient_allowance(
     _fake_clean_git(o, monkeypatch)
     monkeypatch.setattr(o, "verify_identities", lambda: dict(source_sha256={}))
     monkeypatch.setattr(o, "verify_runtime_amendment", lambda: None)
+    monkeypatch.setattr(o, "ownership", lambda _path: contextlib.nullcontext())
     with pytest.raises(RuntimeError, match="projection does not fit"):
         o.admit()
     assert list(o.COMPLETION.glob("admission-blocked-*.json"))
