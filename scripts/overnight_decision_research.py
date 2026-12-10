@@ -62,7 +62,9 @@ UNACTIVATED_BUDGET_AMENDMENT_ID = "bff6d8e9dac108a387e6a5c51c64b2619c7ffb9bbaf50
 COMPLETION = ROOT / "data/processed/phase07c-completion-v1"
 RUNTIME_AMENDMENT = COMPLETION / "verification-protocol-runtime-amendment.json"
 RUNTIME_AMENDMENT_ID = "c17af0548ffb74e3b1dffa668fc8cdcb54cc798b7c308e3bf0fffaba450e59b4"
+FINAL_RUNTIME_AMENDMENT = COMPLETION / "verification-protocol-runtime-amendment-revision-1.json"
 PROJECTION_AMENDMENT = COMPLETION / "verification-protocol-projection-amendment.json"
+PROJECTION_AMENDMENT_ID = "c2a3c5a3a661c06918a723eb3c08183427260e5af42dc72a8913ef46553a181b"
 CONTINUATION_SEAL_PATH = FINAL / "completion-manifest.json"
 REVISED_CONTINUATION_SEAL_ID = "5a24f8d571ab9655fc93f776cb5a4a6a3d3ee3b304dac18ebd52f1091e21e48f"
 RESUMPTION_SEAL_PATH = FINAL / "resumption-completion-manifest.json"
@@ -207,6 +209,9 @@ def verify_amended_sources(freeze, amendment):
     if PROJECTION_AMENDMENT.exists():
         proj = json.loads(PROJECTION_AMENDMENT.read_text())
         superseded.update(proj.get("corrected_source_sha256", {}))
+    if FINAL_RUNTIME_AMENDMENT.exists():
+        final_rt = json.loads(FINAL_RUNTIME_AMENDMENT.read_text())
+        superseded.update(final_rt.get("corrected_source_sha256", {}))
     for name, digest in freeze["source_sha256"].items():
         if file_digest(ROOT / name) != superseded.get(name, digest):
             raise ValueError("Frozen or amended source changed: " + name)
@@ -239,6 +244,116 @@ def verify_runtime_amendment():
         "grep", file_digest(PROJECTION_AMENDMENT), "HEAD", "--", "docs/"
     ):
         raise RuntimeError("Commit projection amendment identity before execution")
+    if FINAL_RUNTIME_AMENDMENT.exists():
+        if file_digest(PROJECTION_AMENDMENT) != PROJECTION_AMENDMENT_ID:
+            raise ValueError("Projection amendment changed")
+        if not git("grep", file_digest(FINAL_RUNTIME_AMENDMENT), "HEAD", "--", "docs/"):
+            raise RuntimeError("Commit final runtime amendment identity before execution")
+
+
+def publish_final_runtime_amendment():
+    if git("status", "--porcelain"):
+        raise RuntimeError("Publish the corrected source commit first")
+    if FINAL_RUNTIME_AMENDMENT.exists():
+        raise RuntimeError(
+            "Final runtime amendment already published; never overwrite a sealed amendment"
+        )
+    freeze = verify_identities()
+    verify_overnight_seal()
+    verify_runtime_amendment()
+    if file_digest(PROJECTION_AMENDMENT) != PROJECTION_AMENDMENT_ID:
+        raise ValueError("Projection amendment changed")
+    block35_path = COMPLETION / "launcher-admission-block-035.json"
+    block_admit_path = COMPLETION / "admission-blocked-02.json"
+    block_admit = json.loads(block_admit_path.read_text())
+    amendment = json.loads(AMENDMENT.read_text())
+    _, research_limits, _ = research_charge_and_limits(amendment)
+    records = Ledger(OUTPUT / "workload.jsonl").records()
+    counts = Counter(r["kind"] for r in records if r["event"] == "started")
+    remaining = {
+        k: max(research_limits[k] - counts.get(k, 0), 0)
+        for k in ("specialized", "baseline", "milp_primary", "milp_secondary")
+    }
+    charged = sum(r.get("seconds", 0) for r in records)
+    head = git("rev-parse", "HEAD")
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", freeze["source_commit"], "HEAD"],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    changed = [
+        name
+        for name in freeze["source_sha256"]
+        if file_digest(ROOT / name) != freeze["source_sha256"][name]
+    ]
+    corrected = {name: file_digest(ROOT / name) for name in sorted(changed)}
+    result = dict(
+        schema="phase07-final-completion-runtime-amendment-v2",
+        status="published_activation_requires_fresh_admission",
+        published_utc=datetime.now(UTC).isoformat(),
+        source_commit=head,
+        controller_sha256=file_digest(Path(__file__)),
+        original_freeze_sha256=FREEZE_ID,
+        original_checkpoint_c_manifest_sha256=SEAL_ID,
+        previous_continuation_manifest_sha256=CONTINUATION_SEAL_ID,
+        previous_timeout_amendment_sha256=TIMEOUT_AMENDMENT_ID,
+        withheld_recovery_manifest_sha256=WITHHELD_SEAL_ID,
+        overnight_evidence_manifest_sha256=OVERNIGHT_SEAL_ID,
+        revised_disposition_continuation_manifest_sha256=REVISED_CONTINUATION_SEAL_ID,
+        disposition_amendment_sha256=DISPOSITION_AMENDMENT_ID,
+        budget_amendment_revision_sha256=BUDGET_AMENDMENT_ID,
+        resumption_completion_manifest_sha256=RESUMPTION_SEAL_ID,
+        previous_runtime_amendment_sha256=RUNTIME_AMENDMENT_ID,
+        projection_amendment_sha256=PROJECTION_AMENDMENT_ID,
+        segment_35_admission_block_sha256=file_digest(block35_path),
+        admission_blocked_02_sha256=file_digest(block_admit_path),
+        original_cumulative_runtime_ceiling_seconds=14400,
+        previous_cumulative_runtime_ceiling_seconds=15300,
+        revised_cumulative_runtime_ceiling_seconds=18000,
+        recorded_cumulative_charge_seconds=charged,
+        latest_admission_projection_seconds=block_admit["projected_cumulative_guard_seconds"],
+        remaining_nominal_allowance_seconds=18000 - charged,
+        projected_headroom_seconds=18000 - block_admit["projected_cumulative_guard_seconds"],
+        unchanged_invocation_ceilings=dict(primary=812, secondary=819, total_milp=1631, lp=96),
+        actual_cumulative_native=dict(
+            primary=666 + (counts["milp_primary"] - 314),
+            secondary=673 + (counts["milp_secondary"] - 318),
+            total_milp=1339 + (counts["milp_primary"] - 314) + (counts["milp_secondary"] - 318),
+            lp=96,
+        ),
+        remaining_authorization=dict(
+            primary=remaining["milp_primary"],
+            secondary=remaining["milp_secondary"],
+            total_milp=remaining["milp_primary"] + remaining["milp_secondary"],
+            lp=0,
+        ),
+        preserved_safety_reserve_seconds=600.0,
+        preserved_admission_multiplier=1.25,
+        unchanged_mathematical_formulation=True,
+        unchanged_numerical_tolerances=True,
+        unchanged_solver_time_limits=dict(primary_seconds=2, secondary_seconds=15),
+        owner_authorization=(
+            "Owner accepts the progress-aware projection correction and "
+            "prospectively authorizes a 18,000-second cumulative runtime ceiling "
+            "to complete the frozen research without waiving admission or "
+            "modifying the projection estimator."
+        ),
+        corrected_source_sha256=corrected,
+    )
+    write_json(FINAL_RUNTIME_AMENDMENT, result)
+    print(
+        json.dumps(
+            dict(
+                final_runtime_amendment_sha256=file_digest(FINAL_RUNTIME_AMENDMENT),
+                source_commit=head,
+                revised_cumulative_runtime_ceiling_seconds=18000,
+                recorded_charge=charged,
+                projected_cumulative=block_admit["projected_cumulative_guard_seconds"],
+                projected_headroom=18000 - block_admit["projected_cumulative_guard_seconds"],
+            )
+        )
+    )
 
 
 def publish_projection_amendment():
@@ -901,10 +1016,7 @@ def carried_journal(path, carry, limits):
             )
         )
     journal = r.Journal(path, FREEZE_ID, carry, limits)
-    if RUNTIME_AMENDMENT.exists():
-        journal.runtime_allowance = json.loads(RUNTIME_AMENDMENT.read_text())[
-            "revised_cumulative_runtime_ceiling_seconds"
-        ]
+    journal.runtime_allowance = runtime_ceiling()
     return journal
 
 
@@ -1450,8 +1562,11 @@ def measured_projection(limits, metric_seconds):
 
 
 def runtime_ceiling():
-    """Active cumulative runtime ceiling: the runtime amendment's revised
-    value once published, otherwise the original four-hour allowance."""
+    """Active cumulative runtime ceiling from the newest published runtime amendment."""
+    if FINAL_RUNTIME_AMENDMENT.exists():
+        return json.loads(FINAL_RUNTIME_AMENDMENT.read_text())[
+            "revised_cumulative_runtime_ceiling_seconds"
+        ]
     if RUNTIME_AMENDMENT.exists():
         return json.loads(RUNTIME_AMENDMENT.read_text())[
             "revised_cumulative_runtime_ceiling_seconds"
@@ -1885,6 +2000,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--amendment", action="store_true")
     parser.add_argument("--runtime-amendment", action="store_true")
+    parser.add_argument("--final-runtime-amendment", action="store_true")
     parser.add_argument("--projection-amendment", action="store_true")
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--admit", action="store_true")
@@ -1898,6 +2014,8 @@ def main():
         publish_amendment()
     elif args.runtime_amendment:
         publish_runtime_amendment()
+    elif args.final_runtime_amendment:
+        publish_final_runtime_amendment()
     elif args.projection_amendment:
         publish_projection_amendment()
     elif args.validate:

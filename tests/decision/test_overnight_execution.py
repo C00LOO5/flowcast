@@ -33,6 +33,11 @@ def overnight(monkeypatch, tmp_path):
     )
     monkeypatch.setattr(
         o,
+        "FINAL_RUNTIME_AMENDMENT",
+        scratch / "completion/verification-protocol-runtime-amendment-revision-1.json",
+    )
+    monkeypatch.setattr(
+        o,
         "PROJECTION_AMENDMENT",
         scratch / "completion/verification-protocol-projection-amendment.json",
     )
@@ -694,3 +699,25 @@ def test_projection_increases_on_slower_work_and_blocks_insufficient_allowance(
     with pytest.raises(RuntimeError, match="projection does not fit"):
         o.admit()
     assert list(o.COMPLETION.glob("admission-blocked-*.json"))
+
+
+def test_final_runtime_amendment_raises_ceiling_to_18000(overnight):
+    o = overnight
+    o.RUNTIME_AMENDMENT.write_text(
+        json.dumps(dict(revised_cumulative_runtime_ceiling_seconds=15300))
+    )
+    assert o.runtime_ceiling() == 15300
+    o.FINAL_RUNTIME_AMENDMENT.write_text(
+        json.dumps(
+            dict(
+                revised_cumulative_runtime_ceiling_seconds=18000,
+                corrected_source_sha256={"scripts/run_decision_research.py": "ok"},
+            )
+        )
+    )
+    assert o.runtime_ceiling() == 18000
+    journal = o.carried_journal(o.EVIDENCE / "final-rt.jsonl", 15300.0, dict(milp_primary=2, lp=0))
+    assert journal.runtime_allowance == 18000
+    with journal.call("milp_primary", "under-18000"):
+        pass
+    assert journal.counts["milp_primary"] == 1
