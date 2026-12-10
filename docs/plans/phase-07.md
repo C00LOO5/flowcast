@@ -267,3 +267,14 @@ LPs after correcting a four-secondary double-count, leaving 146/146/292 exact
 fit for the 146 untouched cases). Immutable supplemental runtime amendment
 `c17af0548ffb74e3b1dffa668fc8cdcb54cc798b7c308e3bf0fffaba450e59b4` is
 published at commit `4bd189f` under `data/processed/phase07c-completion-v1/`.
+
+Segments 33 and 34 completed D03 (21/21) and D04 (21/21) and published 3/21 of
+D05 (`180/351` partitions total; `12` primary and `12` secondary MILPs).
+Segment 35 stopped at `launcher-admission-block-035.json` (`15,360.11s >=
+15,300s` under the unchanged projection formula; actual charge `11,833.54s`).
+Independent reconstruction verified all 42 new partitions (`180` total, `25,533`
+exact objectives, `317` verified / `0` counterexamples, charge `11,929.00s` of
+`15,300s`). Cumulative MILPs: `678` primary / `685` secondary / `1,363` total
+(`134/134` remaining for `134` untouched cases). M07.9 remains incomplete
+(`D05` remainder, `D06`–`D07`, `S01`, `H01`) pending owner disposition on the
+admission-projection gate; no M07.10 or Phase 08.

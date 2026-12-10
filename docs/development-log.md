@@ -2268,3 +2268,48 @@ disposition amendment (`234f628e...`) and 264-member resumption seal
 `data/processed/phase07c-completion-v1/`. Next: fresh environmental admission
 and resumption from segment 33. No M07.10, Phase08, training, cleanup, push or
 merge.
+
+
+## 2026-12-10 — Final completion partial progress: D03 and D04 completed, segment 35 projection stop
+
+Fresh environmental admission passed (`11,414.18s` carried charge,
+`14,968.41s < 15,300s`, `4.507 GiB` available). Two supervised segments (33
+and 34, exit `0`, zero guard breaches, minimum available `4.22 GiB`)
+consumed `12` primary and `12` secondary MILPs, completing **D03** (capacity
+6,938, budget 1,734; 21/21 partitions) and **D04** (capacity 4,163, budget 0;
+21/21 partitions) and publishing 3 of 21 **D05** partitions (`180/351` total
+partitions published).
+
+Segment 35 stopped at `launcher-admission-block-035.json` when the unchanged
+`measured_projection` reached **15,360.11s >= 15,300s** (actual cumulative
+guard charge `11,833.54s`). Under the accepted projection formula, `metric_remaining`
+(`2,024.10s`) and the `600s` reserve remain static rather than decrementing as
+partitions are reconstructed, while each segment's ~208s of DuckDB/Parquet I/O
+adds directly to `charged_seconds` without a corresponding reduction in
+`nested`. Per the owner rule prohibiting projection refinement merely to force
+admission, `measured_projection` was left unchanged and heavy execution stopped
+at the durable boundary.
+
+Independent exact metric reconstruction (`verify-completion-metrics.py`, zero
+solver calls) verified all 138 previously reconstructed partition hashes
+without repetition and reconstructed the 42 newly published partitions (`180`
+total, `25,533` exact rational objective reconstructions, journal now at
+`11,929.00s` of `15,300s`). In **D01** (capacity 2,775), exact optimization
+exceeds proportional in realized utility under ML03 (`+2,204.3 J`) while
+proportional remains higher under B05 (`-3,188.8 J`); in **D02** (5,550) and
+**D03** (6,938), ML03 beats B05 (`+31,078.0 J` and `+31,641.4 J`) and
+proportional beats exact under both sources; in **D04** (budget 0), all
+policies produce zero differences (`0 served / 0 J`). Reference dispositions
+across all 180 reconstructed partitions: `317` corrected-protocol verified,
+`156` historical qualified, `12` numerical-artifact inconclusive, `1` witnessed
+numerical infeasibility, `0` genuine counterexamples.
+
+Cumulative native execution is **678 primary / 685 secondary / 1,363 total
+MILPs with 96 LPs**, leaving **134 primary / 134 secondary / 268 total** for
+the `134` untouched fixed cases (`D05` remainder, `D06`, `D07`, `S01`, `H01`).
+Protected verification passes with zero failures, including the 264-member
+resumption seal (`90f79034...`) and `55/55` training ledger. Remaining work is
+blocked by the static admission-projection gate and requires owner direction
+(e.g., an approved progress-adjusted projection or pre-segment projection waiver
+preserving the hard `15,300s` runtime allowance). No M07.10, Phase 08, training,
+cleanup, push or merge.
