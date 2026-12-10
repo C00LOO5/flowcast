@@ -47,9 +47,14 @@ The catalog is application-controlled; HTTP clients cannot supply paths or bundl
 uv run --project apps/backend --locked python -m flowcast_app serve --port 8000
 ```
 
-Browse `http://127.0.0.1:8000/docs` for the local OpenAPI UI. Product routes use `/api/v1`;
-`/health/live` and `/health/ready` are separate. One Uvicorn process binds loopback;
-Ctrl+C stops it and closes the model cache. Do not expose this service publicly.
+Browse `http://127.0.0.1:8000/docs` for the local OpenAPI UI and
+`http://127.0.0.1:8000/decisions` for the Decision Allocation — Simulation
+dashboard. Product routes use `/api/v1` (with `/api/v1/decisions/capabilities`,
+`/compute`, and `/experiments/{id}/results` serving synthetic single-epoch
+planning and immutable `phase07-final-v4` / `phase07b-verification-v1`
+experiment inspection); `/health/live` and `/health/ready` are separate. One
+Uvicorn process binds loopback; Ctrl+C stops it and closes the model cache. Do
+not expose this service publicly.
 Ubuntu uses the same uv commands; native Ubuntu execution remains pending hosted checks.
 
 An optional local JSON configuration can be supplied with `--config path/to/config.json`:

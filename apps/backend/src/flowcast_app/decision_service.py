@@ -116,7 +116,7 @@ class Decisions:
             "development": "data/processed/phase07b-verification-v1/development",
             "dst-control": "data/processed/phase07b-verification-v1/dst",
             **{
-                "final-" + group: "data/processed/phase07-final-v1/" + group
+                "final-" + group: "data/processed/phase07-final-v4/" + group
                 for group in (*SCENARIOS, "S01", "H01")
             },
         }

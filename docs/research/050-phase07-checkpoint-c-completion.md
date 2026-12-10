@@ -113,7 +113,7 @@ exact same policy ranking (`P03` `15,402.9 J` < `P02` `16,934.1 J` < `P06`
   - `451` corrected-protocol **verified** (`D00`: 294, `D01`: 3, `D02`–`D07`: 6 each, `S01`: 3, `H01`: 115)
   - `156` historical qualified (`D00` inherited partitions)
   - `12` numerical-artifact inconclusive (`D00`: 9, `D01`: 3)
-  - `1` witnessed numerical infeasibility (`D00`: `P08` `2026-02-08T05Z` non-blocking preserved)
+  - `1` witnessed numerical infeasibility (`D00` `P08` `2026-03-15T04:00:00Z`, `day-20260315-00`, non-blocking preserved; the earlier `2026-02-08T05Z` case was recovered and verified under the corrected protocol)
   - **`0` genuine counterexamples, `0` native timeouts.**
 
 ## 8. Limitations and Checkpoint D readiness

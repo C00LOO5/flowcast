@@ -2441,3 +2441,41 @@ M07.9 and Checkpoint C are complete and sealed under
 [report050](research/050-phase07-checkpoint-c-completion.md). Ready for separate
 owner-authorized M07.10 independent verification; no Phase 08, training,
 cleanup, push or merge.
+
+
+## 2026-12-10 — Checkpoint D remediation (H1, L1, L2) and M07.10 acceptance
+
+Owner approved Checkpoint D Recommendation B (accept after narrowly scoped
+material remediation), targeting H1, L1, and immediate L2 documentation updates,
+followed by M07.10 acceptance, regression/hosted CI, `main` merge, conservative
+cleanup, and closure manifest publication under strict scope freeze:
+- **H1 (`phase07-final-v4/` publication paths):** Updated `Decisions.publications`
+  in `apps/backend/src/flowcast_app/decision_service.py` from
+  `data/processed/phase07-final-v1/` to `data/processed/phase07-final-v4/`. Added
+  `test_default_final_publications_resolve_phase07_final_v4_and_handle_incomplete`
+  in `apps/backend/tests/test_decision_api.py`. Verified all 12 experiments
+  (`development`, `dst-control`, `final-D00`..`final-D07`, `final-S01`, `final-H01`;
+  `35,380` final physical decisions) return HTTP 200 through the loopback
+  FastAPI app and render on `/decisions` in headless Chromium with zero page or
+  console errors (`final-D00`: 270 rows, `final-D01`: 268 rows, `final-H01`:
+  264 rows).
+- **L1 (Witnessed infeasibility timestamp):** Verified `D00/independent-metrics/`
+  contains `day-20260315-00` `P08 2026-03-15T04:00:00+00:00` (`d041769f...`) as
+  the sole status-2 case; corrected
+  [report050](research/050-phase07-checkpoint-c-completion.md) from
+  `2026-02-08T05Z` to `2026-03-15T04:00:00Z` without altering
+  `phase07c-completion-v1/completion-manifest.json` (280 members, `490b9b7a...`).
+- **L2 (Immediate status and application documentation):** Updated root
+  [README](../README.md), [backend guide](../apps/backend/README.md),
+  [roadmap](roadmap.md), [Phase 07 plan](plans/phase-07.md),
+  [technical debt](technical-debt.md), and this log to remove active claims that
+  TD25 still blocks Phase 07 and to document `/decisions` startup and retrieval.
+
+Recorded in [remediation051](research/051-phase07-checkpoint-d-remediation.md).
+Local full-gate verification passed before push: `451` scientific (`93.52%`
+branch coverage), `257` backend, `708` combined (`92.52%` branch coverage),
+Ruff (`350` files), offline lock checks, OpenAPI export, Prettier, `37` Vitest,
+strict TypeScript/Vite build, `14` Playwright browser tests, and documentation
+checks (`115` files, `658` links). Next: commit and push `development/phase-07`,
+open the Phase 07 PR to `main`, verify hosted Windows/Ubuntu CI, merge, execute
+conservative storage cleanup, and seal formal closure.

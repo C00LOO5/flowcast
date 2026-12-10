@@ -329,6 +329,69 @@ def test_completed_publication_selection_pagination_alias_and_masks(decision_ser
         services.decisions.results("synthetic", query)
 
 
+def test_default_final_publications_resolve_phase07_final_v4_and_handle_incomplete(
+    decision_service, tmp_path
+):
+    services, load, reference = decision_service
+    defaults = Decisions(services).publications
+    expected_final = ("D00", "D01", "D02", "D03", "D04", "D05", "D06", "D07", "S01", "H01")
+    assert set(defaults) == {"development", "dst-control", *("final-" + g for g in expected_final)}
+    for group in expected_final:
+        assert defaults["final-" + group] == f"data/processed/phase07-final-v4/{group}"
+
+    epoch = Epoch(datetime(2025, 11, 3, 4, tzinfo=UTC), "original-2025-jan-aug")
+    ref = reference(None, epoch.version, "D00")
+    _, forecasts = load(epoch, (), None)
+    decisions, _ = allocate(ref, epoch, forecasts, ("P06",))
+
+    for identifier, rel_path in defaults.items():
+        scenario = identifier.removeprefix("final-")
+        if scenario not in ("D00", "D01", "D02", "D03", "D04", "D05", "D06", "D07"):
+            scenario = "D00"
+        pub = Publication(
+            tmp_path / rel_path,
+            {"scenario_id": scenario, "noncausal": identifier == "final-H01"},
+        )
+        if identifier == "final-H01":
+            from dataclasses import replace
+
+            d_list = [replace(decisions["P06"], policy="H01")]
+        else:
+            d_list = [decisions["P06"]]
+        pub.partition("day-20251103-00", d_list, {"scheduled": []}, [])
+        if identifier != "final-D07":
+            pub.complete()
+
+    # D07 is intentionally incomplete (missing manifest.json):
+    # skipped by experiments(), 404 by results()
+    discovered = {row["id"]: row for row in services.decisions.experiments()}
+    assert len(discovered) == 11
+    assert "final-D07" not in discovered
+    query = DecisionResultsQuery(
+        start_utc="2025-11-03T04:00:00Z", end_utc="2025-11-03T05:00:00Z", policy_id="P06", limit=5
+    )
+    with pytest.raises(AppError, match="incomplete"):
+        services.decisions.results("final-D07", query)
+
+    # Complete D07 -> all 12 experiments (2 development/control + 10 final)
+    # discoverable and readable
+    Publication(
+        tmp_path / defaults["final-D07"], {"scenario_id": "D07", "noncausal": False}, resume=True
+    ).complete()
+    discovered_all = {row["id"]: row for row in services.decisions.experiments()}
+    assert len(discovered_all) == 12
+    assert set(discovered_all) == set(defaults)
+    res_d05 = services.decisions.results(
+        "final-D05", query.model_copy(update={"scenario_id": "D05"})
+    )
+    assert res_d05["total_selected_rows"] == 263 and len(res_d05["rows"]) == 5
+    assert res_d05["rows"][0]["physical_policy_id"] == "P06"
+    res_h01 = services.decisions.results("final-H01", query.model_copy(update={"policy_id": "H01"}))
+    assert (
+        res_h01["total_selected_rows"] == 263 and res_h01["rows"][0]["physical_policy_id"] == "H01"
+    )
+
+
 def test_active_operational_reservation_refuses_decisions(decision_service):
     services, _, _ = decision_service
     host = services.operations_workspace

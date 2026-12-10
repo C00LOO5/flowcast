@@ -305,6 +305,22 @@ boundary preserved (`11,934.07s` + `300s` interruption reserve on next open,
 projected `~16,194.52s < 18,000s`) awaiting host memory headroom; resume at
 segment 36.
 
+## Checkpoint D remediation and M07.10 closure — 2026-12-10
+
+The owner accepted Checkpoint D independent review Recommendation B (accept after
+narrowly scoped remediation) and authorized H1, L1, and L2 fixes, formal M07.10
+acceptance, full regression and hosted Windows/Ubuntu CI, PR integration into
+`main`, conservative storage cleanup, and final closure evidence under scope
+freeze. Target fixes update completed final publication paths in
+`apps/backend/src/flowcast_app/decision_service.py` from `phase07-final-v1/` to
+`phase07-final-v4/` (H1), correct the witnessed numerical infeasibility
+timestamp in [report050](../research/050-phase07-checkpoint-c-completion.md)
+from `D00 P08 2026-02-08T05Z` to `D00 P08 2026-03-15T04:00:00Z` (`day-20260315-00`)
+(L1), and update active status/dashboard usage documentation without claiming
+TD25 still blocks Phase 07 (L2). See
+[remediation051](../research/051-phase07-checkpoint-d-remediation.md). No Phase 08
+implementation, new experiments, or solver calls are authorized.
+
 ## Checkpoint C completion — 2026-12-10
 
 Host memory recovered (`5.769 GiB`). Segment 36 recorded `FileExistsError` on

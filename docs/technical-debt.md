@@ -590,3 +590,17 @@ infeasibility), `156` historical qualified secondaries, `2,044`
 non-reference-checked `H01` epochs, and TD23 shared-host memory pressure remain
 explicitly recorded non-blocking limitations for Checkpoint D independent
 review. See [report050](research/050-phase07-checkpoint-c-completion.md).
+
+
+## Checkpoint D remediation and Phase 07 closure disposition - 2026-12-10
+
+The owner accepted Checkpoint D Recommendation B, targeted remediation of H1
+(`phase07-final-v4/` decision publication paths), L1 (`D00 P08 2026-03-15T04:00:00Z`
+witnessed infeasibility record in `day-20260315-00`), and L2 (active status and
+Decision Allocation usage documentation), and formal M07.10 acceptance under
+scope freeze. TD25's protocol correction remains closed across all `620` fixed
+reference cases (`0` genuine counterexamples); residual `12` numerical-artifact
+inconclusive cases, `1` witnessed numerical infeasibility (`2026-03-15T04:00:00Z`),
+`156` historical qualified secondaries, `2,044` non-reference-checked `H01`
+epochs, and TD23 shared-host memory pressure remain documented non-blocking
+limitations. See [remediation051](research/051-phase07-checkpoint-d-remediation.md).
