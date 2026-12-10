@@ -49,7 +49,8 @@ TD25 = ROOT / "data/processed/phase07c-td25-protocol-v1"
 P08_RECOVERY = ROOT / "data/processed/phase07c-p08-recovery-v1"
 CONTINUATION = ROOT / "data/processed/phase07c-continuation-v1"
 PREVIOUS = ROOT / "data/processed/phase07-final-v2"
-OUTPUT = ROOT / "data/processed/phase07-final-v3"
+OUTPUT = ROOT / "data/processed/phase07-final-v4"
+SUPERSEDED_OUTPUT = ROOT / "data/processed/phase07-final-v3"
 OVERNIGHT_SEAL_ID = "531a7bc067d73ff9525cdde2b5d35a05d63170719e898f70a97353dc5046481f"
 PROTOCOL_AMENDMENT_V1 = EVIDENCE / "verification-protocol-amendment.json"
 PROTOCOL_AMENDMENT_REVISION_1 = EVIDENCE / "verification-protocol-amendment-revision-1.json"
@@ -433,7 +434,31 @@ def publish_amendment():
 PARENTS = (
     ROOT / "data/processed/phase07-final-v1",
     ROOT / "data/processed/phase07-final-v2",
+    ROOT / "data/processed/phase07c-overnight-v1",
 )
+
+
+class RunGuard:
+    """Time-shifted view of the live guard for run_job, with full delegation.
+
+    run_job checks its own time budget through ``started`` and calls
+    ``check``; the reference layer additionally samples memory and reads the
+    live breach, so every guard member must delegate to the real worker guard.
+    """
+
+    def __init__(self, guard, offset):
+        self._guard = guard
+        self.started = guard.started - offset
+
+    def check(self, *args, **kwargs):
+        return self._guard.check(*args, **kwargs)
+
+    def sample(self):
+        return self._guard.sample()
+
+    @property
+    def breach(self):
+        return self._guard.breach
 
 
 class Layered:
@@ -831,7 +856,30 @@ def configure(amendment):
     r.group_configuration = configuration
 
 
-def initialize(freeze, amendment, carry):
+def research_charge_and_limits(amendment):
+    """Carry and per-kind limits derived from the superseded predecessor run.
+
+    The predecessor output root was published with unresolved reference rows
+    through a guard-delegation defect; its scientific allocations, evaluations
+    and journals remain valid cached evidence. The successor root carries its
+    full guard charge and receives only the per-kind invocations it still
+    owes, so no authorization is reset and no completed call can repeat.
+    """
+    journal_path = SUPERSEDED_OUTPUT / "workload.jsonl"
+    records = Ledger(journal_path).records() if journal_path.exists() else []
+    charge = sum(record.get("seconds", 0) for record in records)
+    counts = Counter(record["kind"] for record in records if record["event"] == "started")
+    limits = {
+        kind: max(amendment["research_limits"][kind] - counts.get(kind, 0), 0)
+        if kind in amendment["research_limits"]
+        else 0
+        for kind in ("milp_primary", "milp_secondary", "specialized", "baseline")
+    }
+    limits["lp"] = 0
+    return charge, limits, dict(counts)
+
+
+def initialize(freeze, amendment, carry, limits=None):
     OUTPUT.mkdir(exist_ok=True)
     marker_path = OUTPUT / "inheritance.json"
     if not marker_path.exists():
@@ -859,7 +907,9 @@ def initialize(freeze, amendment, carry):
                 cached_vectors_reused=6384,
             ),
         )
-    journal = carried_journal(OUTPUT / "workload.jsonl", carry, amendment["research_limits"])
+    journal = carried_journal(
+        OUTPUT / "workload.jsonl", carry, limits or amendment["research_limits"]
+    )
     if not any(row["event"] == "corrected_protocol_boundary" for row in journal.records()):
         journal.append(
             dict(
@@ -870,6 +920,9 @@ def initialize(freeze, amendment, carry):
                 predecessor_ledger_sha256=file_digest(PREVIOUS / "workload.jsonl"),
                 amendment_sha256=file_digest(AMENDMENT),
                 validation_charged_seconds=validation_seconds(),
+                superseded_predecessor_root=SUPERSEDED_OUTPUT.relative_to(ROOT).as_posix()
+                if SUPERSEDED_OUTPUT.exists()
+                else None,
             )
         )
     return journal
@@ -878,9 +931,7 @@ def initialize(freeze, amendment, carry):
 def validation_seconds():
     records = Ledger(EVIDENCE / "validation-workload.jsonl").records()
     return sum(
-        record.get("seconds", 0)
-        for record in records
-        if record["event"] != "carried_forward"
+        record.get("seconds", 0) for record in records if record["event"] != "carried_forward"
     )
 
 
@@ -912,7 +963,8 @@ def admit():
     verify_amended_sources(freeze, amendment)
     if git("status", "--porcelain"):
         raise RuntimeError("Admission requires a clean committed checkout")
-    carry = amendment["carried_guard_seconds"] + validation_seconds() + 5
+    predecessor_charge, research_limits, predecessor_counts = research_charge_and_limits(amendment)
+    carry = amendment["carried_guard_seconds"] + validation_seconds() + predecessor_charge + 5
     with ownership(ROOT / "data/operations/phase06/host.lock"):
         projected = amendment["projection"]["remaining_guard_seconds_with_25pct_margin"]
         if carry + projected >= 14400:
@@ -925,11 +977,11 @@ def admit():
         if conservative + 1024**3 >= 0.9 * 3 * 1024**3:
             raise RuntimeError("Aggregate storage admission failed")
         configure(amendment)
-        initialize(freeze, amendment, carry)
+        initialize(freeze, amendment, carry, research_limits)
         write_json(
             FINAL / "admission.json",
             dict(
-                schema="phase07-corrected-protocol-admission-v2",
+                schema="phase07-corrected-protocol-admission-v3",
                 status="admitted",
                 carried_guard_seconds=carry,
                 projected_cumulative_guard_seconds=carry + projected,
@@ -944,6 +996,20 @@ def admit():
                     "size with the original vector denominator. Admission uses the "
                     "assignment-required fresh measured basis; guards and caps are "
                     "unchanged."
+                ),
+                superseded_predecessor=dict(
+                    output_root=SUPERSEDED_OUTPUT.relative_to(ROOT).as_posix(),
+                    guard_charge_seconds=predecessor_charge,
+                    consumed_counts=predecessor_counts,
+                    reason=(
+                        "The predecessor research run published its new partitions "
+                        "with unresolved reference rows through a guard-delegation "
+                        "defect; no native solver call was consumed and every "
+                        "scientific allocation and evaluation remains valid cached "
+                        "evidence. The successor root republishes from those caches "
+                        "with corrected reference verification; the predecessor "
+                        "publication is retained as negative evidence."
+                    ),
                 ),
                 validation_charged_seconds=validation_seconds(),
                 validation_dispositions=validation["gate"]["dispositions"],
@@ -993,8 +1059,9 @@ def segment(number):
             admission=True,
             remaining_bytes=amendment["projection"]["remaining_bytes_with_64MiB_evidence"],
         )
-        carry = amendment["carried_guard_seconds"] + validation_seconds() + 5
-        journal = initialize(freeze, amendment, carry)
+        predecessor_charge, research_limits, _ = research_charge_and_limits(amendment)
+        carry = amendment["carried_guard_seconds"] + validation_seconds() + predecessor_charge + 5
+        journal = initialize(freeze, amendment, carry, research_limits)
         with journal.call("segment", f"overnight-{number}"):
             journal.append(dict(event="worker_startup", seconds=perf_counter() - STARTED))
             journal.append(
@@ -1031,7 +1098,7 @@ def segment(number):
                             con,
                             journal,
                             caches,
-                            SimpleNamespace(started=guard.started - 25, check=guard.check),
+                            RunGuard(guard, 25),
                             cases,
                         ):
                             break
@@ -1078,6 +1145,31 @@ def launch(start_number):
     began = perf_counter()
     jobs = []
 
+    def measured_means():
+        research = (
+            Ledger(OUTPUT / "workload.jsonl").records()
+            if (OUTPUT / "workload.jsonl").exists()
+            else []
+        )
+        validation = Ledger(EVIDENCE / "validation-workload.jsonl").records()
+
+        def mean(records, kind):
+            values = [
+                record["seconds"]
+                for record in records
+                if record.get("kind") == kind
+                and record["event"] == "finished"
+                and record.get("status") != "failed"
+            ]
+            return sum(values) / len(values) if values else None
+
+        return dict(
+            specialized=mean(research, "specialized"),
+            baseline=mean(research, "baseline"),
+            milp_primary=mean(validation, "milp_primary"),
+            milp_secondary=mean(validation, "milp_secondary"),
+        )
+
     def status():
         path = OUTPUT / "workload.jsonl"
         records = Ledger(path).records() if path.exists() else []
@@ -1087,24 +1179,25 @@ def launch(start_number):
             k: amendment["research_limits"][k] - counts[k]
             for k in ("specialized", "baseline", "milp_primary", "milp_secondary")
         }
-        native = (
-            p["primary_p95_seconds"] * remaining["milp_primary"]
-            + p["secondary_p95_seconds"] * remaining["milp_secondary"]
-            + math.ceil(0.05 * remaining["milp_secondary"]) * (15 - p["secondary_p95_seconds"])
-        )
+        means = measured_means()
+        native = (means["milp_primary"] or 0.35) * remaining["milp_primary"] + (
+            means["milp_secondary"] or 1.2
+        ) * remaining["milp_secondary"]
+        tail = math.ceil(0.05 * max(remaining["milp_secondary"], 0)) * 15
         nested = (
             native
-            + p["specialized_measured_mean_seconds"] * remaining["specialized"]
-            + p["baseline_measured_mean_seconds"] * remaining["baseline"]
+            + tail
+            + (means["specialized"] or 0.26) * remaining["specialized"]
+            + (means["baseline"] or 0.11) * remaining["baseline"]
         )
-        future = 1.25 * (
-            p["nonnative_outer_seconds"]
-            * (remaining["specialized"] + remaining["baseline"])
-            / 33864
-            + native
-            + nested
-            + p["independent_metric_seconds"] * 28996 / 33868
-            + 600
+        future = 1.25 * (nested + p["independent_metric_seconds"] * 28996 / 33868 + 600)
+        projection_basis = dict(
+            means=means,
+            note=(
+                "Fresh measured per-kind means from the live research and "
+                "validation journals replace the amendment's stale p95 "
+                "mixed-denominator basis; limits are unchanged."
+            ),
         )
         bytes_remaining = math.ceil(
             (measured_base - 64 * 1024**2)
@@ -1119,6 +1212,7 @@ def launch(start_number):
             charged_seconds=charge,
             remaining=remaining,
             projected_cumulative_guard_seconds=charge + future,
+            projection_basis=projection_basis,
             retained_bytes=retained,
             temporary_bytes=temporary,
             conservative_retained_bytes=retained + 2 * bytes_remaining,
@@ -1236,9 +1330,7 @@ def launch(start_number):
     final["launcher_wall_seconds"] = perf_counter() - began
     final["workers"] = jobs
     final["blocker_exists"] = (OUTPUT / "blocker.json").exists()
-    with (FINAL / f"launcher-final-{start_number:03}.json").open("x", encoding="utf-8") as (
-        stream
-    ):
+    with (FINAL / f"launcher-final-{start_number:03}.json").open("x", encoding="utf-8") as (stream):
         json.dump(final, stream, indent=2)
     print(json.dumps(final), flush=True)
 

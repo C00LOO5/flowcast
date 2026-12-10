@@ -131,9 +131,10 @@ def test_layered_cache_keeps_parents_read_only_and_children_append_only(overnigh
         "reference", o.EVIDENCE / "child-cache.jsonl", allow_known_duplicates=True
     )
     assert sorted(reconciled.duplicates) == ["parent-key"]
-    assert reconciled.duplicates["parent-key"]["child_sha256"] != reconciled.duplicates[
-        "parent-key"
-    ]["parent_sha256"]
+    assert (
+        reconciled.duplicates["parent-key"]["child_sha256"]
+        != reconciled.duplicates["parent-key"]["parent_sha256"]
+    )
     assert reconciled.get("parent-key") == {"status": 1}
 
 
@@ -188,15 +189,9 @@ def test_validation_seconds_reads_only_finished_charge(overnight):
 
 
 def _vector_of(problem, values, allocation):
-    served = [
-        min(Fraction(x), Fraction(v)) for x, v in zip(allocation, values, strict=True)
-    ]
-    deviation = [
-        abs(x - b) for x, b in zip(allocation, problem.reference, strict=True)
-    ]
-    return np.array(
-        [*(float(v) for v in allocation), *(float(s) for s in served), *deviation]
-    )
+    served = [min(Fraction(x), Fraction(v)) for x, v in zip(allocation, values, strict=True)]
+    deviation = [abs(x - b) for x, b in zip(allocation, problem.reference, strict=True)]
+    return np.array([*(float(v) for v in allocation), *(float(s) for s in served), *deviation])
 
 
 def _guard_shim():
@@ -219,9 +214,7 @@ def test_artifact_disposition_continues(disposition, monkeypatch, tmp_path):
     artifact = _vector_of(problem, values, (0, 0, 4))
 
     def solver(costs, **kwargs):
-        return SimpleNamespace(
-            status=0, message="mock", x=artifact, fun=costs @ artifact
-        )
+        return SimpleNamespace(status=0, message="mock", x=artifact, fun=costs @ artifact)
 
     monkeypatch.setattr("scipy.optimize.milp", solver)
     journal = o.carried_journal(
@@ -292,9 +285,7 @@ def test_genuine_counterexample_blocks(disposition, monkeypatch, tmp_path):
     )
     cache = o.Layered("reference", tmp_path / "cache-counter.jsonl")
     with pytest.raises(RuntimeError, match="counterexample"):
-        o.check_reference(
-            problem, values, claimed, "counter-case", journal, cache, _guard_shim()
-        )
+        o.check_reference(problem, values, claimed, "counter-case", journal, cache, _guard_shim())
     assert (o.r.OUTPUT / "blocker.json").exists()
 
 
@@ -329,3 +320,52 @@ def test_research_journal_exhaustion_blocks_new_primary(overnight, tmp_path):
     with pytest.raises(RuntimeError, match="budget exhausted"):
         with journal.call("milp_primary", "case-2"):
             pass
+
+
+def test_run_guard_delegates_every_member_the_reference_layer_uses(overnight):
+    o = overnight
+    calls = []
+
+    class Fake:
+        started = 1000.0
+
+        def check(self, *args, **kwargs):
+            calls.append("check")
+
+        def sample(self):
+            calls.append("sample")
+            return 42
+
+        breach = None
+
+    fake = Fake()
+    view = o.RunGuard(fake, 25)
+    assert view.started == 975.0
+    assert view.sample() == 42
+    assert view.breach is None
+    view.check(remaining_bytes=1)
+    assert calls == ["sample", "check"]
+
+
+def test_research_charge_and_limits_derive_from_the_predecessor(overnight, monkeypatch, tmp_path):
+    o = overnight
+    scratch = tmp_path / "superseded"
+    scratch.mkdir()
+    monkeypatch.setattr(o, "SUPERSEDED_OUTPUT", scratch)
+    journal = o.carried_journal(
+        scratch / "workload.jsonl", 100.0, dict(milp_primary=1, milp_secondary=1, lp=0)
+    )
+    with journal.call("milp_primary", "case-1"):
+        pass
+    charge, limits, counts = o.research_charge_and_limits(
+        dict(
+            research_limits=dict(
+                milp_primary=454, milp_secondary=461, specialized=14688, baseline=14301
+            )
+        )
+    )
+    assert limits == dict(
+        milp_primary=453, milp_secondary=461, specialized=14688, baseline=14301, lp=0
+    )
+    assert counts == dict(milp_primary=1)
+    assert charge > 100.0
