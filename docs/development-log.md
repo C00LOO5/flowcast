@@ -2204,3 +2204,36 @@ after predecessor consumption, unchanged formulation, tolerances, time limits
 and the3GiB environmental floor, with a measured projection of cumulative
 13066.28s of14400. Next: fresh admission and resumption at the next derived
 segment number. No M07.10, Phase08, training, cleanup, push or merge.
+
+
+## 2026-12-10 — Final resumption: complete Q1 primary evaluation and projection stop
+
+Environmental admission passed (3.53GiB, game closed). Eight supervised
+segments consumed314 primary and318 secondary MILPs with zero guard breaches,
+completing the D00 group (93 partitions, the complete Q1 primary evaluation),
+D01 and D02 and publishing3 D03 partitions; every scientific allocation and
+evaluation was reused from the layered caches. Two further execution-control
+defects were remediated with zero native waste (carry double-count, publication
+identity instability across budget revisions).
+
+The launcher stopped at the accepted projection of14,567.33s against the14,400
+allowance — an exact167.33s shortfall dominated by the accepted independent
+metric-reconstruction allowance; no limit was increased or projection refined
+to force a fit. The completed work was then independently reconstructed: all
+138 published partitions verified (exact feasibility, conservation, rational
+objectives on20,503 decisions, SQL outcome cross-checks), charged to
+11,413.18s of14,400.
+
+**Complete-quarter primary results (D00, 2159 epochs, 11,059,964 exact
+denominator): ML03 exceeds B05 under the exact algorithm by61,842 served and
+56,841.7 realized J; proportional exceeds exact realized utility under both
+forecast sources (B05 -72,714.6 J, ML03 -30,527.1 J), confirming the partial
+negative finding on complete support; q50 exceeds q90 by82,598 served and
+83,862.9 J.** Reference dispositions across the reconstructed partitions:
+305 corrected-protocol verified,156 historical qualified,12
+artifact-inconclusive,1 witnessed numerical infeasibility. Cumulative native
+execution is666 primary/677 secondary/1343 total MILPs with96 LPs against
+ceilings812/819/1631, leaving146 untouched cases (D03 remainder, D04-D07, S01,
+H01) durably resumable pending an owner runtime disposition. See
+[report049](research/049-phase07-final-resumption-complete-quarter.md). No
+M07.10, Phase08, training, cleanup, push or merge.

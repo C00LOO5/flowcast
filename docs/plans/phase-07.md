@@ -235,3 +235,23 @@ negative evidence, and the boundary is durable and resumable at cumulative
 352/359/711 MILPs against ceilings806/816/1622. M07.9 remains incomplete pending
 environmental recovery or owner disposition. See
 [report048](../research/048-phase07-revised-dispositions-execution.md).
+
+
+## Final resumption — 2026-12-10
+
+Owner authorizes continuous completion under revised ceilings812/819/1631
+after an exact-fit read-only reconciliation (460 untouched cases, zero
+surplus). Environmental admission passes; eight supervised segments consume
+314 primary and318 secondary MILPs, publishing the complete D00 primary Q1
+evaluation (93 partitions), D01, D02 and3 D03 partitions. The launcher stops
+at the accepted projection of14,567.33s against14,400 — an exact167.33s
+shortfall dominated by the independent metric-reconstruction allowance; no
+guard is weakened. All138 published partitions are independently
+reconstructed (20,503 exact objectives, SQL cross-checks, pooled metrics and
+geography), establishing the first complete-quarter results: ML03 exceeds B05
+(+61,842 served, +56,841.7 J), proportional exceeds exact realized utility
+under both sources, q50 exceeds q90. Reference dispositions:305 verified,
+156 historical qualified,12 artifact-inconclusive,1 witnessed infeasibility.
+M07.9 remains incomplete (D03-D07, S01, H01 blocked by the projection
+shortfall, durably resumable); no M07.10 or Phase08. See
+[report049](../research/049-phase07-final-resumption-complete-quarter.md).

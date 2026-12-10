@@ -245,3 +245,17 @@ boundary is durable and resumable. Cumulative actual352/359/711 MILPs with96
 LPs against ceilings806/816/1622. M07.9 remains incomplete; no M07.10 or
 Phase08. See
 [report048](research/048-phase07-revised-dispositions-execution.md).
+
+
+Final resumption (2026-12-10): owner authorizes completion under revised
+ceilings812/819/1631 after an exact-fit reconciliation. Eight supervised
+segments publish and verify the complete D00 primary Q1 evaluation plus D01,
+D02 and3 D03 partitions (314/318 native MILPs, zero breaches); the launcher
+then stops at the accepted projection of14,567.33s against14,400, an exact
+167.33s shortfall dominated by the independent metric-reconstruction
+allowance. The completed quarter is independently reconstructed: ML03 exceeds
+B05(+61,842 served, +56,841.7 J), proportional exceeds exact realized utility
+under both sources, q50 exceeds q90;305 cases verified,12 artifact-inconclusive,
+1 witnessed infeasibility,156 historical qualified. M07.9 remains incomplete
+(D03-D07, S01, H01 durably resumable); no M07.10/Phase08. See
+[report049](research/049-phase07-final-resumption-complete-quarter.md).
