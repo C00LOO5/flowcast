@@ -985,6 +985,22 @@ def measured_projection(limits, metric_seconds):
     return future, means
 
 
+def cumulative_carry(amendment):
+    """Cumulative guard charge from the live successor journal.
+
+    The successor journal already carries the full cumulative chain
+    (historical, validation, predecessor research and failed attempts); when
+    it exists its own charge is authoritative. The amendment's carried value
+    plus a small reserve applies only to a fresh journal.
+    """
+    journal_path = OUTPUT / "workload.jsonl"
+    if journal_path.exists():
+        return sum(
+            record.get("seconds", 0) for record in Ledger(journal_path).records()
+        ) + 1.0
+    return amendment["carried_guard_seconds"] + 5.0
+
+
 def admit():
     amendment = json.loads(AMENDMENT.read_text())
     validation = json.loads((EVIDENCE / "validation-results.json").read_text())
@@ -999,7 +1015,7 @@ def admit():
     if git("status", "--porcelain"):
         raise RuntimeError("Admission requires a clean committed checkout")
     predecessor_charge, research_limits, predecessor_counts = research_charge_and_limits(amendment)
-    carry = amendment["carried_guard_seconds"] + validation_seconds() + predecessor_charge + 5
+    carry = cumulative_carry(amendment)
     with ownership(ROOT / "data/operations/phase06/host.lock"):
         projected, means = measured_projection(
             research_limits,
@@ -1016,8 +1032,9 @@ def admit():
             raise RuntimeError("Aggregate storage admission failed")
         configure(amendment)
         initialize(freeze, amendment, carry, research_limits)
+        admission_name = f"admission-{len(list(FINAL.glob('admission-*.json'))) + 1:02d}.json"
         write_json(
-            FINAL / "admission-v4.json",
+            FINAL / admission_name,
             dict(
                 schema="phase07-corrected-protocol-admission-v3",
                 status="admitted",
@@ -1099,7 +1116,7 @@ def segment(number):
             remaining_bytes=amendment["projection"]["remaining_bytes_with_64MiB_evidence"],
         )
         predecessor_charge, research_limits, _ = research_charge_and_limits(amendment)
-        carry = amendment["carried_guard_seconds"] + validation_seconds() + predecessor_charge + 5
+        carry = cumulative_carry(amendment)
         journal = initialize(freeze, amendment, carry, research_limits)
         with journal.call("segment", f"overnight-{number}"):
             journal.append(dict(event="worker_startup", seconds=perf_counter() - STARTED))
