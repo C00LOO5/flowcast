@@ -138,6 +138,20 @@ def test_layered_cache_keeps_parents_read_only_and_children_append_only(overnigh
     assert reconciled.get("parent-key") == {"status": 1}
 
 
+def test_layered_cache_resolves_the_validation_root_naming(overnight, monkeypatch, tmp_path):
+    o = overnight
+    validation_root = tmp_path / "validation-root"
+    validation_root.mkdir()
+    monkeypatch.setattr(o, "EVIDENCE", validation_root)
+    (validation_root / "validation-reference-cache.jsonl").write_text("")
+    assert o._cache_file(validation_root, "reference") == (
+        validation_root / "validation-reference-cache.jsonl"
+    )
+    other = tmp_path / "previous"
+    other.mkdir()
+    assert o._cache_file(other, "reference") == other / "reference-cache.jsonl"
+
+
 def test_synthetic_validation_fixtures_match_their_exact_expectations(overnight):
     o = overnight
     for name, (

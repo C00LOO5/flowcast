@@ -462,6 +462,18 @@ class RunGuard:
         return self._guard.breach
 
 
+def _cache_file(parent, kind):
+    """Resolve a parent cache file, honoring the validation root's naming.
+
+    The overnight validation evidence root stores its reference cache as
+    validation-reference-cache.jsonl; resolving the generic name there would
+    silently load an empty parent and repeat completed invocations.
+    """
+    if parent == EVIDENCE:
+        return parent / f"validation-{kind}-cache.jsonl"
+    return parent / (kind + "-cache.jsonl")
+
+
 class Layered:
     """Read-only layered parents with an append-only child cache.
 
@@ -475,7 +487,7 @@ class Layered:
     """
 
     def __init__(self, kind, child_path, *, allow_known_duplicates=False):
-        self.parents = [r.Cache(parent / (kind + "-cache.jsonl")) for parent in PARENTS]
+        self.parents = [r.Cache(_cache_file(parent, kind)) for parent in PARENTS]
         self.child = r.Cache(child_path)
         self.duplicates = {}
         for parent in self.parents:
@@ -486,7 +498,7 @@ class Layered:
                 self.duplicates[key] = dict(
                     child_sha256=self.child.values[key]["sha256"],
                     parent_sha256=parent.values[key]["sha256"],
-                    note="disclosed defect-consumed validation invocation",
+                    note="disclosed repeat invocation reconciled across roots",
                 )
         self.values = self.child.values
         for parent in self.parents:
@@ -1133,7 +1145,11 @@ def segment(number):
                     if file_digest(ROOT / name) != digest:
                         raise ValueError("Frozen dependency lock changed")
                 caches = {
-                    kind: Layered(kind, OUTPUT / (kind + "-cache.jsonl"))
+                    kind: Layered(
+                        kind,
+                        OUTPUT / (kind + "-cache.jsonl"),
+                        allow_known_duplicates=(kind == "reference"),
+                    )
                     for kind in ("allocation", "reference", "evaluation")
                 }
                 _, inputs, outcomes = r.sources()
