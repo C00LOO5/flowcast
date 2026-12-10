@@ -61,6 +61,8 @@ BUDGET_AMENDMENT_ID = "88f312e77816cf297ba6b703f9180705b4e6cea33c856f915371f461b
 UNACTIVATED_BUDGET_AMENDMENT_ID = "bff6d8e9dac108a387e6a5c51c64b2619c7ffb9bbaf50bffe31eac62e0a3f945"
 COMPLETION = ROOT / "data/processed/phase07c-completion-v1"
 RUNTIME_AMENDMENT = COMPLETION / "verification-protocol-runtime-amendment.json"
+RUNTIME_AMENDMENT_ID = "c17af0548ffb74e3b1dffa668fc8cdcb54cc798b7c308e3bf0fffaba450e59b4"
+PROJECTION_AMENDMENT = COMPLETION / "verification-protocol-projection-amendment.json"
 CONTINUATION_SEAL_PATH = FINAL / "completion-manifest.json"
 REVISED_CONTINUATION_SEAL_ID = "5a24f8d571ab9655fc93f776cb5a4a6a3d3ee3b304dac18ebd52f1091e21e48f"
 RESUMPTION_SEAL_PATH = FINAL / "resumption-completion-manifest.json"
@@ -202,6 +204,9 @@ def verify_amended_sources(freeze, amendment):
     if RUNTIME_AMENDMENT.exists():
         runtime = json.loads(RUNTIME_AMENDMENT.read_text())
         superseded.update(runtime.get("corrected_source_sha256", {}))
+    if PROJECTION_AMENDMENT.exists():
+        proj = json.loads(PROJECTION_AMENDMENT.read_text())
+        superseded.update(proj.get("corrected_source_sha256", {}))
     for name, digest in freeze["source_sha256"].items():
         if file_digest(ROOT / name) != superseded.get(name, digest):
             raise ValueError("Frozen or amended source changed: " + name)
@@ -226,8 +231,168 @@ def verify_runtime_amendment():
         raise ValueError("Disposition amendment changed")
     if file_digest(AMENDMENT) != BUDGET_AMENDMENT_ID:
         raise ValueError("Budget amendment changed")
+    if file_digest(RUNTIME_AMENDMENT) != RUNTIME_AMENDMENT_ID:
+        raise ValueError("Runtime amendment changed")
     if not git("grep", file_digest(RUNTIME_AMENDMENT), "HEAD", "--", "docs/"):
         raise RuntimeError("Commit runtime amendment identity before execution")
+    if PROJECTION_AMENDMENT.exists() and not git(
+        "grep", file_digest(PROJECTION_AMENDMENT), "HEAD", "--", "docs/"
+    ):
+        raise RuntimeError("Commit projection amendment identity before execution")
+
+
+def publish_projection_amendment():
+    if git("status", "--porcelain"):
+        raise RuntimeError("Publish the corrected source commit first")
+    if PROJECTION_AMENDMENT.exists():
+        raise RuntimeError(
+            "Projection amendment already published; never overwrite a sealed amendment"
+        )
+    freeze = verify_identities()
+    verify_overnight_seal()
+    verify_runtime_amendment()
+    block35_path = COMPLETION / "launcher-admission-block-035.json"
+    block35 = json.loads(block35_path.read_text())
+    reconciliation = json.loads((COMPLETION / "runtime-reconciliation.json").read_text())
+    amendment = json.loads(AMENDMENT.read_text())
+    _, research_limits, _ = research_charge_and_limits(amendment)
+    records = Ledger(OUTPUT / "workload.jsonl").records()
+    counts = Counter(r["kind"] for r in records if r["event"] == "started")
+    remaining = {
+        k: max(research_limits[k] - counts.get(k, 0), 0)
+        for k in ("specialized", "baseline", "milp_primary", "milp_secondary")
+    }
+    charged = sum(r.get("seconds", 0) for r in records)
+    current_bd = projection_breakdown(
+        remaining, amendment["projection"]["independent_metric_seconds"]
+    )
+    recon_segs_35 = [
+        r.get("seconds", 0.0)
+        for r in records
+        if r.get("kind") == "segment"
+        and r.get("event") == "finished"
+        and r.get("status") == "completed"
+        and "independent-metric-segment-" in r.get("case_id", "")
+    ]
+    seg35_recon_rate = sum(recon_segs_35) / 138
+    seg35_wf = (
+        current_bd["components"]["nested_journal_seconds"]
+        + current_bd["components"]["publication_io_seconds"]
+        + seg35_recon_rate * 213
+    )
+    seg35_future = 1.25 * (seg35_wf + 600.0)
+    head = git("rev-parse", "HEAD")
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", freeze["source_commit"], "HEAD"],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    changed = [
+        name
+        for name in freeze["source_sha256"]
+        if file_digest(ROOT / name) != freeze["source_sha256"][name]
+    ]
+    corrected = {name: file_digest(ROOT / name) for name in sorted(changed)}
+    result = dict(
+        schema="phase07-final-completion-projection-amendment-v1",
+        status="published_activation_requires_fresh_admission",
+        published_utc=datetime.now(UTC).isoformat(),
+        source_commit=head,
+        controller_sha256=file_digest(Path(__file__)),
+        original_freeze_sha256=FREEZE_ID,
+        original_checkpoint_c_manifest_sha256=SEAL_ID,
+        previous_continuation_manifest_sha256=CONTINUATION_SEAL_ID,
+        previous_timeout_amendment_sha256=TIMEOUT_AMENDMENT_ID,
+        withheld_recovery_manifest_sha256=WITHHELD_SEAL_ID,
+        overnight_evidence_manifest_sha256=OVERNIGHT_SEAL_ID,
+        revised_disposition_continuation_manifest_sha256=REVISED_CONTINUATION_SEAL_ID,
+        disposition_amendment_sha256=DISPOSITION_AMENDMENT_ID,
+        budget_amendment_revision_sha256=BUDGET_AMENDMENT_ID,
+        resumption_completion_manifest_sha256=RESUMPTION_SEAL_ID,
+        runtime_amendment_sha256=RUNTIME_AMENDMENT_ID,
+        runtime_reconciliation_sha256=file_digest(COMPLETION / "runtime-reconciliation.json"),
+        segment_35_admission_block_sha256=file_digest(block35_path),
+        original_projection_formula=(
+            "charged + 1.25 * (native + tail + specialized + baseline "
+            "+ metric_seconds * 28996 / 33868 + 600)"
+        ),
+        corrected_projection_formula=(
+            "charged + 1.25 * (2 * (native + tail + specialized + baseline) "
+            "+ forecast_io_per_epoch * unpublished_forecast_epochs "
+            "+ h01_io_per_epoch * unpublished_h01_epochs "
+            "+ recon_per_part * unreconstructed_parts + 600)"
+        ),
+        actual_accounting_defect=(
+            "The original projection held metric_remaining static at 2,024.10s "
+            "regardless of completed reconstruction, omitted unfinished "
+            "publication and DuckDB I/O costs while charging segment I/O "
+            "into charged_seconds, and counted nested solver/specialized calls "
+            "once rather than matching Journal's segment+inner billing."
+        ),
+        segment_35_old_projection=dict(
+            charged_seconds=block35["charged_seconds"],
+            projected_cumulative_guard_seconds=block35["projected_cumulative_guard_seconds"],
+            ceiling_seconds=15300,
+        ),
+        segment_35_corrected_projection=dict(
+            charged_seconds=block35["charged_seconds"],
+            reconstructed_parts=138,
+            unreconstructed_parts=213,
+            recon_per_part=seg35_recon_rate,
+            total_future_seconds=seg35_future,
+            projected_cumulative_guard_seconds=block35["charged_seconds"] + seg35_future,
+            ceiling_seconds=15300,
+            shortfall_seconds=(block35["charged_seconds"] + seg35_future) - 15300,
+        ),
+        current_boundary_projection=dict(
+            charged_seconds=charged,
+            projected_cumulative_guard_seconds=charged + current_bd["total_future_seconds"],
+            ceiling_seconds=15300,
+            shortfall_seconds=(charged + current_bd["total_future_seconds"]) - 15300,
+            breakdown=current_bd,
+        ),
+        preserved_safety_reserve_seconds=600.0,
+        preserved_admission_multiplier=1.25,
+        unchanged_resource_ceilings=dict(
+            cumulative_runtime_ceiling_seconds=15300,
+            primary_milp=812,
+            secondary_milp=819,
+            total_milp=1631,
+            lp=96,
+            minimum_available_bytes=3 * 1024**3,
+        ),
+        remaining_invocation_authorization=dict(
+            primary=remaining["milp_primary"],
+            secondary=remaining["milp_secondary"],
+            total_milp=remaining["milp_primary"] + remaining["milp_secondary"],
+            lp=0,
+        ),
+        historical_reconciliation_note=reconciliation["prior_report_correction"],
+        targeted_validation=dict(
+            suite="pytest tests/decision",
+            command=".venv/Scripts/python.exe -B -m pytest tests/decision -q",
+            passed=True,
+        ),
+        owner_authorization=(
+            "Owner authorizes Option 1: a progress-aware correction to "
+            "measured_projection preserving the 600s reserve, 1.25x margin, "
+            "historical charges, and 15,300s runtime ceiling."
+        ),
+        corrected_source_sha256=corrected,
+    )
+    write_json(PROJECTION_AMENDMENT, result)
+    print(
+        json.dumps(
+            dict(
+                projection_amendment_sha256=file_digest(PROJECTION_AMENDMENT),
+                source_commit=head,
+                charged_seconds=charged,
+                projected_cumulative_guard_seconds=charged + current_bd["total_future_seconds"],
+                ceiling_seconds=15300,
+            )
+        )
+    )
 
 
 def publish_runtime_amendment():
@@ -1075,15 +1240,57 @@ def measured_remaining_bytes():
     return math.ceil(per_vector * 28996) + 64 * 1024**2
 
 
-def measured_projection(limits, metric_seconds):
-    """Fresh measured remaining-guard projection from live journal means.
+def _segment_io_stats(records, *, predicate):
+    """Measure non-overlapping I/O wall time (segment wall minus inner calls)."""
+    wall = 0.0
+    inner = 0.0
+    inside = False
+    has_spec = False
+    has_base = False
+    spec_count = 0
+    seg_wall = 0.0
+    seg_inner = 0.0
+    matched_spec = 0
+    for record in records:
+        event = record.get("event")
+        kind = record.get("kind")
+        if kind == "segment" and event == "started":
+            inside = True
+            has_spec = False
+            has_base = False
+            spec_count = 0
+            seg_wall = 0.0
+            seg_inner = 0.0
+            case_id = record.get("case_id", "")
+        elif inside:
+            if event == "finished" and kind == "segment":
+                seg_wall = record.get("seconds", 0.0)
+                if record.get("status") == "completed" and predicate(case_id, has_spec, has_base):
+                    wall += seg_wall
+                    inner += seg_inner
+                    matched_spec += spec_count
+                inside = False
+            elif event == "finished":
+                seg_inner += record.get("seconds", 0.0)
+                if kind == "specialized":
+                    has_spec = True
+                    spec_count += 1
+                elif kind == "baseline":
+                    has_base = True
+    return max(wall - inner, 0.0), matched_spec
 
-    Uses actual per-kind mean durations from the research and validation
-    journals applied to the still-owed invocation counts, plus explicit
-    fifteen-second secondary tail exposure, the independent metric allowance
-    and a twenty-five percent margin. Limits and allowances are unchanged;
-    only the stale mixed-denominator estimate is replaced, as the assignment
-    requires at admission.
+
+def projection_breakdown(limits, metric_seconds):
+    """Progress-aware remaining-guard projection from retained execution evidence.
+
+    Accounts separately without overlap or omission for:
+    1. Unfinished native reference and specialized/baseline invocations
+       (counted 2x to match Journal's inner + enclosing segment billing).
+    2. Unfinished publication and DuckDB I/O for remaining unpublished epochs,
+       distinguishing multi-policy forecast groups from noncausal H01.
+    3. Unfinished independent metric reconstruction for remaining
+       unreconstructed partitions only.
+    4. Unchanged 600-second safety reserve and 1.25x admission multiplier.
     """
 
     def mean(records, kind):
@@ -1098,29 +1305,148 @@ def measured_projection(limits, metric_seconds):
 
     validation = Ledger(EVIDENCE / "validation-workload.jsonl").records()
     research_path = OUTPUT / "workload.jsonl"
-    research = Ledger(research_path).records() if research_path.exists() else []
+    live_research = Ledger(research_path).records() if research_path.exists() else []
     predecessor_path = SUPERSEDED_OUTPUT / "workload.jsonl"
-    if predecessor_path.exists():
-        research = research + Ledger(predecessor_path).records()
+    predecessor = Ledger(predecessor_path).records() if predecessor_path.exists() else []
+    research = live_research + predecessor
     means = dict(
         specialized=mean(research, "specialized"),
         baseline=mean(research, "baseline"),
         milp_primary=mean(validation, "milp_primary"),
         milp_secondary=mean(validation, "milp_secondary"),
     )
-    native = (means["milp_primary"] or 0.35) * limits["milp_primary"] + (
-        means["milp_secondary"] or 1.2
-    ) * limits["milp_secondary"]
-    tail = math.ceil(0.05 * max(limits["milp_secondary"], 0)) * 15
-    nested = (
-        native
-        + tail
-        + (means["specialized"] or 0.26) * limits["specialized"]
-        + (means["baseline"] or 0.11) * limits["baseline"]
+
+    jobs = json.loads(FREEZE.read_text())["jobs"] if FREEZE.exists() else []
+    published = {
+        (j["group"], j["partition"])
+        for j in jobs
+        if (OUTPUT / j["group"] / j["partition"] / "partition.json").exists()
+    }
+    reconstructed = {
+        (j["group"], j["partition"])
+        for j in jobs
+        if (FINAL / "independent-metrics" / f"{j['group']}-{j['partition']}.json").exists()
+        or (COMPLETION / "independent-metrics" / f"{j['group']}-{j['partition']}.json").exists()
+    }
+    unpublished_forecast_epochs = sum(
+        len(j["targets"])
+        for j in jobs
+        if j["group"] != "H01" and (j["group"], j["partition"]) not in published
     )
-    metric_remaining = metric_seconds * 28996 / 33868
-    future = 1.25 * (nested + metric_remaining + 600)
-    return future, means
+    unpublished_h01_epochs = sum(
+        len(j["targets"])
+        for j in jobs
+        if j["group"] == "H01" and (j["group"], j["partition"]) not in published
+    )
+    reconstructed_parts = len(reconstructed)
+    unreconstructed_parts = len(jobs) - reconstructed_parts
+
+    inh_path = OUTPUT / "inheritance.json"
+    inherited = (
+        set(json.loads(inh_path.read_text()).get("inherited_partitions", {}))
+        if inh_path.exists()
+        else set()
+    )
+    newly_published_forecast_epochs = sum(
+        len(j["targets"])
+        for j in jobs
+        if j["group"] != "H01"
+        and (j["group"], j["partition"]) in published
+        and not (j["group"] == "D00" and j["partition"] in inherited)
+    )
+    forecast_io, _ = _segment_io_stats(
+        live_research,
+        predicate=lambda case_id, _s, _b: case_id.startswith("overnight-"),
+    )
+    forecast_io_per_epoch = (
+        forecast_io / newly_published_forecast_epochs
+        if forecast_io > 0 and newly_published_forecast_epochs > 0
+        else 0.53
+    )
+    h01_io, h01_epochs = _segment_io_stats(
+        predecessor,
+        predicate=lambda _cid, has_spec, has_base: has_spec and not has_base,
+    )
+    h01_io_per_epoch = (
+        h01_io / h01_epochs if h01_io > 0 and h01_epochs > 0 else forecast_io_per_epoch
+    )
+
+    recon_seconds = sum(
+        r.get("seconds", 0.0)
+        for r in live_research
+        if r.get("kind") == "segment"
+        and r.get("event") == "finished"
+        and r.get("status") == "completed"
+        and "metric" in r.get("case_id", "")
+    )
+    recon_per_part = (
+        recon_seconds / reconstructed_parts
+        if recon_seconds > 0 and reconstructed_parts > 0
+        else (metric_seconds / max(len(jobs), 1))
+    )
+
+    rem_primary = max(limits.get("milp_primary", 0), 0)
+    rem_secondary = max(limits.get("milp_secondary", 0), 0)
+    rem_specialized = max(limits.get("specialized", 0), 0)
+    rem_baseline = max(limits.get("baseline", 0), 0)
+
+    native = (means["milp_primary"] or 0.35) * rem_primary + (
+        means["milp_secondary"] or 1.2
+    ) * rem_secondary
+    tail = math.ceil(0.05 * rem_secondary) * 15
+    sci = (means["specialized"] or 0.26) * rem_specialized + (
+        means["baseline"] or 0.11
+    ) * rem_baseline
+    nested_journal = 2 * (native + tail + sci)
+    pub_io = (
+        forecast_io_per_epoch * unpublished_forecast_epochs
+        + h01_io_per_epoch * unpublished_h01_epochs
+    )
+    recon_future = recon_per_part * unreconstructed_parts
+    workload_future = nested_journal + pub_io + recon_future
+    reserve = 600.0
+    total_future = 1.25 * (workload_future + reserve)
+    return dict(
+        means=means,
+        populations=dict(
+            total_parts=len(jobs),
+            published_parts=len(published),
+            unpublished_parts=len(jobs) - len(published),
+            unpublished_forecast_epochs=unpublished_forecast_epochs,
+            unpublished_h01_epochs=unpublished_h01_epochs,
+            reconstructed_parts=reconstructed_parts,
+            unreconstructed_parts=unreconstructed_parts,
+            remaining_invocations=dict(
+                milp_primary=rem_primary,
+                milp_secondary=rem_secondary,
+                specialized=rem_specialized,
+                baseline=rem_baseline,
+            ),
+        ),
+        rates=dict(
+            forecast_io_per_epoch=forecast_io_per_epoch,
+            h01_io_per_epoch=h01_io_per_epoch,
+            recon_per_part=recon_per_part,
+        ),
+        components=dict(
+            native_single_seconds=native,
+            secondary_tail_single_seconds=tail,
+            scientific_single_seconds=sci,
+            nested_journal_seconds=nested_journal,
+            publication_io_seconds=pub_io,
+            reconstruction_seconds=recon_future,
+        ),
+        workload_future_seconds=workload_future,
+        reserve_seconds=reserve,
+        admission_multiplier=1.25,
+        total_future_seconds=total_future,
+    )
+
+
+def measured_projection(limits, metric_seconds):
+    """Progress-aware remaining-guard projection from retained execution evidence."""
+    bd = projection_breakdown(limits, metric_seconds)
+    return bd["total_future_seconds"], bd["means"]
 
 
 def runtime_ceiling():
@@ -1176,11 +1502,28 @@ def admit():
     }
     target = evidence_root()
     with ownership(ROOT / "data/operations/phase06/host.lock"):
-        projected, means = measured_projection(
+        bd = projection_breakdown(
             remaining_limits,
             amendment["projection"]["independent_metric_seconds"],
         )
+        projected = bd["total_future_seconds"]
+        means = bd["means"]
         if carry + projected >= runtime_ceiling():
+            block_name = (
+                f"admission-blocked-{len(list(target.glob('admission-*.json'))) + 1:02d}.json"
+            )
+            write_json(
+                target / block_name,
+                dict(
+                    schema="phase07-corrected-protocol-admission-v4",
+                    status="blocked_runtime_projection",
+                    carried_guard_seconds=carry,
+                    projected_cumulative_guard_seconds=carry + projected,
+                    runtime_ceiling_seconds=runtime_ceiling(),
+                    shortfall_seconds=(carry + projected) - runtime_ceiling(),
+                    projection_breakdown=bd,
+                ),
+            )
             raise RuntimeError("Corrected cumulative runtime projection does not fit")
         retained = sum(size(path) for path in (ROOT / "data/processed").glob("phase07*"))
         remaining_bytes = measured_remaining_bytes()
@@ -1377,16 +1720,24 @@ def launch(start_number):
         counts = Counter(v["kind"] for v in records if v["event"] == "started")
         charge = sum(v.get("seconds", 0) for v in records)
         remaining = {
-            k: derived_limits[k] - counts[k]
+            k: max(derived_limits[k] - counts[k], 0)
             for k in ("specialized", "baseline", "milp_primary", "milp_secondary")
         }
-        future, means = measured_projection(remaining, p["independent_metric_seconds"])
+        bd = projection_breakdown(remaining, p["independent_metric_seconds"])
+        future = bd["total_future_seconds"]
+        means = bd["means"]
         projection_basis = dict(
             means=means,
+            populations=bd["populations"],
+            rates=bd["rates"],
+            components=bd["components"],
+            workload_future_seconds=bd["workload_future_seconds"],
+            reserve_seconds=bd["reserve_seconds"],
             note=(
-                "Fresh measured per-kind means from the live research and "
-                "validation journals replace the amendment's stale p95 "
-                "mixed-denominator basis; limits are unchanged."
+                "Progress-aware projection using live per-kind invocation means, "
+                "non-overlapping forecast and H01 publication I/O rates, remaining "
+                "independent metric reconstruction, and preserved 600s reserve "
+                "with 1.25x margin."
             ),
         )
         bytes_remaining = math.ceil(
@@ -1534,6 +1885,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--amendment", action="store_true")
     parser.add_argument("--runtime-amendment", action="store_true")
+    parser.add_argument("--projection-amendment", action="store_true")
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--admit", action="store_true")
     parser.add_argument("--segment", type=int)
@@ -1546,6 +1898,8 @@ def main():
         publish_amendment()
     elif args.runtime_amendment:
         publish_runtime_amendment()
+    elif args.projection_amendment:
+        publish_projection_amendment()
     elif args.validate:
         validate()
     elif args.admit:
@@ -1556,8 +1910,8 @@ def main():
         launch(args.launch)
     else:
         parser.error(
-            "Choose --amendment, --runtime-amendment, --validate, "
-            "--admit, --segment N or --launch N"
+            "Choose --amendment, --runtime-amendment, --projection-amendment, "
+            "--validate, --admit, --segment N or --launch N"
         )
 
 

@@ -31,6 +31,11 @@ def overnight(monkeypatch, tmp_path):
         "RUNTIME_AMENDMENT",
         scratch / "completion/verification-protocol-runtime-amendment.json",
     )
+    monkeypatch.setattr(
+        o,
+        "PROJECTION_AMENDMENT",
+        scratch / "completion/verification-protocol-projection-amendment.json",
+    )
     monkeypatch.setattr(o, "PARENTS", (scratch / "previous",))
     (scratch / "previous").mkdir()
     (scratch / "completion").mkdir()
@@ -487,3 +492,205 @@ def test_runtime_amendment_is_published_once_only(overnight, monkeypatch):
     assert "scripts/run_decision_research.py" in published["corrected_source_sha256"]
     with pytest.raises(RuntimeError, match="never overwrite"):
         o.publish_runtime_amendment()
+
+
+def _write_synthetic_projection_fixture(o, monkeypatch, tmp_path):
+    final_dir = tmp_path / "final-ev"
+    final_dir.mkdir()
+    (final_dir / "independent-metrics").mkdir()
+    (o.COMPLETION / "independent-metrics").mkdir()
+    superseded = tmp_path / "v3"
+    superseded.mkdir()
+    o.OUTPUT.mkdir(exist_ok=True)
+    freeze = tmp_path / "freeze.json"
+    freeze.write_text(
+        json.dumps(
+            dict(
+                jobs=[
+                    dict(group="D00", partition="p0", targets=["2026-01-01T05:00:00+00:00"] * 10),
+                    dict(group="D05", partition="p1", targets=["2026-01-05T05:00:00+00:00"] * 10),
+                    dict(group="H01", partition="p2", targets=["2026-01-01T05:00:00+00:00"] * 20),
+                ]
+            )
+        )
+    )
+    monkeypatch.setattr(o, "FINAL", final_dir)
+    monkeypatch.setattr(o, "FREEZE", freeze)
+    monkeypatch.setattr(o, "SUPERSEDED_OUTPUT", superseded)
+
+    # Validation journal: 0.1s primary, 0.5s secondary
+    val = Ledger(o.EVIDENCE / "validation-workload.jsonl")
+    val._append(dict(event="finished", id=1, kind="milp_primary", seconds=0.1, status="completed"))
+    val._append(
+        dict(event="finished", id=2, kind="milp_secondary", seconds=0.5, status="completed")
+    )
+
+    # Predecessor (v3) journal: pure H01 segment with 20 specialized calls
+    # (0.02s each) and 7.6s pure IO -> 0.38s/epoch
+    v3 = Ledger(superseded / "workload.jsonl")
+    v3._append(dict(event="started", id=1, kind="segment", case_id="overnight-16"))
+    for idx in range(2, 22):
+        v3._append(
+            dict(event="finished", id=idx, kind="specialized", seconds=0.02, status="completed")
+        )
+    v3._append(
+        dict(
+            event="finished",
+            id=1,
+            kind="segment",
+            case_id="overnight-16",
+            seconds=8.0,
+            status="completed",
+        )
+    )
+
+    # Live (v4) journal: D00/p0 published (10 epochs, 0.6s/epoch pure IO)
+    # and reconstructed (3.0s/part)
+    (o.OUTPUT / "D00/p0").mkdir(parents=True)
+    (o.OUTPUT / "D00/p0/partition.json").write_text("{}")
+    (final_dir / "independent-metrics/D00-p0.json").write_text("{}")
+    v4 = Ledger(o.OUTPUT / "workload.jsonl")
+    v4._append(dict(event="carried_forward", freeze_id=o.FREEZE_ID, seconds=100.0))
+    v4._append(dict(event="started", id=1, kind="segment", case_id="overnight-25"))
+    v4._append(dict(event="finished", id=2, kind="milp_primary", seconds=0.1, status="completed"))
+    v4._append(
+        dict(
+            event="finished",
+            id=1,
+            kind="segment",
+            case_id="overnight-25",
+            seconds=6.1,
+            status="completed",
+        )
+    )
+    v4._append(
+        dict(
+            event="finished",
+            id=3,
+            kind="segment",
+            case_id="independent-metric-segment-1",
+            seconds=3.0,
+            status="completed",
+        )
+    )
+
+
+def test_progress_aware_projection_accounts_for_io_h01_and_completed_work(
+    overnight, monkeypatch, tmp_path
+):
+    o = overnight
+    _write_synthetic_projection_fixture(o, monkeypatch, tmp_path)
+
+    limits = dict(milp_primary=2, milp_secondary=2, specialized=10, baseline=0)
+    bd = o.projection_breakdown(limits, 100.0)
+    assert bd["populations"]["published_parts"] == 1
+    assert bd["populations"]["unpublished_forecast_epochs"] == 10
+    assert bd["populations"]["unpublished_h01_epochs"] == 20
+    assert bd["populations"]["reconstructed_parts"] == 1
+    assert bd["populations"]["unreconstructed_parts"] == 2
+    assert bd["rates"]["forecast_io_per_epoch"] == pytest.approx(0.6)
+    assert bd["rates"]["h01_io_per_epoch"] == pytest.approx(0.38)
+    assert bd["rates"]["recon_per_part"] == pytest.approx(3.0)
+    # Nested: 2*(0.1*2 + 0.5*2 + 1*15 + 0.02*10) = 2*(0.2 + 1.0 + 15.0 + 0.2) = 32.8
+    assert bd["components"]["nested_journal_seconds"] == pytest.approx(32.8)
+    # Pub IO: 0.6*10 + 0.38*20 = 6.0 + 7.6 = 13.6
+    assert bd["components"]["publication_io_seconds"] == pytest.approx(13.6)
+    # Recon: 3.0 * 2 = 6.0
+    assert bd["components"]["reconstruction_seconds"] == pytest.approx(6.0)
+    assert bd["reserve_seconds"] == 600.0
+    assert bd["total_future_seconds"] == pytest.approx(1.25 * (32.8 + 13.6 + 6.0 + 600.0))
+
+    # Completing D05/p1 and its reconstruction shrinks future projection without resetting charges
+    (o.OUTPUT / "D05/p1").mkdir(parents=True)
+    (o.OUTPUT / "D05/p1/partition.json").write_text("{}")
+    (o.COMPLETION / "independent-metrics/D05-p1.json").write_text("{}")
+    v4_log = Ledger(o.OUTPUT / "workload.jsonl")
+    v4_log._append(dict(event="started", id=4, kind="segment", case_id="overnight-26"))
+    v4_log._append(
+        dict(
+            event="finished",
+            id=4,
+            kind="segment",
+            case_id="overnight-26",
+            seconds=6.0,
+            status="completed",
+        )
+    )
+    v4_log._append(
+        dict(
+            event="finished",
+            id=5,
+            kind="segment",
+            case_id="completion-metric-segment-2",
+            seconds=3.0,
+            status="completed",
+        )
+    )
+    bd_after = o.projection_breakdown(
+        dict(milp_primary=0, milp_secondary=0, specialized=10, baseline=0), 100.0
+    )
+    assert bd_after["components"]["publication_io_seconds"] == pytest.approx(7.6)
+    assert bd_after["components"]["reconstruction_seconds"] == pytest.approx(3.0)
+    assert bd_after["total_future_seconds"] < bd["total_future_seconds"]
+
+    # Zero remaining work produces zero workload-dependent future cost, preserving 600s reserve
+    (o.OUTPUT / "H01/p2").mkdir(parents=True)
+    (o.OUTPUT / "H01/p2/partition.json").write_text("{}")
+    (o.COMPLETION / "independent-metrics/H01-p2.json").write_text("{}")
+    bd_zero = o.projection_breakdown(
+        dict(milp_primary=0, milp_secondary=0, specialized=0, baseline=0), 100.0
+    )
+    assert bd_zero["workload_future_seconds"] == 0.0
+    assert bd_zero["reserve_seconds"] == 600.0
+    assert bd_zero["total_future_seconds"] == pytest.approx(750.0)
+
+
+def test_projection_increases_on_slower_work_and_blocks_insufficient_allowance(
+    overnight, monkeypatch, tmp_path
+):
+    o = overnight
+    _write_synthetic_projection_fixture(o, monkeypatch, tmp_path)
+    limits = dict(milp_primary=2, milp_secondary=2, specialized=10, baseline=0)
+    base_future, _ = o.measured_projection(limits, 100.0)
+
+    # Unexpectedly expensive secondary solve increases projection
+    Ledger(o.EVIDENCE / "validation-workload.jsonl")._append(
+        dict(event="finished", id=3, kind="milp_secondary", seconds=8.5, status="completed")
+    )
+    slow_future, _ = o.measured_projection(limits, 100.0)
+    assert slow_future > base_future
+
+    # Restart preserves historical cumulative carry without reset
+    amendment = dict(carried_guard_seconds=50.0)
+    assert o.cumulative_carry(amendment) > 100.0
+
+    # Insufficient remaining allowance still blocks admission and records evidence
+    o.RUNTIME_AMENDMENT.write_text(json.dumps(dict(revised_cumulative_runtime_ceiling_seconds=500)))
+    amendment_path = o.FINAL / "amendment.json"
+    amendment_path.write_text(
+        json.dumps(
+            dict(
+                research_limits=dict(
+                    milp_primary=10, milp_secondary=10, specialized=10, baseline=0
+                ),
+                corrected_source_sha256={},
+                carried_guard_seconds=50.0,
+                projection=dict(independent_metric_seconds=100.0),
+            )
+        )
+    )
+    monkeypatch.setattr(o, "AMENDMENT", amendment_path)
+    (o.EVIDENCE / "validation-results.json").write_text(
+        json.dumps(
+            dict(
+                status="matrix_complete_honest_dispositions",
+                gate=dict(counterexamples=0, surprises=0),
+            )
+        )
+    )
+    _fake_clean_git(o, monkeypatch)
+    monkeypatch.setattr(o, "verify_identities", lambda: dict(source_sha256={}))
+    monkeypatch.setattr(o, "verify_runtime_amendment", lambda: None)
+    with pytest.raises(RuntimeError, match="projection does not fit"):
+        o.admit()
+    assert list(o.COMPLETION.glob("admission-blocked-*.json"))
