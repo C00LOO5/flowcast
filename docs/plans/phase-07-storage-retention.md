@@ -211,3 +211,30 @@ of3GiB. Actual Phase07 snapshot83,427,941 retained/244,672,525 temporary; no cle
 Exact final file inventory/seal records later small additions. Prior candidate inventory
 and separate Git garbage items remain unapproved, with zero removal. See
 [report045](../research/045-phase07-p08-objective-lock-inspection.md).
+
+
+## Formal Phase 07 closure cleanup — 2026-12-10
+
+Following owner authorization for conservative cleanup after PR #9 merge and
+post-merge `main` CI (`48641070315`), link-safe cleanup removed `99` clearly
+disposable Phase 07 temporary, pytest basetemp, cache, and root `.pytest_cache`
+/ `.ruff_cache` directories (`11,327` files, `101,508,391` logical bytes) and
+unlinked `1,740` pytest internal junction links without touching external
+targets, `.git`, scripts, environments, databases, or `data/processed/`.
+
+- **Skipped roots (retained explicitly):** `6` test basetemp roots containing
+  synthetic `.git` fixtures (`phase07-overnight/pytest-combined`,
+  `phase07b-combined-backend-native-final`,
+  `phase07c-combined-backend-native-final`, `phase07c-combined-final`,
+  `phase07d-backend-tests`, `phase07d-combined-tests`), all helper `.py` scripts
+  (`phase07b-completion-review-bootstrap.py`, `phase07c-protected-before.py`),
+  and all non-Phase-07 environments (`phase05-node24`, `uv-phase05`). No Git GC.
+- **Logical measurements:** `data/tmp/` changed from `4,438,866,443` bytes
+  (`83,729` files) to `4,337,358,052` bytes (`72,402` files); `data/processed/`
+  remained byte-identical (`3,024,310,697` bytes, `7,492` files); workspace
+  free disk sampled `59,342,680,064` -> `59,463,053,312` bytes.
+- **Protected post-cleanup verification:** All `280/280` Checkpoint C members
+  (`completion-manifest.json` SHA-256 `490b9b7a...`), all `264/264` resumption
+  members (`resumption-completion-manifest.json` SHA-256 `90f79034...`), all `9`
+  Phase 07 manifests, and `55/55` fit ledgers (`293c1177...`) verified exact.
+  Record retained in `data/processed/phase07d-closure-v1/cleanup-record.json`.

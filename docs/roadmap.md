@@ -1,5 +1,20 @@
 # FlowCast roadmap
 
+## Phase 07 formal acceptance and closure - 2026-12-10
+
+Phase 07 (`M07.1`–`M07.10`) is **complete and formally accepted**. The owner
+accepted Checkpoint D Recommendation B, targeted remediation (`H1`, `L1`, `L2`)
+at `4f3ddcd` and hosted-runner test isolation at `055b88f`–`eb78d1e`, regular
+integration into `main` via PR #9 (`0d38f33`), hosted Windows and Ubuntu CI on
+PR #9 (`48639140574`) and merged `main` (`48641070315`), and conservative storage
+cleanup (`99` disposable roots, `101,508,391` logical bytes removed with all
+`data/processed/` byte-identical and protected identities re-verified). Final
+administrative seal identities follow closure-record PR CI and main sync under
+`data/processed/phase07d-closure-v1/completion-manifest.json`. See
+[formal acceptance052](research/052-phase07-formal-acceptance.md),
+[remediation051](research/051-phase07-checkpoint-d-remediation.md), and
+[report050](research/050-phase07-checkpoint-c-completion.md). No Phase 08 work.
+
 ## Phase 07 Checkpoint D remediation and M07.10 acceptance - 2026-12-10
 
 The owner accepted Checkpoint D independent review Recommendation B (accept after
@@ -167,7 +182,7 @@ FlowCast develops a reproducible urban mobility forecasting system around record
 | 04 | ML forecasting, uncertainty estimation, and experimental comparison | Complete and formally accepted2026-12-03, including M04.10; independent review and Windows/Ubuntu CI passed. TD-16 reporting supplemented, implementation deferred. PR3 regularly merged; merged-main CI passed; all77 approved cleanup roots removed with protected evidence verified. |
 | 05 | Prediction API, visualization, and analytical dashboard | M05.1–M05.10 formally accepted; product merge/main CI and retention verified. Final closure documentation follows the hosted PR/main gates. |
 | 06 | Streaming simulation, monitoring, drift detection, and MLOps | Owner accepts all technical milestones and independent verdict A; H1/M1-M4/L1 resolved. PR7 regular integration and merged-main CI passed; controlled retention/protected verification complete. Final administrative attestation follows closure-record PR/main CI in the write-once seal. Original R02 stays parked355/672 (bounded355/355), E9 final/E10-E15 provisional; all13 revised cases passed, original long-duration requirements deferred. TD22 workload-mitigated; TD23 underlying environmental cause unresolved. See [independent acceptance036](research/036-phase06-independent-remediation-verification.md), [formal acceptance037](research/037-phase06-formal-acceptance.md), [plan](plans/phase-06.md). |
-| 07 | Simulated resource allocation and optimization | M07.1–M07.9 complete (`351/351` partitions, `35,380` physical policy-epoch decisions, `620` fixed reference cases, unchanged `55/55` training ledger); Checkpoint D Verdict B targeted remediation (`H1`, `L1`, `L2`) verified; M07.10 formal acceptance, hosted CI integration, conservative cleanup, and closure evidence in progress under scope freeze. See [plan](plans/phase-07.md), [report050](research/050-phase07-checkpoint-c-completion.md), [remediation051](research/051-phase07-checkpoint-d-remediation.md), and [TD25](technical-debt.md). |
+| 07 | Simulated resource allocation and optimization | Complete and formally accepted (2026-12-10). `M07.1`–`M07.10` accepted (`351/351` partitions, `35,380` physical decisions, `620` fixed reference cases, `55/55` unchanged training ledger); Checkpoint D Verdict B (`H1`, `L1`, `L2`) verified; PR #9 merged at `0d38f33` with hosted PR/main CI passing; conservative cleanup (`101,508,391` bytes removed) verified with protected identities intact. See [plan](plans/phase-07.md), [report050](research/050-phase07-checkpoint-c-completion.md), [remediation051](research/051-phase07-checkpoint-d-remediation.md), [formal acceptance052](research/052-phase07-formal-acceptance.md), and [TD25](technical-debt.md). |
 | 08 | Consolidated research evaluation, technical report, reproducibility, and portfolio presentation | Directional |
 
 Phase 03 follows the [execution plan](plans/phase-03.md), [forecasting specification](forecasting-specification.md) and ADRs 013-015. The owner authorized M03.2-M03.10 local implementation. See the [benchmark report](research/010-phase03-final-benchmark.md) for measured results and the [formal acceptance record](research/013-phase03-formal-acceptance.md) for CI and cleanup evidence.

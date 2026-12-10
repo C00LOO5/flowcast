@@ -305,6 +305,18 @@ boundary preserved (`11,934.07s` + `300s` interruption reserve on next open,
 projected `~16,194.52s < 18,000s`) awaiting host memory headroom; resume at
 segment 36.
 
+## Formal Phase 07 acceptance and closure — 2026-12-10
+
+Phase 07 (`M07.1`–`M07.10`) is **complete and formally accepted**. Remediation
+(`4f3ddcd`..`eb78d1e`) resolved Checkpoint D findings `H1`, `L1`, and `L2`, passed
+full local regression and hosted PR #9 Windows/Ubuntu CI (`48639140574`), merged
+regularly into `main` (`0d38f33`), passed post-merge `main` CI (`48641070315`),
+and completed conservative temporary/pytest cleanup (`99` roots, `101,508,391`
+logical bytes removed) with all protected manifests (`280` Checkpoint C, `264`
+resumption, `55/55` training ledger) re-verified exact. See
+[formal acceptance052](../research/052-phase07-formal-acceptance.md) and
+[retention record](phase-07-storage-retention.md); no Phase 08 implementation.
+
 ## Checkpoint D remediation and M07.10 closure — 2026-12-10
 
 The owner accepted Checkpoint D independent review Recommendation B (accept after
