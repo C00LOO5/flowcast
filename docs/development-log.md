@@ -2358,3 +2358,24 @@ projected shortfall) and is preserved without tuning the estimator. Remaining
 groups (`D05` remainder, `D06`, `D07`, `S01`, `H01`; `171` partitions, `134`
 fixed reference cases matching `134/134` remaining MILPs) await owner
 disposition on the runtime ceiling (`15,300s`) vs admission margin.
+
+
+## 2026-12-10 — Final 18,000-second runtime ceiling amendment and activation
+
+The owner accepts the progress-aware projection correction (`123` decision
+tests and Ruff clean at commit `b805216`) and prospectively authorizes a
+revised cumulative runtime ceiling of **18,000 seconds (5 hours)**, preserving
+all prior seals, `14,400s`/`15,300s` stop and admission-block records, the
+`600s` reserve, `1.25x` multiplier, `11,929.00s` charge, and unchanged
+invocation ceilings `812/819/1,631` (`134/134/268` remaining for the `134`
+untouched fixed reference cases).
+
+Immutable supplemental runtime amendment revision 1 is published at commit
+`b805216`: SHA-256
+`8d12ddde538cfb0eb459eb085976e44d4de1c31cee3063da9a574bd819180801` in
+`data/processed/phase07c-completion-v1/verification-protocol-runtime-amendment-revision-1.json`,
+binding the freeze (`cb02ef31...`), budget amendment (`88f312e7...`),
+projection amendment (`c2a3c5a3...`), previous runtime amendment
+(`c17af054...`), 264-member resumption seal (`90f79034...`), and
+`admission-blocked-02.json`. Next: fresh admission and uninterrupted resumption
+from segment 35 through `D05`–`H01` and independent reconstruction.

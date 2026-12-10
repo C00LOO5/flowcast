@@ -290,3 +290,8 @@ vs corrected segment-35 (`15,360.11s` vs `16,101.29s`) and current-boundary
 (`16,013.00s` on `11,929.00s` charged, `713.00s` shortfall) projections. Under
 the unchanged `15,300s` ceiling and `1.25x`/`600s` safety margin, fresh admission
 blocks honestly without estimator tuning.
+
+Owner accepts the projection correction and prospectively authorizes a **18,000s**
+cumulative runtime ceiling (`8d12ddde538cfb0eb459eb085976e44d4de1c31cee3063da9a574bd819180801`
+at commit `b805216`, preserving `admission-blocked-02.json` and `600s`/`1.25x`
+safeguards) to complete `D05`–`H01` and independent reconstruction.
