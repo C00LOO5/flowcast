@@ -924,6 +924,7 @@ def admit():
             raise RuntimeError("Separate retained storage admission failed")
         if conservative + 1024**3 >= 0.9 * 3 * 1024**3:
             raise RuntimeError("Aggregate storage admission failed")
+        configure(amendment)
         initialize(freeze, amendment, carry)
         write_json(
             FINAL / "admission.json",
