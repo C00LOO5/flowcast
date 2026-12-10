@@ -950,6 +950,51 @@ def measured_remaining_bytes():
     return math.ceil(per_vector * 28996) + 64 * 1024**2
 
 
+def measured_projection(limits, metric_seconds):
+    """Fresh measured remaining-guard projection from live journal means.
+
+    Uses actual per-kind mean durations from the research and validation
+    journals applied to the still-owed invocation counts, plus explicit
+    fifteen-second secondary tail exposure, the independent metric allowance
+    and a twenty-five percent margin. Limits and allowances are unchanged;
+    only the stale mixed-denominator estimate is replaced, as the assignment
+    requires at admission.
+    """
+
+    def mean(records, kind):
+        values = [
+            record["seconds"]
+            for record in records
+            if record.get("kind") == kind
+            and record["event"] == "finished"
+            and record.get("status") != "failed"
+        ]
+        return sum(values) / len(values) if values else None
+
+    validation = Ledger(EVIDENCE / "validation-workload.jsonl").records()
+    research_path = OUTPUT / "workload.jsonl"
+    research = Ledger(research_path).records() if research_path.exists() else []
+    means = dict(
+        specialized=mean(research, "specialized"),
+        baseline=mean(research, "baseline"),
+        milp_primary=mean(validation, "milp_primary"),
+        milp_secondary=mean(validation, "milp_secondary"),
+    )
+    native = (means["milp_primary"] or 0.35) * limits["milp_primary"] + (
+        means["milp_secondary"] or 1.2
+    ) * limits["milp_secondary"]
+    tail = math.ceil(0.05 * max(limits["milp_secondary"], 0)) * 15
+    nested = (
+        native
+        + tail
+        + (means["specialized"] or 0.26) * limits["specialized"]
+        + (means["baseline"] or 0.11) * limits["baseline"]
+    )
+    metric_remaining = metric_seconds * 28996 / 33868
+    future = 1.25 * (nested + metric_remaining + 600)
+    return future, means
+
+
 def admit():
     amendment = json.loads(AMENDMENT.read_text())
     validation = json.loads((EVIDENCE / "validation-results.json").read_text())
@@ -966,7 +1011,10 @@ def admit():
     predecessor_charge, research_limits, predecessor_counts = research_charge_and_limits(amendment)
     carry = amendment["carried_guard_seconds"] + validation_seconds() + predecessor_charge + 5
     with ownership(ROOT / "data/operations/phase06/host.lock"):
-        projected = amendment["projection"]["remaining_guard_seconds_with_25pct_margin"]
+        projected, means = measured_projection(
+            research_limits,
+            amendment["projection"]["independent_metric_seconds"],
+        )
         if carry + projected >= 14400:
             raise RuntimeError("Corrected cumulative runtime projection does not fit")
         retained = sum(size(path) for path in (ROOT / "data/processed").glob("phase07*"))
@@ -985,6 +1033,7 @@ def admit():
                 status="admitted",
                 carried_guard_seconds=carry,
                 projected_cumulative_guard_seconds=carry + projected,
+                measured_projection_means=means,
                 conservative_retained_bytes=conservative,
                 retained_bytes_now=retained,
                 measured_remaining_bytes=remaining_bytes,
@@ -1145,31 +1194,6 @@ def launch(start_number):
     began = perf_counter()
     jobs = []
 
-    def measured_means():
-        research = (
-            Ledger(OUTPUT / "workload.jsonl").records()
-            if (OUTPUT / "workload.jsonl").exists()
-            else []
-        )
-        validation = Ledger(EVIDENCE / "validation-workload.jsonl").records()
-
-        def mean(records, kind):
-            values = [
-                record["seconds"]
-                for record in records
-                if record.get("kind") == kind
-                and record["event"] == "finished"
-                and record.get("status") != "failed"
-            ]
-            return sum(values) / len(values) if values else None
-
-        return dict(
-            specialized=mean(research, "specialized"),
-            baseline=mean(research, "baseline"),
-            milp_primary=mean(validation, "milp_primary"),
-            milp_secondary=mean(validation, "milp_secondary"),
-        )
-
     def status():
         path = OUTPUT / "workload.jsonl"
         records = Ledger(path).records() if path.exists() else []
@@ -1179,18 +1203,7 @@ def launch(start_number):
             k: amendment["research_limits"][k] - counts[k]
             for k in ("specialized", "baseline", "milp_primary", "milp_secondary")
         }
-        means = measured_means()
-        native = (means["milp_primary"] or 0.35) * remaining["milp_primary"] + (
-            means["milp_secondary"] or 1.2
-        ) * remaining["milp_secondary"]
-        tail = math.ceil(0.05 * max(remaining["milp_secondary"], 0)) * 15
-        nested = (
-            native
-            + tail
-            + (means["specialized"] or 0.26) * remaining["specialized"]
-            + (means["baseline"] or 0.11) * remaining["baseline"]
-        )
-        future = 1.25 * (nested + p["independent_metric_seconds"] * 28996 / 33868 + 600)
+        future, means = measured_projection(remaining, p["independent_metric_seconds"])
         projection_basis = dict(
             means=means,
             note=(
