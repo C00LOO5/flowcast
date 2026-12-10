@@ -2313,3 +2313,48 @@ blocked by the static admission-projection gate and requires owner direction
 (e.g., an approved progress-adjusted projection or pre-segment projection waiver
 preserving the hard `15,300s` runtime allowance). No M07.10, Phase 08, training,
 cleanup, push or merge.
+
+
+## 2026-12-10 — Progress-aware projection correction and honest admission stop
+
+Per owner authorization (Option 1), `measured_projection` was investigated
+and corrected at commit `2fa6050` (`122` decision tests and Ruff clean).
+
+### Defect analysis and corrected formula
+
+1. **Static reconstruction allowance:** The prior formula held
+   `metric_remaining = 2,024.10s` fixed regardless of completed reconstruction.
+   Measured reconstruction across all `180` verified partitions in `v4` is
+   `485.53s` (`2.6974s/partition`), leaving `461.26s` for the `171` remaining
+   unreconstructed partitions (down from `608.25s` at segment 35 for `213`).
+2. **Omitted publication & DuckDB I/O:** Completed segments `25`–`34` show
+   `1,753.21s` of pure non-solver publication/DuckDB I/O across `3,331`
+   newly published forecast epochs (`0.52633s/epoch`), while `v3` `H01`-only
+   segments (`16`–`18`) show `596.16s` across `1,628` epochs (`0.36619s/epoch`).
+   Unfinished I/O is `1,021.08s` (`1,940` forecast epochs in `D05`–`S01`) +
+   `790.61s` (`2,159` `H01` epochs) = `1,811.69s`.
+3. **Nested journal billing:** `Journal` sums both enclosing `segment` wall
+   duration and inner `milp_primary`/`milp_secondary`/`specialized` calls, so
+   with pure I/O separated, remaining inner calls (`197.13s`) count `2x`
+   (`394.26s`).
+4. **Preserved reserve and margin:** The `600s` reserve and `1.25x` admission
+   multiplier remain unchanged; zero remaining work produces `0.0s`
+   workload-dependent cost (`750.0s` reserve).
+
+### Old vs corrected projections and amendment
+
+- **Segment 35 (`11,833.54s` charged, `213` unreconstructed):** old
+  `15,360.11s` vs corrected `16,101.29s` (`+801.29s` over `15,300s`).
+- **Current boundary (`11,929.00s` charged, `171` unreconstructed):**
+  corrected `16,013.00s` (`+713.00s` over `15,300s`). Reconstruction of the `42`
+  newly published partitions lowered the cumulative projection by `88.29s`.
+- **Immutable projection amendment:** SHA-256
+  `c2a3c5a3a661c06918a723eb3c08183427260e5af42dc72a8913ef46553a181b` in
+  `data/processed/phase07c-completion-v1/verification-protocol-projection-amendment.json`.
+
+Fresh admission (`--admit`) under the unchanged `15,300s` ceiling and `600s` /
+`1.25x` margin honestly blocks at `16,013.00s >= 15,300s` (`713.00s`
+projected shortfall) and is preserved without tuning the estimator. Remaining
+groups (`D05` remainder, `D06`, `D07`, `S01`, `H01`; `171` partitions, `134`
+fixed reference cases matching `134/134` remaining MILPs) await owner
+disposition on the runtime ceiling (`15,300s`) vs admission margin.

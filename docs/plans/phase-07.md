@@ -278,3 +278,15 @@ exact objectives, `317` verified / `0` counterexamples, charge `11,929.00s` of
 (`134/134` remaining for `134` untouched cases). M07.9 remains incomplete
 (`D05` remainder, `D06`–`D07`, `S01`, `H01`) pending owner disposition on the
 admission-projection gate; no M07.10 or Phase 08.
+
+Progress-aware projection correction (`2fa6050`, `122` decision tests and Ruff
+clean) accounts separately for remaining nested journal calls (`394.26s`),
+non-overlapping forecast (`0.5263s/epoch`) and `H01` (`0.3662s/epoch`)
+publication/DuckDB I/O (`1,811.69s`), and remaining reconstruction
+(`461.26s` for `171` partitions), preserving the `600s` reserve and `1.25x`
+multiplier. Immutable projection amendment
+`c2a3c5a3a661c06918a723eb3c08183427260e5af42dc72a8913ef46553a181b` records old
+vs corrected segment-35 (`15,360.11s` vs `16,101.29s`) and current-boundary
+(`16,013.00s` on `11,929.00s` charged, `713.00s` shortfall) projections. Under
+the unchanged `15,300s` ceiling and `1.25x`/`600s` safety margin, fresh admission
+blocks honestly without estimator tuning.
