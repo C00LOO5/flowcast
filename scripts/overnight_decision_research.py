@@ -829,13 +829,14 @@ def configure(amendment):
     r.OUTPUT = OUTPUT
     r.EVIDENCE = EVIDENCE
     r.check_reference = check_reference
+    disposition = json.loads(DISPOSITION_AMENDMENT.read_text())
     original_configuration = r.group_configuration
 
     def configuration(group, freeze, freeze_id):
         return {
             **original_configuration(group, freeze, freeze_id),
-            "verification_protocol_amendment_sha256": file_digest(AMENDMENT),
-            "execution_controller_commit": amendment["source_commit"],
+            "verification_protocol_amendment_sha256": DISPOSITION_AMENDMENT_ID,
+            "execution_controller_commit": disposition["source_commit"],
             "secondary_seconds": 15,
             "primary_seconds": 2,
         }
