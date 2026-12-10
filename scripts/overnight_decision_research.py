@@ -880,6 +880,21 @@ def validation_seconds():
     return sum(record.get("seconds", 0) for record in records)
 
 
+def measured_remaining_bytes():
+    """Fresh measured remaining-publication growth from the newest output root.
+
+    The per-vector basis is the newest root's own new content divided by its
+    published vectors, applied to the actual remaining vector population,
+    plus the accepted evidence reserve. This replaces the amendment's stale
+    mixed-basis estimate at admission, exactly as the assignment requires:
+    recalculate using actual retained measurements.
+    """
+    inherited = json.loads((PREVIOUS / "inheritance.json").read_text())["partition_hashes"]
+    inherited_bytes = sum(size(PREVIOUS / "D00" / name) for name in inherited)
+    per_vector = (size(PREVIOUS) - inherited_bytes) / 6384
+    return math.ceil(per_vector * 28996) + 64 * 1024**2
+
+
 def admit():
     amendment = json.loads(AMENDMENT.read_text())
     validation = json.loads((EVIDENCE / "validation-results.json").read_text())
@@ -899,7 +914,7 @@ def admit():
         if carry + projected >= 14400:
             raise RuntimeError("Corrected cumulative runtime projection does not fit")
         retained = sum(size(path) for path in (ROOT / "data/processed").glob("phase07*"))
-        remaining_bytes = amendment["projection"]["remaining_bytes_with_64MiB_evidence"]
+        remaining_bytes = measured_remaining_bytes()
         conservative = retained + 2 * remaining_bytes
         if conservative >= 1024**3:
             raise RuntimeError("Separate retained storage admission failed")
@@ -915,6 +930,16 @@ def admit():
                 projected_cumulative_guard_seconds=carry + projected,
                 conservative_retained_bytes=conservative,
                 retained_bytes_now=retained,
+                measured_remaining_bytes=remaining_bytes,
+                stale_amendment_estimate_bytes=amendment["projection"][
+                    "remaining_bytes_with_64MiB_evidence"
+                ],
+                projection_correction=(
+                    "The amendment's storage estimate mixed the newest root's full "
+                    "size with the original vector denominator. Admission uses the "
+                    "assignment-required fresh measured basis; guards and caps are "
+                    "unchanged."
+                ),
                 validation_charged_seconds=validation_seconds(),
                 validation_dispositions=validation["gate"]["dispositions"],
                 supervisor_verification=dict(
@@ -1044,6 +1069,7 @@ def segment(number):
 def launch(start_number):
     amendment = json.loads(AMENDMENT.read_text())
     p = amendment["projection"]
+    measured_base = measured_remaining_bytes()
     began = perf_counter()
     jobs = []
 
@@ -1076,9 +1102,9 @@ def launch(start_number):
             + 600
         )
         bytes_remaining = math.ceil(
-            (p["remaining_bytes_with_64MiB_evidence"] - 64 * 1024**2)
+            (measured_base - 64 * 1024**2)
             * (remaining["specialized"] + remaining["baseline"])
-            / 33864
+            / 29000
             + 64 * 1024**2
         )
         retained = sum(size(d) for d in (ROOT / "data/processed").glob("phase07*"))
