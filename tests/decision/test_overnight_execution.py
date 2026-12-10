@@ -127,6 +127,14 @@ def test_layered_cache_keeps_parents_read_only_and_children_append_only(overnigh
     child_direct.put("parent-key", {"status": 1})
     with pytest.raises(ValueError, match="duplicated across generations"):
         o.Layered("reference", o.EVIDENCE / "child-cache.jsonl")
+    reconciled = o.Layered(
+        "reference", o.EVIDENCE / "child-cache.jsonl", allow_known_duplicates=True
+    )
+    assert sorted(reconciled.duplicates) == ["parent-key"]
+    assert reconciled.duplicates["parent-key"]["child_sha256"] != reconciled.duplicates[
+        "parent-key"
+    ]["parent_sha256"]
+    assert reconciled.get("parent-key") == {"status": 1}
 
 
 def test_synthetic_validation_fixtures_match_their_exact_expectations(overnight):

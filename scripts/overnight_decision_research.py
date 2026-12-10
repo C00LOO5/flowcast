@@ -442,15 +442,26 @@ class Layered:
     Both prior output roots are parents: the original Checkpoint C root holds
     the earliest allocations, reference primaries and evaluations, while the
     continuation root holds its successors. Missing either parent would force
-    needless fresh native invocations for historical cases.
+    needless fresh native invocations for historical cases. Known duplicate
+    keys occur only in the validation child cache through the six disclosed
+    defect-consumed primary invocations; they are reconciled and recorded
+    rather than silently accepted.
     """
 
-    def __init__(self, kind, child_path):
+    def __init__(self, kind, child_path, *, allow_known_duplicates=False):
         self.parents = [r.Cache(parent / (kind + "-cache.jsonl")) for parent in PARENTS]
         self.child = r.Cache(child_path)
+        self.duplicates = {}
         for parent in self.parents:
-            if parent.values.keys() & self.child.values.keys():
+            shared = parent.values.keys() & self.child.values.keys()
+            if shared and not allow_known_duplicates:
                 raise ValueError("Recovery case duplicated across generations")
+            for key in shared:
+                self.duplicates[key] = dict(
+                    child_sha256=self.child.values[key]["sha256"],
+                    parent_sha256=parent.values[key]["sha256"],
+                    note="disclosed defect-consumed validation invocation",
+                )
         self.values = self.child.values
         for parent in self.parents:
             self.values = {**parent.values, **self.values}
@@ -647,7 +658,11 @@ def validate():
             amendment["carried_guard_seconds"],
             amendment["validation_limits"],
         )
-        cache = Layered("reference", EVIDENCE / "validation-reference-cache.jsonl")
+        cache = Layered(
+            "reference",
+            EVIDENCE / "validation-reference-cache.jsonl",
+            allow_known_duplicates=True,
+        )
         guard.check(admission=True, remaining_bytes=64 * 1024**2)
         rows = []
         gate = dict(cases=0, counterexamples=0, surprises=0, dispositions={})
@@ -789,6 +804,7 @@ def validate():
                     if rows[0]["disposition"] == "verified"
                     else rows[0]["disposition"]
                 ),
+                disclosed_duplicate_cache_keys=sorted(cache.duplicates),
                 cases=rows,
             ),
         )
