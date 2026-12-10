@@ -1027,7 +1027,7 @@ def admit():
         configure(amendment)
         initialize(freeze, amendment, carry, research_limits)
         write_json(
-            FINAL / "admission.json",
+            FINAL / "admission-v4.json",
             dict(
                 schema="phase07-corrected-protocol-admission-v3",
                 status="admitted",
