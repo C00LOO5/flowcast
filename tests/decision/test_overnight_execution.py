@@ -184,7 +184,7 @@ def test_validation_seconds_reads_only_finished_charge(overnight):
     Ledger(path)._append(
         {"event": "finished", "id": 1, "kind": "milp_secondary", "case_id": "x", "seconds": 2.5}
     )
-    assert o.validation_seconds() == 7.5
+    assert o.validation_seconds() == 2.5
 
 
 def _vector_of(problem, values, allocation):

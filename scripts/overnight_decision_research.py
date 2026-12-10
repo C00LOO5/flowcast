@@ -877,7 +877,11 @@ def initialize(freeze, amendment, carry):
 
 def validation_seconds():
     records = Ledger(EVIDENCE / "validation-workload.jsonl").records()
-    return sum(record.get("seconds", 0) for record in records)
+    return sum(
+        record.get("seconds", 0)
+        for record in records
+        if record["event"] != "carried_forward"
+    )
 
 
 def measured_remaining_bytes():
