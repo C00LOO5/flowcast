@@ -54,7 +54,11 @@ SUPERSEDED_OUTPUT = ROOT / "data/processed/phase07-final-v3"
 OVERNIGHT_SEAL_ID = "531a7bc067d73ff9525cdde2b5d35a05d63170719e898f70a97353dc5046481f"
 PROTOCOL_AMENDMENT_V1 = EVIDENCE / "verification-protocol-amendment.json"
 PROTOCOL_AMENDMENT_REVISION_1 = EVIDENCE / "verification-protocol-amendment-revision-1.json"
-AMENDMENT = FINAL / "verification-protocol-disposition-amendment.json"
+DISPOSITION_AMENDMENT = FINAL / "verification-protocol-disposition-amendment.json"
+DISPOSITION_AMENDMENT_ID = "234f628e8678a73a952f94f967ae97a2a8c86d0c17aab0f177cb1253a8e0969d"
+AMENDMENT = FINAL / "verification-protocol-budget-amendment.json"
+CONTINUATION_SEAL_PATH = FINAL / "completion-manifest.json"
+REVISED_CONTINUATION_SEAL_ID = "5a24f8d571ab9655fc93f776cb5a4a6a3d3ee3b304dac18ebd52f1091e21e48f"
 BLOCKED_CASE = "3dbc130d4b967b948e94877a3f6d4c8b22b63071e48a295679ae8022c2a7bb9e"
 
 HISTORICAL_VALIDATION = [
@@ -209,9 +213,9 @@ def projection():
     resource = json.loads((CONTINUATION / "resources-research-004.json").read_text())
     native = sum(samples("milp_primary")) + sum(samples("milp_secondary"))
     nonnative = (resource["segment_seconds"] - native) / 1516 * 33864
-    primary = p95("milp_primary") * 462
-    secondary = p95("milp_secondary") * 470
-    tail_cases = math.ceil(0.05 * 470)
+    primary = p95("milp_primary") * 460
+    secondary = p95("milp_secondary") * 460
+    tail_cases = math.ceil(0.05 * 460)
     tail = tail_cases * (15 - p95("milp_secondary"))
     metric_seconds = (
         json.loads((CONTINUATION / "resources-metrics-001.json").read_text())["segment_seconds"]
@@ -262,6 +266,17 @@ def publish_amendment():
         raise RuntimeError("Amendment already published; never overwrite a sealed amendment")
     freeze = verify_identities()
     verify_overnight_seal()
+    if file_digest(CONTINUATION_SEAL_PATH) != REVISED_CONTINUATION_SEAL_ID:
+        raise ValueError("Revised-disposition continuation seal changed")
+    if file_digest(DISPOSITION_AMENDMENT) != DISPOSITION_AMENDMENT_ID:
+        raise ValueError("Disposition amendment changed")
+    reconciliation = json.loads(
+        (FINAL / "budget-reconciliation.json").read_text()
+    )
+    if not (
+        reconciliation["exact_fit"]["primary"] and reconciliation["exact_fit"]["secondary"]
+    ):
+        raise RuntimeError("Budget reconciliation does not exactly cover remaining cases")
     head = git("rev-parse", "HEAD")
     subprocess.run(
         ["git", "merge-base", "--is-ancestor", freeze["source_commit"], "HEAD"],
@@ -275,10 +290,10 @@ def publish_amendment():
         if file_digest(ROOT / name) != freeze["source_sha256"][name]
     ]
     corrected = {name: file_digest(ROOT / name) for name in sorted(changed)}
-    guard_charge = 2351.3142129
+    guard_charge = 8997.7764
     result = dict(
-        schema="phase07-corrected-verification-disposition-amendment-v1",
-        status="published_activation_requires_validation_matrix_completion",
+        schema="phase07-final-resumption-budget-amendment-v1",
+        status="published_activation_requires_environmental_admission",
         published_utc=datetime.now(UTC).isoformat(),
         source_commit=head,
         controller_sha256=file_digest(Path(__file__)),
@@ -289,131 +304,79 @@ def publish_amendment():
         ),
         original_freeze_sha256=FREEZE_ID,
         original_checkpoint_c_manifest_sha256=SEAL_ID,
-        original_checkpoint_c_members=232,
         previous_continuation_manifest_sha256=CONTINUATION_SEAL_ID,
-        previous_continuation_members=305,
         previous_timeout_amendment_sha256=TIMEOUT_AMENDMENT_ID,
         withheld_recovery_manifest_sha256=WITHHELD_SEAL_ID,
         overnight_evidence_manifest_sha256=OVERNIGHT_SEAL_ID,
-        overnight_disposition_sha256=file_digest(EVIDENCE / "validation-disposition.json"),
-        protocol_amendment_first_publication_sha256=file_digest(PROTOCOL_AMENDMENT_V1),
-        protocol_amendment_revision_sha256=file_digest(PROTOCOL_AMENDMENT_REVISION_1),
-        td25_reports=[
-            file_digest(ROOT / "docs/research/046-phase07-td25-reference-protocol-correction.md"),
-            file_digest(
-                ROOT / "docs/research/047-phase07-corrected-protocol-validation-disposition.md"
-            ),
-        ],
+        revised_disposition_continuation_manifest_sha256=REVISED_CONTINUATION_SEAL_ID,
+        disposition_amendment_sha256=DISPOSITION_AMENDMENT_ID,
+        budget_reconciliation_sha256=file_digest(FINAL / "budget-reconciliation.json"),
+        revised_cumulative_ceilings=dict(primary=812, secondary=819, total_milp=1631, lp=96),
+        actual_cumulative_native=reconciliation["cumulative_actual"],
+        remaining_authorization=dict(primary=460, secondary=460, total_milp=920, lp=0),
+        remaining_case_population=dict(
+            attempted_with_primary=reconciliation["fixed_case_population"][
+                "attempted_with_primary"
+            ],
+            untouched_reference_cases=reconciliation["untouched_reference_cases"],
+            exact_fit_statement=reconciliation["exact_fit"]["statement"],
+        ),
+        superseded_publication_reuse=(
+            "phase07-final-v3 is retained negative execution evidence; its valid "
+            "cached scientific allocations and evaluations are reused through the "
+            "layered cache architecture without recomputation."
+        ),
         unchanged_mathematical_formulation=True,
         unchanged_numerical_tolerances=True,
         unchanged_solver_time_limits=dict(primary_seconds=2, secondary_seconds=15),
         unchanged_presolve=True,
-        revised_reference_dispositions=dict(
-            verified_agreement=(
-                "Continue; record the exact evidence actually established and "
-                "distinguish numerical agreement, exact objective equality, "
-                "adjustment equality, allocation identity and certificate status."
-            ),
-            numerical_artifact=(
-                "An independently established exactly primary-suboptimal return "
-                "without genuine contradiction is recorded as numerical-artifact "
-                "inconclusive with preserved native status, allocation and exact "
-                "reconstruction; no retry; continue subsequent cases; never "
-                "classified as verified exact agreement."
-            ),
-            certificate_inconclusive=(
-                "A failed sufficient supporting-price certificate is recorded as "
-                "inconclusive, never as suboptimality; other established evidence "
-                "is preserved; execution continues unless a genuine contradiction "
-                "or another mandatory acceptance failure appears."
-            ),
-            native_timeout=(
-                "Recorded as unresolved numerical reference evidence; invocation "
-                "counted; no retry; no timeout increase; incumbent never treated "
-                "as verified optimality; continue subsequent cases."
-            ),
-            native_infeasibility=(
-                "With an independently established feasible witness for the "
-                "actual submitted constraints, native infeasibility is a numerical "
-                "reference failure: preserve matrix, witness and residual "
-                "evidence; no retry; continue. A mathematically infeasible "
-                "submitted model is a new constraint-construction defect and "
-                "stops the affected execution."
-            ),
-            adjustment_mismatch=(
-                "Independently reconstructed mismatches attributable to "
-                "numerical artifacts or unestablished exact conclusions are "
-                "inconclusive; verified minimum adjustment is never claimed; "
-                "genuine primary-optimal lower-adjustment counterexamples stop."
-            ),
-            genuine_contradiction=(
-                "Mandatory hard stop: independently feasible allocations with "
-                "strictly better canonical primary objective, primary-optimal "
-                "allocations with smaller actual adjustment, invalid specialized "
-                "allocations, incorrect conservation or objective reconstruction, "
-                "or failures of the accepted proof assumptions. Preserve all "
-                "evidence; do not modify scientific semantics."
+        revised_reference_dispositions_in_force=True,
+        environmental_admission=dict(
+            minimum_available_bytes=3 * 1024**3,
+            statement=(
+                "Fresh admission is required after the owner closed the "
+                "concurrent memory-intensive applications; the memory floor, "
+                "RSS guards, disk reserves and one-heavy-operation ownership "
+                "remain unchanged."
             ),
         ),
-        historical_evidence_preservation=(
-            "Reports 046 and 047, all original statuses, exact reconstructions "
-            "and the 160-boundary qualifications are preserved unchanged; the "
-            "P05 artifact case is not rewritten as verified; the optional "
-            "95-case historical upgrade remains unauthorized."
-        ),
-        cache_and_restart_semantics=(
-            "Layered read-only parents from both prior output roots with an "
-            "append-only child; corrected secondaries under reference-native-v2, "
-            "primaries reused under reference-native-v1; fsynced journals; "
-            "interrupted unclosed attempts require disposition; completed "
-            "invocations are never repeated."
-        ),
-        validation_limits=dict(milp_primary=14, milp_secondary=16, lp=0),
-        validation_journal_consumed=dict(milp_primary=6, milp_secondary=7),
+        validation_limits=reconciliation["validation_journal_counts"],
         research_limits=dict(
-            milp_primary=454,
-            milp_secondary=461,
+            milp_primary=460,
+            milp_secondary=464,
             specialized=14688,
             baseline=14301,
             lp=0,
         ),
-        approved_cumulative_ceilings=dict(primary=806, secondary=816, total_milp=1622, lp=96),
-        actual_cumulative_native=dict(primary=344, secondary=346, total_milp=690, lp=96),
-        remaining_authorization=dict(primary=462, secondary=470, total_milp=932, lp=0),
-        mandatory_workload_reconciliation=dict(
-            validation_remaining=dict(primary=8, secondary=9),
-            research_remaining=dict(primary=460, secondary=460),
-            total_needed=dict(primary=468, secondary=469, total_milp=937),
-            shortfall=dict(
-                primary=6,
-                total=5,
-                statement=(
-                    "The complete remaining mandatory workload exceeds the "
-                    "remaining primary authorization by exactly the six "
-                    "permanently counted defect-consumed primary invocations. "
-                    "The shortfall is reported before any further native "
-                    "execution; the budget is not increased; execution proceeds "
-                    "only to the maximum authorized extent and the final "
-                    "research publication will record any unexecuted cases as "
-                    "an explicitly incomplete disposition at primary exhaustion."
-                ),
-            ),
+        research_limits_derivation=(
+            "Per-kind successor journal limits equal the new authorization minus "
+            "the predecessor journal's consumed counts: 460 primary, 464 minus "
+            "the four corrected boundary secondaries already consumed = 460 "
+            "secondary, 14688 minus 13718 = 970 specialized, 14301 minus 14301 "
+            "= 0 baseline."
         ),
-        p08_recovery_disposition=(
-            "The corrected-protocol P08 recovery is accepted evidence and is "
-            "not repeated; the case counts as recovered and verified."
+        cache_and_restart_semantics=(
+            "Four-root layered read-only parents with append-only child caches; "
+            "corrected secondaries under reference-native-v2, primaries reused "
+            "under reference-native-v1, the validation root's cache resolved "
+            "under its own naming; fsynced journals; no completed call repeats."
+        ),
+        historical_evidence_preservation=(
+            "All prior seals, amendments, failed-attempt records and negative "
+            "evidence are preserved unchanged; the completed validation matrix "
+            "is not repeated; the optional historical re-verification remains "
+            "unauthorized."
         ),
         carried_guard_seconds=guard_charge,
+        remaining_guard_allowance=14400 - guard_charge,
         projection=projection(),
         methodology_unchanged=True,
         scenario_and_evaluation_matrix_unchanged=True,
         owner_authorization=(
-            "Owner accepts the overnight report, the TD25 correction, the P08 "
-            "recovery and the honest artifact classification, and amends the "
-            "validation gate prospectively: correctly classified numerical "
-            "artifacts, inconclusive certificates, native timeouts and "
-            "witnessed numerical infeasibility are non-blocking dispositions; "
-            "genuine contradictions and implementation defects remain hard stops."
+            "The owner accepts the revised-dispositions continuation report, "
+            "retains the superseded publication as negative evidence, and "
+            "authorizes continuous resumption and completion of M07.9 under "
+            "the revised ceilings and all established safeguards."
         ),
         corrected_source_sha256=corrected,
     )

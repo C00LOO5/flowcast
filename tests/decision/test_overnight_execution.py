@@ -82,10 +82,15 @@ def test_amendment_is_published_once_only(overnight, monkeypatch):
         assert amendment_path.is_file()
         published = json.loads(amendment_path.read_text())
         assert published["actual_cumulative_native"] == dict(
-            primary=344, secondary=346, total_milp=690, lp=96
+            primary=352, secondary=359, total_milp=711, lp=96
         )
-        assert published["mandatory_workload_reconciliation"]["shortfall"]["primary"] == 6
-        assert published["approved_cumulative_ceilings"]["total_milp"] == 1622
+        assert published["revised_cumulative_ceilings"] == dict(
+            primary=812, secondary=819, total_milp=1631, lp=96
+        )
+        assert published["remaining_authorization"] == dict(
+            primary=460, secondary=460, total_milp=920, lp=0
+        )
+        assert published["remaining_case_population"]["untouched_reference_cases"] == 460
         assert "src/flowcast/decision/verification.py" in published["corrected_source_sha256"]
         with pytest.raises(RuntimeError, match="never overwrite"):
             o.publish_amendment()
