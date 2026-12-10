@@ -2237,3 +2237,34 @@ ceilings812/819/1631, leaving146 untouched cases (D03 remainder, D04-D07, S01,
 H01) durably resumable pending an owner runtime disposition. See
 [report049](research/049-phase07-final-resumption-complete-quarter.md). No
 M07.10, Phase08, training, cleanup, push or merge.
+
+
+## 2026-12-10 — Supplemental runtime ceiling amendment and invocation reconciliation
+
+The owner accepts the partial Checkpoint C final-resumption report (complete
+D00 primary Q1 evaluation, D01, D02, 3 D03 partitions, all 138 independently
+reconstructed partitions and 20,503 rational objective reconstructions) and
+prospectively authorizes a revised cumulative runtime ceiling of **15,300
+seconds** (preserving the original 14,400-second limit, the 11,413.18s
+recorded charge, the 14,567.33s projection and the 167.33s stop record
+unchanged).
+
+Per-journal reconciliation (`runtime-reconciliation.json`, zero native calls)
+corrects a four-secondary double-count in the prior report: the four segment-20
+boundary secondaries were already counted inside the successor journal's 318
+secondaries. True cumulative execution is **666 primary / 673 secondary /
+1,339 total MILPs with 96 LPs** against unchanged ceilings 812/819/1631,
+leaving **146 primary / 146 secondary / 292 total** — an exact fit for the
+146 untouched reference cases with zero surplus.
+
+Controller and test updates pass Ruff lint/formatting and 120 decision tests
+at commit `4bd189f`. The immutable supplemental runtime amendment is published
+before heavy execution: SHA-256
+`c17af0548ffb74e3b1dffa668fc8cdcb54cc798b7c308e3bf0fffaba450e59b4` in
+`data/processed/phase07c-completion-v1/verification-protocol-runtime-amendment.json`,
+binding the freeze (`cb02ef31...`), budget amendment (`88f312e7...`),
+disposition amendment (`234f628e...`) and 264-member resumption seal
+(`90f79034...`), and directing new execution evidence into
+`data/processed/phase07c-completion-v1/`. Next: fresh environmental admission
+and resumption from segment 33. No M07.10, Phase08, training, cleanup, push or
+merge.

@@ -255,3 +255,15 @@ under both sources, q50 exceeds q90. Reference dispositions:305 verified,
 M07.9 remains incomplete (D03-D07, S01, H01 blocked by the projection
 shortfall, durably resumable); no M07.10 or Phase08. See
 [report049](../research/049-phase07-final-resumption-complete-quarter.md).
+
+
+## Final completion runtime amendment — 2026-12-10
+
+Owner accepts the completed D00/D01/D02/partial-D03 results and prospectively
+authorizes a revised cumulative runtime ceiling of 15,300 seconds (preserving
+the historical 14,400-second ceiling and 167.33s projection-stop record), with
+unchanged invocation ceilings 812/819/1631 (true cumulative 666/673/1339 + 96
+LPs after correcting a four-secondary double-count, leaving 146/146/292 exact
+fit for the 146 untouched cases). Immutable supplemental runtime amendment
+`c17af0548ffb74e3b1dffa668fc8cdcb54cc798b7c308e3bf0fffaba450e59b4` is
+published at commit `4bd189f` under `data/processed/phase07c-completion-v1/`.
