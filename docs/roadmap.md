@@ -232,3 +232,16 @@ and its boundary preserved. Actual native consumption344/346/690 MILPs,96 LPs; T
 remains open pending the artifact-inconclusive disposition and matrix completion
 decisions. See
 [report047](research/047-phase07-corrected-protocol-validation-disposition.md).
+
+
+Revised-disposition continuation (2026-12-10): the owner amends the validation
+gate prospectively; the remaining matrix completes with14 verified and2
+honest artifact-inconclusive dispositions, zero counterexamples, and the
+recovered P08 case and second inconclusive case verified natively. The frozen
+research republish passes measured admission but stops correctly on TD23
+environmental memory pressure under a concurrent game session; four
+execution-control defect classes are remediated with full disclosure and the
+boundary is durable and resumable. Cumulative actual352/359/711 MILPs with96
+LPs against ceilings806/816/1622. M07.9 remains incomplete; no M07.10 or
+Phase08. See
+[report048](research/048-phase07-revised-dispositions-execution.md).

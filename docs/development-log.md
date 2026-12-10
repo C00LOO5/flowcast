@@ -2137,3 +2137,40 @@ disposition at primary exhaustion. Projected cumulative guard8725.87s of14400.
 Next: complete the remaining validation matrix from its exact stopped boundary,
 then admit and resume the frozen research workload. No M07.10, Phase08,
 training, cleanup, push or merge.
+
+
+## 2026-12-10 — Revised-disposition validation completion and environmental research stop
+
+The remaining validation matrix completed from its exact stopped boundary:
+sixteen cases, **14 verified and 2 numerical-artifact-inconclusive, zero
+counterexamples, zero classifier surprises**. The previously blocked P08 case
+remains recovered-verified with its cached primary reused, the second
+certificate-inconclusive historical case verified natively, and the designed
+artifact-guard synthetic correctly classified its designed tolerance-admitted
+point. Amendment234f628e bound the execution with the exact six-primary
+shortfall reported before any further native call.
+
+Research admission passed on measured bases (carried guard8982.27s, projected
+cumulative13368.96s of14400, conservative retained519.7MB). Four
+execution-control defect classes were diagnosed and corrected autonomously
+with full disclosure: the launcher environment split, publication-configuration
+ordering, the guard-delegation defect that published the first research run's
+new reference rows as unresolved (that publication, phase07-final-v3, is
+superseded and retained as negative evidence; its scientific allocations and
+evaluations remain valid cached evidence), and cache layering/naming that
+re-executed the P08 secondary once. A fully delegating guard view, four-root
+layered caches and the validation cache naming are corrected and unit
+controlled;117 decision tests pass.
+
+The successor republish worker was terminated correctly by the external guard
+at0.24GiB available memory under a concurrent3.4GiB game session — TD23
+environmental pressure in its documented form. The launcher now admits workers
+only above the three-gigabyte floor; per the mandatory admission rule, heavy
+execution stops with the boundary durable and resumable at the next segment
+number. Cumulative actual is352 primary/359 secondary/711 total MILPs with96
+LPs against ceilings806/816/1622, leaving454/457/911 for the460 untouched
+research cases (six-primary shortfall as reconciled, the P08 repeat and three
+boundary secondaries disclosed and counted). See
+[report048](research/048-phase07-revised-dispositions-execution.md) and
+data/processed/phase07c-final-execution-v1/. No M07.10, Phase08, training,
+cleanup, push or merge.

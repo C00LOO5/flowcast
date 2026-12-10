@@ -220,3 +220,18 @@ admitted and its boundary is preserved exactly. M07.9/C remains incomplete; the
 artifact-inconclusive disposition, the unexecuted matrix remainder and the amended
 acceptance contract require owner decisions. See
 [report047](../research/047-phase07-corrected-protocol-validation-disposition.md).
+
+
+## Revised dispositions and environmental continuation stop — 2026-12-10
+
+Owner amends the validation gate prospectively and authorizes completion of the
+matrix and the frozen workload under non-blocking honest dispositions. The
+matrix completes (14 verified, 2 artifact-inconclusive, zero counterexamples);
+the P08 recovery and the second inconclusive case verify natively. The research
+republish passes measured admission but stops on TD23 environmental memory
+pressure (a concurrent game session); four execution-control defect classes are
+remediated with full disclosure, the first republish publication is superseded
+negative evidence, and the boundary is durable and resumable at cumulative
+352/359/711 MILPs against ceilings806/816/1622. M07.9 remains incomplete pending
+environmental recovery or owner disposition. See
+[report048](../research/048-phase07-revised-dispositions-execution.md).

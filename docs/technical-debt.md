@@ -555,3 +555,24 @@ reference behavior, exact-versus-numerical distinctions, historical qualified
 secondaries and certificate-inconclusive cases remain disclosed limitations.
 See [report047](research/047-phase07-corrected-protocol-validation-disposition.md)
 and data/processed/phase07c-overnight-v1/.
+
+
+## TD25 revised dispositions and validated acceptance machinery - 2026-12-10
+
+The owner amends the validation gate prospectively: numerical artifacts,
+inconclusive certificates, native timeouts, witnessed infeasibility and
+adjustment mismatches are non-blocking honest dispositions; genuine
+contradictions and implementation defects remain hard stops. The sixteen-case
+matrix completes with14 verified,2 artifact-inconclusive, zero
+counterexamples and zero classifier surprises; the recovered P08 case and the
+second certificate-inconclusive case both verify natively, and the
+artifact-guard control behaves exactly as designed. TD25's
+constraint-construction defect remains corrected with its acceptance
+machinery demonstrated end-to-end; residual floating-point reference
+limitations, the artifact-inconclusive population and the historical
+qualified secondaries remain explicitly documented, not eliminated. The
+frozen research republish is blocked by TD23 environmental memory admission
+under a concurrent game session with all work preserved and resumable; the
+superseded first-republish publication is retained negative evidence of the
+remediated guard-delegation defect. See
+[report048](research/048-phase07-revised-dispositions-execution.md).
