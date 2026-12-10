@@ -1,5 +1,21 @@
 # FlowCast roadmap
 
+## Phase 07 Checkpoint C completion - 2026-12-10
+
+M07.7–M07.9 and Checkpoint C are complete: all 10 frozen decision groups
+(`D00`–`D07`, `S01`, `H01`) and all 351 partitions (`35,380` physical
+policy-epoch decisions) are published and independently reconstructed within
+the owner-authorized `18,000s` cumulative runtime ceiling (`13,941.07s`
+charged) and unchanged `812/819/1,631` MILP ceilings (`0/0` remaining, `96`
+historical LPs). All `620` fixed reference cases are accounted for (`451`
+corrected-protocol verified, `156` historical qualified, `12` numerical-artifact
+inconclusive, `1` witnessed numerical infeasibility, `0` counterexamples).
+[Report050](research/050-phase07-checkpoint-c-completion.md) consolidates full
+Q1, sensitivity (`D01`–`D07`), `q10`/`q50`/`q90`, hindsight/regret, and borough
+results. Sealed under `data/processed/phase07c-completion-v1/completion-manifest.json`.
+Ready for separate owner-authorized M07.10 independent verification (Checkpoint D);
+no Phase 08, training, cleanup, push, or merge.
+
 ## Phase 07 Checkpoint B completion review - 2026-12-07
 
 Owner accepts the historical24-call LP overrun once; original budget72/actual96 remain

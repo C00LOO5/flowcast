@@ -304,3 +304,18 @@ memory pressure (`2.944 GiB < 3.0 GiB` floor; worker peak `395.3 MB`). Durable
 boundary preserved (`11,934.07s` + `300s` interruption reserve on next open,
 projected `~16,194.52s < 18,000s`) awaiting host memory headroom; resume at
 segment 36.
+
+## Checkpoint C completion — 2026-12-10
+
+Host memory recovered (`5.769 GiB`). Segment 36 recorded `FileExistsError` on
+uncompleted `D05/day-20260203-00`; `cleanup_interrupted_partitions` (`9643e4a`)
+remediated interrupted staging recovery (`124` decision tests, `95.36%` branch
+coverage, Ruff clean). Segments `37`–`44` completed `D05`–`D07`, `S01`, and
+`H01` (`351/351` partitions, `812/819/1,631` MILPs, `96` LPs, `0/0` remaining).
+Independent reconstruction verified all `213` remaining partitions (`351`
+total, `35,380` exact objectives; final charge `13,941.07s` of `18,000s`; `451`
+verified, `156` historical qualified, `12` artifact-inconclusive, `1` witnessed
+infeasibility, `0` counterexamples). M07.9 and Checkpoint C are complete and
+sealed under `data/processed/phase07c-completion-v1/completion-manifest.json`;
+see [report050](../research/050-phase07-checkpoint-c-completion.md). Ready for
+separate owner-authorized M07.10 (Checkpoint D).

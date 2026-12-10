@@ -576,3 +576,17 @@ under a concurrent game session with all work preserved and resumable; the
 superseded first-republish publication is retained negative evidence of the
 remediated guard-delegation defect. See
 [report048](research/048-phase07-revised-dispositions-execution.md).
+
+
+## Checkpoint C completion disposition - 2026-12-10
+
+M07.9 is complete across all 10 frozen groups (`351/351` partitions, `35,380`
+decisions) and all `620` fixed reference cases (`451` corrected-protocol
+verified, `156` historical qualified, `12` numerical-artifact inconclusive, `1`
+witnessed numerical infeasibility, `0` genuine counterexamples, `0` timeouts).
+TD25's protocol-level constraint defect remains corrected; the residual
+floating-point reference limitations (`12` inconclusive, `1` witnessed
+infeasibility), `156` historical qualified secondaries, `2,044`
+non-reference-checked `H01` epochs, and TD23 shared-host memory pressure remain
+explicitly recorded non-blocking limitations for Checkpoint D independent
+review. See [report050](research/050-phase07-checkpoint-c-completion.md).

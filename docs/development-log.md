@@ -2401,3 +2401,43 @@ Host available memory remains near the floor (`3.11–3.33 GiB`), so heavy
 execution is paused cleanly at the durable boundary pending TD23 host memory
 headroom; resume from segment 36 once available RAM recovers comfortably
 above `3.5+ GiB`.
+
+
+## 2026-12-10 — Complete M07.9 research and Checkpoint C seal
+
+Host memory recovered (`5.769 GiB` available); fresh admission passed
+(`11,935.07s` carried, `15,895.52s < 18,000s`). Segment 36 exited in `11.56s`
+with `FileExistsError` on the uncompleted `D05/day-20260203-00` staging
+directory left by segment 35's guard termination; `cleanup_interrupted_partitions`
+(`9643e4a`, `124` decision tests, `95.36%` branch coverage, Ruff clean)
+cleared interrupted staging cleanly without consuming any native invocation.
+Segments `37`–`44` then completed `D05`–`D07`, `S01`, and `H01` with zero guard
+breaches (`minimum_available >= 5.26 GiB`, peak tree RSS `412.1 MB`), reaching
+**351/351** partitions across all 10 frozen groups and **812 primary / 819
+secondary / 1,631 total MILPs with 96 LPs** (`0/0` remaining).
+
+Independent reconstruction (`verify-completion-metrics.py 3` and
+`consolidate-final-metrics.py`, zero solver calls) verified all `138` prior
+partition hashes without repetition and reconstructed all `213` remaining
+partitions (`351` total, `35,380` exact rational objectives, final cumulative
+charge **`13,941.07s` of `18,000s`**). Key completed findings:
+- **Sensitivity (`D01`–`D07`):** `ML03` beats `B05` across every nonzero-budget
+  scenario; proportional beats exact under `penalty = 0.0` (`D06`) and `0.1`
+  (`D00`, `D02`, `D03`, `D05`), whereas exact beats proportional in realized
+  utility under scarce capacity with `ML03` (`D01`: `+2,204.3 J`) and across
+  both sources under high penalty (`D07`: `+78,945.5 J` B05, `+95,212.0 J` ML03).
+- **`q10`/`q50`/`q90` (503-epoch support):** `q50` (`1,602,263.1 J`) > `q10`
+  (`1,586,941.8 J`) > `q90` (`1,579,849.8 J`).
+- **Hindsight (`H01`) & regret:** `7,087,468` served (`64.0822%`, `7,029,455.4 J`)
+  on full support (`P03` lowest regret `230,865.6 J`); `115/115` fixed `H01`
+  reference cases independently verified (`P03` lowest subset regret `15,402.9 J`).
+- **620-case reference census:** `451` verified, `156` historical qualified,
+  `12` artifact-inconclusive, `1` witnessed numerical infeasibility, `0` counterexamples.
+
+Protected verification (`completion-protected.json`, zero failures), `124`
+decision tests (`95.36%` coverage), Ruff, and documentation checks pass.
+M07.9 and Checkpoint C are complete and sealed under
+`data/processed/phase07c-completion-v1/completion-manifest.json`; see
+[report050](research/050-phase07-checkpoint-c-completion.md). Ready for separate
+owner-authorized M07.10 independent verification; no Phase 08, training,
+cleanup, push or merge.
