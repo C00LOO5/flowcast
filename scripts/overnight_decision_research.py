@@ -434,6 +434,7 @@ def publish_amendment():
 PARENTS = (
     ROOT / "data/processed/phase07-final-v1",
     ROOT / "data/processed/phase07-final-v2",
+    SUPERSEDED_OUTPUT,
     ROOT / "data/processed/phase07c-overnight-v1",
 )
 
