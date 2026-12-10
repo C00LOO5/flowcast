@@ -974,6 +974,9 @@ def measured_projection(limits, metric_seconds):
     validation = Ledger(EVIDENCE / "validation-workload.jsonl").records()
     research_path = OUTPUT / "workload.jsonl"
     research = Ledger(research_path).records() if research_path.exists() else []
+    predecessor_path = SUPERSEDED_OUTPUT / "workload.jsonl"
+    if predecessor_path.exists():
+        research = research + Ledger(predecessor_path).records()
     means = dict(
         specialized=mean(research, "specialized"),
         baseline=mean(research, "baseline"),
@@ -1191,6 +1194,7 @@ def launch(start_number):
     amendment = json.loads(AMENDMENT.read_text())
     p = amendment["projection"]
     measured_base = measured_remaining_bytes()
+    _, derived_limits, _ = research_charge_and_limits(amendment)
     began = perf_counter()
     jobs = []
 
@@ -1200,7 +1204,7 @@ def launch(start_number):
         counts = Counter(v["kind"] for v in records if v["event"] == "started")
         charge = sum(v.get("seconds", 0) for v in records)
         remaining = {
-            k: amendment["research_limits"][k] - counts[k]
+            k: derived_limits[k] - counts[k]
             for k in ("specialized", "baseline", "milp_primary", "milp_secondary")
         }
         future, means = measured_projection(remaining, p["independent_metric_seconds"])
