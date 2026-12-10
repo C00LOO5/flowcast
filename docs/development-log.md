@@ -2096,3 +2096,44 @@ corrected. See
 [report047](research/047-phase07-corrected-protocol-validation-disposition.md)
 and data/processed/phase07c-overnight-v1/. No M07.10, Phase08, training,
 cleanup, push or merge.
+
+
+## 2026-12-10 — Revised reference dispositions and validation-matrix completion authorization
+
+The owner accepts the overnight report, the TD25 correction, the corrected-protocol
+P08 recovery, the honest artifact classification and the six permanently counted
+defect-consumed primaries, and amends the validation gate prospectively: the
+native reference solver is independent adversarial verification, not an
+operational dependency, so correctly classified numerical artifacts, inconclusive
+certificates, native timeouts, witnessed numerical infeasibility and numerical
+adjustment mismatches are non-blocking honest dispositions; genuine exact
+contradictions and implementation defects remain mandatory hard stops.
+
+The controller applies the revised dispositions (commit2acbf48): a
+case-disposition layer classifies every reference outcome as verified,
+verified-secondary-primary-qualified, numerical-artifact inconclusive,
+adjustment-mismatch inconclusive, native timeout, witnessed numerical
+infeasibility or native failure, and blocks only genuine counterexamples with
+preserved evidence. Twelve mocked controller controls cover each disposition,
+the hard stop, budget exhaustion and dual-root cache reuse;114 decision tests
+pass. The immutable disposition amendment is published before further native
+execution: SHA-256
+234f628e8678a73a952f94f967ae97a2a8c86d0c17aab0f177cb1253a8e0969d at commit
+2acbf48, binding ceilings806/816/1622 with actual344/346/690 and96 LPs,
+validation journal limits14/16 over the six/seven consumed, research limits
+454 primary/461 secondary/14688 specialized/14301 baseline, and the owner
+dispositions A-H unchanged in mathematical formulation, tolerances and solver
+settings.
+
+Mandatory workload reconciliation before execution: the remaining matrix needs
+eight primary and nine secondary invocations and the remaining frozen research
+needs460 primary and460 secondary, totaling468/469/937 against remaining
+authorization462/470/932 — an exact shortfall of six primary and five total,
+precisely the six permanently counted defect-consumed primaries. The shortfall
+is reported before any further native execution; the budget is not increased;
+execution proceeds only to the maximum authorized extent and the final research
+publication will record any unexecuted cases as an explicitly incomplete
+disposition at primary exhaustion. Projected cumulative guard8725.87s of14400.
+Next: complete the remaining validation matrix from its exact stopped boundary,
+then admit and resume the frozen research workload. No M07.10, Phase08,
+training, cleanup, push or merge.
