@@ -2174,3 +2174,33 @@ boundary secondaries disclosed and counted). See
 [report048](research/048-phase07-revised-dispositions-execution.md) and
 data/processed/phase07c-final-execution-v1/. No M07.10, Phase08, training,
 cleanup, push or merge.
+
+
+## 2026-12-10 — Final resumption budget reconciliation and activation
+
+The owner accepts the continuation report, retains the superseded
+phase07-final-v3 publication as negative execution evidence with its valid
+cached scientific allocations and evaluations reusable, and authorizes
+continuous completion of M07.9 under revised cumulative ceilings
+**812 primary/819 secondary/1631 total with96 LPs**. Environmental admission
+recovers: the concurrent game session is closed, available memory is
+3.53GiB above the unchanged floor, no competing workers remain.
+
+An independent read-only reconciliation from the persistent ledgers and caches
+(budget-reconciliation.json, zero native calls) confirms: actual cumulative
+352/359/711 with96 LPs;160 attempted fixed cases with primary evidence;460
+untouched reference cases; remaining authorization exactly460 primary and460
+secondary — an **exact fit with zero surplus**, so no invocation can be
+consumed unnecessarily. Reusable layered caches hold34,410 allocation and
+7,372 evaluation entries across the three prior output roots.
+
+The immutable budget amendment revision is published before any further native
+execution: SHA-256
+88f312e77816cf297ba6b703f9180705b4e6cea33c856f915371f461b4d5d16f at commit
+fca606d, superseding the unactivated first publication bff6d8e9 (preserved
+with its conservative stale projection disclosed), binding the revised
+ceilings, successor journal limits460 primary/460 secondary/970 specialized
+after predecessor consumption, unchanged formulation, tolerances, time limits
+and the3GiB environmental floor, with a measured projection of cumulative
+13066.28s of14400. Next: fresh admission and resumption at the next derived
+segment number. No M07.10, Phase08, training, cleanup, push or merge.
