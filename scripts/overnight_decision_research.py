@@ -1139,7 +1139,7 @@ def segment(number):
                     kind: Layered(
                         kind,
                         OUTPUT / (kind + "-cache.jsonl"),
-                        allow_known_duplicates=(kind == "reference"),
+                        allow_known_duplicates=(kind in ("reference", "evaluation")),
                     )
                     for kind in ("allocation", "reference", "evaluation")
                 }
