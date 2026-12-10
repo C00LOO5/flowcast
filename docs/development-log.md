@@ -2379,3 +2379,25 @@ projection amendment (`c2a3c5a3...`), previous runtime amendment
 (`c17af054...`), 264-member resumption seal (`90f79034...`), and
 `admission-blocked-02.json`. Next: fresh admission and uninterrupted resumption
 from segment 35 through `D05`–`H01` and independent reconstruction.
+
+
+## 2026-12-10 — Segment 35 TD23 environmental memory stop
+
+Fresh admission under the `18,000s` runtime ceiling (`8d12ddde...`) passed at
+`3.684 GiB` available RAM (`11,930.00s` carried, `16,014.00s` projected
+cumulative). Segment 35 published 5 additional `D05` partitions (`185/351`
+total, `8/21` `D05`; all 8 `D05` partitions verified intact) and consumed `2`
+primary and `2` secondary MILPs (`680` primary / `687` secondary / `1,367`
+total MILPs + `96` LPs; `132/132` remaining for `132` untouched fixed cases),
+then was terminated cleanly by `external_worker_resource_guard` at `84.08s`
+when host available memory dipped to `2.944 GiB` (`3,161,157,632` bytes <
+`3.0 GiB` floor; worker tree peak RSS `395.3 MB`, concurrent host processes
+including browsers/chat).
+
+Current recorded charge in `v4/workload.jsonl` is `11,934.07s` (plus
+`300s` unclosed-segment `interruption_reserve` applied automatically on next
+journal open -> `12,234.07s`, projected cumulative `~16,194.52s < 18,000s`).
+Host available memory remains near the floor (`3.11–3.33 GiB`), so heavy
+execution is paused cleanly at the durable boundary pending TD23 host memory
+headroom; resume from segment 36 once available RAM recovers comfortably
+above `3.5+ GiB`.

@@ -295,3 +295,12 @@ Owner accepts the projection correction and prospectively authorizes a **18,000s
 cumulative runtime ceiling (`8d12ddde538cfb0eb459eb085976e44d4de1c31cee3063da9a574bd819180801`
 at commit `b805216`, preserving `admission-blocked-02.json` and `600s`/`1.25x`
 safeguards) to complete `D05`–`H01` and independent reconstruction.
+
+Fresh admission passed (`16,014.00s < 18,000s`, `3.684 GiB`). Segment 35
+published 5 more `D05` partitions (`185/351` total, `8/21` `D05`) and consumed
+`2/2` MILPs (`680/687/1,367`, `132/132` remaining), before
+`external_worker_resource_guard` terminated it at `84.08s` under TD23 host
+memory pressure (`2.944 GiB < 3.0 GiB` floor; worker peak `395.3 MB`). Durable
+boundary preserved (`11,934.07s` + `300s` interruption reserve on next open,
+projected `~16,194.52s < 18,000s`) awaiting host memory headroom; resume at
+segment 36.
