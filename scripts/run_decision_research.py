@@ -325,6 +325,8 @@ class Cache:
 
 
 class Journal:
+    runtime_allowance = 14400
+
     def __init__(self, path, freeze_id, carry, limits):
         self.storage = Ledger(path)
         self.limits = limits
@@ -397,7 +399,7 @@ class Journal:
         if self.counts[kind] >= self.limits.get(kind, math.inf):
             raise RuntimeError("Authorized invocation budget exhausted")
         running = perf_counter() - self.active_segment if self.active_segment is not None else 0
-        if self.charged + running >= 14400:
+        if self.charged + running >= self.runtime_allowance:
             raise RuntimeError("Cumulative research allowance exhausted")
         number = self.number + 1
         self.append({"event": "started", "id": number, "kind": kind, "case_id": key})

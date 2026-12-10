@@ -57,9 +57,14 @@ PROTOCOL_AMENDMENT_REVISION_1 = EVIDENCE / "verification-protocol-amendment-revi
 DISPOSITION_AMENDMENT = FINAL / "verification-protocol-disposition-amendment.json"
 DISPOSITION_AMENDMENT_ID = "234f628e8678a73a952f94f967ae97a2a8c86d0c17aab0f177cb1253a8e0969d"
 AMENDMENT = FINAL / "verification-protocol-budget-amendment-revision-1.json"
+BUDGET_AMENDMENT_ID = "88f312e77816cf297ba6b703f9180705b4e6cea33c856f915371f461b4d5d16f"
 UNACTIVATED_BUDGET_AMENDMENT_ID = "bff6d8e9dac108a387e6a5c51c64b2619c7ffb9bbaf50bffe31eac62e0a3f945"
+COMPLETION = ROOT / "data/processed/phase07c-completion-v1"
+RUNTIME_AMENDMENT = COMPLETION / "verification-protocol-runtime-amendment.json"
 CONTINUATION_SEAL_PATH = FINAL / "completion-manifest.json"
 REVISED_CONTINUATION_SEAL_ID = "5a24f8d571ab9655fc93f776cb5a4a6a3d3ee3b304dac18ebd52f1091e21e48f"
+RESUMPTION_SEAL_PATH = FINAL / "resumption-completion-manifest.json"
+RESUMPTION_SEAL_ID = "90f79034c8e36f4932460f1e4674ce4edd7caa27fad1692f2bc7d3c88b787681"
 BLOCKED_CASE = "3dbc130d4b967b948e94877a3f6d4c8b22b63071e48a295679ae8022c2a7bb9e"
 
 HISTORICAL_VALIDATION = [
@@ -193,10 +198,141 @@ def verify_identities():
 
 
 def verify_amended_sources(freeze, amendment):
-    superseded = amendment["corrected_source_sha256"]
+    superseded = dict(amendment["corrected_source_sha256"])
+    if RUNTIME_AMENDMENT.exists():
+        runtime = json.loads(RUNTIME_AMENDMENT.read_text())
+        superseded.update(runtime.get("corrected_source_sha256", {}))
     for name, digest in freeze["source_sha256"].items():
         if file_digest(ROOT / name) != superseded.get(name, digest):
             raise ValueError("Frozen or amended source changed: " + name)
+
+
+def evidence_root():
+    """Destination for execution logs, admissions and resource records.
+
+    Once the supplemental runtime amendment is published, new execution
+    evidence writes to the completion destination so the sealed
+    final-execution directory and its manifests remain untouched.
+    """
+    return COMPLETION if RUNTIME_AMENDMENT.exists() else FINAL
+
+
+def verify_runtime_amendment():
+    if file_digest(CONTINUATION_SEAL_PATH) != REVISED_CONTINUATION_SEAL_ID:
+        raise ValueError("Revised-disposition continuation seal changed")
+    if file_digest(RESUMPTION_SEAL_PATH) != RESUMPTION_SEAL_ID:
+        raise ValueError("Resumption completion seal changed")
+    if file_digest(DISPOSITION_AMENDMENT) != DISPOSITION_AMENDMENT_ID:
+        raise ValueError("Disposition amendment changed")
+    if file_digest(AMENDMENT) != BUDGET_AMENDMENT_ID:
+        raise ValueError("Budget amendment changed")
+    if not git("grep", file_digest(RUNTIME_AMENDMENT), "HEAD", "--", "docs/"):
+        raise RuntimeError("Commit runtime amendment identity before execution")
+
+
+def publish_runtime_amendment():
+    if git("status", "--porcelain"):
+        raise RuntimeError("Publish the corrected source commit first")
+    if RUNTIME_AMENDMENT.exists():
+        raise RuntimeError(
+            "Runtime amendment already published; never overwrite a sealed amendment"
+        )
+    freeze = verify_identities()
+    verify_overnight_seal()
+    if file_digest(CONTINUATION_SEAL_PATH) != REVISED_CONTINUATION_SEAL_ID:
+        raise ValueError("Revised-disposition continuation seal changed")
+    if file_digest(RESUMPTION_SEAL_PATH) != RESUMPTION_SEAL_ID:
+        raise ValueError("Resumption completion seal changed")
+    if file_digest(DISPOSITION_AMENDMENT) != DISPOSITION_AMENDMENT_ID:
+        raise ValueError("Disposition amendment changed")
+    if file_digest(AMENDMENT) != BUDGET_AMENDMENT_ID:
+        raise ValueError("Budget amendment changed")
+    reconciliation = json.loads((COMPLETION / "runtime-reconciliation.json").read_text())
+    if not (
+        reconciliation["exact_fit"]["primary"]
+        and reconciliation["exact_fit"]["secondary"]
+        and reconciliation["exact_fit"]["total"]
+    ):
+        raise RuntimeError("Runtime reconciliation does not exactly cover remaining cases")
+    head = git("rev-parse", "HEAD")
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", freeze["source_commit"], "HEAD"],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    changed = [
+        name
+        for name in freeze["source_sha256"]
+        if file_digest(ROOT / name) != freeze["source_sha256"][name]
+    ]
+    corrected = {name: file_digest(ROOT / name) for name in sorted(changed)}
+    result = dict(
+        schema="phase07-final-completion-runtime-amendment-v1",
+        status="published_activation_requires_fresh_admission",
+        published_utc=datetime.now(UTC).isoformat(),
+        source_commit=head,
+        controller_sha256=file_digest(Path(__file__)),
+        original_freeze_sha256=FREEZE_ID,
+        original_checkpoint_c_manifest_sha256=SEAL_ID,
+        previous_continuation_manifest_sha256=CONTINUATION_SEAL_ID,
+        previous_timeout_amendment_sha256=TIMEOUT_AMENDMENT_ID,
+        withheld_recovery_manifest_sha256=WITHHELD_SEAL_ID,
+        overnight_evidence_manifest_sha256=OVERNIGHT_SEAL_ID,
+        revised_disposition_continuation_manifest_sha256=REVISED_CONTINUATION_SEAL_ID,
+        disposition_amendment_sha256=DISPOSITION_AMENDMENT_ID,
+        budget_amendment_unactivated_sha256=UNACTIVATED_BUDGET_AMENDMENT_ID,
+        budget_amendment_revision_sha256=BUDGET_AMENDMENT_ID,
+        resumption_completion_manifest_sha256=RESUMPTION_SEAL_ID,
+        runtime_reconciliation_sha256=file_digest(COMPLETION / "runtime-reconciliation.json"),
+        original_cumulative_runtime_ceiling_seconds=14400,
+        revised_cumulative_runtime_ceiling_seconds=15300,
+        historical_stop_evidence=dict(
+            recorded_guard_charge_seconds=reconciliation["current_guard_charge_seconds"],
+            accepted_cumulative_projection_seconds=14567.33,
+            reported_projection_shortfall_seconds=167.33,
+            admission_block_record="data/processed/phase07c-final-execution-v1/launcher-admission-block-033.json",
+            preserved_unchanged=True,
+        ),
+        unchanged_invocation_ceilings=dict(primary=812, secondary=819, total_milp=1631, lp=96),
+        actual_cumulative_native=reconciliation["cumulative_actual"],
+        remaining_authorization=reconciliation["remaining_invocation_authorization"],
+        remaining_untouched_reference_cases=reconciliation["remaining_untouched_reference_cases"],
+        unchanged_mathematical_formulation=True,
+        unchanged_numerical_tolerances=True,
+        unchanged_solver_time_limits=dict(primary_seconds=2, secondary_seconds=15),
+        unchanged_presolve=True,
+        revised_reference_dispositions_in_force=True,
+        environmental_admission=dict(
+            minimum_available_bytes=3 * 1024**3,
+            one_heavy_operation=True,
+            retained_bytes_cap=1024**3,
+            temporary_bytes_cap=1024**3,
+            aggregate_storage_cap=3 * 1024**3,
+        ),
+        remaining_runtime_allowance_seconds=reconciliation["remaining_runtime_allowance"],
+        projected_remaining_execution_seconds=reconciliation["projected_remaining_execution"],
+        projected_residual_margin_seconds=reconciliation["projected_residual_margin"],
+        estimates_not_guarantees=True,
+        owner_authorization=(
+            "The owner accepts the partial Checkpoint C final-resumption report, "
+            "retains all historical stop records and seals unchanged, and "
+            "prospectively authorizes a revised cumulative runtime ceiling of "
+            "15,300 seconds with unchanged invocation ceilings and safeguards."
+        ),
+        corrected_source_sha256=corrected,
+    )
+    write_json(RUNTIME_AMENDMENT, result)
+    print(
+        json.dumps(
+            dict(
+                runtime_amendment_sha256=file_digest(RUNTIME_AMENDMENT),
+                source_commit=head,
+                corrected_source_files=sorted(corrected),
+                revised_cumulative_runtime_ceiling_seconds=15300,
+            )
+        )
+    )
 
 
 def projection():
@@ -273,12 +409,8 @@ def publish_amendment():
         raise ValueError("Revised-disposition continuation seal changed")
     if file_digest(DISPOSITION_AMENDMENT) != DISPOSITION_AMENDMENT_ID:
         raise ValueError("Disposition amendment changed")
-    reconciliation = json.loads(
-        (FINAL / "budget-reconciliation.json").read_text()
-    )
-    if not (
-        reconciliation["exact_fit"]["primary"] and reconciliation["exact_fit"]["secondary"]
-    ):
+    reconciliation = json.loads((FINAL / "budget-reconciliation.json").read_text())
+    if not (reconciliation["exact_fit"]["primary"] and reconciliation["exact_fit"]["secondary"]):
         raise RuntimeError("Budget reconciliation does not exactly cover remaining cases")
     head = git("rev-parse", "HEAD")
     subprocess.run(
@@ -603,7 +735,12 @@ def carried_journal(path, carry, limits):
                 historical_lp=HISTORICAL_LP,
             )
         )
-    return r.Journal(path, FREEZE_ID, carry, limits)
+    journal = r.Journal(path, FREEZE_ID, carry, limits)
+    if RUNTIME_AMENDMENT.exists():
+        journal.runtime_allowance = json.loads(RUNTIME_AMENDMENT.read_text())[
+            "revised_cumulative_runtime_ceiling_seconds"
+        ]
+    return journal
 
 
 def find_historical_cases(case_ids, caches):
@@ -986,6 +1123,16 @@ def measured_projection(limits, metric_seconds):
     return future, means
 
 
+def runtime_ceiling():
+    """Active cumulative runtime ceiling: the runtime amendment's revised
+    value once published, otherwise the original four-hour allowance."""
+    if RUNTIME_AMENDMENT.exists():
+        return json.loads(RUNTIME_AMENDMENT.read_text())[
+            "revised_cumulative_runtime_ceiling_seconds"
+        ]
+    return 14400
+
+
 def cumulative_carry(amendment):
     """Cumulative guard charge from the live successor journal.
 
@@ -996,9 +1143,7 @@ def cumulative_carry(amendment):
     """
     journal_path = OUTPUT / "workload.jsonl"
     if journal_path.exists():
-        return sum(
-            record.get("seconds", 0) for record in Ledger(journal_path).records()
-        ) + 1.0
+        return sum(record.get("seconds", 0) for record in Ledger(journal_path).records()) + 1.0
     return amendment["carried_guard_seconds"] + 5.0
 
 
@@ -1012,17 +1157,30 @@ def admit():
     if validation["gate"]["counterexamples"] or validation["gate"]["surprises"]:
         raise RuntimeError("Validation reported blocking outcomes; research is not admitted")
     freeze = verify_identities()
+    if RUNTIME_AMENDMENT.exists():
+        verify_runtime_amendment()
     verify_amended_sources(freeze, amendment)
     if git("status", "--porcelain"):
         raise RuntimeError("Admission requires a clean committed checkout")
     predecessor_charge, research_limits, predecessor_counts = research_charge_and_limits(amendment)
     carry = cumulative_carry(amendment)
+    live_path = OUTPUT / "workload.jsonl"
+    live_counts = (
+        Counter(r["kind"] for r in Ledger(live_path).records() if r["event"] == "started")
+        if live_path.exists()
+        else Counter()
+    )
+    remaining_limits = {
+        k: max(research_limits[k] - live_counts.get(k, 0), 0)
+        for k in ("specialized", "baseline", "milp_primary", "milp_secondary", "lp")
+    }
+    target = evidence_root()
     with ownership(ROOT / "data/operations/phase06/host.lock"):
         projected, means = measured_projection(
-            research_limits,
+            remaining_limits,
             amendment["projection"]["independent_metric_seconds"],
         )
-        if carry + projected >= 14400:
+        if carry + projected >= runtime_ceiling():
             raise RuntimeError("Corrected cumulative runtime projection does not fit")
         retained = sum(size(path) for path in (ROOT / "data/processed").glob("phase07*"))
         remaining_bytes = measured_remaining_bytes()
@@ -1033,9 +1191,9 @@ def admit():
             raise RuntimeError("Aggregate storage admission failed")
         configure(amendment)
         initialize(freeze, amendment, carry, research_limits)
-        admission_name = f"admission-{len(list(FINAL.glob('admission-*.json'))) + 1:02d}.json"
+        admission_name = f"admission-{len(list(target.glob('admission-*.json'))) + 1:02d}.json"
         write_json(
-            FINAL / admission_name,
+            target / admission_name,
             dict(
                 schema="phase07-corrected-protocol-admission-v3",
                 status="admitted",
@@ -1104,11 +1262,14 @@ def segment(number):
         raise RuntimeError("Corrected-protocol research requires a clean committed checkout")
     if not git("grep", file_digest(AMENDMENT), "HEAD", "--", "docs/"):
         raise RuntimeError("Commit amendment identity before execution")
+    if RUNTIME_AMENDMENT.exists():
+        verify_runtime_amendment()
     if (OUTPUT / "blocker.json").exists():
         raise RuntimeError("Retained blocker prohibits further work")
+    target = evidence_root()
     with (
         ownership(ROOT / "data/operations/phase06/host.lock"),
-        monitored(ROOT, FINAL / f"resources-research-{number:03}.json") as guard,
+        monitored(ROOT, target / f"resources-research-{number:03}.json") as guard,
     ):
         freeze = verify_identities()
         configure(amendment)
@@ -1201,6 +1362,9 @@ def segment(number):
 
 def launch(start_number):
     amendment = json.loads(AMENDMENT.read_text())
+    if RUNTIME_AMENDMENT.exists():
+        verify_runtime_amendment()
+    target = evidence_root()
     p = amendment["projection"]
     measured_base = measured_remaining_bytes()
     _, derived_limits, _ = research_charge_and_limits(amendment)
@@ -1262,31 +1426,31 @@ def launch(start_number):
         if len(current["completed_groups"]) == 10:
             break
         if current["status_porcelain"]:
-            with (FINAL / f"launcher-clean-checkout-pause-{number:03}.json").open(
+            with (target / f"launcher-clean-checkout-pause-{number:03}.json").open(
                 "x", encoding="utf-8"
             ) as stream:
                 json.dump(dict(segment=number, paused=True, **current), stream, indent=2)
             print(json.dumps(dict(segment=number, paused="clean_checkout_gate")))
             break
         if (
-            current["projected_cumulative_guard_seconds"] >= 14400
+            current["projected_cumulative_guard_seconds"] >= runtime_ceiling()
             or current["conservative_retained_bytes"] >= 1024**3
             or current["conservative_retained_bytes"] + 1024**3 >= 0.9 * 3 * 1024**3
             or current["temporary_bytes"] > 1024**3
             or shutil.disk_usage(ROOT).free < 30 * 1024**3
             or current["available_bytes"] < 3 * 1024**3
         ):
-            with (FINAL / f"launcher-admission-block-{number:03}.json").open(
+            with (target / f"launcher-admission-block-{number:03}.json").open(
                 "x", encoding="utf-8"
             ) as stream:
                 json.dump(current, stream, indent=2)
             print(json.dumps(dict(segment=number, blocked="resource_admission")))
             break
-        with (FINAL / "launcher-admissions.jsonl").open("a", encoding="utf-8") as stream:
+        with (target / "launcher-admissions.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(dict(segment=number, **current)) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
-        path = FINAL / f"research-segment-{number:03}.log"
+        path = target / f"research-segment-{number:03}.log"
         env = {
             **os.environ,
             "OMP_NUM_THREADS": "1",
@@ -1351,7 +1515,7 @@ def launch(start_number):
             ),
             breach=breach,
         )
-        with (FINAL / f"launcher-worker-{number:03}.json").open("x", encoding="utf-8") as stream:
+        with (target / f"launcher-worker-{number:03}.json").open("x", encoding="utf-8") as stream:
             json.dump(record, stream, indent=2)
         jobs.append(record)
         print(json.dumps(record), flush=True)
@@ -1361,7 +1525,7 @@ def launch(start_number):
     final["launcher_wall_seconds"] = perf_counter() - began
     final["workers"] = jobs
     final["blocker_exists"] = (OUTPUT / "blocker.json").exists()
-    with (FINAL / f"launcher-final-{start_number:03}.json").open("x", encoding="utf-8") as (stream):
+    with (target / f"launcher-final-{start_number:03}.json").open("x", encoding="utf-8") as stream:
         json.dump(final, stream, indent=2)
     print(json.dumps(final), flush=True)
 
@@ -1369,6 +1533,7 @@ def launch(start_number):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--amendment", action="store_true")
+    parser.add_argument("--runtime-amendment", action="store_true")
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--admit", action="store_true")
     parser.add_argument("--segment", type=int)
@@ -1376,8 +1541,11 @@ def main():
     args = parser.parse_args()
     EVIDENCE.mkdir(exist_ok=True)
     FINAL.mkdir(exist_ok=True)
+    COMPLETION.mkdir(exist_ok=True)
     if args.amendment:
         publish_amendment()
+    elif args.runtime_amendment:
+        publish_runtime_amendment()
     elif args.validate:
         validate()
     elif args.admit:
@@ -1387,7 +1555,10 @@ def main():
     elif args.launch is not None:
         launch(args.launch)
     else:
-        parser.error("Choose --amendment, --validate, --admit, --segment N or --launch N")
+        parser.error(
+            "Choose --amendment, --runtime-amendment, --validate, "
+            "--admit, --segment N or --launch N"
+        )
 
 
 if __name__ == "__main__":

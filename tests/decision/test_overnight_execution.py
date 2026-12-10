@@ -25,8 +25,15 @@ def overnight(monkeypatch, tmp_path):
     monkeypatch.setattr(o, "EVIDENCE", scratch)
     monkeypatch.setattr(o, "OUTPUT", scratch / "final")
     monkeypatch.setattr(o, "PREVIOUS", scratch / "previous")
+    monkeypatch.setattr(o, "COMPLETION", scratch / "completion")
+    monkeypatch.setattr(
+        o,
+        "RUNTIME_AMENDMENT",
+        scratch / "completion/verification-protocol-runtime-amendment.json",
+    )
     monkeypatch.setattr(o, "PARENTS", (scratch / "previous",))
     (scratch / "previous").mkdir()
+    (scratch / "completion").mkdir()
     return o
 
 
@@ -388,3 +395,95 @@ def test_research_charge_and_limits_derive_from_the_predecessor(overnight, monke
     )
     assert counts == dict(milp_primary=1)
     assert charge > 100.0
+
+
+def test_runtime_amendment_raises_journal_allowance_and_switches_evidence_root(overnight):
+    o = overnight
+    assert o.runtime_ceiling() == 14400
+    assert o.evidence_root() == o.FINAL
+    path_default = o.EVIDENCE / "default-journal.jsonl"
+    default_journal = o.carried_journal(path_default, 14400.0, dict(milp_primary=4, lp=0))
+    assert default_journal.runtime_allowance == 14400
+    with pytest.raises(RuntimeError, match="allowance exhausted"):
+        with default_journal.call("milp_primary", "over-14400"):
+            pass
+
+    o.RUNTIME_AMENDMENT.write_text(
+        json.dumps(
+            dict(
+                revised_cumulative_runtime_ceiling_seconds=15300,
+                corrected_source_sha256={"scripts/run_decision_research.py": "abc"},
+            )
+        )
+    )
+    assert o.runtime_ceiling() == 15300
+    assert o.evidence_root() == o.COMPLETION
+    path_amended = o.EVIDENCE / "amended-journal.jsonl"
+    amended_journal = o.carried_journal(path_amended, 14400.0, dict(milp_primary=4, lp=0))
+    assert amended_journal.runtime_allowance == 15300
+    with amended_journal.call("milp_primary", "under-15300"):
+        pass
+    assert amended_journal.counts["milp_primary"] == 1
+
+
+def test_verify_amended_sources_includes_runtime_amendment_hashes(overnight):
+    o = overnight
+    freeze = dict(
+        source_sha256={
+            "scripts/run_decision_research.py": file_digest(
+                Path(o.ROOT) / "scripts/run_decision_research.py"
+            )
+        }
+    )
+    budget = dict(corrected_source_sha256={"scripts/run_decision_research.py": "stale-hash"})
+    with pytest.raises(ValueError, match="Frozen or amended source changed"):
+        o.verify_amended_sources(freeze, budget)
+    o.RUNTIME_AMENDMENT.write_text(
+        json.dumps(
+            dict(
+                revised_cumulative_runtime_ceiling_seconds=15300,
+                corrected_source_sha256={
+                    "scripts/run_decision_research.py": file_digest(
+                        Path(o.ROOT) / "scripts/run_decision_research.py"
+                    )
+                },
+            )
+        )
+    )
+    o.verify_amended_sources(freeze, budget)
+
+
+def test_runtime_amendment_is_published_once_only(overnight, monkeypatch):
+    o = overnight
+    _fake_clean_git(o, monkeypatch)
+    monkeypatch.setattr(o, "verify_overnight_seal", lambda: None)
+    (o.COMPLETION / "runtime-reconciliation.json").write_text(
+        json.dumps(
+            dict(
+                cumulative_actual=dict(primary=666, secondary=673, total_milp=1339, lp=96),
+                remaining_invocation_authorization=dict(
+                    primary=146, secondary=146, total_milp=292, lp=0
+                ),
+                remaining_untouched_reference_cases=146,
+                exact_fit=dict(primary=True, secondary=True, total=True),
+                current_guard_charge_seconds=11413.18253,
+                remaining_runtime_allowance=3886.81747,
+                projected_remaining_execution=3154.15,
+                projected_residual_margin=732.66747,
+            )
+        )
+    )
+    o.publish_runtime_amendment()
+    assert o.RUNTIME_AMENDMENT.is_file()
+    published = json.loads(o.RUNTIME_AMENDMENT.read_text())
+    assert published["original_cumulative_runtime_ceiling_seconds"] == 14400
+    assert published["revised_cumulative_runtime_ceiling_seconds"] == 15300
+    assert published["actual_cumulative_native"] == dict(
+        primary=666, secondary=673, total_milp=1339, lp=96
+    )
+    assert published["remaining_authorization"] == dict(
+        primary=146, secondary=146, total_milp=292, lp=0
+    )
+    assert "scripts/run_decision_research.py" in published["corrected_source_sha256"]
+    with pytest.raises(RuntimeError, match="never overwrite"):
+        o.publish_runtime_amendment()
