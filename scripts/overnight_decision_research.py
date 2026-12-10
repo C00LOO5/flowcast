@@ -1241,6 +1241,9 @@ def launch(start_number):
         )
         retained = sum(size(d) for d in (ROOT / "data/processed").glob("phase07*"))
         temporary = sum(size(d) for d in (ROOT / "data/tmp").glob("phase07*"))
+        from flowcast.forecasting.ml_resources import system_memory
+
+        available = system_memory()
         return dict(
             counts=dict(counts),
             charged_seconds=charge,
@@ -1250,6 +1253,7 @@ def launch(start_number):
             retained_bytes=retained,
             temporary_bytes=temporary,
             conservative_retained_bytes=retained + 2 * bytes_remaining,
+            available_bytes=available,
             status_porcelain=git("status", "--porcelain"),
             completed_groups=[
                 g
@@ -1278,6 +1282,7 @@ def launch(start_number):
             or current["conservative_retained_bytes"] + 1024**3 >= 0.9 * 3 * 1024**3
             or current["temporary_bytes"] > 1024**3
             or shutil.disk_usage(ROOT).free < 30 * 1024**3
+            or current["available_bytes"] < 3 * 1024**3
         ):
             with (FINAL / f"launcher-admission-block-{number:03}.json").open(
                 "x", encoding="utf-8"
