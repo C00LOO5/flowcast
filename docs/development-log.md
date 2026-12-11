@@ -2505,3 +2505,11 @@ conservative storage cleanup, and seal formal closure.
   [retention plan](plans/phase-07-storage-retention.md), and
   [technical debt](technical-debt.md); closure-record PR CI and final
   `completion-manifest.json` follow.
+
+
+## 2026-12-11 — Phase 08 final completion and portfolio release (M08.1–M08.5)
+
+Branched `development/phase-08` from synchronized clean `main` (`6ebc52f1e0f4f649abecdcfa177f2d21f5b442c3`), verified Phase 07 closure manifest `2afdc00f...` (`19` members) and `55/55` fit ledgers (`293c1177...`), and completed M08.1–M08.5 under scope freeze:
+- **Tracked portable scripts (M08.3):** Copied and parameterized `scripts/verify_decision_metrics.py`, `scripts/consolidate_decision_metrics.py`, and `scripts/check_documentation.py` while keeping original sealed copies under `data/processed/phase07c-*/` byte-identical.
+- **Portfolio captures & figures (M08.4/M08.5):** Captured 5 live Chromium screenshots of all dashboard views against the running loopback FastAPI backend + retained artifacts (`docs/assets/screenshots/01-explore.png`–`05-decision-allocation.png`, zero page/console errors) and retained 3 summary figures under `docs/assets/figures/`.
+- **Documentation & closure records (M08.1–M08.5):** Authored public [README](../README.md), [architecture-and-methodology-guide.md](architecture-and-methodology-guide.md), [reproduction-guide.md](reproduction-guide.md), [portfolio-and-interview-guide.md](portfolio-and-interview-guide.md), [consolidated final report 053](research/053-flowcast-consolidated-final-report.md), and [Phase 08 plan](plans/phase-08.md); updated [roadmap](roadmap.md) and [technical debt](technical-debt.md) marking FlowCast complete without Phase 09.

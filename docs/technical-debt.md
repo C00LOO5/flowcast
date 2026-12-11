@@ -608,3 +608,21 @@ and [formal acceptance052](research/052-phase07-formal-acceptance.md); PR #9
 merged into `main` at `0d38f33`, hosted PR/main CI passed (`48639140574` /
 `48641070315`), and conservative cleanup verified with protected identities
 intact.
+
+
+## Phase 08 completion and non-blocking debt record - 2026-12-11
+
+FlowCast Phase 08 (`M08.1`–`M08.5`) completed under scope freeze without
+introducing Phase 09 or additional infrastructure. Remaining non-blocking
+technical debt intentionally preserved at final project release:
+- Clean Git clones exclude `data/` (raw TLC Parquet, fitted bundles, SQLite DBs,
+  and scientific publications); live serving and retained-artifact verification
+  require importing an owner-authorized local `data/` directory via
+  `python -m flowcast_app import` ([reproduction-guide.md](reproduction-guide.md)).
+- Hosted CI executes Playwright Chromium on `ubuntu-latest` (`14` browser tests)
+  while Windows browser rendering relies on local verification runs
+  (`.github/workflows/ci.yml`).
+- Residual numerical reference bounds (`12` tolerance-inconclusive, `1` witnessed
+  numerical infeasibility `D00 P08 2026-03-15T04:00:00Z`, `156` historical
+  qualified secondaries), `2,044` non-reference-checked `H01` epochs, and TD23
+  shared-host memory pressure remain documented non-blocking constraints.
