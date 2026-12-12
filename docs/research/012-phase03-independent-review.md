@@ -54,7 +54,7 @@ The reviewer supported the reported negative generalization finding: validation-
 
 ## Deferred portability finding
 
-The forecasting loader uses the manifest's original absolute reference path directly: `E:\github_projects\flowcast\data\raw\taxi_zone_lookup.csv`. A read-only reviewer simulation making that location unavailable caused loading to fail before reading a partition. The literal is not an absolute POSIX path; the reviewer did not execute an Ubuntu relocation scenario.
+The forecasting loader uses the manifest's original absolute path to the checkout's `data/raw/taxi_zone_lookup.csv`. A read-only reviewer simulation making that location unavailable caused loading to fail before reading a partition. The manifest used a Windows absolute path. The review did not execute an Ubuntu relocation scenario.
 
 The local benchmark remains valid. Relocation to another checkout or operating system needs additional reference-path handling. Future remediation should add an explicit reference-path override, preserve the original manifest and require its recorded reference SHA-256. Implementation is deferred until cross-host replay, containerization or deployment makes it materially relevant. No loader, canonical manifest, publication or methodology change is authorized or needed for this Low finding now.
 

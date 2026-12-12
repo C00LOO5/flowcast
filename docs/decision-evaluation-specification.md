@@ -3,14 +3,13 @@
 **2026-12-07 completion supplement:** the one-time historical LP exception is accepted;
 evaluation methodology, common supports and all original results remain unchanged.
 [Report040](research/040-phase07-checkpoint-b-completion-review.md) consolidates B technical
-completion for owner acceptance. No final Q1/sensitivity evaluation or Checkpoint C is
-authorized; final execution budget/configuration approval remains required.
+completion for owner acceptance before the final evaluation.
 
 **Version:** phase07-evaluation-v1. **Date:** 2026-12-06.
-**Status:** M07.1 accepted; Checkpoint B implements contracts, evaluation and immutable
-publications under explicit owner authority. Report039 distinguishes actual bounded pilots,
-regression evidence and scope exceptions. Final Q1/sensitivity execution is not authorized;
-its freeze still requires owner approval. API/dashboard contracts remain planned.
+**Status:** Accepted evaluation specification. The final Q1 and sensitivity
+evaluation, API, and dashboard are complete. See the
+[formal acceptance report](research/052-phase07-formal-acceptance.md) and
+[reporting erratum](research/phase07-reporting-erratum.md).
 
 ## 1. Inputs, epochs and causality
 

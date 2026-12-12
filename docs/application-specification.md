@@ -1,12 +1,10 @@
 # FlowCast application specification
 
-## Phase 07 Checkpoint A - planned fifth view
+## Phase 07 decision allocation view
 
-**2026-12-06:** Owner-approved scope; M07.1 design only. No frontend or API implemented.
-Add **Decision Allocation — Simulation** at proposed `/decisions` only after Checkpoint C
-approval. Preserve Explore, Forecast and Replay, Evidence and Provenance, and Operations —
-Simulation. Reuse typography/CSS variables, local MapLibre/ECharts/font assets, accessible
-tables, keyboard patterns, strict runtime validation and stale-request protection.
+**Decision Allocation — Simulation** is available at `/decisions`. It shares the
+local assets, accessible interaction patterns, runtime validation, and stale-request
+protection used by the other four views.
 
 Persistent explanation: **SYNTHETIC CAPACITY ALLOCATION**. One unit can serve at most one
 historical pickup proxy in its assigned hour. Capacity is not a taxi, driver, measured fleet
@@ -38,12 +36,13 @@ Cancel/discard stale UI responses without claiming native cancellation. Handle40
 with actionable bounded state; do not retry compute or launch research automatically.
 No training, delete/reset, operational replay continuation or long-experiment controls.
 Desktop/narrow layouts, keyboard/focus, legends/table alternatives, errors, alias accounting,
-offline assets and existing four-view regressions are mandatory later browser/unit checks.
+offline assets and existing four-view regressions are required browser and unit checks.
 
 The [decision specification](decision-optimization-specification.md),
 [evaluation contract](decision-evaluation-specification.md), [API](api-specification.md)
-and [plan](plans/phase-07.md) own semantics, bounds and later acceptance. Runtime feasibility
-and product behavior remain unmeasured until authorized implementation/pilots.
+and [plan](plans/phase-07.md) define the semantics and bounds. The
+[formal acceptance report](research/052-phase07-formal-acceptance.md) records
+the application verification.
 
 ## Phase 06 acceptance and closure record — 2026-12-06
 

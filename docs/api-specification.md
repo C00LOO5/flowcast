@@ -1,19 +1,19 @@
 # FlowCast API specification
 
-## Phase 07 Checkpoint A - planned additive decision contracts
+## Phase 07 decision API design
 
-**2026-12-06:** M07.1 specification only; the endpoints below are **not implemented**.
-Owner authorized documentation/local commits, not API/runtime/solver work. Existing
-Phase05/06 endpoints and their accepted schemas remain implemented and unchanged.
+The application implements the decision API under `/api/v1/decisions`.
+This section records the design constraints. The running application's
+OpenAPI schema describes the exact request and response types.
 
-Proposed namespace `/api/v1/decisions`, schema `phase07-decision-api-v1`, mode
+The design uses schema `phase07-decision-api-v1` and mode
 `synthetic_capacity_allocation`. Every response identifies simulation=true and distinguishes
 logical issuance/target from actual computation. See the
 [optimization specification](decision-optimization-specification.md),
 [evaluation specification](decision-evaluation-specification.md) and
 [protocol](research/038-phase07-prospective-decision-protocol.md).
 
-| Method/path | Planned input and bound | Planned result |
+| Method/path | Input and bound | Result |
 |---|---|---|
 | GET `/capabilities` | No body | Supported policies/aliases, D00-D07, model versions, periods and dependency capability; <=64KiB |
 | POST `/compute` | One exact origin, h1, known version/scenario, <=8 unique logical policy IDs; all263 zones; optional U01 required by chosen policies; body<=16KiB | One explicit bounded computation, immutable logical decision IDs/alias references, allocations, planning F/A, method/status/runtime/provenance; no outcome input |

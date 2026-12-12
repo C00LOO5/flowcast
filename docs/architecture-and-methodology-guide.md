@@ -1,8 +1,7 @@
 # FlowCast Architecture and Methodology Guide
 
-A concise first-principles guide to how FlowCast works, designed for onboarding
-and technical interviews. Deeper mathematical proofs and immutable audit rules
-live in the linked domain specifications under `docs/`.
+A first-principles guide to how FlowCast works. The linked domain specifications
+provide the mathematical proofs and provenance contracts.
 
 ## System overview
 
@@ -203,10 +202,12 @@ quantile forecasts `v_i`, value is `min(v_i, k) - min(v_i, k-1)`, i.e., `1` up t
 marginal value per zone is non-increasing, the specialized optimizer maintains
 sorted recipient and donor priority queues and greedily pairs the highest-gain
 recipient against the lowest-cost donor until `A(x) = B` or net marginal gain
-falls to `<= lambda`. Under exact rational arithmetic and deterministic zone-ID
-ties, this concave separable structure guarantees global optimality in `O(Z log Z)`
-time without external MILP overhead, independently cross-checked on `620` fixed
-cases against HiGHS MILP/LP references. Full proofs sit in
+falls to `<= lambda`. The concave separable objective admits a globally optimal
+solution under exact rational arithmetic and deterministic zone-ID tie-breaking.
+The optimizer uses `O(Z + B log Z)` comparisons, plus the cost of exact rational
+arithmetic, where `Z` is the number of zones and `B` is the adjustment budget.
+The fixed, 620-case reference census includes independent HiGHS comparisons,
+historically qualified cases, and numerical exceptions. Full proofs sit in
 [decision-optimization-specification.md](decision-optimization-specification.md).
 
 - **Key files:** [decision/contracts.py](../src/flowcast/decision/contracts.py),

@@ -18,17 +18,15 @@ original seven-day requirements remain deferred. No accepted experiment was resu
 TD22 is mitigated for this workload; TD23's underlying memory pressure remains unresolved.
 Separate-WAL power-loss and historical neutral-observation audit limitations remain.
 
-Final administrative closure is attested by the write-once
-`data/processed/phase06-closure-v1/completion-manifest.json` **only after** the small
-closure-record PR and its final-main CI pass. Exact closing PR/head/merge/run identities
-belong to that seal; this source record does not substitute for those checks. No Phase07
-work is authorized; await the owner's next decision after closure.
+Phase 06 is closed. The retained
+`data/processed/phase06-closure-v1/completion-manifest.json` records the closing
+Git and CI identities.
 
 [Independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
 
 Earlier dated checkpoints below retain their historical scope.
 
-## Current status - M06.10 targeted remediation, not formal acceptance
+## Historical status - M06.10 targeted remediation
 
 The owner accepted the independent verdict C (reject pending material correction).
 H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
