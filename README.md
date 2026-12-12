@@ -113,7 +113,7 @@ than development tests or serving retained artifacts.
 ## Documentation
 
 - [Backend operator guide](apps/backend/README.md) and [frontend guide](apps/frontend/README.md)
-- [Completed roadmap](docs/roadmap.md) and [remaining technical debt](docs/technical-debt.md)
+- [Architecture decisions](docs/architecture-decisions.md) and [remaining technical debt](docs/technical-debt.md)
 - [Research and historical evidence](docs/research/README.md)
 
 FlowCast source code is available under the [MIT license](LICENSE). Upstream

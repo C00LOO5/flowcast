@@ -237,7 +237,7 @@ Checkpoint C uses these same ten product endpoints. Compiled UI routes `/`, `/ex
 the product API/OpenAPI schema. Unknown routes/assets return404 in the same error envelope;
 405 retains the Allow header. No broad SPA fallback intercepts API errors or arbitrary files.
 The [application specification](application-specification.md) owns model/artifact,
-scientific and UI behavior. [ADR022](decisions/022-api-bounds-and-local-resources.md)
+scientific and UI behavior. [ADR022](architecture-decisions.md#adr-022)
 records bounds/resources. `/api/v1` versions product HTTP behavior independently from
 existing scientific schema versions. Breaking field/meaning changes require a new API
 major version; additive fields require clients to tolerate unknown response fields.
@@ -770,4 +770,4 @@ through cancellation. It excludes active nonterminal operational reservations;
 operational start/activation/commands reject decision ownership. Reads use bounded
 read admission. Lossless completed v1/v2 publications are supported; arbitrary paths
 and incomplete results are unavailable. Full generated schemas are exported from
-actual OpenAPI. See [integration report041](research/041-phase07-checkpoint-c-integration.md).
+actual OpenAPI. See [integration report041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md).

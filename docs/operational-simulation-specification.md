@@ -86,7 +86,7 @@ A forecast job is one origin/horizon batch containing ML03 and B05 zone rows and
 optional U01 h1 triples. Snapshot evidence retains its original cutoff; retries verify
 completed results and never substitute later history. Services and headless hosts share
 ownership/heavy admission; metadata/pause/stop clients do not create an inference host.
-See [verification026](research/026-phase06-operational-foundation-verification.md).
+See [verification026](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/026-phase06-operational-foundation-verification.md).
 Future monitoring/dashboard sections remain unimplemented; frozen semantics are unchanged.
 
 **Version:** phase06-simulation-v1. **Date:** 2026-12-04.
@@ -101,13 +101,13 @@ accepted estimators/transforms/F04 features, U01 semantics and 55/55 training le
 No live TLC ingestion, historical physical issuance, latent-demand claim, new data,
 training, calibration, model reselection, publication regeneration or Phase 07 work.
 
-ADRs [024](decisions/024-local-simulation-architecture-and-sqlite-state.md),
-[025](decisions/025-operational-events-clock-and-availability.md),
-[026](decisions/026-operational-predictions-checkpoints-and-recovery.md),
-[027](decisions/027-delayed-evaluation-monitoring-and-alerts.md) and
-[028](decisions/028-operations-api-ui-and-local-controls.md) extend accepted ADRs 013–023.
+ADRs [024](architecture-decisions.md#adr-024),
+[025](architecture-decisions.md#adr-025),
+[026](architecture-decisions.md#adr-026),
+[027](architecture-decisions.md#adr-027) and
+[028](architecture-decisions.md#adr-028) extend accepted ADRs 013–023.
 The [monitoring specification](operational-monitoring-specification.md) owns reference,
-window, outcome-scoring and alert mathematics. The [plan](plans/phase-06.md) owns exact
+window, outcome-scoring and alert mathematics. The [plan](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/plans/phase-06.md) owns exact
 experiments, verification and authority checkpoints.
 
 ## 2. Components and reuse
@@ -477,7 +477,7 @@ is required for any future ceiling change; none is made. M06.9 remains incomplet
 
 The owner explicitly authorizes adopting and executing the prospective
 [protocol030](research/030-phase06-resource-constrained-experiment-protocol.md) and
-[ADR030](decisions/030-resource-constrained-operational-experiments.md) within its bounds.
+[ADR030](architecture-decisions.md#adr-030) within its bounds.
 Original contracts/history remain preserved. R02 birth config is unchanged; persisted
 bounded continuation stops at February16 00Z/phase3 before forecasting, after due-window
 finalization. Primary14 scored days/336 origins plus19 auxiliary origins, separate
