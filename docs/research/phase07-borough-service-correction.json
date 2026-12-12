@@ -1,0 +1,304 @@
+{
+  "schema": "flowcast-phase07-borough-service-correction-v1",
+  "method": "Sum retained independently verified zone-level served and actual vectors by official TLC LocationID-to-Borough membership. Vectors are ordered by modeled LocationID 1 through 263.",
+  "supersedes_field": "borough_service",
+  "original_sealed_metrics": {
+    "path": "data/processed/phase07c-completion-v1/final-experiment-metrics.json",
+    "sha256": "5c012d820c7273fb2d1cecc0cdd02e28b7479e84c679571e9f7a267b905e1be9"
+  },
+  "taxi_zone_lookup": {
+    "path": "data/raw/taxi_zone_lookup.csv",
+    "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "modeled_zones": 263,
+    "excluded_location_ids": [
+      264,
+      265
+    ]
+  },
+  "modeled_zones_by_borough": {
+    "Bronx": 43,
+    "Brooklyn": 61,
+    "EWR": 1,
+    "Manhattan": 69,
+    "Queens": 69,
+    "Staten Island": 20
+  },
+  "groups": {
+    "D00": {
+      "publication_manifest": {
+        "path": "data/processed/phase07-final-v4/D00/manifest.json",
+        "sha256": "b24c03bd513796bed237f18429abe6a0fef7e436c07b312edabe7dc5beb855d5"
+      },
+      "partition_metrics_seal": {
+        "path": "data/processed/phase07c-final-execution-v1/resumption-completion-manifest.json",
+        "sha256": "90f79034c8e36f4932460f1e4674ce4edd7caa27fad1692f2bc7d3c88b787681"
+      },
+      "partition_metrics_members": 93,
+      "reconciled_overall_totals": {
+        "primary:P01": {
+          "served": 6507342,
+          "actual": 11059964,
+          "epochs": 2159
+        },
+        "primary:P02": {
+          "served": 6932297,
+          "actual": 11059964,
+          "epochs": 2159
+        },
+        "primary:P03": {
+          "served": 6957062,
+          "actual": 11059964,
+          "epochs": 2159
+        },
+        "primary:P05": {
+          "served": 6757416,
+          "actual": 11059964,
+          "epochs": 2159
+        },
+        "primary:P06": {
+          "served": 6819258,
+          "actual": 11059964,
+          "epochs": 2159
+        },
+        "primary:P07": {
+          "served": 6804432,
+          "actual": 11059964,
+          "epochs": 2159
+        },
+        "primary:P08": {
+          "served": 6721834,
+          "actual": 11059964,
+          "epochs": 2159
+        }
+      }
+    },
+    "H01": {
+      "publication_manifest": {
+        "path": "data/processed/phase07-final-v4/H01/manifest.json",
+        "sha256": "20515303d4f3069e3fe4436fce969c46dd31711c563d030261f8b550a926965c"
+      },
+      "partition_metrics_seal": {
+        "path": "data/processed/phase07c-completion-v1/completion-manifest.json",
+        "sha256": "490b9b7ad7a25adc101d7ff4aae0f004c0f63e40abf45eb68f6d5bcd163d7910"
+      },
+      "partition_metrics_members": 90,
+      "reconciled_overall_totals": {
+        "primary:H01": {
+          "served": 7087468,
+          "actual": 11059964,
+          "epochs": 2159
+        }
+      }
+    }
+  },
+  "borough_service": {
+    "primary:H01": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 73160
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 336007
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 1420
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5962443
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 713750
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 688
+      }
+    },
+    "primary:P01": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 46237
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 233681
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 784
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5613309
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 613331
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 0
+      }
+    },
+    "primary:P02": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 53951
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 252141
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 582
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5970580
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 655009
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 34
+      }
+    },
+    "primary:P03": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 64463
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 281771
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 561
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5967251
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 643003
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 13
+      }
+    },
+    "primary:P05": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 48327
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 264514
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 580
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5799656
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 644286
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 53
+      }
+    },
+    "primary:P06": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 55165
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 282564
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 546
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5825940
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 654980
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 63
+      }
+    },
+    "primary:P07": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 52912
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 276691
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 322
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5830429
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 644075
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 3
+      }
+    },
+    "primary:P08": {
+      "Bronx": {
+        "actual": 111654,
+        "served": 61993
+      },
+      "Brooklyn": {
+        "actual": 465247,
+        "served": 281101
+      },
+      "EWR": {
+        "actual": 1420,
+        "served": 1003
+      },
+      "Manhattan": {
+        "actual": 9481852,
+        "served": 5718892
+      },
+      "Queens": {
+        "actual": 998376,
+        "served": 658707
+      },
+      "Staten Island": {
+        "actual": 1415,
+        "served": 138
+      }
+    }
+  }
+}

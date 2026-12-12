@@ -8,12 +8,9 @@ recovery verification and inactive prospective620/620 reference-call budgets; th
 separate owner approval. Original completion evidence and historical budget remain intact.
 
 **Version:** phase07-decision-v1. **Date:** 2026-12-06.
-**Status:** Owner-approved abstraction and constraints; M07.1 mathematical specification.
-M07.1 is owner-accepted. Checkpoint B authorizes M07.2-M07.6 core implementation and
-bounded verification; the standalone engine is implemented. API/dashboard/final Q1 runs
-remain unauthorized. P04/P06 aliasing and the reduced matrix are approved in principle;
-the final execution freeze still requires owner approval. Report039 records measured gates
-and scope exceptions; mathematical proof remains separate from implementation evidence.
+**Status:** Accepted mathematical specification. The engine, API, dashboard,
+and final Q1 runs are complete. The [formal acceptance report](research/052-phase07-formal-acceptance.md)
+records implementation and verification evidence.
 
 ## 1. Scientific scope and information
 
