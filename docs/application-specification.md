@@ -165,25 +165,25 @@ it is not a second concurrent host. Existing scientific lock/cache/versions stay
 Normative definitions: [simulation](operational-simulation-specification.md),
 [monitoring](operational-monitoring-specification.md),
 [Operations API](api-specification.md#phase-06-operations-contract--m061-design),
-[Phase06 plan](plans/phase-06.md), ADRs
-[024](decisions/024-local-simulation-architecture-and-sqlite-state.md)–
-[028](decisions/028-operations-api-ui-and-local-controls.md).
+[Phase06 plan](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/plans/phase-06.md), ADRs
+[024](architecture-decisions.md#adr-024)–
+[028](architecture-decisions.md#adr-028).
 
 ## Accepted Phase 05 specification
 
 **Version:** 1.2, formal acceptance,2026-12-03. **Status:** M05.1–M05.10 accepted.
 The product merge/main CI and retention checks are complete; the closure-record PR and
-final-main CI complete the administrative record. See [acceptance025](research/025-phase05-formal-acceptance.md).
+final-main CI complete the administrative record. See [acceptance025](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/025-phase05-formal-acceptance.md).
 Earlier prospective instructions retain their historical milestone context; scientific
 and application contracts are unchanged.
 
 This document owns product behavior, scientific serving and artifact lifecycle.
 The [API specification](api-specification.md) owns HTTP contracts; the
-[Phase 05 plan](plans/phase-05.md) owns sequencing and acceptance. ADRs
-[020](decisions/020-application-architecture-and-dependency-isolation.md),
-[021](decisions/021-artifact-catalog-and-temporal-serving.md),
-[022](decisions/022-api-bounds-and-local-resources.md) and
-[023](decisions/023-frontend-geography-and-local-deployment.md) record decisions.
+[Phase 05 plan](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/plans/phase-05.md) owns sequencing and acceptance. ADRs
+[020](architecture-decisions.md#adr-020),
+[021](architecture-decisions.md#adr-021),
+[022](architecture-decisions.md#adr-022) and
+[023](architecture-decisions.md#adr-023) record decisions.
 
 ## 1. Product and authority
 
@@ -557,7 +557,7 @@ bytes. These are compressed disk sizes, not RAM. A 672×263 float64 values array
 three bool masks occupies 1,944,096 bytes before index/frame/features/copies. All-zone
 history, Arrow/pandas conversions and native booster memory are additional. Runtime
 latency/RSS measurements are now recorded in
-[verification021](research/021-phase05-backend-verification.md); compressed disk sizes
+[verification021](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/021-phase05-backend-verification.md); compressed disk sizes
 remain distinct from measured memory.
 
 Provisional engineering targets: warm query/replay p95 <=1s; warm primary all-zone
@@ -643,9 +643,9 @@ avoid full-library snapshots or implementation-mirroring tests. Browser tooling 
 
 The backend install/import/verify/start/stop procedures now exist in the
 [operator guide](../apps/backend/README.md), with local Windows evidence in
-[verification021](research/021-phase05-backend-verification.md). Native Ubuntu/hosted
+[verification021](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/021-phase05-backend-verification.md). Native Ubuntu/hosted
 checks remain pending. M05.9 implements the complete procedure below, with
-[verification022](research/022-phase05-frontend-integration-verification.md) recording
+[verification022](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/022-phase05-frontend-integration-verification.md) recording
 actual local browser/offline/resource evidence:
 
 1. Clone the accepted checkout; verify exact root-lock bytes, Python3.12 and pinned Node24.
@@ -693,4 +693,4 @@ Accepted offline geometry displays reference/recommended capacity differences an
 linked all-zone table. Units are not taxis; recorded pickups are not latent demand.
 Four existing views remain. Fifth navigation wraps at narrow widths without CSS zoom.
 Actual Chromium evidence at all four required sizes and verification findings are in
-[integration report041](research/041-phase07-checkpoint-c-integration.md).
+[integration report041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md).

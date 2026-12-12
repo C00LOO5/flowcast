@@ -287,9 +287,9 @@ rules are in the [evaluation specification](decision-evaluation-specification.md
 Reuse accepted geometry for display only. No adjacency, centroids, routing, road travel,
 Newark connectivity or physical conservation dynamics are inferred. No mutable decision
 database, accepted operational database changes or Phase06 runner integration. See the
-[plan](plans/phase-07.md), [ADR032](decisions/032-decision-semantics-and-scope.md),
-[ADR033](decisions/033-decision-methodology-and-evaluation.md) and
-[ADR034](decisions/034-decision-execution-and-application-integration.md).
+[plan](plans/phase-07.md), [ADR032](architecture-decisions.md#adr-032),
+[ADR033](architecture-decisions.md#adr-033) and
+[ADR034](architecture-decisions.md#adr-034).
 
 
 ## Checkpoint C owner-approved reference budget amendment — 2026-12-07
@@ -311,7 +311,7 @@ Checkpoint C measured outcome: fixed P06 D00 target2026-01-10T05Z primary passed
 secondary timed out at5s without incumbent (wrapper5.1079283s). Execution stopped with
 37/37 new MILP calls consumed, no retries/LP/cap change. C remains incomplete; the limit
 amendment does not guarantee verification. Exact/numerical/allocation classifications
-and the remaining mandatory blocker are recorded in [report043](research/043-phase07-checkpoint-c-results.md).
+and the remaining mandatory blocker are recorded in [report043](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/043-phase07-checkpoint-c-results.md).
 
 ## Targeted continuation amendment — 2026-12-08
 
@@ -323,7 +323,7 @@ Owner explicitly approves exactly+1 secondary/+1 total: cumulative ceilings798 p
 Reuse the valid bit-exact cached primary result; no primary rerun or mathematical change.
 Original5s attempt remains failed. Another failed retry or mandatory15s timeout stops
 execution with no further retry/timeout increase. Supplemental amendment is committed
-before retry; original freeze/seal remain immutable. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+before retry; original freeze/seal remain immutable. See [report044](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/044-phase07-checkpoint-c-continuation.md).
 
 
 Observed targeted continuation outcome: P06 retry passed, with unchanged cached primary.
@@ -334,7 +334,7 @@ not certify secondary optimality. Floating objective-lock sensitivity is an unve
 hypothesis. No presolve/formulation/tolerance/equality change was executed. Further recovery
 needs owner disposition;460 untouched secondary cases plus one recovery exceed460 remaining
 slots by1. A conditional smallest extra allowance is+1 secondary/+1 total (798/800/1598
-cumulative), currently unapproved. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+cumulative), currently unapproved. See [report044](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/044-phase07-checkpoint-c-continuation.md).
 
 
 ## P08 pre-retry construction finding — 2026-12-08
@@ -349,5 +349,5 @@ owner Section3 requires retry withheld. No presolve, formulation, lock, input, s
 tolerance or acceptance change applied.85 of160 retained boundaries have this certified
 below-floor property;11 are inconclusive under this sufficient certificate. Prior numerical
 statuses/exact reconstruction statistics remain preserved. TD25 and
-[report045](research/045-phase07-p08-objective-lock-inspection.md) require owner-reviewed
+[report045](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/045-phase07-p08-objective-lock-inspection.md) require owner-reviewed
 primary-preservation/reference-protocol correction before execution; no isolated retry request.

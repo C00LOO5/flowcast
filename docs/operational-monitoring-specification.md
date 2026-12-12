@@ -104,9 +104,9 @@ Distinguish data quality, feature drift, prediction drift, observed error degrad
 uncertainty coverage changes and operational failure. Distribution drift does not prove
 model failure or causal change. No automatic retraining, recalibration, model reselection,
 threshold tuning or fallback for failed ML forecasts. See ADR
-[027](decisions/027-delayed-evaluation-monitoring-and-alerts.md), the
+[027](architecture-decisions.md#adr-027), the
 [simulation contract](operational-simulation-specification.md) and
-[experiment plan](plans/phase-06.md).
+[experiment plan](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/plans/phase-06.md).
 
 ## 2. Immutable reference populations and activation
 
@@ -362,7 +362,7 @@ is required for any future ceiling change; none is made. M06.9 remains incomplet
 
 The owner explicitly authorizes adopting and executing the prospective
 [protocol030](research/030-phase06-resource-constrained-experiment-protocol.md) and
-[ADR030](decisions/030-resource-constrained-operational-experiments.md) within its bounds.
+[ADR030](architecture-decisions.md#adr-030) within its bounds.
 Original contracts/history remain preserved. R02 birth config is unchanged; persisted
 bounded continuation stops at February16 00Z/phase3 before forecasting, after due-window
 finalization. Primary14 scored days/336 origins plus19 auxiliary origins, separate

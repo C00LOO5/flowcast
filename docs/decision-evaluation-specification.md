@@ -187,14 +187,14 @@ physical aliasing and full lossless readback/member hashes are preserved. Comple
 manifests are last. Recovery journals bind freeze, inputs, settings and case identities;
 fsynced invocation starts precede work, completed exact payloads are reused, failed and
 interrupted attempts remain consumed. No partial or feasible-only reference establishes
-optimality or verified regret. See [integration report041](research/041-phase07-checkpoint-c-integration.md).
+optimality or verified regret. See [integration report041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md).
 
 
 Checkpoint C status: frozen execution stopped on a fixed5s secondary timeout after216
 complete D00 epochs; no final publication manifest. Partial216-hour/56,808-key common and
 point-only supports remain descriptive, with all excluded/unexecuted work distinguished.
 No sensitivity/q10/H01 result or verified regret. Partial independent reconstruction,
-exact remaining case/job lists and failure evidence are retained in [report043](research/043-phase07-checkpoint-c-results.md).
+exact remaining case/job lists and failure evidence are retained in [report043](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/043-phase07-checkpoint-c-results.md).
 
 
 Targeted continuation retains912 complete D00 epochs/239856 zone-hour keys per logical
@@ -203,7 +203,7 @@ policy on separately identified primary and point-only supports. Original9 parti
 prior decisions/reference/evaluation caches. Seven further vectors remain cached/unscored.
 No sensitivity, q10, H01 or verified regret result; no final completion manifest. Failed
 P08 secondary status2 is not converted into feasibility/optimality; all schedules and
-negative partial results remain. See [report044](research/044-phase07-checkpoint-c-continuation.md).
+negative partial results remain. See [report044](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/044-phase07-checkpoint-c-continuation.md).
 
 
 P08 inspection disposition (2026-12-08): no additional experiments/evaluations executed.
@@ -213,4 +213,4 @@ issue blocks mandatory reference verification; numerical feasibility/status0 is 
 from exact feasibility of that row. Existing numerical/exact F/A/allocation classifications
 and negative findings are retained, not rewritten. Correction/reverification methodology
 requires owner disposition; no final experiment/verified regret claim. See
-[report045](research/045-phase07-p08-objective-lock-inspection.md).
+[report045](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/045-phase07-p08-objective-lock-inspection.md).
