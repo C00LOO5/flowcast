@@ -8,6 +8,7 @@ with zero solver or optimization calls.
 """
 
 import argparse
+import csv
 import json
 import sys
 from collections import Counter
@@ -21,16 +22,52 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from flowcast.decision.artifacts import write_json  # noqa: E402
+from flowcast.decision.contracts import ZONES  # noqa: E402
 
-ZONES = 263
-BOROUGH_ZONES = {
-    "Manhattan": range(1, 70),
-    "Bronx": range(70, 111),
-    "Brooklyn": range(111, 165),
-    "Queens": range(165, 253),
-    "EWR": [253, 254],
-    "Staten Island": range(255, 264),
-}
+REFERENCE = ROOT / "data/raw/taxi_zone_lookup.csv"
+BOROUGHS = {"Bronx", "Brooklyn", "EWR", "Manhattan", "Queens", "Staten Island"}
+
+
+def load_boroughs(reference: Path) -> dict[int, str]:
+    """Map all modeled TLC LocationIDs to their official borough labels."""
+    zones = {}
+    seen = set()
+    with reference.open(encoding="utf-8-sig", newline="") as file:
+        rows = csv.DictReader(file)
+        if not {"LocationID", "Borough"} <= set(rows.fieldnames or ()):
+            raise ValueError("Taxi-zone lookup must contain LocationID and Borough columns.")
+        for row in rows:
+            zone = int(row["LocationID"])
+            if zone in seen:
+                raise ValueError(f"Duplicate LocationID in taxi-zone lookup: {zone}")
+            seen.add(zone)
+            if zone not in (264, 265):
+                zones[zone] = row["Borough"]
+
+    missing = set(ZONES) - zones.keys()
+    unexpected = zones.keys() - set(ZONES)
+    if missing or unexpected:
+        raise ValueError(
+            f"Invalid taxi-zone population: missing {sorted(missing)}, "
+            f"unexpected {sorted(unexpected)}"
+        )
+    if set(zones.values()) != BOROUGHS or {z for z in zones if zones[z] == "EWR"} != {1}:
+        raise ValueError("Invalid borough labels or Newark Airport (EWR) assignment.")
+    return zones
+
+
+def _borough_totals(by_zone: dict, borough_by_zone: dict[int, str], overall: dict) -> dict:
+    totals = {borough: dict(served=0, actual=0) for borough in sorted(BOROUGHS)}
+    for zone, served, actual in zip(ZONES, by_zone["served"], by_zone["actual"], strict=True):
+        counts = totals[borough_by_zone[zone]]
+        counts["served"] += served
+        counts["actual"] += actual
+    if any(
+        sum(row[field] for row in totals.values()) != overall[field]
+        for field in ("served", "actual")
+    ):
+        raise ValueError("Borough service does not reconcile to overall served and actual counts.")
+    return totals
 
 
 def _add_epoch(bucket: dict, ev: dict) -> None:
@@ -84,8 +121,10 @@ def consolidate_metrics(
     *,
     metric_dirs: list[Path],
     publication_root: Path,
+    reference: Path = REFERENCE,
 ) -> dict:
     """Aggregate independent per-partition metric JSONs into final research tables."""
+    borough_by_zone = load_boroughs(reference)
     seen_names: set[str] = set()
     files: list[Path] = []
     for directory in metric_dirs:
@@ -145,10 +184,12 @@ def consolidate_metrics(
                 row[field] += Fraction(*map(int, totals[field]))
         geo = geography.setdefault(group, {})
         for key, zones in record["geography"].items():
-            zone_acc = geo.setdefault(key, dict(served=[0] * ZONES, actual=[0] * ZONES))
-            for i in range(ZONES):
-                zone_acc["served"][i] += zones["served"][i]
-                zone_acc["actual"][i] += zones["actual"][i]
+            zone_acc = geo.setdefault(key, dict(served=[0] * len(ZONES), actual=[0] * len(ZONES)))
+            for i, (_, served, actual) in enumerate(
+                zip(ZONES, zones["served"], zones["actual"], strict=True)
+            ):
+                zone_acc["served"][i] += served
+                zone_acc["actual"][i] += actual
         if group == "D00":
             for t, em in record["epoch_metrics"].items():
                 d00_epochs[t] = em
@@ -318,29 +359,13 @@ def consolidate_metrics(
             non_reference_checked_h01_epochs=len(h01_epochs) - len(verified_intersect),
         )
 
-    borough: dict = {}
-    if "D00" in geography:
-        for key in (
-            "primary:P01",
-            "primary:P02",
-            "primary:P03",
-            "primary:P05",
-            "primary:P06",
-            "primary:P07",
-            "primary:P08",
-        ):
-            if key in geography["D00"]:
-                zones = geography["D00"][key]
-                for name, ids in BOROUGH_ZONES.items():
-                    row = borough.setdefault(key, {}).setdefault(name, dict(served=0, actual=0))
-                    row["served"] += sum(zones["served"][i - 1] for i in ids)
-                    row["actual"] += sum(zones["actual"][i - 1] for i in ids)
-    if "H01" in geography and "primary:H01" in geography["H01"]:
-        zones_h01 = geography["H01"]["primary:H01"]
-        for name, ids in BOROUGH_ZONES.items():
-            row = borough.setdefault("primary:H01", {}).setdefault(name, dict(served=0, actual=0))
-            row["served"] += sum(zones_h01["served"][i - 1] for i in ids)
-            row["actual"] += sum(zones_h01["actual"][i - 1] for i in ids)
+    borough = {}
+    for group in ("D00", "H01"):
+        for key, overall in aggregate.get(group, {}).items():
+            if key.startswith("primary:"):
+                if key not in geography[group]:
+                    raise ValueError(f"Missing zone-level evidence for {group} {key}.")
+                borough[key] = _borough_totals(geography[group][key], borough_by_zone, overall)
 
     dispositions = Counter()
     dispositions_by_group: dict = {}
@@ -400,6 +425,12 @@ def main() -> int:
         help="Published decision experiment directory.",
     )
     parser.add_argument(
+        "--reference",
+        type=Path,
+        default=REFERENCE,
+        help="Official TLC taxi_zone_lookup.csv (defaults to data/raw/taxi_zone_lookup.csv).",
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=ROOT / "data/tmp/phase08-consolidated-metrics.json",
@@ -411,6 +442,7 @@ def main() -> int:
     result = consolidate_metrics(
         metric_dirs=args.metric_dirs,
         publication_root=args.publication_root,
+        reference=args.reference,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_json(args.output, result)
