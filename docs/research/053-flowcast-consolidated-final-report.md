@@ -94,15 +94,17 @@ Swapping `B05` for `ML03` inside exact optimization (`P06 - P05`) served 61,842 
 
 ## 10. Sensitivity and quantile results (`D01`–`D07`, `S01`, 503 epochs)
 
-| Experiment | Change from `D00` | `ML03 - B05` exact util (J) | Exact - Prop `ML03` util (J) | Exact - Prop `B05` util (J) |
-|---|---|---:|---:|---:|
-| `D01` | Capacity `0.75x` | +3,739.8 | **+2,204.3** (-15,759 served) | -3,188.8 |
-| `D02` | Budget `0.15x` | +31,078.0 | -11,489.8 | -36,115.5 |
-| `D03` | Budget `0.35x` | +31,641.4 | -6,506.6 | -22,081.8 |
-| `D04` | Budget `0.0x` | 0.0 | 0.0 | 0.0 |
-| `D05` | Penalty `0.25` | +12,374.3 | -8,004.8 | -21,033.5 |
-| `D06` | Penalty `0.0` | +12,672.0 | -32,696.0 | -44,529.0 |
-| `D07` | Penalty `0.50` | +5,184.0 | **+95,212.0** (-37,318 served) | **+78,945.5** |
+Primary `D00` sets `(rho, beta, lambda) = (0.75, 0.25, 0.10)`, giving hourly capacity `C = 4,163` and transfer budget `B = 1,040`. Capacity multiplier `rho` scales historical mean hourly volume (`C = floor(rho * M + 1/2)`), not `D00`'s capacity; budget fraction `beta` sets `B = floor(beta * C)`.
+
+| Experiment | Scenario parameter (`C / B / lambda`) | Change relative to `D00` | `ML03 - B05` exact util (J) | Exact - Prop `ML03` util (J) | Exact - Prop `B05` util (J) |
+|---|---|---|---:|---:|---:|
+| `D01` | `rho = 0.50` (`2,775 / 693 / 0.10`) | Scarce capacity (`2/3` of `D00` `rho`; `B` scales with `C`) | +3,739.8 | **+2,204.3** (-15,759 served) | -3,188.8 |
+| `D02` | `rho = 1.00` (`5,550 / 1,387 / 0.10`) | Expanded capacity (`4/3` of `D00` `rho`; `B` scales with `C`) | +31,078.0 | -11,489.8 | -36,115.5 |
+| `D03` | `rho = 1.25` (`6,938 / 1,734 / 0.10`) | High capacity (`5/3` of `D00` `rho`; `B` scales with `C`) | +31,641.4 | -6,506.6 | -22,081.8 |
+| `D04` | `beta = 0` (`4,163 / 0 / 0.10`) | Zero transfer budget | 0.0 | 0.0 | 0.0 |
+| `D05` | `beta = 0.50` (`4,163 / 2,081 / 0.10`) | Loose transfer budget (`2x` `D00` `beta`) | +12,374.3 | -8,004.8 | -21,033.5 |
+| `D06` | `lambda = 0` (`4,163 / 1,040 / 0.00`) | Zero adjustment penalty | +12,672.0 | -32,696.0 | -44,529.0 |
+| `D07` | `lambda = 0.50` (`4,163 / 1,040 / 0.50`) | High adjustment penalty (`5x` `D00` `lambda`) | +5,184.0 | **+95,212.0** (-37,318 served) | **+78,945.5** |
 
 Under reduced `ML03` capacity (`D01`), exact allocation earned `+2,204.3 J` more realized utility than proportional allocation while serving 15,759 fewer simulated pickups (proportional allocation moved roughly `3x`–`3.8x` more adjustment volume across the sensitivity scenarios). Under the high penalty (`D07`), the proportional rule does not factor in `lambda` when moving units toward the Hamilton target, whereas exact optimization penalizes transfers by `lambda`; exact optimization led by `+95,212.0 J` with `ML03` and `+78,945.5 J` with `B05`. On the matched 503-epoch `S01` support, `q50` (`P07`) beat `q10` (`S01`) by `+12,253` served and `+15,321.3 J`, and beat `q90` (`P08`) by `+23,108` served and `+22,413.3 J`. `q90` trailed `q10` by `-10,855` served and `-7,092.0 J`.
 
