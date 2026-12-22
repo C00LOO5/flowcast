@@ -1,7 +1,7 @@
 [project]
 name = "flowcast"
 version = "0.1.0"
-description = "An end-to-end predictive intelligence platform for urban mobility, demand forecasting, and resource optimization."
+description = "Hourly Yellow Taxi pickup forecasting, historical replay, and simulated capacity allocation."
 readme = "README.md"
 authors = [
     { name = "C00LOO5", email = "68390401+C00LOO5@users.noreply.github.com" }

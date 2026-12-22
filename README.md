@@ -1,24 +1,14 @@
 # FlowCast
 
-FlowCast forecasts recorded NYC Yellow Taxi pickups per zone and hour. It uses
-those forecasts to study delayed outcomes, operational drift, and how forecast
-quality affects simulated capacity allocation. The research used 59,799,808
-source trip rows from January 2025 through March 2026 and 263 official taxi zones,
-including Newark Airport.
+FlowCast forecasts recorded NYC Yellow Taxi pickups by zone and hour. It uses those forecasts in two ways: a historical replay that studies delayed outcomes and drift, and a stylized simulation that compares hourly capacity allocations. The study covers 59,799,808 source trip rows from January 2025 through March 2026 across 263 official taxi zones, including Newark Airport.
 
-## Capabilities
+## What it does
 
-- DuckDB builds audited UTC zone-hour panels with explicit treatment of source
-  coverage and daylight-saving transitions.
-- Statistical baselines, Ridge, LightGBM, and marginal quantile models support
-  direct forecasts at 1, 3, 6, and 24 hours, with quantiles at 1 hour.
-- SQLite operational replay simulates delayed and missing events and monitors
-  drift, data quality, and delayed forecast performance.
-- An exact priority-queue optimizer allocates simulated hourly capacity subject
-  to an adjustment budget. It uses `O(Z + B log Z)` comparisons, plus the cost of
-  exact rational arithmetic, where `Z` is the number of zones and `B` is the
-  adjustment budget.
-- A local FastAPI and React workspace serves five views from retained artifacts.
+- Aggregates trip records in DuckDB into hourly UTC zone panels while tracking source coverage gaps and daylight-saving transitions.
+- Trains statistical baselines, Ridge, LightGBM, and marginal quantile models for direct forecasts at 1, 3, 6, and 24 hours (quantiles at 1 hour only).
+- Replays historical arrivals in SQLite with simulated delays and missing records to monitor drift, data quality, and delayed forecast errors.
+- Allocates simulated hourly capacity with an exact priority-queue optimizer under an adjustment budget, running in `O(Z + B log Z)` comparisons plus exact rational arithmetic (for `Z` zones and budget `B`).
+- Serves a five-view React dashboard through a local FastAPI process using retained artifacts.
 
 ## Architecture
 
@@ -36,22 +26,18 @@ flowchart LR
     API --> Web["React, MapLibre, and ECharts"]
 ```
 
-The [architecture and methodology guide](docs/architecture-and-methodology-guide.md)
-links each component to its implementation and specification.
+The [architecture and methodology guide](docs/architecture-and-methodology-guide.md) maps each box above to its source files and specification.
 
 ## Main research results
 
 | Evaluation | Result |
 |---|---|
-| Separately reserved Q1 2026 forecasting evaluation (Experiment B) | ML03 reduced one-hour MAE by **32.48%** against the preselected B05 baseline (3.25 vs 4.81 on 567,817 zone-hours). |
-| Historical late-2025 baseline evaluation | Validation-selected B05 trailed persistence on one-hour MAE (6.02 vs 5.74). |
-| Retrospective Q1 2026 allocation (D00) | P03 served about **4.07 percentage points** more of the recorded pickup proxy than P01 (62.90% vs 58.84%). The decision research evaluated 35,380 physical policy-epoch allocations across all scenarios, counting the P04/P06 alias once. |
-| Allocation sensitivity | Proportional allocation achieved higher realized utility in the primary low-penalty comparison. The exact allocator performed better in the ML03 scarcity case and the high-penalty case. |
+| Reserved Q1 2026 forecast evaluation (Experiment B) | ML03 cut one-hour MAE by **32.48%** against the preselected B05 baseline (3.25 vs 4.81 across 567,817 zone-hours). |
+| Late-2025 baseline evaluation | Validation-selected B05 trailed persistence on one-hour MAE (6.02 vs 5.74). |
+| Retrospective Q1 2026 allocation (D00) | In the simulation, P03 covered 62.90% of recorded pickups versus 58.84% for P01, a gain of about **4.07 percentage points**. Across all scenarios, the study evaluated 35,380 physical policy-epoch allocations (counting the P04/P06 alias once). |
+| Allocation sensitivity | Proportional allocation earned higher realized utility in the primary low-penalty case. Exact optimization earned higher realized utility under scarce capacity with ML03 and in the high-penalty case. |
 
-The allocation study retrospectively reused the completed forecasting outputs.
-The [consolidated research report](docs/research/053-flowcast-consolidated-final-report.md)
-covers the results and limitations. The [Phase 07 reporting erratum](docs/research/phase07-reporting-erratum.md)
-provides the corrected borough totals and utility transcription.
+Q1 2026 was held back for prospective forecasting evaluation based on the author's reported lack of prior look at the data or outcomes; that non-exposure was not independently verified. The allocation study later reused the completed forecasts and outcomes retrospectively. See the [consolidated research report](docs/research/053-flowcast-consolidated-final-report.md) for full findings and caveats, and the [Phase 07 reporting erratum](docs/research/phase07-reporting-erratum.md) for the corrected borough totals and utility transcription.
 
 ## Screenshots
 
@@ -63,13 +49,11 @@ provides the corrected borough totals and utility transcription.
 
 ## Quick start
 
-### Clean-checkout development and testing
+### Development and tests (clean checkout)
 
-Use Python 3.12 with uv, Node.js 24.23.0 or a later Node 24 release, and npm 11.
-A clone contains source, dependency locks, and tests. Raw TLC data, trained model
-bundles, completed publications, and operational databases are supplied separately.
+You need Python 3.12 with `uv`, Node.js 24.23.0 or a later Node 24 release, and npm 11. A fresh clone includes source code, dependency locks, and tests; raw TLC files, trained models, publications, and operational databases are kept separately.
 
-Run these commands from the repository root.
+Run these commands from the repository root:
 
 ```powershell
 uv sync --locked
@@ -79,12 +63,9 @@ uv run --project apps/backend --locked python -B -m pytest tests apps/backend/te
 npm --prefix apps/frontend test
 ```
 
-### Run the application with retained artifacts
+### Run the dashboard with retained artifacts
 
-Use [Workflow A](docs/reproduction-guide.md#workflow-a--run-the-existing-application-using-retained-artifacts)
-to import and verify a local copy of the retained artifacts. With those artifacts
-available and Python dependencies installed, build the production frontend before
-starting the server.
+Follow [Workflow A](docs/reproduction-guide.md#workflow-a--run-the-existing-application-using-retained-artifacts) to import and check a local copy of the retained artifacts. Once those files and the Python environments are in place, build the frontend and start the server:
 
 ```powershell
 npm --prefix apps/frontend ci
@@ -92,29 +73,22 @@ npm --prefix apps/frontend run build
 uv run --project apps/backend --locked python -m flowcast_app serve --port 8000
 ```
 
-Open [the local dashboard](http://127.0.0.1:8000) or [the API documentation](http://127.0.0.1:8000/docs).
+Then open [the local dashboard](http://127.0.0.1:8000) or [the API docs](http://127.0.0.1:8000/docs).
 
 ### Full scientific reproduction
 
-The [reproduction guide](docs/reproduction-guide.md) describes data acquisition,
-preprocessing, training, read-only verification, and decision research. Full
-reproduction needs the original data and materially more compute and storage
-than development tests or serving retained artifacts.
+The [reproduction guide](docs/reproduction-guide.md) walks through downloading raw TLC data, preprocessing, training, read-only verification, and running the decision experiments. Full reproduction takes the original data files and far more time, RAM, and disk than the tests or local dashboard.
 
 ## Limitations
 
-- Recorded pickups measure fulfilled trips. Latent demand and unmet requests
-  are unobserved.
-- Simulated capacity measures a stylized hourly allocation. Real vehicles,
-  routing, travel times, and financial savings are outside the evaluation.
-- Operational findings come from historical replay and controlled faults.
-  Quantile intervals describe marginal uncertainty per zone-hour.
+- Recorded pickups count fulfilled trips only. Latent demand and unmet requests are unobserved.
+- Simulated capacity is a stylized hourly allocation. Real vehicles, routing, travel times, and dollar savings are outside the model.
+- Operational findings come from historical replay with controlled faults, and quantile intervals cover marginal uncertainty per zone-hour rather than joint uncertainty across zones.
 
-## Documentation
+## Where to read next
 
 - [Backend operator guide](apps/backend/README.md) and [frontend guide](apps/frontend/README.md)
 - [Architecture decisions](docs/architecture-decisions.md) and [remaining technical debt](docs/technical-debt.md)
-- [Research and historical evidence](docs/research/README.md)
+- [Research reports and historical evidence](docs/research/README.md)
 
-FlowCast source code is available under the [MIT license](LICENSE). Upstream
-terms apply to the TLC data and geographical files.
+The source code is MIT-licensed ([LICENSE](LICENSE)). Upstream terms still apply to the NYC TLC trip records and taxi-zone files.

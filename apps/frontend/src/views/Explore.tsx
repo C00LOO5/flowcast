@@ -329,7 +329,7 @@ export default function Explore({
         <summary>All displayed zones · accessible map data</summary>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable data table">
           <table>
-            <caption>Recorded fulfilled pickups for {selection.hour}</caption>
+            <caption>Recorded pickups for {selection.hour}</caption>
             <thead>
               <tr>
                 <th>Zone</th>

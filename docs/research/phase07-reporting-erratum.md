@@ -2,18 +2,9 @@
 
 ## Borough service totals
 
-The borough table in the [Checkpoint C completion report](050-phase07-checkpoint-c-completion.md)
-and the `borough_service` field in the sealed Phase 07 metrics assigned contiguous
-blocks of LocationIDs to boroughs. TLC's official lookup assigns IDs across
-boroughs. For example, LocationID 1 is Newark Airport (EWR), 2 is in Queens,
-and 4 and 263 are both in Manhattan.
+The borough table in the [Checkpoint C completion report](050-phase07-checkpoint-c-completion.md) and the `borough_service` field in the sealed Phase 07 metrics assigned contiguous blocks of `LocationID`s to boroughs. TLC's official lookup doesn't work that way: IDs are scattered across boroughs (for instance, `LocationID` 1 is Newark Airport, 2 is in Queens, and both 4 and 263 are in Manhattan).
 
-The [corrected data and source identities](phase07-borough-service-correction.json)
-sum the retained independent zone-level served and actual vectors using the
-official TLC `taxi_zone_lookup.csv`. The lookup covers all 263 modeled IDs exactly
-once, including EWR and excluding the special IDs 264 and 265. The table covers
-the 2,159 primary Q1 2026 epochs and the corresponding full-support H01
-hindsight comparator. Served counts are simulated pickup proxies.
+The [corrected JSON and source digests](phase07-borough-service-correction.json) sum the retained zone-level served and actual vectors using the official TLC `taxi_zone_lookup.csv`. That lookup maps all 263 modeled IDs exactly once, including Newark (`EWR`) and excluding special IDs 264 and 265. Totals cover the 2,159 primary Q1 2026 epochs plus the matching full-support `H01` hindsight run. Served counts are simulated pickup proxies.
 
 | Borough | Zones | Recorded pickups | P05 served | P06 served | H01 served |
 |---|---:|---:|---:|---:|---:|
@@ -25,25 +16,12 @@ hindsight comparator. Served counts are simulated pickup proxies.
 | Staten Island | 20 | 1,415 | 53 | 63 | 688 |
 | **Total** | **263** | **11,059,964** | **6,757,416** | **6,819,258** | **7,087,468** |
 
-The JSON includes all seven physical primary policies and H01. P04 shares the
-P06 allocation. Each borough sum agrees exactly with the corresponding sealed
-overall served and actual totals.
-Forecast metrics, zone-level allocations and outcomes, overall service coverage
-and realized utility, common-support populations, and hindsight and regret
-results are unchanged. The dashboard reads zone-level decision publications
-and the official geography. The existing figures use overall decision
-utility, forecast error, and activity-tier interval coverage.
+The JSON file covers all seven physical primary policies and `H01` (`P04` aliases `P06`). Each borough sum matches the sealed overall served and actual totals exactly.
+
+Forecast metrics, zone-level allocations, overall coverage and realized utility, common-support sets, and hindsight regret are all unaffected. The dashboard reads the zone-level publications and official geometry directly, and the published figures plot overall utility, forecast error, and activity-tier interval coverage.
 
 ## Realized utility transcription
 
-For `D00` and the `B05` forecast, the realized utility difference between exact
-and proportional allocation (`P05 - P02`) is **−72,714.6 J** (exactly
-`-363573/5`). This supersedes the `−36,357.3 J` figure in the
-[formal acceptance report](052-phase07-formal-acceptance.md) and agrees with
-the original sealed metric and the
-[consolidated final report](053-flowcast-consolidated-final-report.md).
+For `D00` with the `B05` forecast, exact minus proportional realized utility (`P05 - P02`) is **−72,714.6 J** (exact value `-363573/5`). That corrects the `−36,357.3 J` figure printed in the [formal acceptance report](052-phase07-formal-acceptance.md) and matches both the sealed metric and the [consolidated final report](053-flowcast-consolidated-final-report.md).
 
-The two historical reports and the sealed metrics retain their original
-identities. The correction used existing evidence and required zero solver,
-forecast, or training calls. See the [reproduction guide](../reproduction-guide.md#workflow-c--inspect-and-verify-existing-scientific-results)
-for the consolidation command.
+The two earlier reports and the sealed metrics stay unchanged as historical records. Building this erratum reused existing evidence with zero solver, forecast, or training calls. See the [reproduction guide](../reproduction-guide.md#workflow-c--inspect-and-verify-existing-scientific-results) for the consolidation command.

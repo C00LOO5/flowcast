@@ -9,8 +9,8 @@
   Keep chronological splits, causal features, explicit coverage and DST handling,
   and defensible comparisons on common support. Report actual results and limits.
 - Preserve raw and reference data, sealed publications, fitted models, databases,
-  training ledgers, and pinned source and lockfile identities. Use fresh output
-  paths for authorized reproduction and keep provenance checks strict. Corrections
+  training ledgers, and pinned source and lockfile identities. Use a fresh output
+  path for each authorized reproduction. Keep provenance checks strict. Corrections
   to sealed findings belong in separately identified artifacts or errata.
 - Use Python 3.12 and the existing, separate locked environments for science,
   the backend, and the Node 24 frontend. Follow the

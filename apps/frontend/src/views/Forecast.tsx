@@ -198,8 +198,8 @@ export default function Forecast({
       </div>
       <p className="mode-explanation">
         {mode === 'retained'
-          ? 'Read accepted stored predictions. No prediction is regenerated.'
-          : 'Compute new predictions with frozen estimators from origin-bounded historical context.'}{' '}
+          ? 'Read saved forecasts from the completed evaluation.'
+          : 'Compute forecasts with frozen models using only the history available at the selected origin.'}{' '}
         Neither mode represents forecasts actually issued at the historical timestamp.
       </p>
       <form

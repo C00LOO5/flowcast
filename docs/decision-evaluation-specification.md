@@ -1,216 +1,70 @@
 # FlowCast decision evaluation specification
 
-**2026-12-07 completion supplement:** the one-time historical LP exception is accepted;
-evaluation methodology, common supports and all original results remain unchanged.
-[Report040](research/040-phase07-checkpoint-b-completion-review.md) consolidates B technical
-completion for owner acceptance before the final evaluation.
+Version `phase07-evaluation-v1`, 2026-12-06.
 
-**Version:** phase07-evaluation-v1. **Date:** 2026-12-06.
-**Status:** Accepted evaluation specification. The final Q1 and sensitivity
-evaluation, API, and dashboard are complete. See the
-[formal acceptance report](research/052-phase07-formal-acceptance.md) and
-[reporting erratum](research/phase07-reporting-erratum.md).
+This document specifies the completed retrospective evaluation of simulated capacity allocation. See the [formal acceptance report](research/052-phase07-formal-acceptance.md) and [reporting erratum](research/phase07-reporting-erratum.md) for final results and corrected summaries, and the [December 7 verification record](research/040-phase07-checkpoint-b-completion-review.md) for the one-time historical LP exception (which left methodology, supports, and results intact).
 
-## 1. Inputs, epochs and causality
+## 1. Inputs, epochs, and causality
 
-Use accepted retained h1 ML03, B05 and U01 publications, canonical baseline UTC observations,
-saved model-version B01 statistics, original zone IDs and explicit source/catalog identities.
-Original Jan-Aug2025 models/statistics apply to November development; full-2025 applies to
-Q1-2026. Preserve logical fitting/selection gates. At origin o, issuance I=o+1h and h1
-target t=o+1h; observation history can include source labels <=o only. All periods are
-exposed historical evidence, not fresh independent forecasting tests or actual live TLC.
+Inputs are retained `h1` `ML03`, `B05`, and `U01` predictions, canonical baseline UTC observations, saved model-version `B01` summaries, original zone IDs, and explicit source/catalog digests. Original Jan–Aug 2025 models cover November development; `full-2025` models cover Q1 2026. All periods are exposed historical evidence, not fresh forecasting tests or live TLC feeds.
 
-Policy input contract: schema/version, ordered zones, origin/issuance/target/horizon,
-forecast source/version/output kind, nullable values with availability/status, consumed
-publication/row identities, scenario ID and training-reference ID. Valid execution requires
-263 unique zones, one exact UTC epoch, h1, matching identities and complete required finite
-nonnegative forecasts. U01 requires the complete valid rearranged triple even when using
-one member, retaining raw crossing/availability metadata. Missing inputs fail explicitly;
-do not replace ML or quantile failures with B05 or zero.
+At origin `o`, logical issuance is `I = o + 1h` and target is `t = o + 1h`, using only history with labels `<= o`. Valid policy inputs require 263 unique zones, one exact UTC epoch, `h1`, matching identities, and finite nonnegative forecasts (`U01` requires the complete rearranged triple even when only one quantile is used). Missing inputs reject the policy epoch explicitly rather than falling back to `B05` or zero.
 
-The immutable decision contract contains no y, target_available or outcome-support flag.
-It records x, exact independently recomputed planning F/A, method/status, scenario, input
-digest, algorithm version, computation times and resource evidence. Hindsight H01 has a
-separate noncausal namespace/interface and receives outcomes only after their release.
-
-Evaluation input: decision identity plus separately obtained canonical outcome rows,
-target end, logical release and evaluation cutoff. In the timely no-fault simulation,
-release=target_end; evaluate only cutoff>=release and allocation fixed before outcome join.
-Retained files may physically exist earlier; evaluator knowledge never reaches policies.
-Do not silently substitute actuals for forecast values. The simulation makes no wall-time
-dispatch latency or physically instantaneous relocation claim.
+The immutable decision record excludes `y`, `target_available`, and outcome-support flags. It holds `x`, exact planning `F`/`A`, method/status, scenario, input digest, algorithm version, runtimes, and resource stats. Hindsight `H01` runs in its own noncausal namespace and reads outcomes only after release. Evaluation runs separately at `cutoff >= release` (`release = target_end` in timely simulation) after decisions are fixed.
 
 ## 2. Identities and immutable publications
 
-Canonical decision ID hashes a version/domain prefix and sorted compact UTF-8 JSON with
-scenario ID, policy/algorithm identity, model version, origin/issuance/target, horizon,
-ordered zone IDs, exact forecast/reference digests and source identities. Encode rationals
-as canonical numerator/positive-denominator integer strings; do not hash platform float
-summation results. Separate logical identity from run/attempt IDs and wall execution times.
-Alias P04 references P06's physical allocation identity while retaining its logical label.
+Canonical decision IDs hash a versioned prefix plus sorted compact UTF-8 JSON containing scenario ID, policy/algorithm identity, model version, origin/issuance/target, horizon, ordered zones, exact forecast/reference digests, and source IDs (rationals encoded as integer numerator/denominator strings). Outcome evaluation IDs add the decision ID, outcome source/rows, masks, cutoff, and support rule so outcomes never alter decision IDs. `P04` points to `P06`'s physical allocation while keeping its logical label.
 
-Outcome evaluation ID additionally binds the decision, canonical outcome source/rows,
-availability masks, logical cutoff and support rule. An outcome cannot change an earlier
-decision ID. Persist source Git revision/tree/dirty state, protected lock digests, package
-versions, exact algorithm/configuration, solver diagnostics and all consumed hashes.
+Immutable Parquet outputs partition by scenario and bounded time blocks under fresh ignored `data/processed/phase07-*` directories (reserved exclusively, `manifest.json` written last, never overwritten):
 
-Planned immutable Parquet contracts:
+- `allocations`: `(scenario_id, physical_policy_id, origin_utc, zone_id)`, `x: int64`, reference `b: int64` or reference ID.
+- `epochs`: logical keys, physical/alias IDs, status/reason, exact rational and display planning `F`/`A`, solver/algorithm ID, runtime, and constraint checks.
+- `outcomes`/`support`: outcome reference, availability reasons, complete-epoch flags, and comparison membership.
+- `evaluation`: per-epoch sums, bounded zone summaries, counts, numerators/denominators, realized utility, cost, status, and support IDs.
+- `reference-verification`: MILP/LP/enumeration case IDs, exact comparisons, feasibility, numerical agreement, alternative vectors, and failure evidence.
 
-- allocations: (scenario_id, physical_policy_id, origin_utc, zone_id), x:int64 and reference
-  b:int64 or a reference ID; unique complete zone vectors, derived checked target timestamp.
-- epochs: scheduled logical policy keys, physical result/alias IDs, status/reason,
-  planning F/A exact rational representation plus finite display values, solver/algorithm
-  identity, runtime, constraint diagnostics and computation timestamps.
-- outcomes/support: canonical outcome reference, availability reasons, complete-epoch
-  flags and each comparison's membership. Do not copy raw data or repeat predictions.
-- evaluation: per-epoch sums and bounded zone summaries, counts, numerators/denominators,
-  realized utility, cost, status and support IDs; retain allocation vectors for reproduction.
-- reference-verification: MILP/LP/enumeration case IDs, exact objective comparisons,
-  feasibility, numerical equivalence, alternative allocations/gaps and failure evidence.
-
-Partition by scenario and bounded time blocks, never one file per epoch/zone. Use fresh
-ignored data/processed/phase07-* destinations, exclusive reservation and manifest.json
-written last. Manifest binds configuration, input inventory, aliases, row/schema/key/support
-checks, partition hashes and resources. Hashes establish identity, not scientific validity.
-Incomplete runs are not publications. Bounded restart verifies completed immutable
-partitions/input digests and writes fresh missing partitions, never reinterprets configuration
-or overwrites completed evidence. No mutable decision database or accepted DB changes.
+Restarts verify completed immutable partitions and input digests, writing only fresh missing partitions without modifying sealed output.
 
 ## 3. Complete-epoch comparison support
 
-Schedule all epochs and logical policies prospectively, regardless of prediction success.
-Primary logical P01-P08 support requires all required valid forecasts, independently
-verified feasible allocations and available canonical y for **all 263 zones**. P04/P06
-aliasing does not duplicate evidence. Publish P01-P06 point-only support separately; U01
-availability must not silently determine the only reported point comparison.
+All epochs and logical policies are scheduled up front regardless of prediction success. Primary `P01`–`P08` support requires valid forecasts, verified feasible allocations, and available `y` for **all 263 zones** (`P04`/`P06` aliased once). Point-only `P01`–`P06` support publishes separately so `U01` gaps never hide point comparisons.
 
-Construct decisions using their full intended zone universe before evaluation. No future
-target mask or common-support flag enters allocation. If one y is unavailable, the whole
-epoch is excluded from primary realized scoring. Never reallocate on the remaining zones.
-Keep zero y as valid; missing y remains null. Preserve canonical coverage/DST masks.
+If even one zone lacks `y`, the whole epoch is excluded from primary realized scoring without reallocating over the remaining zones. Observed zeros stay valid; missing values stay null. Overlapping diagnostic flags accompany one primary exclusion in this precedence: `outside_schedule`, `identity_or_contract_invalid`, `required_forecast_unavailable`, `policy_execution_failed`, `allocation_infeasible`, `outcome_not_released`, `canonical_outcome_unavailable`, `included`. Resource stops stay marked pending/unexecuted rather than failed. Implementation failures block acceptance even when excluded by intersection, and own-policy diagnostic supports are reported separately rather than as rankings.
 
-Persist overlapping diagnostic flags plus one primary exclusion in this precedence:
-outside_schedule, identity_or_contract_invalid, required_forecast_unavailable,
-policy_execution_failed, allocation_infeasible, outcome_not_released,
-canonical_outcome_unavailable, included. Resource stops retain pending/unexecuted keys,
-not fabricated failed allocations. Implementation failures block acceptance even when
-excluded by intersection. Report own-policy diagnostic supports separately, not as rankings.
-
-Support ID binds protocol/scenario/comparison/mode, target bounds, cutoff, ordered member
-epoch keys, zone universe and exclusion rules. Retain membership/reasons, not only a digest.
-Paired summaries and sensitivity deltas use explicitly identical epochs. Each scenario has
-its own complete-epoch support; cross-scenario contrasts additionally intersect supports.
-Empty support yields null metrics/no ranking with a reason. Do not search for favourable
-periods, scenarios, subsets or denominators after outcomes are inspected.
+Support IDs bind protocol, scenario, comparison mode, target bounds, cutoff, ordered epoch keys, zone universe, and exclusion rules alongside saved membership and reasons. Paired contrasts use identical epochs; cross-scenario contrasts intersect supports. Empty support yields null metrics and no ranking with reason `empty_support`. Do not search for favorable periods, scenarios, subsets, or denominators after inspecting outcomes.
 
 ## 4. Metrics and undefined cases
 
-For scoreable epoch set H, K=H x Z, reference b and allocated x, define
+For scoreable epochs `H`, `K = H × Z`, reference `b`, and allocation `x`:
 
-    S_zt=min(x_zt,y_zt), U_zt=max(y_zt-x_zt,0), V_zt=max(x_zt-y_zt,0);
-    A_t=sum_z abs(x_zt-b_z)/2;
-    cost_t=lambda*A_t; J_t=sum_z S_zt-cost_t.
+```text
+S_zt = min(x_zt, y_zt),  U_zt = max(y_zt - x_zt, 0),  V_zt = max(x_zt - y_zt, 0)
+A_t = sum_z |x_zt - b_z| / 2,  cost_t = lambda * A_t,  J_t = sum_z S_zt - cost_t
+```
 
-Primary pooled service-proxy coverage=sum_K S/sum_K y; realized net utility=sum_H J.
-Secondary totals: served=sum S, unserved=sum U, unused=sum V, adjustment=sum A and
-adjustment cost=lambda*sum A. Utilization=sum S/(|H|*C). Conservation controls:
-served+unserved=sum y; served+unused=|H|*C on complete support. Net utility has units
-of service-proxy utility; adjustment cost is synthetic, never dollars or travel distance.
+Primary pooled metrics are service-proxy coverage (`sum_K S / sum_K y`) and realized net utility (`sum_H J`). Secondary totals are `served`, `unserved`, `unused`, `adjustment`, `adjustment cost`, and utilization (`sum S / (|H| * C)`). On complete support, `served + unserved = sum y` and `served + unused = |H| * C`. Utility is in service-proxy units, not dollars or miles.
 
-Paired utility difference for p versus q is sum_(t in identical H)(J_t^p-J_t^q), positive
-favouring p; optional per-epoch difference divides by |H|. Report counts and sums.
-Do not require a minimum improvement or claim statistical/causal significance. Monthly
-and nonoverlapping local-date summaries are descriptive; correlated zone-hours are not
-independent samples. No mandatory confidence interval or p-value is proposed.
+Paired difference for `p` vs `q` sums `J_t^p - J_t^q` over identical `H` (no significance tests, p-values, or causal claims; correlated zone-hours aren't independent samples). Runtime stats cover every attempt with nearest-rank p95, median, max, total, solver-only, and end-to-end times, counting alias pairs once.
 
-Denominators: coverage uses actual proxy requests; utilization uses allocated capacity;
-feasibility/verified-optimality completion use all scheduled relevant policy epochs, with
-execution/skip/failure counts; conditional rates among executed attempts are separately
-labelled. Runtime samples include every attempt with status; report nearest-rank p95,
-median, maximum, total, solver-only and end-to-end times, failures/timeouts separately.
-Alias policies share one physical runtime and cannot double execution totals.
+Denominators: coverage uses actual proxy requests; utilization uses allocated capacity; feasibility and verified-optimality completion rates use all scheduled relevant policy epochs, reporting executed, skipped, and failed counts (conditional rates among executed attempts are labeled separately). Zero denominators return null with reason (`zero_requests`, `zero_capacity`, or `empty_support`), never epsilons. Pooled coverage is a ratio of sums; borough/zone totals use matching sums on the same epoch support (preserving Newark/`EWR` and literal metadata; maps imply no demographic fairness claims).
 
-Every ratio with zero denominator is null plus zero_requests, zero_capacity or empty_support
-as appropriate; no epsilon denominator. On nonempty support totals may legitimately be
-zero. Pooled coverage is a ratio of sums, not the mean of zone ratios. Zone/borough coverage
-uses corresponding served/actual sums on the same epoch support; report undefined zero-
-request zones rather than dropping them from all diagnostics. Macro coverage, if displayed,
-is an explicitly labelled equal-defined-zone mean with excluded-zone counts. Preserve
-Newark/EWR and literal reference metadata. Geographical service distribution is not
-demographic fairness or a demographic equity measurement.
-
-Planning F=sum min(x,d)-lambda*A is reported separately from realized J. Hindsight H01
-uses identical C,b,R,lambda and y in place of d; report regret=J_H01-J_policy only if H01
-has independently verified optimality. A verified exact canonical solution with completed
-independent algorithm acceptance can establish H01 optimality; a time-limited feasible
-MILP alone cannot. A numerical near-optimum is labelled accordingly, with regret null.
+Hindsight regret (`J_H01 - J_policy`) is reported only when `H01` optimality is established. Distinguish proof-backed canonical optimality (the exact rational algorithm's global-optimality proof with completed implementation checks, covering all 2,159 `H01` epochs) from native reference verification (bounded `float64` HiGHS MILP cross-checks, covering 115 of the 2,159 `H01` epochs; the remaining 2,044 were not reference-checked). A time-limited feasible MILP incumbent alone cannot establish optimality or verified regret, and a numerical near-optimum stays labeled accordingly with regret null.
 
 ## 5. Marginal-quantile planning
 
-P07/P08 and S01 use rearranged q50/q90/q10 respectively, under identical scenario constraints.
-Compare q50 versus q90 to assess planning posture; compare U01 q50 versus ML03 separately
-as an estimator change. U01 intervals are uncalibrated marginal outputs, not a supported
-joint spatial distribution. Do not assume independence, invent spatial samples, sum bounds
-into a calibrated citywide interval, retrain or recalibrate. Retain crossing/status fields.
-Upper-quantile planning can favour wider/high forecasts and can reduce realized performance;
-report that outcome rather than tuning quantiles after final evaluation.
+`P07` (`q50`), `P08` (`q90`), and `S01` (`q10`) test rearranged marginal `U01` quantiles under identical scenario constraints. `q50` vs `q90` isolates planning posture; `U01 q50` vs `ML03` isolates the estimator. Because `U01` intervals are uncalibrated and marginal, they are never summed into citywide bands or tuned after scoring.
 
-## 6. Verification and acceptance
+## 6. Verification and execution record
 
-The [protocol](research/038-phase07-prospective-decision-protocol.md) fixes periods, cases,
-counts, scenarios and resource pilots. Independent exhaustive enumeration checks small
-primary optima/minimum adjustment, with canonical tie verification separate from objective
-equivalence. Exact objective recomputation never relies on solver auxiliaries/status.
-LP bounds and fixed real reference cases provide additional numerical evidence.
+The [protocol](research/038-phase07-prospective-decision-protocol.md) fixes periods, cases, counts, scenarios, and pilots. Automated tests check temporal mutation, separate target masks, missingness vs zeros, fractional forecasts, rejected stats, DST, version mismatches, aliasing, supports, denominators, failures, publication readback, and restart consistency.
 
-Later tests cover temporal mutation, separate target masks, all-zone missingness/zero,
-fractional forecasts, rejected statistics, DST, model/version mismatches, alias accounting,
-support construction, metric denominators, failures, immutable identity/readback and
-restart consistency. Existing Windows/Ubuntu and frontend/OpenAPI/browser gates remain;
-the 90% combined statement/branch coverage gate is unchanged. No expensive suite or pilot
-was run for this documentation milestone.
+The frozen matrix ran `full-2025` models over Q1 `[2026-01-01T05Z, 2026-04-01T04Z)` (2,159 hours) and 503 sensitivity hours across three local weeks (`D00`–`D07` one factor at a time, `S01` using `q10`, `H01` noncausal hindsight, `P04`/`P06` aliased). The 620 reference cases span 460 `D00`, 42 sensitivity, 3 `S01`, and 115 `H01` cases chosen without outcomes. The planned matrix totaled 18,340 specialized calls and 9,304,940 physical rows; final outcomes and numerical qualifications appear in the [completion report](research/050-phase07-checkpoint-c-completion.md).
 
+Opt-in publication `v2` writes deterministic gzip JSON and zstd Parquet while keeping `v1` readable, preserving rational strings, nulls, aliasing, and member hashes, with fsynced recovery journals binding starts before solver calls ([integration report 041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md)).
 
-## Checkpoint C publication and final execution contract
+Earlier partial runs kept for provenance:
 
-Owner authorization fixes full-2025 Q1 `[2026-01-01T05Z,2026-04-01T04Z)` (2159h),
-503 sensitivity hours in the three accepted local weeks, D00–D07 one factor at a time,
-S01 q10 and separate H01. P04=P06 remains a physical alias. The620 fixed reference
-cases comprise460 D00,42 sensitivity,3 S01 and115 H01; no selection by realized results.
-The immutable execution freeze must be published/hashed and recorded in a local commit
-before outcome evaluation, followed by fresh admission. Specialized18340 calls and
-9,304,940 physical rows remain the approved matrix, not a completion claim.
-
-Opt-in publication v2 stores deterministic gzip evaluation/ledger JSON and zstd Parquet.
-Existing v1 defaults/readers remain. Rational payloads, nulls, every scheduled epoch,
-physical aliasing and full lossless readback/member hashes are preserved. Completion
-manifests are last. Recovery journals bind freeze, inputs, settings and case identities;
-fsynced invocation starts precede work, completed exact payloads are reused, failed and
-interrupted attempts remain consumed. No partial or feasible-only reference establishes
-optimality or verified regret. See [integration report041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md).
-
-
-Checkpoint C status: frozen execution stopped on a fixed5s secondary timeout after216
-complete D00 epochs; no final publication manifest. Partial216-hour/56,808-key common and
-point-only supports remain descriptive, with all excluded/unexecuted work distinguished.
-No sensitivity/q10/H01 result or verified regret. Partial independent reconstruction,
-exact remaining case/job lists and failure evidence are retained in [report043](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/043-phase07-checkpoint-c-results.md).
-
-
-Targeted continuation retains912 complete D00 epochs/239856 zone-hour keys per logical
-policy on separately identified primary and point-only supports. Original9 partitions and
-232-member C seal remain immutable;29 new daily parts in fresh phase07-final-v2 reuse
-prior decisions/reference/evaluation caches. Seven further vectors remain cached/unscored.
-No sensitivity, q10, H01 or verified regret result; no final completion manifest. Failed
-P08 secondary status2 is not converted into feasibility/optimality; all schedules and
-negative partial results remain. See [report044](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/044-phase07-checkpoint-c-continuation.md).
-
-
-P08 inspection disposition (2026-12-08): no additional experiments/evaluations executed.
-All912 completed epochs,3652 specialized research calls,38 immutable parts and exact
-partial supports remain. Newly confirmed strict floating primary-objective-lock construction
-issue blocks mandatory reference verification; numerical feasibility/status0 is distinct
-from exact feasibility of that row. Existing numerical/exact F/A/allocation classifications
-and negative findings are retained, not rewritten. Correction/reverification methodology
-requires owner disposition; no final experiment/verified regret claim. See
-[report045](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/045-phase07-p08-objective-lock-inspection.md).
+- The first execution stopped on a 5 s secondary timeout after 216 `D00` epochs (56,808 keys/policy), with no final manifest, sensitivity, `q10`, `H01`, or verified regret ([report 043](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/043-phase07-checkpoint-c-results.md)).
+- The next continuation reached 912 `D00` epochs (239,856 keys/policy; 9 original + 29 daily parts in `phase07-final-v2`, 3,652 specialized calls) before the `P08` secondary status `2` halt ([report 044](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/044-phase07-checkpoint-c-continuation.md)).
+- The 2026-12-08 inspection kept all 912 epochs and 38 parts intact while blocking further runs until the strict floating `primary.fun` lock defect was corrected ([report 045](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/045-phase07-p08-objective-lock-inspection.md)).
