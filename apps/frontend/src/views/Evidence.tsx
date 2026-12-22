@@ -292,7 +292,7 @@ export default function Evidence({
           ? 'Selection evidence, not deployment replay.'
           : evidence === 'A-2025'
             ? 'Exposed historical evaluation.'
-            : 'Separately reserved temporal generalization; now accepted inspected evidence.'}{' '}
+            : 'Q1 2026 was reserved for evaluation before acquisition and scoring. This is the completed evaluation.'}{' '}
         MASE uses{' '}
         {evidence === 'B-2026'
           ? 'full-2025 training scale B'
@@ -311,9 +311,9 @@ export default function Evidence({
           title={`${modelLabel(model)} and ${modelLabel(c.defaults.comparator)} · h${horizon}`}
         />
         <p className="qualification">
-          Common support compares the same scored keys; own support can differ by model. Native
-          excludes fallback; final includes accepted fallback. Metrics are read from frozen
-          publications, never regenerated here.
+          Common support compares models on the same scored keys. Own support can differ by model.
+          Native scores exclude fallback predictions. Final scores include them where the model
+          supports fallback. The dashboard reads these metrics from frozen publications.
         </p>
         <Status state={pointMetrics}>
           {points.length ? (

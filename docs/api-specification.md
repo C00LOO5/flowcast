@@ -1,539 +1,157 @@
 # FlowCast API specification
 
-## Phase 07 decision API design
+## Decision API (Phase 07)
 
-The application implements the decision API under `/api/v1/decisions`.
-This section records the design constraints. The running application's
-OpenAPI schema describes the exact request and response types.
+The decision endpoints live under `/api/v1/decisions` using schema `phase07-decision-api-v1` and mode `synthetic_capacity_allocation`. This section records the contract rules; the running server's OpenAPI schema (`/docs`) defines the exact request and response schemas. Every response sets `simulation = true` and keeps logical issuance/target timestamps separate from actual computation times. See the [optimization specification](decision-optimization-specification.md), [evaluation specification](decision-evaluation-specification.md), and [Phase 07 protocol](research/038-phase07-prospective-decision-protocol.md).
 
-The design uses schema `phase07-decision-api-v1` and mode
-`synthetic_capacity_allocation`. Every response identifies simulation=true and distinguishes
-logical issuance/target from actual computation. See the
-[optimization specification](decision-optimization-specification.md),
-[evaluation specification](decision-evaluation-specification.md) and
-[protocol](research/038-phase07-prospective-decision-protocol.md).
-
-| Method/path | Input and bound | Result |
+| Method and path | Input and bounds | Result |
 |---|---|---|
-| GET `/capabilities` | No body | Supported policies/aliases, D00-D07, model versions, periods and dependency capability; <=64KiB |
-| POST `/compute` | One exact origin, h1, known version/scenario, <=8 unique logical policy IDs; all263 zones; optional U01 required by chosen policies; body<=16KiB | One explicit bounded computation, immutable logical decision IDs/alias references, allocations, planning F/A, method/status/runtime/provenance; no outcome input |
-| GET `/experiments` | Server-indexed completed publications only, limit<=64 | Bounded descriptors/freeze identities and completion/support status |
-| GET `/experiments/{id}/results` | Known opaque ID, scenario/policy/time/zone filters, selected span<=744 elapsed hours and population<=50,000 rows before materialization | Allocations/retrospective evaluation, masks/reasons/support IDs, distinct logical/physical counts |
-| GET `/provenance/{id}` | Known opaque decision/publication ID | Versioned source/model/statistics/scenario/algorithm/lock identities, limitations; <=64KiB |
+| `GET /capabilities` | No body | Supported policies/aliases, `D00`–`D07`, model versions, periods, dependency status, and local control token (`<= 64 KiB`) |
+| `POST /compute` | One exact origin, `h1`, known version/scenario, `1–8` unique logical policy IDs across all 263 zones, matching catalog SHA (`body <= 16 KiB`; `H01` excluded) | Single bounded compute returning immutable decision IDs/aliases, allocations, planning `F`/`A`, method/status/runtime, and provenance (no outcome input) |
+| `GET /experiments` | Indexed completed publications only (`limit <= 64`) | Descriptors, freeze IDs, completion, and support status |
+| `GET /experiments/{id}/results` | Known opaque ID, scenario/policy/time/zone filters, span `<= 744h`, population `<= 50,000` rows before materialization (`page <= 5,000`) | Allocations, retrospective evaluation, masks/reasons, support IDs, and separate logical vs. physical counts |
+| `GET /provenance/{id}` | Known opaque decision or publication ID | Source, model, statistics, scenario, algorithm, lock identities, and caveats (`<= 64 KiB`) |
 
-No arbitrary paths, SQL, external URLs, uploads, custom resource-limit overrides or future
-outcomes in compute input. Accept canonical scenario IDs rather than unconstrained decimal
-parameters. Reject extra/unknown fields, duplicate policies, coerced Booleans/IDs, wrong
-horizon/version and out-of-scope origins before materialization. At most8*263=2,104 logical
-allocation rows for one compute; physical alias rows are not duplicated in work/storage.
-The existing50,000 total-selected-population bound cannot be bypassed by pagination.
-Overlarge reads fail rather than truncate; clients narrow/split explicitly.
+Requests cannot supply arbitrary paths, SQL, external URLs, uploads, custom resource limits, unconstrained decimal parameters, or future outcomes. Extra fields, duplicate policies, coerced Booleans/IDs, wrong horizons/versions, and out-of-scope origins fail before materialization. One compute returns at most `8 × 263 = 2,104` logical allocation rows without duplicating physical alias rows. The 50,000-row cap applies to the whole selected population across pages; oversized reads fail rather than truncate.
 
-Success follows existing request_id/generated_at_utc/data/meta conventions, finite/null
-display values with reasons, exact rational objective representation as documented strings,
-input/decision/provenance IDs, algorithm version, aliases, warnings and method status.
-Read endpoints never recompute decisions. Compute returns no retrospective outcomes;
-those are retrieved separately from completed evaluations. Opening the view or retrieving
-metadata never starts a research experiment. Single-epoch compute may use accepted retained
-forecasts or explicit frozen inference, with source mode visible and causal contracts
-unchanged. No long experiment/start/resume endpoint is proposed.
+Success responses use the standard `request_id` / `generated_at_utc` / `data` / `meta` envelope, encoding exact rationals as integer-string numerators/denominators alongside finite display approximations (or null with a reason). Read endpoints never recompute decisions, and compute never queries future outcomes or launches a research run.
 
-Reuse loopback Host/Origin checks, application/json and per-host-start control token for
-POST; no permissive cross-origin writes, arbitrary paths or token logging/storage in URLs.
-One worker, one heavy operation globally, shared admission/workspace ownership; decision
-compute cannot overlap operational replay, inference or admitted analytical reads. Reject
-busy work immediately429/Retry-After1; offload native blocking work. Hold admission until
-native work ends despite client cancellation. Health/status remain responsive.
+Mutations enforce loopback `Host`/`Origin`, `application/json`, and the per-start control token header. One worker runs at most one heavy operation globally under shared workspace ownership, so decision compute cannot overlap operational replay, inference, or admitted analytical reads. Busy requests return `429` with `Retry-After: 1` immediately, and admission stays held until native work finishes even if the client disconnects.
 
-Errors use the existing bounded envelope:422 invalid schema/scenario/oversized selection;
-409 model unavailable at issuance, incompatible context or operational ownership conflict;
-429 busy admission;503 missing/invalid artifact or dependency, resource breach, timeout or
-unverified solver result;500 unexpected internal failure with generic client text and local
-diagnostic ID. Per-policy unavailable inputs/failures are explicit statuses in a compute
-result when other requested policies can finish; none is silently replaced by zero/B05.
-No completed decision is published for a failed policy. A reference numeric near-optimum
-is not labelled exact/canonical. No stack traces or filesystem paths in API errors.
+Error statuses: `422` for invalid schema, scenario, or oversized selection; `409` for model unavailability at issuance, incompatible context, or ownership conflict; `429` when busy; `503` for missing/invalid artifacts or dependencies, resource breaches, timeouts, or unverified solver results; `500` with generic text and a local diagnostic ID for unexpected failures (no stack traces or filesystem paths). Per-policy input failures are reported under `failures` when other requested policies can still finish; nothing is silently replaced with zero or `B05`, and no completed decision is returned or published for a failed policy. Incomplete publications without a verified `manifest.json` are excluded from `/experiments` and rejected with `404 experiment_incomplete`.
 
-Later M07.7 must extend actual OpenAPI export, frontend runtime schemas and native route
-allowlist, with tests for bounds, aliases, causality, errors, ownership and responsive health.
-No accepted operational database, Phase06 runner, lock or scientific inference is modified
-by this planned contract. Later endpoint implementation requires Checkpoint C approval.
+## Phase 06 verification record (2026-12-06)
 
-## Phase 06 acceptance and closure record — 2026-12-06
+The [initial review](research/034-phase06-independent-review.md) identified issues addressed in the [targeted remediation](research/035-phase06-targeted-remediation.md). The [follow-up verification](research/036-phase06-independent-remediation-verification.md) and [closure report](research/037-phase06-formal-acceptance.md) document the closed findings and integration checks in [PR 7](https://github.com/C00LOO5/flowcast/pull/7), with closing Git and CI IDs in `data/processed/phase06-closure-v1/completion-manifest.json`. The bounded `R02` evaluation reached 355/355 scheduled origins (original run paused at 355/672; `E9` finalized, `E10`–`E15` provisional). Recovery across separate SQLite WAL databases retains power-loss limitations.
 
-The owner accepts independent verdict **A — Accept**, all six resolved findings and
-M06.1–M06.10 technical evidence. Primary [PR7](https://github.com/C00LOO5/flowcast/pull/7)
-merged regularly at `b2ba1c484ab2eaa0f9111a5623efcb14cf14ba09`. Exact PR run47645254213
-and merged-main run47645934624 passed both platforms and the required frontend, OpenAPI,
-lock and Linux browser gates. The 90% combined coverage gate is unchanged.
+## Phase 06 Operations contract
 
-Controlled retention verification removed only 83 approved cache/empty paths,1,171,132
-logical bytes; 106 other roots, all Git internals and all accepted evidence stay.
-Protected332, B71, C318 with historical-source provenance, review133, remediation154,
-focused44, all13 case databases and R02 prefixes131/308/332 verify. Ledger remains55/55.
-Original R02 stays parked355/355 bounded and355/672 original,840285 predictions/1420 hashes
-at C16 phase3; E9 final, E10–E15 provisional. Original317 origins/full-prefix drain and
-original seven-day requirements remain deferred. No accepted experiment was resumed.
-TD22 is mitigated for this workload; TD23's underlying memory pressure remains unresolved.
-Separate-WAL power-loss and historical neutral-observation audit limitations remain.
+The `/api/v1/operations` endpoints use schema `phase06-operations-api-v1` and mode `operational_simulation`, sharing the same workspace host, state, and headless runner contracts as the CLI (`status`, `pause`, `stop`). See the [application specification](application-specification.md#phase-06-operations-view), [simulation specification](operational-simulation-specification.md), [monitoring specification](operational-monitoring-specification.md), and [ADR 028](architecture-decisions.md#adr-028).
 
-Final administrative closure is attested by the write-once
-`data/processed/phase06-closure-v1/completion-manifest.json` **only after** the small
-closure-record PR and its final-main CI pass. Exact closing PR/head/merge/run identities
-belong to that seal; this source record does not substitute for those checks. No Phase07
-work is authorized; await the owner's next decision after closure.
+### Envelope, types, and bounds
 
-[Independent acceptance036](research/036-phase06-independent-remediation-verification.md); [formal acceptance037](research/037-phase06-formal-acceptance.md).
+Success responses return `request_id`, `generated_at_utc` (actual wall time), `data`, and `meta` (`run_id` when scoped, `state_revision`, `simulation_spec_id`, `simulated_now_utc`, `row_count`, `provenance_ids`, `warnings`, plus `snapshot_id`/`next_cursor` when paged). Every run response sets `simulation = true`, and scientific values are finite or null with reasons.
 
-Earlier dated checkpoints below retain their historical scope.
+Opaque IDs are server-issued URL-safe strings (1–128 chars), never filesystem paths. Request bodies are capped at 16 KiB with strict validation (no extra fields, coerced Booleans, duplicates, unknown query params, arbitrary SQL/paths, or uploads). Notes and reasons accept 1–500 chars; idempotency/command IDs accept 1–128 URL-safe chars.
 
-## Current status - M06.10 targeted remediation, not formal acceptance
+Only one run may be active, with up to 64 indexed descriptors. Run config selects allowed model profile/version, horizons, optional `U01`, exact issuance/scored bounds, scenario preset, seed, and pacing; the server derives frozen identities, deadlines, and resource limits. The core profile runs `ML03` + `B05` (with `U01` enabled by default) across `h1`, `h3`, `h6`, and `h24`. The API requires explicit start and end bounds capped at 31 days; the headless CLI defaults to 7 days when no end time is supplied.
 
-The owner accepted the independent verdict C (reject pending material correction).
-H1 and M1-M4 are under the authorized targeted-remediation gate; Phase06 is not formally
-accepted. Revised M06.9 execution remains complete under protocol030: R02 is parked at
-355/672 original origins (355/355 bounded),840285 records,1420 hashes, C16/phase3.
-E9 is finalized; E10-E15 remain provisional. All13 revised cases completed; original
-317 origins/full-prefix drain and original seven-day requirements remain deferred.
-No R02 resume, experiment rerun or methodology/threshold/reference change is authorized.
-TD22's accepted lossless refinement/envelope remains; TD23 is residual shared-headroom
-debt, mitigated for the executed scope, not permanently resolved. See
-[review034](research/034-phase06-independent-review.md) and
-[remediation035](research/035-phase06-targeted-remediation.md).
+List limits default to 1,000 (max 5,000; descriptors max 64). Prediction queries enforce the 50,000-row total population cap and 744-hour span cap before materialization (one quantile triple counts as one interval row). Summary/state responses stay `<= 64 KiB`.
 
-
-## Checkpoint C additive operational implementation — 2026-12-04
-
-Implemented namespace `/api/v1/operations`, schema `phase06-operations-api-v1`, mode
-`operational_simulation`, simulation=true. GET control-context supplies an in-memory local
-token. GET/POST runs list/create paused simulations; GET runs/{run} reads bounded summary;
-POST runs/{run}/commands accepts idempotent command_id, expected_state_revision, action
-and bounded speed. Reads remain available while the managed worker performs inference.
-Predictions, metrics and alerts are bounded GET subresources; alerts support acknowledge
-and suppress actions. OpenAPI is authoritative for strict fields/enums and maxima.
-
-Prediction reads require bounded exact-hour origin span and bounded model/horizon/zone
-population. Metric reads support family/sentinel/model/horizon/cohort/window and explicit
-revision/scoring/aggregation selectors. Alert reads distinguish episode snapshots and
-transition history. Pagination tokens authenticate query/run/high-water/revision, expire
-after10 minutes, hold no read transaction, and have32 active snapshot capacity per host.
-Restart invalidates tokens. Metadata readers are independently bounded by existing read
-concurrency. Command conflicts return409; capacity429; resource admission503.
-
-Control writes require exact configured loopback Host/Origin, JSON and X-FlowCast-Control;
-16KiB body ceiling, forwarded-host rejection and no-store responses apply. Local token is
-not authentication for remote deployment. No arbitrary paths/SQL/model upload or unbounded
-inference. See generated frontend contracts and ADR028; earlier proposed text is historical.
-
-## Checkpoint B implementation status — 2026-12-04
-
-M06.1 is accepted. B implements shared host ownership and internal operational state/
-runner contracts, plus trusted local headless status/pause/stop clients. Planned
-Operations HTTP resources below remain design contracts for C. Actual OpenAPI export
-is unchanged and verified; no new HTTP wire schema is exposed by B.
-
-## Phase 06 Operations contract — M06.1 design
-
-**2026-12-04:** Additive design only, pending Checkpoint A acceptance. The existing
-ten phase05 endpoints/envelopes below remain unchanged and implemented; the following
-endpoints do not exist yet. `/operations` becomes an explicit UI deployment route only
-in M06.8. See [application](application-specification.md#phase-06-operations-view--m061-design),
-[simulation](operational-simulation-specification.md) and
-[monitoring](operational-monitoring-specification.md) contracts.
-
-### Envelope, types and bounds
-
-Namespace `/api/v1/operations`, schema_version `phase06-operations-api-v1`, mode
-`operational_simulation`. Success: request_id, generated_at_utc (actual wall time),
-data and meta with run_id (when scoped), state_revision, simulation_spec_id,
-simulated_now_utc, row_count, provenance_ids, warnings, snapshot_id/next_cursor when
-paged. Scientific values finite/null with explicit reasons. UTC instants and exact
-hour origins/targets use accepted API types. Every run response includes simulation=true.
-Error envelope uses the new schema identifier and existing request_id/error structure.
-
-Opaque IDs are server-issued URL-safe strings, 1–128 characters, validated against the
-workspace index; never filesystem paths. Strict JSON request models reject extra fields,
-Boolean-to-integer/coerced IDs, duplicate models/horizons, unsupported versions and unknown
-query parameters. Request body <=16 KiB, note/reason 1–500 characters, no arbitrary SQL,
-paths, bundle/file uploads, external URLs or unbounded inference. Idempotency/command
-IDs 1–128 URL-safe characters. Only the server chooses storage/artifact paths.
-
-One active run, max64 indexed descriptors. Run configuration specifies allowed model
-profile/version, horizons, optional U01, exact issuance/scored bounds, scenario preset,
-seed and pacing; server derives frozen model/source/reference identities, deadlines and
-limits from protocol, not client overrides. Core profile permits only ML03+B05 and U01;
-default horizons all four, U01=true for primary control preset. Generic default run
-length seven days, max31 days; the optional 31-day experiment still needs separate owner
-approval. Duration/fault controls do not authorize any experiment outside the plan.
-
-List limit default1000/max5000; descriptor listing max64. Point/uncertainty tabular queries
-retain the 50000 total selected-population bound and <=744h selected span, both checked
-before materialization. A quantile triple counts one interval row. Explicit model/horizon/
-zone selection and origin bounds are required for prediction reads; metrics/alerts have
-bounded window/filter keys. No silent truncation/automatic aggregation. Small summary/state
-responses are <=64 KiB; return bounded counts/latest summaries, not complete histories.
-
-Cursor snapshot freezes committed ledger high-water IDs, run revision, query hash and
-sort order at first page. Sort predictions by origin, horizon, model identity, zone,
-output kind; metric/alert histories by append-only sequence then ID. New writes do not
-change this snapshot. Cursor is an opaque authenticated token using a per-host-start
-key, bound to run/query/upper-bound, expires after 10 wall minutes, max32 live snapshots
-per host. It must not pin a SQLite read transaction between requests. Expired/restarted
-cursor=409 cursor_expired, mismatched/tampered=422 invalid_cursor; caller starts again.
-Total selected population cannot be bypassed by paging. Clock/state in a page labels
-its snapshot; current live state is retrieved separately.
+Cursors snapshot committed ledger high-water IDs, run revision, query hash, and sort order on the first page (predictions by origin/horizon/model/zone/kind; metrics and alerts by append-only sequence then ID). Tokens are authenticated with a per-start key, hold no SQLite read transaction, expire after 10 wall minutes (max 32 live snapshots per host), and invalidate on restart (`409 cursor_expired`; tampered/mismatched tokens return `422 invalid_cursor`).
 
 ### Endpoints
 
-| Method and suffix | Request | Result |
+| Method and path | Request | Result |
 |---|---|---|
-| GET `/control-context` | No body; validated same-origin/Host | no-store per-start control token and allowed local capabilities, <=4 KiB; not a run-state read |
-| POST `/runs` | creation_id + strict configuration | 201 paused descriptor after validated initialization, or stored creation result on identical retry; never starts execution |
-| GET `/runs` | bounded status filter/limit | retained descriptors, no file paths |
-| GET `/runs/{id}` | optional detail=`summary` (default) | state/reason/revision, clock/phase, source/model/reference IDs, limits, heartbeat/resources, counts and latest monitor state |
-| POST `/runs/{id}/commands` | command_id, expected_state_revision, action=start/pause/resume/step/stop; optional allowed pace | 202 durable accepted control/result, with pending/applied state; same ID/body returns same logical result |
-| GET `/runs/{id}/predictions` | origin_start/end, model_ids, horizons, zone_id or all_zones, include_uncertainty, limit/cursor | immutable points/triples including unavailable/failed rows and original snapshot/provenance |
-| GET `/runs/{id}/metrics` | family/sentinel, window_end bounds, horizon/model/cohort/scoring/aggregation, revision=`latest` or exact ID, limit/cursor | support/numerators/denominators/reference/threshold IDs, provisional/final revisions and reasons |
-| GET `/runs/{id}/alerts` | optional status/family, sequence bounds, limit/cursor | episodes/transitions, exact evidence, ack/suppression/resolution/recurrence |
-| POST `/runs/{id}/alerts/{alert}/acknowledgements` | command_id, expected_alert_revision, note | durable acknowledgement; condition not resolved |
-| POST `/runs/{id}/alerts/{alert}/suppressions` | command_id, expected_alert_revision, reason, expires_at_simulated_utc | suppression <=7d, immutable command history; no deletion of alert/evidence |
+| `GET /control-context` | No body; validated same-origin/`Host` | `no-store` per-start control token and local capabilities (`<= 4 KiB`) |
+| `POST /runs` | `creation_id` + strict config | `201` paused descriptor (or original result on identical retry); never starts execution |
+| `GET /runs` | Bounded status filter and limit | Retained descriptors without filesystem paths |
+| `GET /runs/{id}` | Optional `detail=summary` (default) | State/reason/revision, clock/phase, IDs, limits, heartbeat/resources, counts, latest monitor state |
+| `POST /runs/{id}/commands` | `command_id`, `expected_state_revision`, `action` (`start`/`pause`/`resume`/`step`/`stop`), optional pace | `202` durable command record (pending/applied); identical ID+body returns original result |
+| `GET /runs/{id}/predictions` | `origin_start`/`end`, `model_ids`, `horizons`, `zone_id` or `all_zones`, `include_uncertainty`, `limit`/`cursor` | Immutable points/triples including unavailable/failed rows and snapshot provenance |
+| `GET /runs/{id}/metrics` | Family/sentinel, `window_end` bounds, horizon/model/cohort/scoring/aggregation, `revision` (`latest` or exact ID), `limit`/`cursor` | Support, numerators/denominators, reference/threshold IDs, provisional/final revisions, and reasons |
+| `GET /runs/{id}/alerts` | Optional status/family, sequence bounds, `limit`/`cursor` | Episodes, transitions, linked evidence, ack, suppression, resolution, and recurrence |
+| `POST /runs/{id}/alerts/{alert}/acknowledgements` | `command_id`, `expected_alert_revision`, `note` | Durable acknowledgement without resolving the condition |
+| `POST /runs/{id}/alerts/{alert}/suppressions` | `command_id`, `expected_alert_revision`, `reason`, `expires_at_simulated_utc` | Bounded suppression (`<= 7d`), immutable history, no deletion of alert evidence |
 
-Run creation IDs follow command deduplication semantics: identical ID/body returns original
-run; changed body=409. Bounded initialization is synchronous/off-event-loop with admission;
-failure exposes a disabled reservation/result rather than an executable partial run.
-Command payload hash is checked before expected revision for retries; new stale revision
-or invalid transition=409 state_conflict. Competing active run=409 active_run_conflict.
-Readiness/integrity/resource preflight=503; heavy capacity=429 with Retry-After1; malformed/
-oversized selection=422; unknown entity=404; wrong Host/Origin/token=403 control_forbidden;
-oversized body=413; unexpected error=500 without paths/trace. Acknowledgement/suppression
-use equivalent idempotency/revision rules. No endpoint deletes/repairs/restores databases;
-backup/restore are explicit local operator commands at safe boundaries.
+Command and creation retries check payload hash before expected revision: identical retry returns the original result, mismatched body or stale revision returns `409 state_conflict`, and a second active run returns `409 active_run_conflict`. Preflight/integrity/resource failures return `503`, busy heavy capacity returns `429` (`Retry-After: 1`), bad selections return `422`, unknown IDs return `404`, bad `Host`/`Origin`/token returns `403 control_forbidden`, oversized bodies return `413`, and unexpected errors return `500` without paths or traces. No HTTP endpoint deletes, repairs, or restores databases.
 
 ### Local controls and responsiveness
 
-Host binds only 127.0.0.1/::1; allow only exact configured loopback Host names/ports,
-reject forwarded-host overrides. No permissive CORS. All mutations require application/json,
-allowed Host and per-start unguessable control token header. Reject any explicit Origin
-not equal to configured UI origin, including null. No-Origin clients still require token
-and Host. Do not use wildcard Access-Control-Allow-Origin, URL tokens or untrusted
-cross-origin credential paths. A same-origin bootstrap endpoint returns the in-memory
-token with no-store and the same Host/Origin policy; never write it to logs/localStorage.
-Read routes expose no arbitrary local paths or credential data. These are local request
-protections, not authorization for remote deployment or multiuser access.
+The server binds only to `127.0.0.1`/`::1`, accepts only configured loopback `Host` names/ports, rejects forwarded-host overrides, and enables no permissive CORS. All writes require `application/json`, allowed `Host`, matching `Origin` when present (rejecting `null` and mismatches), and `X-FlowCast-Control`. The bootstrap endpoint returns the token in memory with `no-store` (never log it or put it in URLs or `localStorage`). Metadata and short SQLite summary reads stay responsive outside heavy admission while inference runs.
 
-Token/bootstrap metadata is bounded and outside heavy admission. Short SQLite summary
-reads and control receipt stay responsive while inference runs outside write transactions.
-No control promises hard native cancellation. Polling, staleness and visibility behavior
-follow the application specification. New operations must extend generated OpenAPI/types/
-runtime validators together, without changing accepted phase05 modes or field meanings.
+## Core API specification
 
-## Accepted Phase 05 API specification
+Core endpoints use schema version `phase05-api-v1` (2026-12-03). Compiled UI routes and bounded `/assets/{filename}` sit outside the product schema; unknown routes and assets return `404` in the standard error envelope, and `405` keeps its `Allow` header. See the [application specification](application-specification.md) for UI/model rules and [ADR 022](architecture-decisions.md#adr-022) for bounds. Breaking changes require a new `/api/vN` major version; clients should tolerate additive fields.
 
-**Version:** `phase05-api-v1`, 2026-12-03, M05.1. **Status:** Accepted at checkpoint A;
-ten endpoints implemented locally in M05.4. This document defines their contract, while
-checkpoint B verification records actual acceptance evidence.
-Checkpoint C uses these same ten product endpoints. Compiled UI routes `/`, `/explore`,
-`/forecast`, `/evidence` and bounded `/assets/{filename}` are deployment routes outside
-the product API/OpenAPI schema. Unknown routes/assets return404 in the same error envelope;
-405 retains the Allow header. No broad SPA fallback intercepts API errors or arbitrary files.
-The [application specification](application-specification.md) owns model/artifact,
-scientific and UI behavior. [ADR022](architecture-decisions.md#adr-022)
-records bounds/resources. `/api/v1` versions product HTTP behavior independently from
-existing scientific schema versions. Breaking field/meaning changes require a new API
-major version; additive fields require clients to tolerate unknown response fields.
+### 1. Common types and conventions
 
-## 1. Common types and conventions
-
-UTF-8 JSON, `application/json`, except successful geometry (`application/geo+json`).
-OpenAPI must be generated from later Pydantic contracts and checked against this spec.
-Reject unknown request fields/parameters, duplicates where uniqueness is required and
-coercions such as `true` or `1.5` to an integer ID/horizon. No arbitrary SQL, paths,
-bundle uploads, download operations or unbounded inference. Server file locations
-never come from request parameters.
+Responses are UTF-8 `application/json` (geometry returns `application/geo+json`). Unknown request fields/parameters, duplicate list entries, and coerced values (`true` or `1.5` as integers) are rejected.
 
 | Type | Definition |
 |---|---|
-| `UtcHour` | RFC3339 with `Z` or `+00:00`, exact whole hour, normalized response `Z`; reject naive/nonzero-offset/non-hour inference origins |
-| `UtcInstant` | RFC3339 UTC instant, fractional seconds allowed for actual computation/publication times |
-| `ZoneId` | Integer1–263; preserve original lookup IDs |
-| `ZoneSelection` | Exactly `{"zone_id": n}` or `{"all": true}`; neither/mixed/false invalid |
-| `PointModelId` | `B00`–`B06`, `ML01`, `ML02`, `ML03`; U01 is separate uncertainty option |
+| `UtcHour` | RFC 3339 with `Z` or `+00:00`, exact whole hour, normalized to `Z` |
+| `UtcInstant` | RFC 3339 UTC instant (fractional seconds allowed for compute/publication times) |
+| `ZoneId` | Integer `1–263`, preserving original TLC IDs |
+| `ZoneSelection` | Exactly `{"zone_id": n}` or `{"all": true}` |
+| `PointModelId` | `B00`–`B06`, `ML01`, `ML02`, `ML03` (`U01` is a separate uncertainty option) |
 | `ModelVersion` | `original-2025-jan-aug` or `full-2025` |
-| `EvidenceId` | `validation-2025`, `A-2025`, `B-2026`; version fixed by evidence |
-| `Horizon` | Integer1,3,6,24 elapsed UTC hours |
-| `Digest` | 64 lowercase hexadecimal SHA-256 characters |
-| `NullableNumber` | Finite JSON number or null; NaN/Infinity forbidden |
-| `PredictionStatus` | `native`, `fallback`, `unavailable`, `failed` |
-| `AvailabilityReason` | Stable code or null; examples `dst_ambiguous`, `source_coverage_unavailable`, `outside_observation_period`, `not_queried`, `missing_retained_key`, `artifact_missing`, `artifact_invalid`, `undefined_denominator` |
+| `EvidenceId` | `validation-2025`, `A-2025`, or `B-2026` (version implied by evidence) |
+| `Horizon` | Integer `1`, `3`, `6`, or `24` elapsed UTC hours |
+| `Digest` | 64 lowercase hex SHA-256 characters |
+| `NullableNumber` | Finite JSON number or `null` (`NaN`/`Infinity` forbidden) |
+| `PredictionStatus` | `native`, `fallback`, `unavailable`, or `failed` |
+| `AvailabilityReason` | Stable code or `null`, e.g. `dst_ambiguous`, `source_coverage_unavailable`, `outside_observation_period`, `not_queried`, `missing_retained_key`, `artifact_missing`, `artifact_invalid`, `undefined_denominator` |
 
-All range bounds are half-open `[start,end)`. Hourly observation ranges filter interval
-start; replay ranges filter **origin**, not target. The target interval is always
-`[origin+h,origin+h+1h)`. Units: observations integer recorded pickups; predictions and
-quantiles real recorded pickups per zone-hour, no rounding; error/pinball/width in those
-units; WAPE/coverage/crossing are ratios, MASE dimensionless. Positive signed error is
-prediction−actual. Local labels include numeric offset and timezone name separately.
+Ranges are half-open `[start, end)`. Observations filter by interval start; replay filters by **origin**, targeting `[origin + h, origin + h + 1h)`. Units are recorded pickups per zone-hour (integers for observations, unrounded reals for predictions/quantiles/errors/pinball/width; ratios for WAPE/coverage/crossing; dimensionless MASE). Positive signed error means `prediction - actual`.
 
-Common JSON success envelope (geometry has its own form):
+Standard success envelope: `schema_version` (`"phase05-api-v1"`), `request_id`, `mode` (`metadata`, `observations`, `retained_replay`, `validation_diagnostics`, `computed_inference`, `evaluation`, or `provenance`), `generated_at_utc`, `data`, and `meta` (`row_count`, unique `provenance_ids`, `warnings`, plus endpoint-specific fields). Inference responses never query future actuals; the UI fetches actuals separately and joins on `(zone_id, target_start_utc)`.
 
-| Field | Type/meaning |
-|---|---|
-| `schema_version` | Literal `phase05-api-v1` |
-| `request_id` | Opaque nonempty correlation string |
-| `mode` | `metadata`, `observations`, `retained_replay`, `validation_diagnostics`, `computed_inference`, `evaluation`, `provenance` |
-| `generated_at_utc` | Actual current response/computation instant, never simulated issuance |
-| `data` | Endpoint-specific object/row array |
-| `meta` | `row_count` integer>=0, `provenance_ids` unique strings, `warnings` code/message objects; optional endpoint-specific bounds/counts |
+### 2. Endpoints
 
-Every nullable scientific value has its relevant availability flag/reason. Do not equate
-unknown target availability (not yet queried) with false. Observation metadata always
-describes observations; prediction metadata describes model output. Inference responses
-do not query future actuals. UI joins a separate observation response by exact zone/target
-UTC key for retrospective comparison and retains its separate provenance.
-
-## 2. Endpoints
-
-| Method/path | Parameters/body | Successful data |
+| Method and path | Parameters / body | Successful data |
 |---|---|---|
-| GET `/health/live` | None | `{status: "live"}` and request ID; no data/model work |
-| GET `/health/ready` | None | Readiness object described below;200/503 |
-| GET `/api/v1/catalog` | None | Capabilities, periods, limits, versions, supported model/horizon matrix, default selections, evidence IDs and catalog identity |
-| GET `/api/v1/zones` | Optional `borough`, `search` (1–100 characters) | <=263 metadata rows; no paging needed |
-| GET `/api/v1/zones/geometry` | Optional exact known `geometry_version` | Verified FeatureCollection, ETag and attribution |
-| GET `/api/v1/observations` | Required `start_utc`, `end_utc`; exactly `zone_id` or `all_zones=true`; `aggregation=hour` default, `day` or `month` | Observation or aggregate rows |
-| GET `/api/v1/replay` | Required `evidence_id`, `origin_start_utc`, `origin_end_utc`, `model_ids`, `horizons`; exactly `zone_id` or `all_zones=true`; `include_uncertainty=false` | Retained point rows, optional uncertainty rows, explicit schedule gaps |
-| POST `/api/v1/forecasts` | ForecastRequest below | Newly computed point/uncertainty rows; no scientific publication written |
-| GET `/api/v1/evaluations` | Required `evidence_id`, `horizon_hours`, `model_id`, `scoring_mode`, `aggregation`; optional `zone_id`, `group`, `metric` | Accepted summary rows plus support/provenance |
-| GET `/api/v1/provenance/{id}` | Opaque catalog-issued ID, max128 characters | Curated identity/scope/dependency/qualification record |
+| `GET /health/live` | None | `{status: "live"}` and request ID (no data/model work) |
+| `GET /health/ready` | None | Readiness object (`200`/`503`) |
+| `GET /api/v1/catalog` | None (rejects any query param with `422`) | Capabilities, periods, limits, versions, model/horizon matrix, defaults, evidence IDs, catalog SHA |
+| `GET /api/v1/zones` | Optional `borough`, `search` (1–100 chars) | `<= 263` metadata rows |
+| `GET /api/v1/zones/geometry` | Optional exact known `geometry_version` | Verified GeoJSON `FeatureCollection`, `ETag`, and attribution |
+| `GET /api/v1/observations` | Required `start_utc`, `end_utc`; `zone_id` or `all_zones=true`; `aggregation=hour\|day\|month` | Observation or aggregate rows |
+| `GET /api/v1/replay` | Required `evidence_id`, `origin_start_utc`, `origin_end_utc`, `model_ids`, `horizons`; `zone_id` or `all_zones=true`; `include_uncertainty=false` | Retained point/uncertainty rows and `schedule_gaps` |
+| `POST /api/v1/forecasts` | `ForecastRequest` | Computed point/uncertainty rows (no scientific publication written) |
+| `GET /api/v1/evaluations` | Required `evidence_id`, `horizon_hours`, `model_id`, `scoring_mode`, `aggregation`; optional `zone_id`, `group`, `metric` | Accepted summary rows, support, and provenance |
+| `GET /api/v1/provenance/{id}` | Opaque catalog-issued ID (`<= 128` chars) | Curated identity, scope, dependency, and caveat record |
 
-List query parameters `model_ids` and `horizons` are single comma-separated parameters
-with unique values, not repeated parameters. Model IDs count B models as point models.
-`model_ids` length1–3; horizons length1–4. Observation timezone/baseline policy is fixed,
-not an arbitrary request setting. Borough values are exact catalog values (including
-literal `N/A`); search is case-insensitive substring over zone name/ID, no regex/SQL.
-Unknown borough/model/evidence/version values are422. Known missing catalog entries
-or resources are404; known but unavailable capabilities are503.
+`model_ids` (1–3 unique) and `horizons` (1–4 unique) are single comma-separated parameters. `borough` matches exact catalog values including literal `N/A`; `search` does case-insensitive substring matching on name or ID. Unknown enum values return `422`, missing catalog entries or unrecorded dimensions return `404`, and unavailable capabilities return `503`.
 
-### Health and catalog
+#### Health and catalog
 
-`/health/live` returns200 while lightweight process handling works. `/health/ready`
-returns `{request_id,status,default_profile,capabilities}` where `status` is `ready` or
-`not_ready`. Each capability has `{id,required_for_default,status,reason}` with status
-`ready`, `missing`, `invalid`, `initializing` or `disabled`. Default profile is
-full-2025 observations + ML03 h1 + B05 + reference. Missing/invalid default dependencies
-give503. Optional missing geometry/evidence/other models remain explicitly listed and
-do not alone fail default health; final product acceptance still requires full features.
-Readiness503 uses this object rather than the ordinary error envelope, so callers can
-inspect all capabilities. Busy inference does not make an otherwise ready service unready.
+`/health/ready` returns `{request_id, status, default_profile, capabilities}` (with `status` as `ready` or `not_ready`, and each capability marked `ready`, `missing`, `invalid`, `initializing`, or `disabled`). Default readiness needs `full-2025` observations, `ML03` `h1`, `B05`, and reference lookup; `503` returns the same readiness body so callers can see every capability. Busy inference never flips readiness to `not_ready`.
 
-Catalog includes original/current scientific schema versions, exact observation bounds,
-retained horizon-specific origin ranges, diagnostic versus deployment-style evidence,
-model bundle IDs/digests, fitting/selection cutoffs, reference identity, geometry status,
-runtime compatibility status, defaults, active request limits and qualified capability
-descriptions. Do not expose server absolute paths. Catalog metadata can describe missing
-optional artifacts without loading them on every request.
+Catalog model versions include nullable `fit_start_utc`, `fit_end_utc`, `selection_available_at_utc`, and `provenance_id`. Each evidence record includes nullable `evaluation_dimensions` discovered from verified metric artifacts under bounded read admission (no absolute server paths).
 
-### Zones and geometry
+#### Zones and geometry
 
-Zone row: `{zone_id:int, zone_name:string, borough:string, service_zone:string,
-geometry_available:bool}`. Preserve lookup `N/A` literally. Zone1 Newark remains present;
-264/265 are rejected. No coordinates are fabricated from names.
+Zone rows return `{zone_id, zone_name, borough, service_zone, geometry_available}`, keeping literal `N/A` and Newark ID `1` while rejecting `264` and `265`. Geometry returns a WGS84 GeoJSON `FeatureCollection` (`id = zone_id`, properties `zone_id`, `zone_name`, `borough`) plus top-level `geometry_version`, `source_sha256`, `derived_sha256`, `attribution`, and `provenance_id`. `ETag`/`If-None-Match` supports `304`. Missing geometry returns `503`; unknown requested version returns `404`.
 
-Geometry is GeoJSON FeatureCollection with stable integer feature `id=zone_id`, Polygon
-or MultiPolygon coordinates WGS84 lon/lat and properties `zone_id`, `zone_name`, `borough`.
-Foreign top-level members `geometry_version`, `source_sha256`, `derived_sha256`, `attribution`
-and `provenance_id` identify it. ETag is derived identity; If-None-Match can return304
-without body after validated startup. The canonical derived hash refers to retained
-asset bytes, not a hash of the response with self-referential metadata. Geometry is one
-fixed <=263-feature asset, not governed by the tabular50000-row budget. Missing validated
-geometry gives503; unknown requested geometry version404.
+#### Observations and aggregation
 
-### Observations and aggregation
+Hourly rows contain `zone_id`, `interval_start_utc`, `interval_end_utc`, offset-labeled `timestamp_local`, `timezone` (`"America/New_York"`), nullable `pickup_count`, `target_available`, `source_coverage_available`, `dst_ambiguous`, `availability_reason` (DST takes precedence over coverage), `policy` (`"baseline"`), and `provenance_id`. Endpoints outside catalog bounds return `409 observation_range_unavailable`.
 
-Hourly row fields, all required:
+Daily and monthly aggregations use `America/New_York` midnight boundaries (max 366 days and 50,000 rows), returning `expected_hours` (23/25 on DST days), `available_hours`, `missing_hours`, `available_pickup_sum` (partial subtotal, null if zero available hours), `pickup_count` (complete sum only, else null with `incomplete_bucket`), `target_available`, `availability_reason`, `policy`, and provenance IDs.
 
-| Fields | Type/meaning |
-|---|---|
-| `zone_id`, `interval_start_utc`, `interval_end_utc` | ZoneId, UtcHour, UtcHour; end=start+1h |
-| `timestamp_local`, `timezone` | Offset-labelled RFC3339 local start, literal `America/New_York` |
-| `pickup_count` | Nonnegative integer or null |
-| `target_available`, `source_coverage_available`, `dst_ambiguous` | Boolean accepted masks |
-| `availability_reason` | Null for available, else explicit reason (DST takes precedence over coverage) |
-| `policy`, `provenance_id` | Literal `baseline`, opaque verified source entry |
+#### Replay
 
-Require hourly endpoints on exact hours. `start<end`, within the catalog observation
-bounds; outside bounds gives409 `observation_range_unavailable`, never fabricated zero
-rows. A separate exact target query outside coverage also gives409; frontend represents
-actual as unavailable with that reason. Within range, unavailable rows return200/null.
-Empty `/zones` filters return200/empty; an admitted observation grid is not silently empty.
+`evidence_id` fixes the model version and schedule (`validation-2025` returns `mode = "validation_diagnostics"` plus warning `selection_evidence_not_deployment_replay`). Origin spans are capped at 31 elapsed days. Mixed-horizon requests succeed when at least one horizon falls inside its eligible retained range; UI upper bounds use the latest eligible end, and `meta.schedule_gaps` lists exact boundary exclusions (`boundary_excluded`/`missing_retained_key`) without fabricating rows. Fields absent from older retained artifacts stay null with `metadata_unavailable_reason = "not_recorded_in_source"`.
 
-`aggregation=day|month` uses New York local-calendar buckets, returning UTC start/end,
-local bucket label, zone_id, `expected_hours`, `available_hours`, `missing_hours`,
-`available_pickup_sum`, `pickup_count`, `target_available`, `availability_reason`,
-`policy`, and provenance IDs. Require start/end at local midnight/day or month boundaries
-converted to UTC and within observations. Complete bucket sum is `pickup_count` only if
-all expected UTC hours are available; otherwise null/false `incomplete_bucket`.
-`available_pickup_sum` is explicitly a partial subtotal (null if no available hours),
-never relabelled as a complete bucket. Hour counts follow DST (23/25-hour days); do not
-double-count combined local autumn observations. Aggregate requests span at most366
-elapsed days and50000 output rows, so longer catalog coverage may require split requests.
-There is no hourly downsampling disguised as raw observation retrieval.
+#### Computed inference (`POST /api/v1/forecasts`)
 
-### Replay
+Request fields: `origin_utc`, `model_version`, `model_ids` (1–3 unique point models), `horizons` (1–4 unique), `zones` (`ZoneSelection`), and optional `include_uncertainty` (default `false`; requires `1` in `horizons`). Preflight checks the row budget (`zones × (point_models × horizons + h1_interval_triples)`) before loading models or context. No `issued_at` input is accepted.
 
-`evidence_id` determines product version and target schedule; an incompatible user version
-parameter is not accepted. A/B responses use `retained_replay`; validation responses use
-`validation_diagnostics` plus `selection_evidence_not_deployment_replay` warning.
-Range endpoints are UtcHour and at most31 elapsed days. Query may overlap known schedule
-boundaries but must be within its catalog enclosing origin period. Return retained keys
-only, sorted origin/horizon/model/zone, plus explicit contiguous `schedule_gaps` with
-model/horizon, origin bounds and `boundary_excluded`/`missing_retained_key` reason. Do not
-compute replacements. No matching retained rows gives200 with an empty points array and
-the reason/range in meta; unavailable capability instead gives503. An integrity-inconsistent
-missing required artifact invalidates the capability, not a normal missing key.
+Temporal gates reject early origins with `409 model_unavailable_at_origin` (earliest: `2025-11-01T03:00:00Z` for `original-2025-jan-aug`, `2026-01-01T04:00:00Z` for `full-2025`), post-context origins with `409 origin_outside_history`, and missing grid positions with `409 insufficient_context` (null counts inside present rows remain valid).
 
-Response data is `{points: PredictionRow[], uncertainty: UncertaintyRow[]}`. Preserve
-artifact statuses and nullable metadata; retain per-row artifact provenance. Some retained
-schemas omit history-age or raw statistical metadata. Return null and
-`metadata_unavailable_reason="not_recorded_in_source"` rather than claim reconstructed
-fields are original recorded evidence. Use verified matching Phase03/reference rows when
-available; do not reconstruct predictions in this endpoint. Future actuals remain a
-separate observation query, even if an evaluation artifact stores them alongside predictions.
+`PredictionRow` includes `zone_id`, `origin_utc`, `logical_issued_at_utc`, `horizon_hours`, `target_start_utc`, `target_end_utc`, `model_id`, `model_version`, `model_identity_id`, nullable `model_bundle_sha256`, `raw_prediction`, `native_prediction`, `prediction`, `native_prediction_available`, `prediction_available`, `prediction_status`, `native_unavailable_reason`, `failure_code`, `clipped`, `constraint_version`, `fallback_used`, `fallback_id`, `history_timestamp_utc`, `history_age_hours`, `raw_failure_reason`, `metadata_unavailable_reason`, `target_available` (`null`), `target_availability_reason` (`"not_queried"`), and `provenance_id`. An unavailable or failed prediction remains a keyed row with `prediction = null`, `prediction_available = false`, and an explicit status (`unavailable` or `failed`), never zero. When any returned point row is unavailable or failed, the response still returns `200` and adds a `prediction_failures` warning in `meta.warnings` (row-level details stay on `data.points`; contract or artifact failures return `503`).
 
-### Computed inference
+`UncertaintyRow` (separate from `PredictionRow`, `h1` only) returns `zone_id`, origin/issuance/target, `model_id = "U01"`, version, three alpha-ordered estimator identities/digests, `quantiles` (`alphas: [0.1, 0.5, 0.9]`, `raw`, `constrained`, `final`), per-quantile availability, `interval_available`, nullable `lower`/`upper`, `nominal_coverage: 0.8`, `calibration: "none"`, raw crossing flag/magnitude, `failure_code`, and `provenance_id`. When a triple fails (`interval_available = false`), `quantiles.final` is `[null, null, null]`, `lower` and `upper` are `null`, and `failure_code` is `"nonfinite_quantile_triple"`, while finite `raw` and `constrained` diagnostics and per-quantile native availability remain preserved.
 
-ForecastRequest (all listed fields required except uncertainty):
+#### Evaluation and provenance
 
-| Field | Type/validation |
-|---|---|
-| `origin_utc` | UtcHour; exactly one historical origin |
-| `model_version` | ModelVersion; no ambiguous latest alias |
-| `model_ids` | Unique PointModelId array,1–3 entries |
-| `horizons` | Unique Horizon array,1–4 entries |
-| `zones` | ZoneSelection |
-| `include_uncertainty` | Boolean default false; requires horizon1 in request |
+Point `scoring_mode` accepts `final_common`, `native_common`, `final_own`, or `native_own`; `U01`/`h1` accepts `uncertainty`. `aggregation` accepts `pooled`, `macro`, or `per_zone`, plus stored `activity` and `borough` for `U01`. `group` selects one stored group (rejected on other aggregations), `zone_id` narrows `per_zone`, and `metric` narrows to one accepted metric ID.
 
-No `issued_at` input. Derive logical issuance origin+1h and enforce version boundaries
-before loading context. Original earliest origin is `2025-11-01T03:00:00Z`, full-year
-earliest `2026-01-01T04:00:00Z`. Earlier origins give409
-`model_unavailable_at_origin`. Origins after retained historical context give409
-`origin_outside_history`. Absent required exact grid positions give409
-`insufficient_context`; present unavailable count values do not. Unknown model/horizon,
-U01 as a point model, or uncertainty without h1 gives422. All requested capabilities
-must be ready before starting; no silent model/horizon omission.
+Point metrics: `mae`, `rmse`, `wape`, `mase`, `mean_signed_error`. `U01` metrics: `coverage`, `mean_width`, `mean_pinball`, `raw_pinball_q10|q50|q90`, `final_pinball_q10|q50|q90`, `raw_crossing_count`, `raw_crossing_rate`, `raw_crossing_magnitude_mean`, `postprocessed_crossing_count`, and stored `scheduled`, `interval_available`, `available_q10|q50|q90`, and `negative_q10|q50|q90` counts. `MetricRow` adds nullable `population_id` and `population_name` so `available_target_predictions` stays distinct from A/B pooled `all_finite_predictions` (`finite_triples`, `raw_crossing_count_all_finite`, `raw_crossing_rate_all_finite` from `uncertainty-populations.json`). Missing macro cells stay null (`not_recorded_in_source`), preserving `TD-16` supplement provenance without recomputing values.
 
-Response `mode=computed_inference`, data contains points/uncertainty arrays and meta
-records origin, logical issuance, actual computation start/end, history bounds/source
-cutoff, unknown-category counts, registry/provenance IDs, requested/returned zones and
-the retrospective assumption. This operation creates no immutable scientific publication.
-Request-local result caching is not assumed; any later cache must preserve computed mode
-and exact inputs/model/version identity.
+`GET /api/v1/provenance/{id}` returns static curated records without absolute paths, credentials, or raw trip data (`404` unknown, `503` invalid). Per-request `context_provenance_ids` live inside response `meta`.
 
-PredictionRow required fields:
+### 3. Bounds, counting, and backpressure
 
-| Fields | Types/meaning |
-|---|---|
-| `zone_id`, `origin_utc`, `logical_issued_at_utc` | ZoneId, UtcHour, origin+1h |
-| `horizon_hours`, `target_start_utc`, `target_end_utc` | Horizon, origin+h, target+1h |
-| `model_id`, `model_version`, `model_identity_id` | PointModelId, ModelVersion, opaque immutable bundle/statistical identity |
-| `model_bundle_sha256` | Digest for ML, null for statistics (identity record binds summaries/source/config instead) |
-| `raw_prediction`, `native_prediction`, `prediction` | NullableNumber; statistical raw may be null if not separately recorded |
-| `native_prediction_available`, `prediction_available` | Boolean, agree with finite nonnegative native/final output |
-| `prediction_status`, `native_unavailable_reason`, `failure_code` | PredictionStatus and nullable stable reason codes |
-| `clipped`, `constraint_version` | Boolean or null when source does not record; version string or null with metadata reason |
-| `fallback_used`, `fallback_id` | Boolean; null or B05/B01; ML false/null always |
-| `history_timestamp_utc`, `history_age_hours` | Nullable UtcHour/nonnegative integer for relevant native statistical source; no arbitrary B02 staleness limit |
-| `raw_failure_reason`, `metadata_unavailable_reason` | Nullable reason codes; nonfinite raw values serialize null with reason |
-| `target_available`, `target_availability_reason` | Null and `not_queried` in prediction API; actuals joined separately |
-| `provenance_id` | Opaque reference to manifest/feature/transform/freeze/data identity |
+Both span (`<= 744` elapsed hours; `<= 366` days for daily/monthly aggregates) and population (`<= 50,000` rows, one interval triple = one row) apply independently before loading full data. Exceeding either returns `422 query_span_exceeded` or `422 query_population_exceeded` instead of truncating. At maximum, `POST /api/v1/forecasts` returns `263 × 3 × 4 = 3,156` point rows plus `263` `h1` intervals (`3,419` rows).
 
-A legitimate unavailable/failed prediction remains a keyed row with null final value and
-explicit status, not zero. Partial row failures give200 plus `prediction_failures` warning
-and counts; unexpected application exceptions give500. Contract/artifact failures disable
-affected capability and give503, rather than masquerading as missing native history.
+At most two reads or one inference run at a time, never overlapping; busy requests immediately return `429` with `Retry-After: 1`. Metadata and health bypass heavy gates. Client disconnects do not cancel native DuckDB/LightGBM work or release admission early.
 
-UncertaintyRow contains zone/origin/logical issuance/target interval and horizon1,
-model_id U01, version, exactly three estimator identity IDs/digests in alpha order,
-`quantiles` object with `alphas:[0.1,0.5,0.9]`, nullable-number arrays `raw`, `constrained`,
-`final` each length3, and per-quantile native availability. Also require `interval_available`,
-nullable `lower`/`upper`, `nominal_coverage:0.8`, `calibration:"none"`, nullable raw crossing
-flag/magnitude, failure code and provenance ID. All final quantiles/bounds are null when
-the triple fails; raw/constrained finite diagnostics can remain. Valid final values are
-ascending and nonnegative. They are separate from all PredictionRows, never Poisson
-interval fields. No uncertainty rows exist at h3/h6/h24.
+### 4. Errors
 
-### Evaluation and provenance
-
-Evaluation `scoring_mode` is `final_common`, `native_common`, `final_own`, `native_own`
-for point models; `uncertainty` for U01/h1. `aggregation` is `pooled`, `macro`, `per_zone`;
-U01 additionally supports stored `activity` and `borough` diagnostics. `group` optionally
-selects one exact catalog-listed stored group for these two aggregations (max100 characters),
-otherwise all groups are returned. Reject `group` for other aggregations; activity groups
-are training-defined separately for A/B, never recomputed from evaluation activity.
-`zone_id` is allowed/required only for a single-zone per_zone request; omitting it with
-per_zone returns all defined/undefined263 rows per selected metric. `metric` optionally
-selects one accepted metric; absent returns the bounded set for that family. Unknown
-combinations give422; unsupported stored evidence dimensions404 with reason, never a
-new benchmark. All output remains <=50000 rows.
-
-MetricRow fields: evidence ID, version, model ID, horizon, scoring mode, aggregation,
-nullable zone ID/group, metric, nullable finite value, units, undefined reason, sample_count,
-zone_count, excluded_zone_count, support_id, nullable numerator/denominator if retained,
-training_scale_id (MASE A versus B), provenance_id and nullable supplement_provenance_id.
-Return source/supplement fields without synthesizing absent numerator evidence. Coverage,
-width, raw/final pinball, crossing and availability diagnostics remain separate metrics
-with their actual support/population. Preserve validation supplement provenance and
-undefined nulls; no recalculation or zero substitution for TD16.
-
-Point metric IDs: `mae`, `rmse`, `wape`, `mase`, `mean_signed_error`. U01 metric IDs
-include `coverage`, `mean_width`, `mean_pinball`, `raw_pinball_q10`, `raw_pinball_q50`,
-`raw_pinball_q90`, `final_pinball_q10`, `final_pinball_q50`, `final_pinball_q90`,
-`raw_crossing_count`, `raw_crossing_rate`, `raw_crossing_magnitude_mean`,
-`postprocessed_crossing_count`, and recorded `scheduled`, `interval_available`,
-`available_q10|q50|q90`, `negative_q10|q50|q90` counts. Catalog lists actual retained
-dimensions; absent macro diagnostic cells remain null with `not_recorded_in_source`,
-not manufactured zero values. All-finite-triple versus available-target crossing
-populations have distinct support IDs and denominators from retained population evidence.
-
-Provenance record fields: id, role, schema version, named manifest/artifact SHA-256,
-model family/configuration/feature/transform IDs where applicable, fit start/end,
-selection availability, observation cutoff/scope/policy, source/reference/dependency
-identities and verification outcomes, original publication time, parent IDs, terms and
-scientific qualifications. Curate source-relative scientific identifiers; do not expose
-arbitrary original absolute paths, credentials, raw trips or unrestricted file content.
-Unknown provenance ID404. Known invalid entry503.
-Provenance IDs resolve static validated catalog records. Per-request origin, consumed
-context IDs/bounds and computation time live in response meta; no ephemeral provenance
-database or permanent request-result storage is required. Computed meta must include
-`context_provenance_ids` covering every consumed historical partition identity.
-
-## 3. Bounds, counting and backpressure
-
-Both span and row limits apply independently. Hourly query span <=744 elapsed hours;
-returned tabular population <=50000, including unavailable rows and all point/uncertainty
-rows (one complete quantile triple counts one uncertainty row). Forecast response at
-maximum:263×3×4=3156 points plus263 h1 intervals=3419 rows. No batch origins.
-
-For observation queries, rows=UTC hours×zones. Example:31 days×263=195672 fails row
-limit although its span is valid;190 hours×263=49970 passes,191×263=50233 fails.
-Replay counts origin/zone/model/horizon scheduled rows plus uncertainty; preflight may
-use a conservative upper bound and offer narrower bounds. Count before loading full
-data. If output would exceed the limit, return422 `query_population_exceeded` with
-requested/conservative row count, limit and narrowing/aggregation advice. Do not silently
-truncate, auto-aggregate, page through an unbounded query, or return partial200. A request
-exceeding744 hours returns422 `query_span_exceeded` even when its row count is small.
-Aggregate queries also obey366-day span and50000-row limit.
-
-At most two admitted reads or one inference, never overlapping heavy reads/inference;
-reject busy admission immediately429/Retry-After1. Metadata/health bypass heavy gates.
-Queued client retries use bounded backoff; the server does not promise a job ID or
-background queue. The request keeps admission until native work ends even on disconnect.
-Later implementation must document configurable timeout reporting without claiming
-threads can forcibly cancel native calls. Managed connections,1GB initial DuckDB limit,
-isolated spill/cache and measured resource behavior follow the application specification.
-
-## 4. Errors
-
-All ordinary errors use this envelope and X-Request-ID; 429 additionally Retry-After.
+All ordinary errors return `X-Request-ID` and this envelope (`429` adds `Retry-After`):
 
 ```json
 {
@@ -554,22 +172,18 @@ All ordinary errors use this envelope and X-Request-ID; 429 additionally Retry-A
 
 | Status | Meaning and representative codes |
 |---|---|
-| 200 | Success, including ordinary missing observation values and explicit keyed prediction unavailability |
-| 304 | Validated geometry unchanged, no body |
-| 404 | Unknown entity/known valid ID without matching retained evidence: `resource_not_found`, `evidence_not_recorded` |
-| 409 | Input is well formed but conflicts with temporal/data contract: `model_unavailable_at_origin`, `insufficient_context`, `origin_outside_history`, `observation_range_unavailable` |
-| 422 | Invalid shape/enum/type, unsupported horizon, row/span limits, unknown fields or non-hour origin: `invalid_request`, `unsupported_horizon`, `query_population_exceeded`, `query_span_exceeded` |
-| 429 | Capacity already occupied: `capacity_exceeded`; Retry-After1 |
-| 503 | Missing/invalid/uninitialized required capability: `capability_unavailable`; transient measured resource breach: `resource_limit_exceeded`; identify opaque IDs/limits, no server paths |
-| 500 | Unexpected internal error: `internal_error`; local diagnostic log, no stack trace to client |
+| `200` | Success, including ordinary null counts and explicit unavailable predictions |
+| `304` | Validated geometry unchanged (no body) |
+| `404` | Unknown resource or unrecorded evidence (`resource_not_found`, `evidence_not_recorded`) |
+| `409` | Temporal/data conflict (`model_unavailable_at_origin`, `insufficient_context`, `origin_outside_history`, `observation_range_unavailable`) |
+| `422` | Bad shape/type/enum, unknown field, or exceeded limit (`invalid_request`, `unsupported_horizon`, `query_population_exceeded`, `query_span_exceeded`) |
+| `429` | Admission busy (`capacity_exceeded`; `Retry-After: 1`) |
+| `503` | Missing/invalid capability or resource breach (`capability_unavailable`, `resource_limit_exceeded`) |
+| `500` | Unexpected failure (`internal_error`; generic text, local log only) |
 
-`details` is a bounded typed object with parameter names, permitted values, earliest/latest
-bounds, limits or capability IDs as appropriate. Do not return arbitrary exception text.
-FastAPI's default validation response must be adapted to this consistent envelope later.
+### 5. Representative examples (illustrative only)
 
-## 5. Representative examples (illustrative, not measured forecasts)
-
-Successful computed request, POST `/api/v1/forecasts`:
+`POST /api/v1/forecasts` request:
 
 ```json
 {
@@ -582,8 +196,7 @@ Successful computed request, POST `/api/v1/forecasts`:
 }
 ```
 
-Example200 response; numerical values demonstrate schema only. The bundle hash names
-the retained model, not a claim that the illustrated zero was computed from it.
+Illustrative `200` response (values show schema only; `0.0` is not a claimed model output):
 
 ```json
 {
@@ -645,8 +258,7 @@ the retained model, not a claim that the illustrated zero was computed from it.
 }
 ```
 
-Ordinary unavailable observation, GET
-`/api/v1/observations?start_utc=2025-11-02T05:00:00Z&end_utc=2025-11-02T06:00:00Z&zone_id=1`:
+Unavailable DST observation (`GET /api/v1/observations?start_utc=2025-11-02T05:00:00Z&end_utc=2025-11-02T06:00:00Z&zone_id=1`):
 
 ```json
 {
@@ -672,7 +284,7 @@ Ordinary unavailable observation, GET
 }
 ```
 
-Unsupported horizon: a forecast request with `horizons:[2]` gives422:
+Unsupported horizon (`422`):
 
 ```json
 {
@@ -686,7 +298,7 @@ Unsupported horizon: a forecast request with `horizons:[2]` gives422:
 }
 ```
 
-Missing optional geography gives503 rather than an invented map:
+Missing optional geometry (`503`):
 
 ```json
 {
@@ -700,74 +312,6 @@ Missing optional geography gives503 rather than an invented map:
 }
 ```
 
-The invalid-origin409 example above applies to a full-2025 request at
-`2025-12-31T23:00:00Z`. Adding an `issued_at` field instead yields422 unknown-field
-validation; it cannot change the gate. A missing count is neither this error nor a model
-failure. On-demand predictions with no future actual remain valid predictions.
+## Decision integration notes
 
-
-## M05.10 targeted contract corrections
-
-`GET /api/v1/catalog` rejects every query parameter with422 invalid_request. Its typed
-CatalogData/model_versions expose nullable fit_start_utc/fit_end_utc (exclusive) and
-selection_available_at_utc, plus provenance_id, from verified accepted model metadata.
-Missing/invalid source metadata stays null rather than receiving invented cutoffs.
-Each evidence record includes nullable evaluation_dimensions discovered from verified
-metric artifacts: point models/horizons/scoring modes/aggregations/metrics, uncertainty
-aggregations/metric fields, stored activity/borough groups and provenance IDs.
-all_finite_crossing_aggregations lists pooled only where the explicit A/B population
-artifact is present; no validation/group/macro sufficient statistics are inferred.
-Catalog discovery runs under bounded read admission off the event loop.
-
-MetricRow adds nullable population_id/population_name. Existing U01 raw_crossing_count
-and raw_crossing_rate retain available-target values and are explicitly labelled
-available_target_predictions. Numerator/denominator are the retained crossing count and
-sample_count for pooled/per-zone/stored groups; macro cells retain null sufficient
-statistics. A/B pooled additionally supports finite_triples,
-raw_crossing_count_all_finite and raw_crossing_rate_all_finite read from verified
-uncertainty-populations.json, labelled all_finite_predictions. Exact rates are never
-recomputed or rounded in the API. Unsupported all-finite dimensions return404
- evidence_not_recorded; unknown metrics remain422. Source hashes are available through
-provenance IDs. Count/rate rows identify the crossing numerator and population denominator;
-finite_triples reports its retained count as value. Undefined values/reasons stay unchanged.
-Crossing supports include U01, population, aggregation and group so coincident B counts
-never imply identical populations. Point own supports append model_id; common supports
-remain shared across models. No metric values or frozen publications change.
-
-Forecast preflight counts response rows as zones × (point_models × horizons + h1 interval
-triples when requested). An interval triple is one UncertaintyRow, not three response rows.
-Apply configured row_limit before capability/model/context work; oversized requests return
-422 query_population_exceeded with requested_rows and limit. Defaults remain unchanged.
-
-Mixed-horizon replay may be submitted if any requested horizon is eligible within its
-retained origin range. UI upper bound uses the latest eligible end, not the earliest.
-Single-horizon controls retain that horizon's bound; computed-origin rules are unchanged.
-Typed Meta.schedule_gaps records model, horizon, origin interval and reason. A boundary gap
-has no fabricated PointRow/value. UI displays gaps explicitly even when other horizons
-succeed; the selected issuance marker is independent of the last retained rolling point.
-
-
-## Phase 07 Checkpoint C implemented decision API
-
-The additive `/api/v1/decisions` namespace uses `phase07-decision-api-v1`,
-`simulation=true` and `synthetic_capacity_allocation`. `GET /capabilities` returns
-bounded policies/scenarios/retained periods and a local control token. Explicit
-`POST /compute` accepts origin UTC, model version, horizon exactly one, D00–D07,
-1–8 unique supported policies (including S01), and matching catalog SHA. H01 is
-excluded from compute. JSON/token/16KiB body and loopback/same-origin checks apply.
-No request exposes reference solver controls or launches research.
-
-`GET /experiments` lists completed server-indexed publications only;
-`/experiments/{id}/results` accepts bounded epoch/scenario/policy/zone/support
-selection and stable pagination. The entire selection is capped at50,000 rows,
-page at5,000, interval at744h, before materialization. Unknown queries fail.
-`GET /provenance/{id}` returns recent compute or completed experiment provenance.
-Exact quantities use integer-string numerator/denominator plus approximate display.
-Retrospective totals/zone outcomes/support/null reasons are a distinct typed contract.
-
-Compute validates before shared ownership and retains ownership inside native work
-through cancellation. It excludes active nonterminal operational reservations;
-operational start/activation/commands reject decision ownership. Reads use bounded
-read admission. Lossless completed v1/v2 publications are supported; arbitrary paths
-and incomplete results are unavailable. Full generated schemas are exported from
-actual OpenAPI. See [integration report041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md).
+The `/api/v1/decisions` namespace supports lossless completed `v1` and `v2` publications only; incomplete runs and arbitrary paths are rejected. Compute validates requests before acquiring shared workspace ownership, excludes active nonterminal operational runs, and holds ownership through native work even after client cancellation. Full TypeScript and JSON schemas are exported directly from OpenAPI (`scripts/export_application_contracts.py`). See [integration report 041](https://github.com/C00LOO5/flowcast/blob/34311d80455e1e8f7b07fa35b0a4523bf7e44ec7/docs/research/041-phase07-checkpoint-c-integration.md).
